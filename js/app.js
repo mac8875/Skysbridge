@@ -178,6 +178,17 @@
     if (event.target === modal) closeModal();
   });
 
+  let previousModalFocus = null;
+  document.addEventListener("keydown", event => {
+    if (!modal || modal.hidden) return;
+    if (event.key === "Escape") { event.preventDefault(); closeModal(); return; }
+    if (event.key !== "Tab") return;
+    const focusable = Array.from(modal.querySelectorAll("a[href],button,input,select,textarea,[tabindex]:not([tabindex=\"-1\"])")).filter(el => !el.disabled && el.getClientRects().length);
+    if (!focusable.length) { event.preventDefault(); modalCard?.focus(); return; }
+    const first=focusable[0], last=focusable[focusable.length-1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+    else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+  });
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
     window.clearTimeout(seasonalAnimationTimer);
@@ -195,8 +206,11 @@
       modalCard.scrollTop = 0;
     }
 
+    if (modal.hidden) previousModalFocus = document.activeElement;
     setHidden(modal, false);
     document.body.style.overflow = "hidden";
+    modalCard?.setAttribute("tabindex", "-1");
+    modalCard?.focus({preventScroll:true});
   }
 
   function closeModal() {
@@ -219,6 +233,8 @@
     }
 
     document.body.style.overflow = "";
+    if (previousModalFocus?.isConnected) previousModalFocus.focus({preventScroll:true});
+    previousModalFocus = null;
   }
 
   function setStatus(element, message, type = "") {
@@ -556,24 +572,24 @@
         if (user) currentUser = user;
       }
 
-      if (currentUser) {
+      if (currentUser && !currentUser.is_anonymous) {
         showMemorial();
       } else {
-        showAuth(true);
+        showAuth(true, "signup");
       }
     });
   });
 
   function showMemorial() {
     openModal(`
-      <h2 id="modalTitle">Honor a child</h2>
-      <p>Private stars appear on the wall with the child’s name. Stars submitted for public display appear after moderator approval. The remembrance and other details stay private until then.</p>
+      <h2 id="modalTitle">Create a memorial star</h2>
+      <p>Choose who can see your child's star. You can change this later in your account.</p>
       <form class="form-grid" id="memorialForm">
         <label>Child's name
           <input name="child_name" required maxlength="80">
         </label>
-        <label>Your remembrance
-          <textarea name="remembrance" maxlength="5000" required></textarea>
+        <label>Your remembrance (optional)
+          <textarea name="remembrance" maxlength="5000"></textarea>
         </label>
         <div class="date-grid">
           <label>Date of birth (optional)
@@ -594,13 +610,9 @@
           <legend>Choose a star</legend>
           <div class="star-picker-grid">${starStyleOptionsMarkup("radiant")}</div>
         </fieldset>
-        <label class="public-request-option">
-          <input class="public-request-option__checkbox" type="checkbox" name="public_requested">
-          <span class="public-request-option__copy">
-            <strong>Request public display (optional)</strong>
-            <span>When checked, you request public display of the remembrance and details after moderator approval. When unchecked, the star and child’s name appear on the wall while the remembrance and other details stay private.</span>
-          </span>
-        </label>
+        <fieldset class="star-picker" style="min-width:0"><legend>Who can see the star?</legend><label class="public-request-option"><input type="radio" name="visibility_mode" value="hidden" checked><span class="public-request-option__copy">Fully private — only you and family you explicitly invite</span></label>
+<label class="public-request-option"><input type="radio" name="visibility_mode" value="name"><span class="public-request-option__copy">Name only — the star and name are visible; details stay private</span></label>
+<label class="public-request-option"><input type="radio" name="visibility_mode" value="public"><span class="public-request-option__copy">Public request — name and approved details visible to signed-in members after moderation</span></label></fieldset>
         <button class="button button-gold">Submit memorial</button>
         <div class="notice" id="memorialStatus">You remain in control of publication.</div>
       </form>
@@ -628,7 +640,8 @@
         star_style: values.get("star_style") || "radiant",
         birth_date: values.get("birth_date") || null,
         passing_date: values.get("passing_date") || null,
-        public_requested: values.get("public_requested") === "on"
+        public_requested: values.get("visibility_mode") === "public",
+        hidden_from_wall: values.get("visibility_mode") !== "name" && values.get("visibility_mode") !== "public"
       };
 
       const photo = values.get("photo");
@@ -667,7 +680,7 @@
       }
 
       form.reset();
-      setStatus(status, payload.public_requested ? "Your public request was submitted. The star and name will appear after moderator approval; its remembrance stays private until then." : "Your private star is on the wall with the child’s name. Its remembrance remains private.", "success");
+      setStatus(status, payload.public_requested ? "Public display requested; details appear only after approval." : payload.hidden_from_wall ? "Your star is fully private." : "Your star and its name are visible; details remain private.", "success");
       await loadApprovedMemorials();
     };
   }
@@ -987,15 +1000,16 @@
         ? skyCard.dataset.memberMarkup
         : `<span class="memorial-symbol"><span class="sky-symbol">✦</span></span><strong>Sky</strong>`;
     }
-    setHidden(document.querySelector(".wall-controls"), !isMember);
+    setHidden(document.querySelector(".wall-controls"), false);
+    setHidden(document.querySelector("#memorialSort")?.closest("label"), !isMember);
   }
 
   function setWallLoading(loading) {
     document.querySelector("#memorialGrid")?.setAttribute("aria-busy", String(loading));
   }
 
-  const publicWallCacheKey = "skysbridge-public-stars-v3";
-  const memberWallCachePrefix = "skysbridge-member-stars-v3:";
+  const publicWallCacheKey = "skysbridge-public-stars-v4";
+  const memberWallCachePrefix = "skysbridge-member-stars-v4:";
 
   function readWallCache(key) {
     try {
@@ -1038,7 +1052,7 @@
   }
 
   function rememberWallCache(user, items, viewerIds) {
-    const publicItems = (items || []).map(item => ({
+    const publicItems = (items || []).filter(item => !item.hidden_from_wall && (!item.public_requested || item.approved)).map(item => ({
       id: item.id,
       child_name: item.child_name,
       star_style: item.star_style || "radiant",
@@ -1047,10 +1061,8 @@
     writeWallCache(publicWallCacheKey, { items: publicItems });
 
     if (!user || user.is_anonymous) return;
-    const safeMemberItems = (items || []).filter(item => !item.is_family).map(item => item.is_public
-      ? item
-      : { id: item.id, child_name: item.child_name, star_style: item.star_style || "radiant", is_public: false });
-    const publicViewerIds = (items || []).filter(item => item.is_public && item.is_owner && !item.is_family).map(item => item.id);
+    const safeMemberItems = publicItems;
+    const publicViewerIds = [];
     writeWallCache(`${memberWallCachePrefix}${user.id}`, {
       user_id: user.id,
       items: safeMemberItems,
@@ -1348,7 +1360,9 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     if (!wallIsMember) {
       const plane = window.SkysbridgeSkyMap?.plane || grid;
       plane.querySelectorAll(".guest-star-only").forEach(card => card.remove());
-      approvedMemorials.forEach((item, index) => {
+      const guestSearch = String(document.querySelector("#memorialSearch")?.value || "").trim().toLowerCase();
+      const guestRows = approvedMemorials.filter(item => !guestSearch || String(item.child_name || "").toLowerCase().includes(guestSearch));
+      guestRows.forEach((item, index) => {
         const star = document.createElement("button");
         const childName = item.child_name || "Forever loved";
         const isPrivate = !item.is_public;
@@ -1363,14 +1377,13 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         plane.appendChild(star);
       });
       window.SkysbridgeSkyMap?.layout([...plane.querySelectorAll(".guest-star-only")], skyCard, null);
-      status.textContent = "";
+      status.textContent = guestSearch && !guestRows.length ? "No matching stars." : "";
       return;
     }
 
     const search = String(document.querySelector("#memorialSearch")?.value || "").trim().toLowerCase();
     const sort = document.querySelector("#memorialSort")?.value || "newest";
     let rows = approvedMemorials.filter(item =>
-      !item.is_public ||
       !search ||
       String(item.child_name || "").toLowerCase().includes(search)
     );
@@ -1516,7 +1529,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       if (wallIsMember) {
         const ownResult = await db
           .from("memorials")
-          .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved")
+          .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved,hidden_from_wall")
           .eq("user_id", user.id)
           .eq("archived", false)
           .is("rejection_reason", null);
@@ -1532,7 +1545,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         if (familyOwnerIds.length) {
           const familyResult = await db
             .from("memorials")
-            .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved")
+            .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved,hidden_from_wall")
             .in("user_id", familyOwnerIds)
             .eq("archived", false)
             .is("rejection_reason", null);
@@ -1542,7 +1555,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
 
         const publicResult = await db
           .from("memorials")
-          .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved")
+          .select("id,child_name,remembrance,country,star_style,birth_date,passing_date,photo_path,created_at,public_requested,approved,hidden_from_wall")
           .eq("approved", true)
           .eq("public_requested", true)
           .eq("archived", false)
@@ -1561,7 +1574,13 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       const familyById = new Map(familyDetails.map(item => [item.id, item]));
       const publicById = new Map(publicDetails.map(item => [item.id, item]));
       viewerMemorialIds = nextViewerMemorialIds;
-      approvedMemorials = (shapeResult.data || []).map(shape => {
+      const wallShapes = new Map((shapeResult.data || []).map(item => [item.id, item]));
+      // Hidden and pending stars are not part of the public query. Include only
+      // details returned by the signed-in, RLS-protected owner/family queries.
+      for (const item of [...ownDetails, ...familyDetails]) {
+        if (!wallShapes.has(item.id)) wallShapes.set(item.id, item);
+      }
+      approvedMemorials = [...wallShapes.values()].map(shape => {
         const details = ownById.get(shape.id) || familyById.get(shape.id) || publicById.get(shape.id);
         return {
           ...shape,
@@ -1664,7 +1683,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     target.innerHTML = `<p class="muted">Loading your stars…</p>`;
     const { data, error } = await db
       .from("memorials")
-      .select("id,child_name,public_requested,approved,created_at")
+      .select("id,child_name,public_requested,approved,created_at,hidden_from_wall")
       .eq("user_id", currentUser.id)
       .eq("archived", false)
       .is("rejection_reason", null)
@@ -1697,30 +1716,31 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     }
 
     target.innerHTML = data.map(item => {
-      const visibility = item.public_requested
-        ? (item.approved ? "Public — visible to everyone." : "Public requested — waiting for moderator approval.")
-        : "Private — the star and name appear on the wall; its details stay private.";
-      const actionLabel = item.public_requested ? "Make private" : "Make public";
+      const visibility = item.hidden_from_wall ? "Fully private — visible only to you and invited family." : item.public_requested ? (item.approved ? "Public — approved; details visible to signed-in members." : "Public request — awaiting moderation.") : "Name only — the star and name appear on the wall; details stay private.";
+      const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `
         <div class="review-item">
           <strong>${escapeHtml(item.child_name)}</strong>
           <p>${visibility}</p>
           <p class="muted">${escapeHtml(formatDate(item.created_at))}</p>
           <div class="review-actions">
-            <button class="button button-outline toggle-memorial-visibility" data-id="${item.id}" data-public="${!item.public_requested}">
-              ${actionLabel}
-            </button>
+            <label>Change visibility<select class="toggle-memorial-visibility" data-id="${item.id}">
+              <option value="hidden" ${currentMode === "hidden" ? "selected" : ""}>Fully private — only you and family you explicitly invite</option>
+              <option value="name" ${currentMode === "name" ? "selected" : ""}>Name only — the star and name are visible; details stay private</option>
+              <option value="public" ${currentMode === "public" ? "selected" : ""}>Public request — name and approved details visible to signed-in members after moderation</option>
+            </select></label>
           </div>
         </div>
       `;
     }).join("");
 
     target.querySelectorAll(".toggle-memorial-visibility").forEach(button => {
-      button.onclick = async () => {
+      button.onchange = async () => {
         button.disabled = true;
-        const { error: updateError } = await db.rpc("set_memorial_visibility", {
+        const mode = button.value;
+        const { error: updateError } = await db.rpc("set_memorial_visibility_mode", {
           p_memorial_id: button.dataset.id,
-          p_public: button.dataset.public === "true"
+          p_mode: mode
         });
         if (updateError) {
           button.disabled = false;
@@ -1729,9 +1749,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         }
         await loadMyMemorials();
         await loadApprovedMemorials();
-        setStatus(status, button.dataset.public === "true"
-          ? "Public request sent. Details will appear after moderator approval."
-          : "This star is now private.", "success");
+        setStatus(status, mode === "public" ? "Public display requested; details appear only after approval." : mode === "hidden" ? "Your star is fully private." : "Your star and its name are visible; details remain private.", "success");
       };
     });
   }
@@ -2762,7 +2780,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     }
 
     if (memorialRequested) {
-      user ? showMemorial() : showAuth(true, authMode === "signup" ? "signup" : "login");
+      user && !user.is_anonymous ? showMemorial() : showAuth(true, authMode === "login" ? "login" : "signup");
     } else if (user) {
       openMemberArea();
     } else {
