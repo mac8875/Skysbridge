@@ -397,7 +397,8 @@
           <input type="email" name="email" required autocomplete="email">
         </label>
         <label>Contraseña
-          <input type="password" name="password" required minlength="8" autocomplete="current-password">
+          <input type="password" name="password" required autocomplete="current-password">
+          <small id="signupPasswordHint" hidden>Usa al menos 12 caracteres.</small>
         </label>
         <button class="text-link auth-recovery-link" type="button" id="forgotPassword">¿Olvidaste tu contraseña?</button>
         <button class="button button-gold" type="submit">Iniciar sesión</button>
@@ -427,6 +428,20 @@
       if (forgotLink) forgotLink.hidden = mode !== "login";
       setHidden(signupNameField, mode !== "signup");
       if (signupNameInput) signupNameInput.required = mode === "signup";
+      const passwordInput = form.querySelector('input[name="password"]');
+      const passwordHint = form.querySelector("#signupPasswordHint");
+      if (passwordInput) {
+        if (mode === "signup") {
+          passwordInput.minLength = 12;
+          passwordInput.autocomplete = "new-password";
+          passwordInput.setAttribute("aria-describedby", "signupPasswordHint");
+        } else {
+          passwordInput.removeAttribute("minlength");
+          passwordInput.autocomplete = "current-password";
+          passwordInput.removeAttribute("aria-describedby");
+        }
+      }
+      setHidden(passwordHint, mode !== "signup");
     }
 
     setMode(mode);
@@ -471,7 +486,11 @@
       setStatus(status, "Espera, por favor…");
       const values = new FormData(form);
       const email = values.get("email");
-      const password = values.get("password");
+      const password = String(values.get("password") || "");
+      if (mode === "signup" && password.length < 12) {
+        setStatus(status, "Usa al menos 12 caracteres.", "error");
+        return;
+      }
       const displayName = String(values.get("display_name") || "").trim();
 
       const result = mode === "login"
@@ -513,8 +532,8 @@
     openModal(
       "<h2 id=\"modalTitle\">Elige una contraseña nueva</h2>" +
       "<form class=\"form-grid\" id=\"passwordRecoveryForm\">" +
-      "<label>Contraseña nueva<input type=\"password\" name=\"password\" required minlength=\"8\" autocomplete=\"new-password\"></label>" +
-      "<label>Confirmar contraseña nueva<input type=\"password\" name=\"confirm_password\" required minlength=\"8\" autocomplete=\"new-password\"></label>" +
+      "<label>Contraseña nueva (al menos 12 caracteres)<input type=\"password\" name=\"password\" required minlength=\"12\" autocomplete=\"new-password\"></label>" +
+      "<label>Confirmar contraseña nueva<input type=\"password\" name=\"confirm_password\" required minlength=\"12\" autocomplete=\"new-password\"></label>" +
       "<button class=\"button button-gold\" type=\"submit\">Guardar contraseña nueva</button>" +
       "<div class=\"notice\" id=\"authStatus\" aria-live=\"polite\"></div>" +
       "</form>",
@@ -530,6 +549,10 @@
       const values = new FormData(form);
       const password = String(values.get("password") || "");
       const confirmation = String(values.get("confirm_password") || "");
+      if (password.length < 12) {
+        setStatus(status, "Usa al menos 12 caracteres.", "error");
+        return;
+      }
       if (password !== confirmation) {
         setStatus(status, "Las contraseñas no coinciden.", "error");
         return;
