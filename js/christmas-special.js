@@ -306,13 +306,18 @@
   const label = document.createElement("label");
   label.className = "sky-layer-toggle";
   const toggle = document.createElement("input");
-  toggle.type = "checkbox"; toggle.checked = true; toggle.setAttribute("aria-controls","christmas-special-sleigh");
+  toggle.type = "checkbox";
+  const sleighPreference = "skysbridge-christmas-sleigh-enabled";
+  toggle.checked = false;
+  try { toggle.checked = localStorage.getItem(sleighPreference) === "1"; } catch (_) {}
+  toggle.setAttribute("aria-controls","christmas-special-sleigh");
   const labelText = document.createElement("span"); labelText.textContent = words.sleigh;
   label.append(toggle,labelText); settings.append(label); initSoundControl(settings); enableAutomaticBells();
   const sleigh = document.createElement("a");
   sleigh.id = "christmas-special-sleigh"; sleigh.href = url;
   sleigh.setAttribute("aria-label",words.sleigh + " – " + words.title);
+  sleigh.hidden = !toggle.checked;
   wall.append(sleigh);
   const restart = attachFlight(sleigh,wall,()=>toggle.checked);
-  toggle.addEventListener("change",()=>{sleigh.hidden=!toggle.checked;restart();});
+  toggle.addEventListener("change",()=>{try{localStorage.setItem(sleighPreference,toggle.checked?"1":"0");}catch(_){}sleigh.hidden=!toggle.checked;restart();});
 })();
