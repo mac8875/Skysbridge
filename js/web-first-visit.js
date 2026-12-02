@@ -29,6 +29,19 @@
   }
 
   if (hasSignedInSession()) return;
+  // Do not interrupt registration, recovery or direct memorial creation.
+  const entryParams = new URLSearchParams(window.location.search);
+  if (entryParams.has('auth') || entryParams.has('memorial') || entryParams.has('code') || /(?:access_token|error_description|type=recovery)=/.test(window.location.hash)) return;
+  const introSeenKey = 'skysbridge-web-intro-seen-v1';
+  try {
+    if (window.localStorage.getItem(introSeenKey) === '1') return;
+    window.localStorage.setItem(introSeenKey, '1');
+  } catch (_) {
+    try {
+      if (window.sessionStorage.getItem(introSeenKey) === '1') return;
+      window.sessionStorage.setItem(introSeenKey, '1');
+    } catch (_) {}
+  }
   document.documentElement.classList.add('web-first-visit-pending');
 
   const start = () => {
@@ -71,6 +84,8 @@
       sound.setAttribute('title', label);
       sound.setAttribute('aria-pressed', String(!muted));
     };
+    video.muted = true;
+    video.defaultMuted = true;
     video.poster = 'assets/skysbridge-first-visit-guest-poster.jpg';
     video.src = 'assets/skysbridge-first-visit-guest.mp4?v=2';
     video.playbackRate = 0.85;
@@ -103,6 +118,8 @@
     const close = () => {
       if (closing || !intro.isConnected) return;
       closing = true;
+      video.pause();
+      if (fadeAnimationFrame !== null) window.cancelAnimationFrame(fadeAnimationFrame);
       intro.classList.add('is-leaving');
       document.documentElement.classList.add('web-first-visit-done');
       window.setTimeout(() => {
@@ -136,9 +153,14 @@
     });
     video.addEventListener('ended', () => window.setTimeout(close, 1000), { once: true });
     video.addEventListener('error', close, { once: true });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') close();
-    }, { once: true });
+    const escapeIntro = event => {
+      if (event.key === 'Escape' && intro.isConnected) {
+        close();
+        document.removeEventListener('keydown', escapeIntro);
+      }
+    };
+    document.addEventListener('keydown', escapeIntro);
+    window.setTimeout(() => document.removeEventListener('keydown', escapeIntro), 11000);
     window.setTimeout(close, 10000);
     window.setTimeout(() => {
       if (!intro.isConnected) return;
