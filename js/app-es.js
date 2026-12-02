@@ -1909,7 +1909,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
     const memberEmail = document.querySelector("#memberEmail");
 
     if (!session) {
-      if (modalPhotoUrl || (modal && !modal.hidden)) closeModal();
+      if (modalPhotoUrl || (currentUser && modal && !modal.hidden)) closeModal();
       clearReviewPhotoUrls();
       currentUser = null;
       currentProfile = null;
@@ -2749,13 +2749,14 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
       const nextUserId = session?.user?.id || null;
       const accountChanged = ["INITIAL_SESSION", "SIGNED_IN", "SIGNED_OUT"].includes(event) && wallUserId !== nextUserId;
       if (accountChanged) {
+        const previousWallUserId = wallUserId;
         wallUserId = nextUserId;
         ++memorialLoadGeneration;
         // Clear private DOM data immediately before changing accounts.
         approvedMemorials = [];
         viewerMemorialIds = new Set();
         wallIsMember = false;
-        if (modal && !modal.hidden) closeModal();
+        if (previousWallUserId && previousWallUserId !== nextUserId && modal && !modal.hidden) closeModal();
         renderApprovedMemorials(true);
         setWallLoading(true);
       }
