@@ -502,10 +502,11 @@
         "success"
       );
 
+      if (mode === "signup" && !result.data?.session) return;
       setTimeout(async () => {
         closeModal();
         await refreshSession();
-        if (forMemorial && mode === "login" && currentUser) {
+        if (forMemorial && currentUser && !currentUser.is_anonymous) {
           showMemorial();
         } else {
           openMemberArea();
@@ -1010,6 +1011,12 @@
 
   const publicWallCacheKey = "skysbridge-public-stars-v4";
   const memberWallCachePrefix = "skysbridge-member-stars-v4:";
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key === "skysbridge-public-stars-v3" || key?.startsWith("skysbridge-member-stars-v3:")) localStorage.removeItem(key);
+    }
+  } catch (_) {}
 
   function readWallCache(key) {
     try {
@@ -1568,6 +1575,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       const shapeResult = await wallDb
         .from("memorials")
         .select("id,child_name,star_style,public_requested,approved");
+      if (generation !== memorialLoadGeneration) return;
       if (shapeResult.error) throw shapeResult.error;
 
       const ownById = new Map(ownDetails.map(item => [item.id, item]));
@@ -2807,6 +2815,12 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       if (accountChanged) {
         wallUserId = nextUserId;
         ++memorialLoadGeneration;
+        // Clear private DOM data immediately before changing accounts.
+        approvedMemorials = [];
+        viewerMemorialIds = new Set();
+        wallIsMember = false;
+        if (modal && !modal.hidden) closeModal();
+        renderApprovedMemorials(true);
         setWallLoading(true);
       }
       window.setTimeout(async () => {
