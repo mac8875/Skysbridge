@@ -168,4 +168,28 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
   </url>
+  <url>
+    <loc>https://skysbridge.org/worldwide-candle-lighting.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/worldwide-candle-lighting-de.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/worldwide-candle-lighting-es.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+  </url>
 </urlset>
