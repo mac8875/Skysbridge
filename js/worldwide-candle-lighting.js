@@ -20,8 +20,56 @@ try{sessionStorage.removeItem('sb-web-edition')}catch{}
 const isStandalone=document.body.classList.contains('sb-wcl-page');
 const promotion=()=>new Date()>=start&&new Date()<endDay;
 // Auto mode keeps the original seasonal schedule; Christmas module handles the memorial date.
-const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='css/worldwide-candle-lighting.css?v=4';document.head.append(sheet);
+const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='css/worldwide-candle-lighting.css?v=5';document.head.append(sheet);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const bannerWords={
+ de:{cta:'Teil der weltweiten Lichterwelle werden',count:'Gedenklichter weltweit',loading:'Zähler wird geladen',unavailable:'Zähler momentan nicht verfügbar',date:'de-DE'},
+ en:{cta:'Join the worldwide wave of light',count:'Memorial lights worldwide',loading:'Loading candle count',unavailable:'Candle count temporarily unavailable',date:'en-US'},
+ es:{cta:'Únete a la ola mundial de luz',count:'Luces conmemorativas en el mundo',loading:'Cargando el contador',unavailable:'Contador temporalmente no disponible',date:'es-ES'}
+};
+let bannerRoot=null,globalCount=null,countRequest=null;
+function renderBannerCount(failed=false){
+ if(!bannerRoot?.isConnected)return;
+ const b=bannerWords[lang()],n=bannerRoot.querySelector('.wcl-banner-number'),label=bannerRoot.querySelector('.wcl-banner-count-label');
+ n.textContent=globalCount===null?'—':new Intl.NumberFormat(b.date).format(globalCount);
+ label.textContent=globalCount===null?(failed?b.unavailable:b.loading):b.count;
+}
+async function readCounts(){
+ if(countRequest)return countRequest;
+ countRequest=(async()=>{
+  const cfg=window.SKYSBRIDGE_CONFIG;
+  if(!cfg?.SUPABASE_URL||!cfg?.SUPABASE_ANON_KEY)throw Error('Configuration unavailable');
+  const api=cfg.SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/wcl_country_counts';
+  const response=await fetch(api+'?event_year=eq.'+year+'&select=country_code,candle_count&order=country_code.asc.nullsfirst',{cache:'no-store',headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY}});
+  if(!response.ok)throw Error('Counter unavailable');
+  const rows=await response.json();
+  if(!Array.isArray(rows))throw Error('Invalid count');
+  const n=rows.reduce((sum,row)=>sum+Number(row.candle_count),0);
+  if(!Number.isSafeInteger(n)||n<0)throw Error('Invalid count');
+  globalCount=n;renderBannerCount();return rows;
+ })();
+ try{return await countRequest}catch(e){renderBannerCount(true);throw e}finally{countRequest=null}
+}
+function updateBanner(){
+ if(!bannerRoot?.isConnected)return;
+ bannerRoot.hidden=!promotion();
+ bannerRoot.classList.toggle('wcl-banner-special',new Date()>=day&&new Date()<endDay);
+}
+function mountBanner(){
+ const hero=document.querySelector('main > .hero');
+ if(!hero||bannerRoot)return;
+ const l=lang(),w=words[l],b=bannerWords[l];
+ const date=new Intl.DateTimeFormat(b.date,{day:'numeric',month:'long',year:'numeric'}).format(target);
+ bannerRoot=document.createElement('aside');bannerRoot.className='wcl-home-banner';bannerRoot.setAttribute('aria-label',w.event);
+ bannerRoot.innerHTML='<div class="wcl-banner-art" aria-hidden="true"><svg viewBox="0 0 64 76"><defs><radialGradient id="wcl-banner-halo"><stop stop-color="#ffd889" stop-opacity=".6"/><stop offset="1" stop-color="#ffd889" stop-opacity="0"/></radialGradient><linearGradient id="wcl-banner-wax"><stop stop-color="#a98c57"/><stop offset=".5" stop-color="#f7e7bf"/><stop offset="1" stop-color="#bda06b"/></linearGradient></defs><circle class="wcl-banner-glow" cx="32" cy="25" r="27" fill="url(#wcl-banner-halo)"/><rect x="23" y="38" width="18" height="29" rx="3" fill="url(#wcl-banner-wax)"/><ellipse cx="32" cy="38" rx="9" ry="2.5" fill="#f6e8c7"/><path d="M32 39v-7" stroke="#543b22" stroke-width="1.6"/><g class="wcl-banner-flame"><path d="M32 34C21 29 25 20 34 9C33 20 43 29 32 34Z" fill="#ffc568"/><path d="M32 32Q26 28 33 21Q38 29 32 32" fill="#fff7d2"/></g></svg></div><div class="wcl-banner-copy"><p class="wcl-banner-over">'+esc(w.event)+' · '+esc(date)+'</p><h2>'+esc(w.title)+'</h2><p class="wcl-banner-sub">'+esc(w.sub)+' · '+esc(w.local)+'</p></div><div class="wcl-banner-metrics"><div class="wcl-banner-number">—</div><div class="wcl-banner-count-label">'+esc(b.loading)+'</div></div><a class="wcl-banner-link" href="'+specialPages[l]+'">'+esc(b.cta)+' <span aria-hidden="true">→</span></a>';
+ hero.insertAdjacentElement('beforebegin',bannerRoot);
+ updateBanner();
+ if(promotion())readCounts().catch(()=>{});
+ setInterval(()=>{updateBanner();if(promotion()&&!document.hidden)readCounts().catch(()=>{})},15000);
+ document.addEventListener('visibilitychange',()=>{updateBanner();if(promotion()&&!document.hidden)readCounts().catch(()=>{})});
+}
+
 let dialog=null;
 function open(){
  if(dialog?.open)return;
@@ -31,9 +79,21 @@ function open(){
  dialog=document.createElement('dialog');dialog.className='sb-wcl';dialog.dataset.lang=lang();dialog.setAttribute('aria-labelledby','wcl-headline');document.body.append(dialog);build(dialog,lang(),false);dialog.showModal();
 }
 if(isStandalone){const mount=document.querySelector('#wcl-mount');build(mount,lang(),true)}
-else if(promotion()){
- const seen='sb-wcl-seen-'+year+(new Date()>=day?'-memorial-day':'-countdown');
- if(!get(seen,true)){const begin=Date.now();const check=()=>{if(document.querySelector('#modal:not([hidden]),dialog[open]')||document.querySelector('.web-first-visit,[id*="intro"][class*="active"]')){if(Date.now()-begin<30000)setTimeout(check,1500);return}put(seen,'1',true);open()};setTimeout(check,12000)}
+else {
+ mountBanner();
+ const params=new URLSearchParams(location.search);
+ const directAction=params.has('auth')||params.has('memorial')||params.has('code')||/(?:access_token|error_description|type=recovery)=/.test(location.hash)||Boolean(location.hash&&location.hash!=='#home');
+ const seen='sb-wcl-seen-v2-'+year+(new Date()>=day?'-memorial-day':'-countdown');
+ if(promotion()&&!directAction&&!get(seen,true)){
+  const begin=Date.now();
+  const check=()=>{
+   if(!promotion()||get(seen,true))return;
+   const blocked=document.hidden||document.documentElement.classList.contains('web-first-visit-pending')||document.querySelector('.web-first-visit,.app-intro,#modal:not([hidden]),dialog[open]');
+   if(blocked){if(Date.now()-begin<60000)setTimeout(check,350);return}
+   open();put(seen,'1',true);
+  };
+  setTimeout(check,700);
+ }
 }
 function build(root,l,standalone){
  const w={...words[l],...countryText[l]};const adminWords=adminText[l];const heading=standalone?'h1':'h2';const locale={de:'de-DE',en:'en-US',es:'es-ES'}[l];
@@ -68,10 +128,10 @@ function build(root,l,standalone){
  let last=0;function frame(t){if(!root.isConnected)return;if(visible()&&!document.hidden&&t-last>=50){if(focusAngle!==null){const delta=((focusAngle-angle+540)%360)-180;if(Math.abs(delta)<.5){angle=focusAngle;focusAngle=null}else angle+=delta*.055}else if(!paused)angle=(angle+Math.min(100,t-last)*.003)%360;draw();last=t}requestAnimationFrame(frame)}requestAnimationFrame(frame);
  const cfg=window.SKYSBRIDGE_CONFIG;
  const api=cfg?.SUPABASE_URL?.replace(/\/$/,'')+'/rest/v1/wcl_memorial_lights';
- const countApi=cfg?.SUPABASE_URL?.replace(/\/$/,'')+'/rest/v1/wcl_country_counts';
+ 
  const headers=()=>({apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY});
  function display(){root.classList.toggle('wcl-lit',lit);$('.wcl-admin-reset').hidden=!(admin&&lit&&get('sb-wcl-id-'+year));$('.wcl-admin-reset').disabled=busy;$('.wcl-light').disabled=busy||lit||total===null;$('.wcl-light').textContent=busy?w.wait:lit?w.lit:w.light;$('.wcl-total').textContent=total===null?'–':new Intl.NumberFormat(locale).format(total)}
- async function refresh(){try{if(!cfg?.SUPABASE_ANON_KEY)throw Error();const r=await fetch(countApi+'?event_year=eq.'+year+'&select=country_code,candle_count&order=country_code.asc.nullsfirst',{headers:headers()});if(!r.ok)throw Error();const rows=await r.json();const n=rows.reduce((sum,row)=>sum+Number(row.candle_count),0);if(!Number.isFinite(n))throw Error();if(n!==total||JSON.stringify(rows)!==JSON.stringify(counts)){total=n;counts=rows;rebuild()}if(!busy)display()}catch{if(total===null){$('.wcl-feedback').textContent=w.err;display()}}}
+ async function refresh(){try{if(!cfg?.SUPABASE_ANON_KEY)throw Error();const rows=await readCounts();const n=rows.reduce((sum,row)=>sum+Number(row.candle_count),0);if(!Number.isFinite(n))throw Error();if(n!==total||JSON.stringify(rows)!==JSON.stringify(counts)){total=n;counts=rows;rebuild()}if(!busy)display()}catch{if(total===null){$('.wcl-feedback').textContent=w.err;display()}}}
  $('.wcl-light').addEventListener('click',async()=>{if(busy||lit)return;busy=true;display();$('.wcl-feedback').textContent='';const idKey='sb-wcl-id-'+year;let id=get(idKey);if(!id){id=crypto.randomUUID();put(idKey,id)}try{$('.wcl-feedback').textContent=w.locating;ownCountry=await getCountry();const r=await fetch(api,{method:'POST',headers:{...headers(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event_year:year,light_id:id,country_code:ownCountry})});if(!r.ok&&r.status!==409)throw Error();lit=true;focusLatest=true;put('sb-wcl-lit-'+year,'1');$('.wcl-feedback').textContent=ownCountry&&r.ok?w.country+' '+new Intl.DisplayNames([locale],{type:'region'}).of(ownCountry)+'.':!ownCountry?w.none:w.ok;await refresh();if(focusLatest)rebuild()}catch{$('.wcl-feedback').textContent=w.err}finally{busy=false;display()}});
  
  async function checkAdmin(){
