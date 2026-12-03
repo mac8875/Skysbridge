@@ -1766,9 +1766,7 @@ html:not(.skysbridge-native) .member-panel{
 }
 html:not(.skysbridge-native) .member-panel .member-name-toggle{margin-top:14px}
 html:not(.skysbridge-native) .member-panel #adminBadge{margin-bottom:5px}
-html:not(.skysbridge-native):has(#familySharingSection:not([hidden]))::after{
-  display:none;
-}
+/* Keep the original decorative Sky watermark visible after account initialization. */
 
 
 /* V134 — keep the member actions together and center the homepage card copy. */
