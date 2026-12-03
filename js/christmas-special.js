@@ -265,20 +265,23 @@
   }
   const style = document.createElement("style");
   style.textContent = `
-    #christmas-special-link{display:flex;width:fit-content;max-width:100%;align-items:center;justify-content:center;align-self:center;text-align:center;gap:.5rem;color:#f1d7a2;text-decoration:none;font-size:14px;margin:0 auto 12px;padding:8px 16px;border:1px solid #e6c78d66;border-radius:30px;line-height:1.4;background:#11243a}
+    #christmas-special-link{display:flex;width:fit-content;max-width:100%;min-height:48px;margin:0 auto 1.25rem;padding:.65rem 1.1rem;gap:.75rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
+    #christmas-special-link [aria-hidden]{flex:none;font-size:1.2em}
+    #christmas-special-link:hover{filter:brightness(1.08)}
+    #christmas-special-link:active{transform:none;filter:brightness(.96)}
+    #christmas-special-link:focus-visible{outline:2px solid #ffe9ab;outline-offset:4px}
     .christmas-sound-control{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:0;flex:0 0 42px;width:42px;min-width:42px;max-width:42px;height:42px;min-height:42px;padding:0;border:1px solid #e6c78d66;border-radius:50%;background:#11243a;color:#f1d7a2;cursor:pointer;touch-action:manipulation}
     .sky-layer-settings #christmas-sound-control{box-sizing:border-box;flex:0 0 40px;width:40px;min-width:40px;max-width:40px;height:38px;padding:0;gap:0}
     .sky-layer-settings #christmas-sound-control span{display:none}
     .christmas-sound-control svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .christmas-sound-control[aria-pressed="true"]{background:#e6c78d;color:#1e2534}
     .christmas-sound-control:focus-visible{outline:2px solid #f6d79b;outline-offset:3px}
-    #christmas-special-link:hover{color:#fff2d1}
     #christmas-special-sleigh,.sky-objects #sleigh{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;width:174px;height:70px;padding:0;border:0;background:transparent;color:#f7dfab;touch-action:manipulation;opacity:0;will-change:transform}
     #christmas-special-sleigh{z-index:12;text-decoration:none}
     #christmas-special-sleigh[hidden]{display:none!important}
     #christmas-special-sleigh svg,.sky-objects #sleigh svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #e6c78d55);pointer-events:none}
     #christmas-special-sleigh:hover,.sky-objects #sleigh:hover{filter:brightness(1.12)}
-    #christmas-special-link:focus-visible,#christmas-special-sleigh:focus-visible,.sky-objects #sleigh:focus-visible{outline:2px solid #f6d79b;outline-offset:3px;border-radius:5px}
+    #christmas-special-sleigh:focus-visible,.sky-objects #sleigh:focus-visible{outline:2px solid #f6d79b;outline-offset:3px;border-radius:5px}
 
 
 
@@ -301,8 +304,17 @@
   })[lang] || {title:"Christmas in the Stars",sleigh:"Santa’s sleigh"};
   const url = "christmas.html?lang=" + (["de","en","es"].includes(lang) ? lang : "en");
   const link = document.createElement("a");
-  link.id = "christmas-special-link"; link.href = url; link.textContent = "✦ " + words.title;
-  settings.insertAdjacentElement("beforebegin", link);
+  link.id = "christmas-special-link";
+  link.className = "button button-gold";
+  link.href = url;
+  const title = document.createElement("span");
+  title.textContent = words.title;
+  const arrow = document.createElement("span");
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "→";
+  link.append(title, arrow);
+  const controls = document.querySelector(".wall-controls") || settings;
+  controls.insertAdjacentElement("beforebegin", link);
   const label = document.createElement("label");
   label.className = "sky-layer-toggle";
   const toggle = document.createElement("input");
