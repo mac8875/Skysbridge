@@ -193,12 +193,14 @@
   }
   function attachFlight(el, area, enabled = () => true) {
     let flight = null, timer = null, focused = false, bellCheck = null;
+    let pressedFlight = null;
     el.innerHTML = artwork;
     const graphic = el.querySelector("svg");
     const clear = () => {
       clearTimeout(timer); timer = null;
       clearInterval(bellCheck); bellCheck = null; stopBells();
       if (flight) { flight.onfinish = null; flight.cancel(); flight = null; }
+      pressedFlight = null;
     };
     // Both endpoints include the entire graphic and its glow, not just the leading reindeer.
     const leftOutside = "-250px", rightOutside = "calc(100% + 64px)";
@@ -250,6 +252,22 @@
       },220);
       flight.onfinish=()=>{clear();idle();schedule(random(4500,12000));};
     }
+    // Keep the moving link under the pointer until the press ends.
+    el.addEventListener("pointerdown", event => {
+      if (!event.isPrimary || event.button !== 0 || flight?.playState !== "running") return;
+      pressedFlight = flight;
+      flight.pause();
+    });
+    function releasePress(event) {
+      if (!event.isPrimary || !pressedFlight) return;
+      const releasedFlight = pressedFlight;
+      pressedFlight = null;
+      requestAnimationFrame(() => {
+        if (flight === releasedFlight && !pressedFlight && !document.hidden) releasedFlight.play();
+      });
+    }
+    window.addEventListener("pointerup", releasePress, { passive: true });
+    window.addEventListener("pointercancel", releasePress, { passive: true });
     el.addEventListener("focus",()=>{if(!el.matches(":focus-visible"))return;focused=true;clear();if(enabled())parked();});
     el.addEventListener("blur",()=>{if(!focused)return;focused=false;run();});
     motion.addEventListener?.("change",run);
@@ -265,8 +283,17 @@
   }
   const style = document.createElement("style");
   style.textContent = `
-    #christmas-special-link{display:flex;width:fit-content;max-width:100%;min-height:48px;margin:0 auto 1.25rem;padding:.65rem 1.1rem;gap:.75rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
-    #christmas-special-link [aria-hidden]{flex:none;font-size:1.2em}
+    #christmas-special-link{display:flex;width:fit-content;max-width:100%;min-height:48px;margin:0 auto 1.25rem;padding:.65rem .9rem;gap:.55rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
+    #christmas-special-link [aria-hidden]{flex:none;font-size:1.1em;pointer-events:none}
+    #christmas-special-link .christmas-link-flake{color:#5c3619;opacity:.8}
+    @media(prefers-reduced-motion:no-preference){
+      #christmas-special-link.is-twinkling .christmas-link-flake{animation:christmas-flake-glow 1.9s ease-in-out 2}
+      #christmas-special-link.is-twinkling .christmas-link-flake:last-child{animation-delay:.6s}
+    }
+    @keyframes christmas-flake-glow{
+      0%,100%{opacity:.8;transform:scale(1)}
+      45%{opacity:1;color:#fff9ec;transform:scale(1.17);text-shadow:0 0 7px #fff3c7}
+    }
     #christmas-special-link:hover{filter:brightness(1.08)}
     #christmas-special-link:active{transform:none;filter:brightness(.96)}
     #christmas-special-link:focus-visible{outline:2px solid #ffe9ab;outline-offset:4px}
@@ -277,7 +304,7 @@
     .christmas-sound-control[aria-pressed="true"]{background:#e6c78d;color:#1e2534}
     .christmas-sound-control:focus-visible{outline:2px solid #f6d79b;outline-offset:3px}
     #christmas-special-sleigh,.sky-objects #sleigh{position:absolute;top:0;left:0;display:flex;align-items:center;justify-content:center;width:174px;height:70px;padding:0;border:0;background:transparent;color:#f7dfab;touch-action:manipulation;opacity:0;will-change:transform}
-    #christmas-special-sleigh{z-index:12;text-decoration:none}
+    #christmas-special-sleigh{z-index:12;text-decoration:none;cursor:pointer}
     #christmas-special-sleigh[hidden]{display:none!important}
     #christmas-special-sleigh svg,.sky-objects #sleigh svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 5px #e6c78d55);pointer-events:none}
     #christmas-special-sleigh:hover,.sky-objects #sleigh:hover{filter:brightness(1.12)}
@@ -309,12 +336,22 @@
   link.href = url;
   const title = document.createElement("span");
   title.textContent = words.title;
+  const snowflake = document.createElement("span");
+  snowflake.className = "christmas-link-flake";
+  snowflake.setAttribute("aria-hidden", "true");
+  snowflake.textContent = "❄︎";
   const arrow = document.createElement("span");
   arrow.setAttribute("aria-hidden", "true");
   arrow.textContent = "→";
-  link.append(title, arrow);
+  link.append(snowflake, title, arrow, snowflake.cloneNode(true));
   const controls = document.querySelector(".wall-controls") || settings;
   controls.insertAdjacentElement("beforebegin", link);
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    link.classList.add("is-twinkling");
+    observer.disconnect();
+  }, { threshold: .5 });
+  observer.observe(link);
   const label = document.createElement("label");
   label.className = "sky-layer-toggle";
   const toggle = document.createElement("input");
@@ -328,6 +365,7 @@
   const sleigh = document.createElement("a");
   sleigh.id = "christmas-special-sleigh"; sleigh.href = url;
   sleigh.setAttribute("aria-label",words.sleigh + " – " + words.title);
+  sleigh.title = words.title;
   sleigh.hidden = !toggle.checked;
   wall.append(sleigh);
   const restart = attachFlight(sleigh,wall,()=>toggle.checked);

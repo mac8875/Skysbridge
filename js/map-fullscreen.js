@@ -81,7 +81,7 @@
       }, 0);
     }, { capture: true, passive: true });
     wall.addEventListener("click", event => {
-      if (event.target.closest(".memorial-card, [data-wall-fullscreen-toggle]")) return;
+      if (event.target.closest(".memorial-card, button, a[href]")) return;
       setExpanded(!wall.classList.contains("is-fullscreen"));
     });
     document.addEventListener("keydown", event => {
