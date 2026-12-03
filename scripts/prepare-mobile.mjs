@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import sharp from 'sharp';
 import { spawnSync } from 'node:child_process';
+import { runInNewContext } from 'node:vm';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'www');
@@ -115,4 +116,44 @@ async function addNativeTypography(source) {
   }
 }
 await addNativeTypography(output);
+
+// Regression smoke test: the native candle page must mount its actual interactive markup,
+// not silently fall back to the static SEO text. No network calls or candles are created.
+const candleScript = await readFile(path.join(output, 'js/worldwide-candle-lighting.js'), 'utf8');
+for (const asset of ['assets/wcl-natural-earth-land.json', 'assets/wcl-natural-earth-countries.json', 'css/worldwide-candle-lighting.css']) {
+  if (!(await stat(path.join(output, asset))).size) throw new Error('Missing candle asset: ' + asset);
+}
+for (const language of ['en', 'de', 'es']) {
+  const page = language === 'en' ? 'worldwide-candle-lighting.html' : 'worldwide-candle-lighting-' + language + '.html';
+  const html = await readFile(path.join(output, page), 'utf8');
+  if (!html.includes('js/worldwide-candle-lighting.js') || !html.includes('id="wcl-mount"')) {
+    throw new Error('Candle page not wired: ' + page);
+  }
+  for (const protocol of ['https:', 'capacitor:']) {
+    const stop = new Error('Candle markup captured');
+    let markup = '';
+    const mount = { set innerHTML(value) { markup = value; throw stop; } };
+    try {
+      runInNewContext(candleScript, {
+        window: { Capacitor: { isNativePlatform: () => true } },
+        location: { protocol },
+        document: {
+          documentElement: { lang: language },
+          body: { classList: { contains: value => value === 'sb-wcl-page' } },
+          createElement: () => ({}),
+          head: { append() {} },
+          querySelector: selector => selector === '#wcl-mount' ? mount : null,
+        },
+        sessionStorage: { removeItem() {} },
+      }, { timeout: 2000 });
+    } catch (error) {
+      if (error !== stop) throw error;
+    }
+    if (!markup.includes('class="wcl-candle"') || !markup.includes('class="wcl-light"') || !markup.includes('<canvas') || !markup.includes('class="wcl-total"')) {
+      throw new Error('Native candle UI did not initialize: ' + language + ' ' + protocol);
+    }
+  }
+}
+console.log('Native candle markup smoke tests passed (EN, DE, ES).');
+
 console.log(`Prepared ${output} with early native intro cover`);

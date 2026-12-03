@@ -1,7 +1,8 @@
-/* Sky's Bridge: isolated web edition. Natural Earth public-domain land geometry. */
+/* Sky's Bridge: shared web and Capacitor memorial candle. Natural Earth public-domain land geometry. */
 (() => {
 'use strict';
-if (window.Capacitor?.isNativePlatform?.() || /^(capacitor:|ionic:|file:)$/.test(location.protocol)) return;
+// Capacitor uses a local secure origin and bundles the same globe assets as the website.
+if (location.protocol === 'file:') return;
 const words={
 de:{auto:'Automatisch',classic:'Klassisch',christmas:'Weihnachten',edition:'Weltgedenktag',select:'Edition',title:'Eine Welt. Ein Licht.',sub:'Für immer geliebt.',event:'Weltgedenktag für verstorbene Kinder',local:'19 Uhr Ortszeit',labels:['Tage','Stunden','Minuten','Sekunden'],quote:'Für all die Kinder, die wir nicht mehr in unseren Armen halten können, aber für immer in unseren Herzen tragen.',light:'Eine Gedenkkerze anzünden',lit:'Dein Licht leuchtet',wait:'Dein Licht wird entzündet …',ok:'Dein Licht verbindet sich mit den Lichtern dieser Welt.',note:'Entzündete Gedenklichter weltweit',privacy:'Kostenlos · Ohne Anmeldung · Symbolische Lichtpunkte, kein Standorttracking.',err:'Die Verbindung ist momentan nicht verfügbar. Bitte versuche es erneut.',pause:'Rotation anhalten',resume:'Rotation fortsetzen',close:'Schließen',hour:'Die Stunde des gemeinsamen Lichts',done:'In liebevoller Erinnerung',back:'Zur Startseite',source:'Offizielle Informationen zum Worldwide Candle Lighting'},
 en:{auto:'Automatic',classic:'Classic',christmas:'Christmas',edition:'Worldwide Candle Lighting',select:'Edition',title:'One World. One Light.',sub:'Forever Loved.',event:'Worldwide Candle Lighting',local:'7 PM local time',labels:['Days','Hours','Minutes','Seconds'],quote:'For all the children we can no longer hold in our arms, but will forever carry in our hearts.',light:'Light a memorial candle',lit:'Your light is shining',wait:'Lighting your candle …',ok:'Your light joins the lights of the world.',note:'Memorial lights lit worldwide',privacy:'Free · No registration · Symbolic lights, no location tracking.',err:'The connection is temporarily unavailable. Please try again.',pause:'Pause rotation',resume:'Resume rotation',close:'Close',hour:'Our hour of remembrance',done:'In loving memory',back:'Return to home',source:'Official Worldwide Candle Lighting information'},
@@ -88,7 +89,7 @@ else {
   const begin=Date.now();
   const check=()=>{
    if(!promotion()||get(seen,true))return;
-   const blocked=document.hidden||document.documentElement.classList.contains('web-first-visit-pending')||document.querySelector('.web-first-visit,.app-intro,#modal:not([hidden]),dialog[open]');
+   const blocked=document.hidden||(document.documentElement.classList.contains('web-first-visit-pending')||document.documentElement.classList.contains('skysbridge-intro-pending'))||document.querySelector('.web-first-visit,.app-intro,#modal:not([hidden]),dialog[open]');
    if(blocked){if(Date.now()-begin<60000)setTimeout(check,350);return}
    open();put(seen,'1',true);
   };
@@ -132,7 +133,7 @@ function build(root,l,standalone){
  const headers=()=>({apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY});
  function display(){root.classList.toggle('wcl-lit',lit);$('.wcl-admin-reset').hidden=!(admin&&lit&&get('sb-wcl-id-'+year));$('.wcl-admin-reset').disabled=busy;$('.wcl-light').disabled=busy||lit||total===null;$('.wcl-light').textContent=busy?w.wait:lit?w.lit:w.light;$('.wcl-total').textContent=total===null?'–':new Intl.NumberFormat(locale).format(total)}
  async function refresh(){try{if(!cfg?.SUPABASE_ANON_KEY)throw Error();const rows=await readCounts();const n=rows.reduce((sum,row)=>sum+Number(row.candle_count),0);if(!Number.isFinite(n))throw Error();if(n!==total||JSON.stringify(rows)!==JSON.stringify(counts)){total=n;counts=rows;rebuild()}if(!busy)display()}catch{if(total===null){$('.wcl-feedback').textContent=w.err;display()}}}
- $('.wcl-light').addEventListener('click',async()=>{if(busy||lit)return;busy=true;display();$('.wcl-feedback').textContent='';const idKey='sb-wcl-id-'+year;let id=get(idKey);if(!id){id=crypto.randomUUID();put(idKey,id)}try{$('.wcl-feedback').textContent=w.locating;ownCountry=await getCountry();const r=await fetch(api,{method:'POST',headers:{...headers(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event_year:year,light_id:id,country_code:ownCountry})});if(!r.ok&&r.status!==409)throw Error();lit=true;focusLatest=true;put('sb-wcl-lit-'+year,'1');$('.wcl-feedback').textContent=ownCountry&&r.ok?w.country+' '+new Intl.DisplayNames([locale],{type:'region'}).of(ownCountry)+'.':!ownCountry?w.none:w.ok;await refresh();if(focusLatest)rebuild()}catch{$('.wcl-feedback').textContent=w.err}finally{busy=false;display()}});
+ $('.wcl-light').addEventListener('click',async()=>{if(busy||lit)return;busy=true;display();$('.wcl-feedback').textContent='';const idKey='sb-wcl-id-'+year;let id=get(idKey);try{if(!id){id=crypto.randomUUID();put(idKey,id)}$('.wcl-feedback').textContent=w.locating;ownCountry=await getCountry();const r=await fetch(api,{method:'POST',headers:{...headers(),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({event_year:year,light_id:id,country_code:ownCountry})});if(!r.ok&&r.status!==409)throw Error();lit=true;focusLatest=true;put('sb-wcl-lit-'+year,'1');$('.wcl-feedback').textContent=ownCountry&&r.ok?w.country+' '+new Intl.DisplayNames([locale],{type:'region'}).of(ownCountry)+'.':!ownCountry?w.none:w.ok;await refresh();if(focusLatest)rebuild()}catch{$('.wcl-feedback').textContent=w.err}finally{busy=false;display()}});
  
  async function checkAdmin(){
    if(checkingAdmin||!root.isConnected)return;
