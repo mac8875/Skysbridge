@@ -2022,3 +2022,44 @@ html:not(.skysbridge-native) .help-card>p{
 .review-actions select.toggle-memorial-visibility:focus-visible,.form-grid .public-request-option input[type="radio"]:focus-visible{outline:2px solid #f4d792;outline-offset:3px}
 .story-text h2{font-size:clamp(1.3rem,3vw,1.8rem);margin:1.6em 0 .5em}
 .wall-controls:has(#memorialSort[hidden]),.wall-controls:has(label[hidden]){grid-template-columns:1fr}
+
+/* V155 — one continuous midnight-blue sky on the three web homepages.
+   Cream sections, memorial cards, the 3D star wall and Sky's watermark retain their own styling. */
+html:not(.native-app):has(main > #home.hero) {
+  background-color:#0a263d;
+}
+html:not(.native-app) body:has(main > #home.hero) {
+  background-color:#0a263d;
+  background-image:url("../assets/wcl-starfield.svg"),
+    linear-gradient(180deg,#123b59 0%,#103650 32%,#0e3049 65%,#0a263d 100%);
+  background-repeat:repeat,no-repeat;
+  background-size:1050px 1181px,100% 100%;
+  background-position:center top,center top;
+}
+html:not(.native-app) body:has(main > #home.hero) .site-header {
+  background:rgba(15,48,73,.96);
+  box-shadow:0 8px 24px rgba(4,21,36,.14);
+}
+html:not(.native-app) body:has(main > #home.hero) .android-beta-banner {
+  background:linear-gradient(110deg,#254253,#11354f 42%,#11354f);
+}
+html:not(.native-app) body:has(main > #home.hero) main > :is(.hero,.trust-strip,.stars-section,.community-section,.contact-section) {
+  background:transparent;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+html:not(.native-app) body:has(main > #home.hero) main > :is(.hero,.contact-section) {
+  box-shadow:none;
+}
+html:not(.native-app) body:has(main > #home.hero) main > .hero > .stars,
+html:not(.native-app) body:has(main > #home.hero) main > :is(.stars-section,.community-section,.contact-section)::after {
+  display:none;
+}
+html:not(.native-app) body:has(main > #home.hero) > footer {
+  background:transparent;
+}
+@media(max-width:900px) {
+  html:not(.native-app) body:has(main > #home.hero) .main-nav {
+    background:rgba(15,48,73,.985);
+  }
+}
