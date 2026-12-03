@@ -2063,3 +2063,21 @@ html:not(.native-app) body:has(main > #home.hero) > footer {
     background:rgba(15,48,73,.985);
   }
 }
+
+/* V156 — contact panel matches the community cards without interrupting the sky. */
+html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
+  width:min(calc(100% - 48px),var(--max));
+  margin:0 auto clamp(28px,4vw,48px);
+  padding:clamp(32px,4.5vw,56px) clamp(16px,4vw,40px);
+  border:1px solid rgba(244,215,146,.18);
+  border-radius:1.35rem;
+  background:rgba(8,36,58,.62);
+  box-shadow:0 18px 48px rgba(0,0,0,.10),inset 0 1px rgba(255,255,255,.04);
+}
+@media(max-width:600px) {
+  html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
+    width:calc(100% - 32px);
+    border-radius:1.15rem;
+    padding-inline:12px;
+  }
+}
