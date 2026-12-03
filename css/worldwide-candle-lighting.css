@@ -20,3 +20,15 @@
 .wcl-banner-count-label{max-width:none}
 @media(max-width:900px){.wcl-home-banner{grid-template-columns:45px minmax(0,1fr) auto;gap:10px 14px;padding:12px clamp(14px,3vw,26px)}.wcl-banner-link{grid-column:2/4;justify-self:stretch;width:100%;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}.wcl-banner-metrics{min-width:80px;padding-inline:10px}.wcl-banner-count-label{max-width:100px}}
 @media(max-width:480px){.wcl-home-banner{width:100%;margin:0;padding:12px 12px;grid-template-columns:34px minmax(0,1fr) auto;gap:9px}.wcl-banner-art{width:34px;height:49px}.wcl-banner-metrics{min-width:62px;max-width:90px;padding:0 0 0 7px}.wcl-banner-count-label{max-width:76px}.wcl-banner-link{grid-column:1/-1;justify-self:stretch;font-size:12px;min-height:42px;padding:10px 12px}.wcl-home-banner h2{font-size:clamp(19px,5vw,24px)}}
+
+/* Explicit, accessible close control on both the dialog and full memorial page. */
+.sb-wcl .wcl-top,dialog.sb-wcl .wcl-top{position:relative;display:flex;align-items:center;justify-content:center;min-height:52px;padding:3px 52px 3px;box-sizing:border-box;z-index:6}
+.sb-wcl .wcl-top .wcl-close,dialog.sb-wcl .wcl-top .wcl-close{position:absolute;right:0;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;padding:0;margin:0;border:1px solid #e8b556b0;border-radius:50%;background:#142c3e;color:#f4d792;box-shadow:0 2px 9px #0004;cursor:pointer;text-decoration:none;line-height:1;z-index:7}
+.sb-wcl .wcl-top .wcl-close:hover{background:#294357;color:#fff1cb}
+.sb-wcl .wcl-top .wcl-close:focus-visible{outline:2px solid #f4d792;outline-offset:3px}
+.sb-wcl .wcl-top .wcl-close svg{display:block;flex:none;pointer-events:none}
+dialog.sb-wcl .wcl-top{position:sticky;top:-14px;background:#0a2032f7;border-radius:8px}
+.sb-wcl .wcl-back-home{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;margin:4px auto 8px;border:1px solid #e8b55670;border-radius:22px;background:#112638;color:#f4d792;font-size:12px;font-weight:600;line-height:1.4;text-decoration:none}
+.sb-wcl .wcl-back-home:hover{background:#1c3546;color:#fff1cb}
+.sb-wcl .wcl-brand-home{cursor:pointer}
+@media(max-width:360px){.sb-wcl .wcl-top,dialog.sb-wcl .wcl-top{padding-left:40px;padding-right:48px;gap:2px}.sb-wcl .wcl-top a:not(.wcl-close){padding:5px}}
