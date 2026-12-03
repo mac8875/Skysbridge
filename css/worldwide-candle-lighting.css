@@ -49,3 +49,8 @@ dialog.sb-wcl .wcl-top{background:#0a2940f5}
 .sb-wcl{background-color:#071b2c;background-image:linear-gradient(rgba(4,18,31,.76),rgba(4,18,31,.76)),url("../assets/wcl-starfield.svg"),radial-gradient(ellipse at 50% 30%,#285676 0%,#0d3551 52%,#09243a 100%);background-repeat:no-repeat,repeat,no-repeat;background-size:100% 100%,800px 900px,100% 100%;border-color:#e8b55688;box-shadow:0 18px 70px #020b1377}
 .sb-wcl .wcl-tile{background:#0a2940e8}
 dialog.sb-wcl .wcl-top{background:#0b2437f5}
+
+/* Brighter warm stars within the dark remembrance card, not the surrounding sky. */
+.sb-wcl .sb-wcl-stars{opacity:.48}
+.sb-wcl .sb-wcl-stars i{background:#fff4db;box-shadow:0 0 5px #ffe8bda6}
+.sb-wcl .wcl-brand-home{margin-bottom:12px}
