@@ -21,6 +21,7 @@ jobs:
     name: Android debug APK (${{ matrix.edition }})
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix:
         edition: [christmas, classic]
     runs-on: ubuntu-24.04
@@ -107,10 +108,32 @@ jobs:
         run: |
           sed -i 's/applicationId "org.skysbridge.app"/applicationId "org.skysbridge.app.lovepreview"/' android/app/build.gradle
           sed -i 's/<string name="app_name">Skysbridge<\/string>/<string name="app_name">Skysbridge Preview<\/string>/' android/app/src/main/res/values/strings.xml
-      - run: sed -i 's/versionCode 1/versionCode 119/' android/app/build.gradle
-      - run: sed -i 's/versionName ".*"/versionName "1.0.37"/' android/app/build.gradle
-      - run: ./gradlew --no-daemon assembleDebug
+      - name: Set monotonically increasing Android version
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          test "$BUILD_NUMBER" -gt 119
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode $BUILD_NUMBER/" android/app/build.gradle
+          sed -i -E "s/versionName[[:space:]]+\"[^\"]+\"/versionName \"1.0.$BUILD_NUMBER\"/" android/app/build.gradle
+          grep -F "versionCode $BUILD_NUMBER" android/app/build.gradle
+          grep -F "versionName \"1.0.$BUILD_NUMBER\"" android/app/build.gradle
+      - name: Cache Gradle dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: ${{ runner.os }}-android-gradle-${{ hashFiles('package-lock.json', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            ${{ runner.os }}-android-gradle-
+      - name: Build APK with retries for transient dependency failures
         working-directory: android
+        run: |
+          for attempt in 1 2 3; do
+            if ./gradlew --no-daemon assembleDebug; then exit 0; fi
+            if [ "$attempt" -eq 3 ]; then exit 1; fi
+            sleep "$((attempt * 45))"
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: skysbridge-android-${{ matrix.edition }}
@@ -160,7 +183,7 @@ jobs:
   publish-android:
     name: Publish Android APK download
     needs: android
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -183,9 +206,13 @@ jobs:
           cp classic-apk/app-debug.apk skysbridge-android-classic.apk
       - uses: softprops/action-gh-release@v3
         with:
-          tag_name: android-v119
-          name: Skysbridge Android v1.0.37
-          body: Skysbridge Android v1.0.37 (build 119), Christmas and Classic editions. Both use the same app ID; choose one to install. The standard download is the Christmas edition.
+          tag_name: android-v${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Skysbridge Android v1.0.${{ github.run_number }}
+          body: |
+            Android build ${{ github.run_number }} from website commit ${{ github.sha }}.
+            Christmas and Classic editions use the same app ID; choose one to install.
+            The standard download is the Christmas edition. These are debug-signed beta APKs.
           files: |
             skysbridge-android.apk
             skysbridge-android-christmas.apk
