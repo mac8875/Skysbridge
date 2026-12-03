@@ -168,6 +168,7 @@
       console.error("Header sign-out error:", error);
     } else {
       await refreshSession();
+      window.dispatchEvent(new Event("skysbridge:guest-signed-out"));
     }
     headerAuthButton.disabled = false;
   });
@@ -2782,6 +2783,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     }
 
     await refreshSession();
+    window.dispatchEvent(new Event("skysbridge:guest-signed-out"));
     document.querySelector("#community")?.scrollIntoView({
       behavior: "smooth",
       block: "start"

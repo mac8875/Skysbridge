@@ -28,21 +28,21 @@
     return false;
   }
 
-  if (hasSignedInSession()) return;
-  // Do not interrupt registration, recovery or direct memorial creation.
-  const entryParams = new URLSearchParams(window.location.search);
-  if (entryParams.has('auth') || entryParams.has('memorial') || entryParams.has('code') || /(?:access_token|error_description|type=recovery)=/.test(window.location.hash)) return;
-  const introSeenKey = 'skysbridge-web-intro-seen-v1';
-  try {
-    if (window.localStorage.getItem(introSeenKey) === '1') return;
-    window.localStorage.setItem(introSeenKey, '1');
-  } catch (_) {
-    try {
-      if (window.sessionStorage.getItem(introSeenKey) === '1') return;
-      window.sessionStorage.setItem(introSeenKey, '1');
-    } catch (_) {}
+  // A guest intro is shown once per tab session, not once forever.
+  const introSeenKey = 'skysbridge-web-intro-seen-session-v2';
+  let seenInPage = false;
+  function entryIsProtected() {
+    const p = new URLSearchParams(window.location.search);
+    return p.has('auth') || p.has('memorial') || p.has('code') || /(?:access_token|error_description|type=recovery)=/.test(window.location.hash);
   }
-  document.documentElement.classList.add('web-first-visit-pending');
+  function alreadySeen() {
+    try { return seenInPage || window.sessionStorage.getItem(introSeenKey) === '1'; }
+    catch (_) { return seenInPage; }
+  }
+  function markSeen() {
+    seenInPage = true;
+    try { window.sessionStorage.setItem(introSeenKey, '1'); } catch (_) {}
+  }
 
   const start = () => {
     if (!document.body || document.querySelector('.web-first-visit')) return;
@@ -181,9 +181,21 @@
     }, 800);
   };
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
-  } else {
-    start();
+  function launch(force = false) {
+    if (entryIsProtected() || document.querySelector('.web-first-visit')) return;
+    if (!force && (hasSignedInSession() || alreadySeen())) return;
+    if (document.documentElement.classList.contains('web-first-visit-pending')) return;
+    markSeen();
+    document.documentElement.classList.remove('web-first-visit-done');
+    document.documentElement.classList.add('web-first-visit-pending');
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', start, { once: true });
+    } else {
+      start();
+    }
   }
+  // The app dispatches this only after a successful explicit sign-out.
+  window.addEventListener('skysbridge:guest-signed-out', () => launch(true));
+  launch();
+
 })();
