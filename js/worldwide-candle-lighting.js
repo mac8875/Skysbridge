@@ -20,7 +20,7 @@ try{sessionStorage.removeItem('sb-web-edition')}catch{}
 const isStandalone=document.body.classList.contains('sb-wcl-page');
 const promotion=()=>new Date()>=start&&new Date()<endDay;
 // Auto mode keeps the original seasonal schedule; Christmas module handles the memorial date.
-const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='css/worldwide-candle-lighting.css?v=7';document.head.append(sheet);
+const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href='css/worldwide-candle-lighting.css?v=8';document.head.append(sheet);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const bannerWords={

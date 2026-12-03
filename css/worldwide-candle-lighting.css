@@ -32,3 +32,15 @@ dialog.sb-wcl .wcl-top{position:sticky;top:-14px;background:#0a2032f7;border-rad
 .sb-wcl .wcl-back-home:hover{background:#1c3546;color:#fff1cb}
 .sb-wcl .wcl-brand-home{cursor:pointer}
 @media(max-width:360px){.sb-wcl .wcl-top,dialog.sb-wcl .wcl-top{padding-left:40px;padding-right:48px;gap:2px}.sb-wcl .wcl-top a:not(.wcl-close){padding:5px}}
+
+/* Align remembrance edition with the main site's blue hero palette. */
+.sb-wcl-page{background-color:#0b2d48;background-image:url("../assets/wcl-starfield.svg"),radial-gradient(circle at 50% 15%,rgba(67,126,168,.32),transparent 48%),linear-gradient(180deg,#0b2d48 0%,#0a2940 48%,#061a2b 100%);background-repeat:repeat,no-repeat,no-repeat;background-size:800px 900px,100% 100%,100% 100%}
+.sb-wcl{background-color:#0a2940;background-image:linear-gradient(rgba(10,41,64,.67),rgba(10,41,64,.67)),url("../assets/wcl-starfield.svg"),radial-gradient(ellipse at 50% 30%,#285676 0%,#0d3551 52%,#09243a 100%);background-repeat:no-repeat,repeat,no-repeat;background-size:100% 100%,800px 900px,100% 100%}
+.sb-wcl-page section.wcl-intro{background:rgba(10,41,64,.58)}
+.sb-wcl .sb-wcl-stars{opacity:.26}
+.sb-wcl .wcl-tile{background:#0d3551dd}
+dialog.sb-wcl .wcl-top{background:#0a2940f5}
+.sb-wcl .wcl-top .wcl-close,dialog.sb-wcl .wcl-top .wcl-close,.sb-wcl .wcl-back-home{background:#0d3551}
+.wcl-home-banner{background:radial-gradient(ellipse at 12% 42%,#285676 0%,#0d3551 36%,#0a2940 78%,#0b2d48 100%)}
+.wcl-banner-link{background:#0d3551}
+.wcl-banner-link:hover{background:#224a66}
