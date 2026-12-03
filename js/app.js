@@ -607,9 +607,9 @@
   function showMemorial() {
     openModal(`
       <h2 id="modalTitle">Create a memorial star</h2>
-      <p>Choose who can see your child's star. You can change this later in your account.</p>
+      <p>The star and the name you enter will appear on the shared sky, where anyone can see them. You can use a first name or nickname.</p>
       <form class="form-grid" id="memorialForm">
-        <label>Child's name
+        <label>Name shown on the star
           <input name="child_name" required maxlength="80">
         </label>
         <label>Your remembrance (optional)
@@ -629,16 +629,24 @@
         <label>Photo of your child (optional, JPEG, PNG or WebP, up to 5 MB)
           <input type="file" name="photo" accept="image/jpeg,image/png,image/webp">
         </label>
-        <p class="muted">Only signed-in members can see the photo after you request a public star and the memorial is approved.</p>
+        <p class="muted">Your photo stays private unless you request sharing and it is approved for signed-in members.</p>
         <fieldset class="star-picker">
           <legend>Choose a star</legend>
           <div class="star-picker-grid">${starStyleOptionsMarkup("radiant")}</div>
         </fieldset>
-        <fieldset class="star-picker" style="min-width:0"><legend>Who can see the star?</legend><label class="public-request-option"><input type="radio" name="visibility_mode" value="hidden" checked><span class="public-request-option__copy">Fully private — only you and family you explicitly invite</span></label>
-<label class="public-request-option"><input type="radio" name="visibility_mode" value="name"><span class="public-request-option__copy">Name only — the star and name are visible; details stay private</span></label>
-<label class="public-request-option"><input type="radio" name="visibility_mode" value="public"><span class="public-request-option__copy">Public request — name and approved details visible to signed-in members after moderation</span></label></fieldset>
-        <button class="button button-gold">Submit memorial</button>
-        <div class="notice" id="memorialStatus">You remain in control of publication.</div>
+        <fieldset class="star-picker" style="min-width:0">
+          <legend>Who can see the other details?</legend>
+          <label class="public-request-option">
+            <input type="radio" name="visibility_mode" value="name" checked>
+            <span class="public-request-option__copy">Keep the story, dates, country and photo private</span>
+          </label>
+          <label class="public-request-option">
+            <input type="radio" name="visibility_mode" value="public">
+            <span class="public-request-option__copy">Request sharing with signed-in members after moderation</span>
+          </label>
+        </fieldset>
+        <button class="button button-gold">Show star and name</button>
+        <div class="notice" id="memorialStatus" hidden></div>
       </form>
     `);
 
@@ -656,16 +664,22 @@
       }
 
       const values = new FormData(form);
+      const displayName = String(values.get("child_name") || "").trim();
+      if (!displayName) {
+        setStatus(status, "Enter the name you want to show on the star.", "error");
+        return;
+      }
       const payload = {
         user_id: user.id,
-        child_name: values.get("child_name"),
+        child_name: displayName,
         remembrance: values.get("remembrance"),
         country: values.get("country") || null,
         star_style: values.get("star_style") || "radiant",
         birth_date: values.get("birth_date") || null,
         passing_date: values.get("passing_date") || null,
         public_requested: values.get("visibility_mode") === "public",
-        hidden_from_wall: values.get("visibility_mode") !== "name" && values.get("visibility_mode") !== "public"
+        hidden_from_wall: false,
+        public_name_confirmed: true
       };
 
       const photo = values.get("photo");
@@ -704,7 +718,7 @@
       }
 
       form.reset();
-      setStatus(status, payload.public_requested ? "Public display requested; details appear only after approval." : payload.hidden_from_wall ? "Your star is fully private." : "Your star and its name are visible; details remain private.", "success");
+      setStatus(status, payload.public_requested ? "Your star and name are visible. The other details will only be shared after approval." : "Your star and its name are visible; details remain private.", "success");
       await loadApprovedMemorials();
     };
   }
@@ -1081,12 +1095,12 @@
     return Boolean(memberCache || readWallCache(publicWallCacheKey));
   }
 
-  function rememberWallCache(user, items, viewerIds) {
-    const publicItems = (items || []).filter(item => !item.hidden_from_wall && (!item.public_requested || item.approved)).map(item => ({
+  function rememberWallCache(user, publicShapes) {
+    const publicItems = (publicShapes || []).map(item => ({
       id: item.id,
       child_name: item.child_name,
       star_style: item.star_style || "radiant",
-      is_public: Boolean(item.is_public)
+      is_public: Boolean(item.public_requested && item.approved)
     }));
     writeWallCache(publicWallCacheKey, { items: publicItems });
 
@@ -1340,7 +1354,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
   function showPrivateStarNotice(item) {
     const canRequest = Boolean(item?.id && !item.is_owner && !item.is_family);
     openModal(`
-      <p class="eyebrow">This star is private</p>
+      <p class="eyebrow">The memories are private</p>
       <h2 id="modalTitle">${escapeHtml(item.child_name || "Forever loved")}</h2>
       <p>The remembrance behind this star is private and can only be viewed by the child’s family.</p>
       ${canRequest ? `<button class="button button-gold family-access-request-button" type="button">${currentUser && !currentUser.is_anonymous ? "Request family access" : "Sign in to request family access"}</button>` : ""}
@@ -1400,7 +1414,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         star.className = `memorial-card is-standard guest-star-only${isPrivate ? " is-private-wall-star" : ""}`;
         star.dataset.publicMemorial = `guest-${index}`;
         star.setAttribute("aria-label", isPrivate
-          ? `${childName}. This star is private.`
+          ? `${childName}. The memories are private.`
           : `Sign in to read the public remembrance for ${childName}.`);
         star.innerHTML = `<span class="memorial-symbol">${memorialSymbolMarkup("standard", false, item.star_style)}</span><strong>${escapeHtml(childName)}</strong>`;
         star.addEventListener("click", () => isPrivate ? showPrivateStarNotice(item) : showStarAccessPrompt());
@@ -1439,7 +1453,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         star.type = "button";
         star.className = "memorial-card is-standard is-private-wall-star";
         star.dataset.publicMemorial = item.id;
-        star.setAttribute("aria-label", `${childName}. This star is private.`);
+        star.setAttribute("aria-label", `${childName}. The memories are private.`);
         star.style.animationDelay = `${(index % 7) * -.65}s`;
         star.innerHTML = `<span class="memorial-symbol">${memorialSymbolMarkup("standard", false, item.star_style)}</span><strong>${escapeHtml(childName)}</strong>`;
         star.addEventListener("click", () => showPrivateStarNotice(item));
@@ -1498,7 +1512,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     if (search && !rows.length) status.textContent = `No memorial found for “${document.querySelector("#memorialSearch").value.trim()}”.`;
     else if (viewerCenter) status.textContent = `${viewerCenter.child_name || "Your child's light"} is at the centre of your own sky full of stars.`;
     else if (approvedMemorials.length) status.textContent = `Sky and ${approvedMemorials.length} more ${approvedMemorials.length === 1 ? "light" : "lights"}.`;
-    else status.textContent = "Sky is the first light. More memorials will appear after family consent and moderator approval.";
+    else status.textContent = "Sky is the first light. Families can add their own stars to the shared sky.";
   }
 
   async function loadApprovedMemorials() {
@@ -1606,8 +1620,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       const publicById = new Map(publicDetails.map(item => [item.id, item]));
       viewerMemorialIds = nextViewerMemorialIds;
       const wallShapes = new Map((shapeResult.data || []).map(item => [item.id, item]));
-      // Hidden and pending stars are not part of the public query. Include only
-      // details returned by the signed-in, RLS-protected owner/family queries.
+      // Include private stars only when their details were returned by
+      // the signed-in, RLS-protected owner/family queries.
       for (const item of [...ownDetails, ...familyDetails]) {
         if (!wallShapes.has(item.id)) wallShapes.set(item.id, item);
       }
@@ -1622,7 +1636,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
           is_public: publicById.has(shape.id) || Boolean(shape.public_requested && shape.approved)
         };
       });
-      if (offlineWallEnabled) rememberWallCache(user, approvedMemorials, viewerMemorialIds);
+      if (offlineWallEnabled) rememberWallCache(user, shapeResult.data);
       renderApprovedMemorials(true);
     } catch (error) {
       if (generation !== memorialLoadGeneration) return;
@@ -1755,7 +1769,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
           <p>${visibility}</p>
           <p class="muted">${escapeHtml(formatDate(item.created_at))}</p>
           <div class="review-actions">
-            <label>Change visibility<select class="toggle-memorial-visibility" data-id="${item.id}">
+            <label>Manage visibility<select class="toggle-memorial-visibility" data-id="${item.id}">
               <option value="hidden" ${currentMode === "hidden" ? "selected" : ""}>Fully private — only you and family you explicitly invite</option>
               <option value="name" ${currentMode === "name" ? "selected" : ""}>Name only — the star and name are visible; details stay private</option>
               <option value="public" ${currentMode === "public" ? "selected" : ""}>Public request — name and approved details visible to signed-in members after moderation</option>
