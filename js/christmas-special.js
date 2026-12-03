@@ -322,9 +322,9 @@
   try { edition = sessionStorage.getItem("sb-web-edition") || "auto"; } catch (_) {}
   const memorialDay = new Date(now.getFullYear(),11,1);
   memorialDay.setDate(1+(7-memorialDay.getDay())%7+7);
-  if (edition === "classic" || edition === "remembrance" ||
-    (edition === "auto" && now.getMonth()===11 && now.getDate()===memorialDay.getDate())) return;
-  if (edition !== "christmas") {
+  if (!native && (edition === "classic" || edition === "remembrance" ||
+    (edition === "auto" && now.getMonth()===11 && now.getDate()===memorialDay.getDate()))) return;
+  if (native || edition !== "christmas") {
     if (now.getMonth() !== 11 && !(now.getMonth() === 10 && now.getDate() >= 24)) return;
     if (now.getMonth() === 11 && now.getDate() > 26) return;
   }
