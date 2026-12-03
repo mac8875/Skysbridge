@@ -315,19 +315,18 @@
     @media(max-width:600px){#christmas-special-sleigh,.sky-objects #sleigh{width:142px;height:56px}}
   `;
   document.head.append(style);
-  const pageSleigh = document.querySelector(".sky-objects #sleigh");
-  if (pageSleigh) { initSoundControl(); enableAutomaticBells(); attachFlight(pageSleigh,pageSleigh.parentElement); return; }
   const now = new Date();
-  let edition = "auto";
-  try { edition = sessionStorage.getItem("sb-web-edition") || "auto"; } catch (_) {}
   const memorialDay = new Date(now.getFullYear(),11,1);
   memorialDay.setDate(1+(7-memorialDay.getDay())%7+7);
-  if (!native && (edition === "classic" || edition === "remembrance" ||
-    (edition === "auto" && now.getMonth()===11 && now.getDate()===memorialDay.getDate()))) return;
-  if (native || edition !== "christmas") {
-    if (now.getMonth() !== 11 && !(now.getMonth() === 10 && now.getDate() >= 24)) return;
-    if (now.getMonth() === 11 && now.getDate() > 26) return;
+  const remembranceToday = !native && now.getMonth()===11 && now.getDate()===memorialDay.getDate();
+  const pageSleigh = document.querySelector(".sky-objects #sleigh");
+  if (pageSleigh) {
+    if (remembranceToday) return;
+    initSoundControl(); enableAutomaticBells(); attachFlight(pageSleigh,pageSleigh.parentElement); return;
   }
+  if (remembranceToday) return;
+  if (now.getMonth() !== 11 && !(now.getMonth() === 10 && now.getDate() >= 24)) return;
+  if (now.getMonth() === 11 && now.getDate() > 26) return;
   const wall = document.querySelector("#memorialGrid");
   const settings = document.querySelector(".sky-layer-settings");
   if (!wall || !settings || document.getElementById("christmas-special-link")) return;
