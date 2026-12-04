@@ -49,7 +49,9 @@
   const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   // Recorded sleigh bells: soundstack, "Sleigh bells 90 bpm loop", CC0.
   // https://freesound.org/people/soundstack/sounds/255104/
-  let soundEnabled = false;
+  const soundPreference = "skysbridge-christmas-sound-enabled";
+  let soundEnabled = true;
+  try { soundEnabled = localStorage.getItem(soundPreference) !== "0"; } catch (_) {}
   let audioContext = null, currentBells = null, bellBuffer = null, loadingBells = null, fallbackAudio = null;
   const audioCtor = window.AudioContext || window.webkitAudioContext;
   function prepareExternalAudio() {
@@ -139,15 +141,14 @@
     return false;
   }
   function enableAutomaticBells() {
-    if(!audioCtor)return;
     document.addEventListener("pointerdown",unlockAudio,{passive:true});
     document.addEventListener("pointerup",unlockAudio,{passive:true});
     document.addEventListener("click",unlockAudio,{passive:true});
     document.addEventListener("keydown",unlockAudio);
     document.addEventListener("visibilitychange",()=>{if(document.hidden)stopBells();});
     window.addEventListener("pagehide",stopBells);
-    // Try autoplay only when the browser already grants it.
-    if(navigator.userActivation?.hasBeenActive)unlockAudio();
+    // Prepare audio on arrival; browsers that block autoplay unlock on the first normal interaction.
+    unlockAudio();
   }
   function initSoundControl(settings = null) {
     let button = document.getElementById("christmas-sound-control");
@@ -183,6 +184,7 @@
     };
     button.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
+      try { localStorage.setItem(soundPreference, soundEnabled ? "1" : "0"); } catch (_) {}
       if (soundEnabled) unlockAudio();
       else stopBells();
       render();
@@ -247,7 +249,7 @@
         const visibleX=Math.min(r.right,a.right,window.innerWidth)-Math.max(r.left,a.left,0);
         const visibleY=Math.min(r.bottom,a.bottom,window.innerHeight)-Math.max(r.top,a.top,0);
         const modal=document.querySelector("#modal:not([hidden]), dialog[open]");
-        if(visibleX<r.width*.35 || visibleY<r.height*.5 || modal){stopBells();return;}
+        if(visibleX<r.width*.35 || visibleY<r.height*.5 || modal){stopBells();rang=false;return;}
         if(!rang)rang=ringBells(reverse);
       },220);
       flight.onfinish=()=>{clear();idle();schedule(random(4500,12000));};
