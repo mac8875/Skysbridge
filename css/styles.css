@@ -2286,9 +2286,11 @@ html body:has(main > #home.hero) main > #home.hero .logo-panel{
   -webkit-mask-image:none;mask-image:none;
 }
 html body:has(main > #home.hero) main > #home.hero .logo-panel::before,
-html body:has(main > #home.hero) main > #home.hero .logo-panel::after,
-html body:has(main > #home.hero) main > #home.hero .logo-star-glow{
+html body:has(main > #home.hero) main > #home.hero .logo-panel::after{
   content:none;display:none;
+}
+html body:has(main > #home.hero) main > #home.hero .logo-star-glow{
+  display:block;left:calc(25.9% - 4.5px);top:calc(14.25% - 4.5px);
 }
 html body:has(main > #home.hero) main > #home.hero .logo-panel img{
   display:block;width:100%;max-width:none;height:auto;margin:0;object-fit:contain;
