@@ -1,0 +1,63 @@
+
+/* Family access — private member card, inspired by the Sky's Bridge family artwork. */
+html body #familySharingSection:not([hidden]){
+ box-sizing:border-box;width:min(100%,760px);max-width:760px;margin:28px auto;
+ padding:clamp(18px,3.6vw,34px);border:1px solid #f1cf8590;border-radius:22px;
+ background:linear-gradient(145deg,#0b2338f5,#071827ed);box-shadow:0 12px 36px #020a1326;
+ color:#f8f3e9;text-align:left;overflow:hidden;
+}
+html body #familySharingSection :is(h3,h4,p,label,strong,button,input,span){
+ font-family:"Cormorant Garamond",Georgia,serif;text-shadow:none;
+}
+html body #familySharingSection .family-heading{
+ display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:20px;
+}
+html body #familySharingSection .family-heading-icon{width:52px;height:46px;flex:none;color:#f1cf85}
+html body #familySharingSection .family-heading h3{font-size:clamp(27px,3.2vw,36px);font-weight:600;line-height:1.1;color:#f1cf85;margin:0}
+html body #familySharingSection .family-heading .family-subtitle{font-size:19px;line-height:1.3;font-style:italic;font-weight:500;margin:3px 0 0;color:#f8f3e9}
+html body #familySharingSection > p.muted{font-size:18px;line-height:1.5;color:#f8f3e9;font-weight:500;margin:0 auto 20px;text-align:center;max-width:64ch}
+html body #familySharingSection .family-sharing-lists{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:0;width:100%}
+html body #familySharingSection .family-access-requests{margin:16px 0 0}
+html body #familySharingSection :is(.family-sharing-lists>div,.family-access-requests){padding:0;min-width:0;max-width:none;background:none}
+html body #familySharingSection h4{font-size:22px;font-weight:600;color:#f1cf85;margin:0 0 8px;padding:0 0 9px;border-bottom:1px solid #f1cf8540}
+html body #familySharingSection :is(#familyShares,#incomingFamilyRequests,#incomingFamilyInvites)>.muted{font-size:17px;color:#e6e1d8;font-weight:500;line-height:1.35;margin:7px 0 0;padding:4px 0}
+html body #familySharingSection .review-item{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;
+ padding:12px 0;margin:0;border:0;border-bottom:1px solid #f1cf8525;border-radius:0;background:none;box-shadow:none;min-width:0;
+}
+html body #familySharingSection .review-item:last-child{border-bottom:0}
+html body #familySharingSection .review-item>strong{display:flex;align-items:center;gap:9px;grid-column:1;min-width:0;overflow-wrap:anywhere;font-size:clamp(18px,2vw,21px);color:#f8f3e9;font-weight:600;line-height:1.25}
+html body #familySharingSection .review-item>strong::before{
+ content:"";width:21px;height:21px;flex:0 0 21px;background:currentColor;color:#f1cf85;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='7' r='4'/%3E%3Cpath d='M4 21v-2a8 8 0 0 1 16 0v2'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+html body #familySharingSection .review-item>p{grid-column:1;margin:0 0 0 30px;font-size:16px;font-weight:500;line-height:1.3;color:#e6e1d8;overflow-wrap:anywhere}
+html body #familySharingSection .family-access-status{grid-column:2;grid-row:1;color:#f1cf85;font-size:17px;font-style:italic;font-weight:500;white-space:nowrap;display:inline-flex;gap:6px;align-items:center;justify-self:end}
+html body #familySharingSection .family-access-status::before{content:"";width:15px;height:15px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:11px Arial,sans-serif}
+html body #familySharingSection .family-access-status.is-accepted::before{content:"✓"}
+html body #familySharingSection .family-access-status.is-pending::before{content:"…"}
+html body #familySharingSection .review-item .button{
+ grid-column:2;justify-self:end;min-height:36px;margin:0;padding:6px 13px;font-size:16px;font-weight:600;
+ line-height:1.2;border:1px solid #f1cf8570;border-radius:30px;white-space:normal;max-width:100%;box-shadow:none;
+}
+html body #familySharingSection .review-item .button-outline{background:transparent;color:#f1cf85}
+html body #familySharingSection .review-item .button-gold{background:#f1cf85;color:#071827}
+html body #familySharingSection #familyInviteForm{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:10px;width:100%;max-width:none;margin:22px auto 0;padding-top:18px;border-top:1px solid #f1cf8540;
+}
+html body #familySharingSection #familyInviteForm label{font-size:17px;color:#f8f3e9;font-weight:500;width:100%;min-width:0}
+html body #familySharingSection #familyInviteForm input{display:block;width:100%;min-height:44px;background:#071827;color:#f8f3e9;border:1px solid #f1cf8555;border-radius:10px;padding:9px 12px;font-size:18px;margin-top:5px}
+html body #familySharingSection #familyInviteForm>.button{
+ display:flex;align-items:center;justify-content:center;gap:8px;justify-self:stretch;width:100%;max-width:none;min-width:0;min-height:45px;
+ color:#f1cf85;background:transparent;border:1px solid #f1cf85;border-radius:30px;box-shadow:none;font-size:19px;font-weight:600;
+}
+html body #familySharingSection #familyInviteForm>.button::before{content:"+";font:24px/1 Georgia,serif}
+html body #familySharingSection .button:hover:not(:disabled){filter:brightness(1.15);box-shadow:0 0 0 1px #f1cf8533}
+html body #familySharingSection :is(button,input):focus-visible{outline:2px solid #f1cf85;outline-offset:3px}
+@media(max-width:540px){
+ html body #familySharingSection .review-item{grid-template-columns:minmax(0,1fr);gap:7px}
+ html body #familySharingSection .family-access-status{grid-column:1;grid-row:auto;justify-self:start;margin-left:30px}
+ html body #familySharingSection .review-item .button{grid-column:1;justify-self:start;margin-left:30px;min-height:40px}
+ html body #familySharingSection .family-heading{gap:10px}
+ html body #familySharingSection .family-heading-icon{width:42px}
+}

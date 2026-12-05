@@ -49,6 +49,7 @@
   @media(max-width:300px){.trust-strip.trust-interactive{grid-template-columns:minmax(0,1fr)}.trust-interactive .trust-item+.trust-item{border-inline-start:0;border-top:1px solid rgba(244,215,146,.12)}}
 </style>
   <link rel="stylesheet" href="css/welcome-landscape.css?v=5">
+  <link rel="stylesheet" href="css/family-access-design.css?v=1">
 </head>
 <body>
   <header class="site-header">
@@ -262,16 +263,8 @@
         <div class="notice" id="myMemorialsStatus" hidden></div>
       </section>
       <section class="admin-card member-stars family-sharing" id="familySharingSection" hidden data-nosnippet>
-        <h3>Acceso familiar</h3>
+        <div class="family-heading"><svg class="family-heading-icon" viewBox="0 0 64 52" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="12" r="7"/><circle cx="12" cy="19" r="5"/><circle cx="52" cy="19" r="5"/><path d="M18 42v-4a14 14 0 0 1 28 0v4M3 42v-4a9 9 0 0 1 13-8m45 12v-4a9 9 0 0 0-13-8"/></svg><div><h3>Acceso familiar</h3><p class="family-subtitle">Un espacio compartido para la familia</p></div></div>
         <p class="muted">Invita a un familiar con el correo de su cuenta de Skysbridge. Después de aceptar la invitación en su cuenta, podrá leer tus estrellas, recuerdos, fechas y fotos. No podrá editarlos ni eliminarlos. Puedes retirar el acceso cuando quieras.</p>
-        <form class="form-grid" id="familyInviteForm">
-          <label>Correo de la cuenta de Skysbridge
-            <input type="email" name="family_email" required maxlength="254" autocomplete="email" placeholder="nombre@ejemplo.com">
-          </label>
-          <button class="button button-gold" type="submit">Crear invitación</button>
-        </form>
-        <div class="notice" id="familySharingStatus" hidden></div>
-        <div class="family-access-requests"><h4>Solicitudes para unirse a tu familia</h4><div id="incomingFamilyRequests"><p class="muted">Cargando…</p></div></div>
         <div class="family-sharing-lists">
           <div>
             <h4>Personas con acceso</h4>
@@ -282,6 +275,14 @@
             <div id="incomingFamilyInvites"><p class="muted">Cargando…</p></div>
           </div>
         </div>
+        <div class="family-access-requests"><h4>Solicitudes para unirse a tu familia</h4><div id="incomingFamilyRequests"><p class="muted">Cargando…</p></div></div>
+        <form class="form-grid" id="familyInviteForm">
+          <label>Correo de la cuenta de Skysbridge
+            <input type="email" name="family_email" required maxlength="254" autocomplete="email" placeholder="nombre@ejemplo.com">
+          </label>
+          <button class="button button-gold" type="submit">Invitar a un familiar</button>
+        </form>
+        <div class="notice" id="familySharingStatus" hidden></div>
       </section>
       <section id="roomArea" hidden>
         <div class="subheading"><div><p class="eyebrow">Tu comunidad</p><h2>Salas protegidas</h2></div><p>Solicita acceso a una sala. Un administrador revisa cada solicitud.</p></div>
@@ -339,7 +340,7 @@
   <script src="js/sky-map.js?v=9"></script>
   <script src="js/map-fullscreen.js?v=6"></script>
   <script src="js/greeting-sounds.js?v=2"></script>
-  <script src="js/app-es.js?v=157"></script>
+  <script src="js/app-es.js?v=158"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>

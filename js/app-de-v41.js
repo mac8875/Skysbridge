@@ -1838,6 +1838,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
       ? outgoing.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.invited_email)}</strong>
+            <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Zugang aktiv" : "Ausstehend"}</span>
             <p>${acceptedByOwner.has(invite.id) ? "Kann die Sterne deiner Familie lesen" : "Einladung noch nicht angenommen"}</p>
             <button class="button button-outline family-remove-access" type="button" data-invite-id="${escapeHtml(invite.id)}">Zugriff entfernen</button>
           </div>

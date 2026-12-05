@@ -1861,6 +1861,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       ? outgoing.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.invited_email)}</strong>
+            <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Joined" : "Pending"}</span>
             <p>${acceptedByOwner.has(invite.id) ? "Can read your family’s stars" : "Invitation pending acceptance"}</p>
             <button class="button button-outline family-remove-access" type="button" data-invite-id="${escapeHtml(invite.id)}">Remove access</button>
           </div>
