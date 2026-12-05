@@ -289,3 +289,9 @@ footer nav{row-gap:.8rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+/* Book typography: original Garamond when available, open-source EB Garamond otherwise. */
+:root{--book-font:Garamond,"EB Garamond",Georgia,"Times New Roman",serif}
+body,body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,option,label,legend,summary,small,span,li,dt,dd,th,td,article,section,nav,header,footer,blockquote,figcaption,strong,em,div){font-family:var(--book-font)!important}
+body :is(code,pre,kbd,samp){font-family:monospace!important}
+input,textarea,select{line-height:1.4}
