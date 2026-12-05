@@ -2263,62 +2263,75 @@ html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;backgrou
 @media(prefers-reduced-motion:reduce){.celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:none!important}}
 
 
-/* Compact homepage hero: original artwork, separate candle and short route to the stars. */
+/* Cinematic landing page: one original landscape, real HTML controls. */
+html body:has(main > #home.hero) .site-header{background:#061522;border-bottom:1px solid #c7a05e70}
 html body:has(main > #home.hero) main > #home.hero{
-  display:block; padding:clamp(18px,3vw,34px) 0 clamp(20px,3vw,36px);
-  overflow:hidden;border-bottom:0;box-shadow:none;background:transparent;
+ display:grid;align-items:center;isolation:isolate;position:relative;overflow:hidden;
+ min-height:clamp(470px,72vh,660px);padding:clamp(20px,3vw,42px) 20px 40px;
+ border:0;box-shadow:none;
+ background-color:#071b2c;
+ background-image:linear-gradient(180deg,#04122018 0%,#0412200a 42%,#07182742 76%,#0b2135 100%),url("../assets/homepage-lantern-night.webp");
+ background-position:center,center 56%;background-size:100% 100%,cover;background-repeat:no-repeat;
 }
 html body:has(main > #home.hero) main > #home.hero::before,
-html body:has(main > #home.hero) main > #home.hero::after{
-  content:none;display:none;animation:none;
-}
+html body:has(main > #home.hero) main > #home.hero::after{content:none;display:none;animation:none}
 html body:has(main > #home.hero) main > #home.hero .hero-glow{display:none}
 html body:has(main > #home.hero) main > #home.hero .hero-grid{
-  width:100%;max-width:1040px;margin:0 auto;gap:clamp(14px,2vw,24px);position:relative;
+ width:100%;max-width:1100px;margin:0 auto;gap:0;display:block;text-align:center;
 }
 html body:has(main > #home.hero) main > #home.hero .hero-copy{
-  width:min(calc(100% - 40px),850px);margin:0 auto;
+ width:min(100%,760px);margin:0 auto;padding:0 8px;text-shadow:0 2px 12px #03101e;
+}
+.cinematic-brand{display:flex;flex-direction:column;align-items:center;position:relative;gap:0}
+.cinematic-brand .cinematic-star{
+ display:block;width:clamp(76px,10vw,136px);height:auto;aspect-ratio:1;
+ margin:0 auto -12px;filter:drop-shadow(0 0 14px #ffbf5466);
+ animation:logoStarTwinkle 2.8s ease-in-out infinite;
+}
+.cinematic-brand .cinematic-wordmark{display:block;width:min(100%,680px);height:auto;margin:0 auto}
+html body:has(main > #home.hero) main > #home.hero .hero-copy .eyebrow{
+ font-size:clamp(.73rem,1.2vw,.95rem);margin:.7rem 0 .35rem;letter-spacing:.06em;color:#f7d9a0;
 }
 html body:has(main > #home.hero) main > #home.hero .hero-copy h1{
-  font-size:clamp(2rem,4vw,3.4rem);margin:.25em auto .45em;line-height:1.08;
+ font-size:clamp(1.65rem,3.4vw,2.8rem);font-weight:500;line-height:1.14;color:#fff0d2;margin:.35rem auto .5rem;
 }
-html body:has(main > #home.hero) main > #home.hero .hero-copy>p:not(.eyebrow){
-  margin:.55rem auto;line-height:1.48;
+.cinematic-divider{display:flex;align-items:center;justify-content:center;gap:10px;margin:8px auto;color:#f2ce86;width:min(60%,300px)}
+.cinematic-divider::before,.cinematic-divider::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#edc77b)}
+.cinematic-divider::after{transform:scaleX(-1)}
+html body:has(main > #home.hero) main > #home.hero .hero-copy .hero-note{
+ margin:.35rem auto 0;color:#fff0d8;font-size:clamp(1.02rem,1.9vw,1.35rem);font-style:italic;letter-spacing:0;line-height:1.35
 }
-html body:has(main > #home.hero) main > #home.hero .actions{margin-top:1rem}
-html body:has(main > #home.hero) main > #home.hero .logo-panel{
-  --logo-art-width:100%;
-  display:block;width:min(400px,68vw);max-width:none;min-height:0;margin:0 auto;padding:0;
-  aspect-ratio:1536/1229;overflow:hidden;background:none;border:0;border-radius:0;
-  -webkit-mask-image:none;mask-image:none;
+html body:has(main > #home.hero) main > #home.hero .actions{
+ margin-top:clamp(18px,3vw,32px);gap:12px;align-items:center
 }
-html body:has(main > #home.hero) main > #home.hero .logo-panel::before,
-html body:has(main > #home.hero) main > #home.hero .logo-panel::after{
-  content:none;display:none;
+html body:has(main > #home.hero) main > #home.hero .actions .button{
+ min-height:48px;padding:.78rem 1.45rem;border-radius:999px;font-size:clamp(1rem,1.6vw,1.2rem)
 }
-html body:has(main > #home.hero) main > #home.hero .logo-star-glow{
-  display:block;left:calc(25.9% - 4.5px);top:calc(14.25% - 4.5px);
+html body:has(main > #home.hero) main > #home.hero .actions .button-outline{
+ background:#071422d9;border:1px solid #efc979;color:#fff0d1
 }
-html body:has(main > #home.hero) main > #home.hero .logo-panel img{
-  display:block;width:100%;max-width:none;height:auto;margin:0;object-fit:contain;
-  border:0;border-radius:0;box-shadow:none;filter:none;opacity:1;
-  -webkit-mask-image:none;mask-image:none;
+.cinematic-create{display:block;margin:1rem auto 0;width:fit-content;padding:.4rem .7rem;color:#fff0d8;background:#061522b8;border:1px solid #e9c67a55;border-radius:8px;font:inherit;cursor:pointer}
+html body:has(main > #home.hero) main > .trust-strip{margin-top:10px;background:#0b2135;border:0;box-shadow:none}
+html body:has(main > #home.hero) main > .home-about{
+ width:min(calc(100% - 40px),800px);margin:16px auto 20px;text-align:center;
+ color:#dce6ef;background:transparent; -webkit-mask-image:none;mask-image:none;
 }
-html body:has(main > #home.hero) main > #home.hero .home-candle-link{
-  position:absolute;z-index:3;top:4px;right:clamp(12px,4vw,52px);
-  display:flex;flex-direction:column;align-items:center;gap:2px;
-  width:clamp(70px,12vw,120px);text-decoration:none;color:#f3d9a3;
-  font-size:clamp(.7rem,1.15vw,.95rem);line-height:1.15;text-align:center;
+.home-about summary{width:fit-content;margin:auto;color:#edd09b;cursor:pointer;padding:.5rem;font-size:1rem}
+.home-about p{margin:.5rem 0;line-height:1.62}
+@media(min-width:1000px){
+ html body:has(main > #home.hero) main > #home.hero .hero-copy{margin-left:clamp(185px,23vw,290px);width:min(calc(100% - 300px),760px)}
 }
-.home-candle-link img{display:block;width:clamp(48px,8vw,78px);height:auto}
-.home-candle-link:hover,.home-candle-link:focus-visible{color:#fff1c6;text-decoration:underline}
-html body:has(main > #home.hero) main > .trust-strip{margin-top:clamp(12px,2vw,24px)}
-@media(max-width:520px){
-  html body:has(main > #home.hero) main > #home.hero .logo-panel{width:min(250px,64vw);margin-left:10vw;margin-right:auto}
-  html body:has(main > #home.hero) main > #home.hero .home-candle-link{right:8px;width:64px}
-  html body:has(main > #home.hero) main > #home.hero .home-candle-link img{width:42px}
-  html body:has(main > #home.hero) main > #home.hero .hero-copy{width:calc(100% - 30px)}
+@media(max-width:700px){
+ html body:has(main > #home.hero) main > #home.hero{
+   min-height:0;padding:24px 14px 48px;
+   background-image:linear-gradient(180deg,#04122055 0%,#04122088 38%,#061725a8 70%,#0b2135 100%),url("../assets/homepage-lantern-night.webp");
+   background-size:100% 100%,auto 100%;background-position:center,26% center;
+ }
+ .cinematic-brand .cinematic-star{width:94px;margin-bottom:-4px}
+ .cinematic-brand .cinematic-wordmark{width:min(100%,460px)}
+ html body:has(main > #home.hero) main > #home.hero .hero-copy{padding:0;max-width:480px}
+ html body:has(main > #home.hero) main > #home.hero .actions .button{padding:.7rem .95rem;min-height:44px}
 }
-@media(prefers-reduced-motion:reduce){html body:has(main > #home.hero) main > #home.hero .logo-star-glow{animation:none}}
+@media(prefers-reduced-motion:reduce){.cinematic-brand .cinematic-star{animation:none}}
 
 @media(prefers-reduced-motion:reduce){.memorial-card-snowfall i{animation:none!important;opacity:.45;top:var(--flake-static-y,30%);transform:none}}
