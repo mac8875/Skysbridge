@@ -30,6 +30,49 @@ body{background:#071827}
 .memorial,.unit{background:#0b2338e8;border-color:#e8bf7155}
 .intro,.memorial p,.date-note,.unit-label,.foot,.foot .note{color:#f8f3e9}
 
+
+/* Christmas premium finish — shared homepage palette and responsive gold card grid.
+   The original star, sleigh, countdown, text, sound and candle action are unchanged. */
+:root{--gold:#f1cf85;--cream:#f8f3e9;--night:#071827;--christmas-border:#f1cf85a6;--christmas-panel:#0b2338}
+.wrap{max-width:1168px;padding-inline:24px;padding-bottom:44px}
+.top{padding-block:16px;border-bottom:1px solid #f1cf853d}
+.top .language{border-color:#f1cf8580}
+.top .language button{color:var(--cream)}
+.top .language button[aria-pressed=true]{background:#f1cf85;color:#071827}
+.hero{width:100%;max-width:none;margin:28px auto 0;padding:clamp(24px,4vw,42px) clamp(16px,4vw,44px);border:1px solid var(--christmas-border);border-radius:22px;background:#0b2338;box-shadow:none}
+.hero-star{width:clamp(95px,12vw,145px);height:clamp(105px,13vw,160px);margin-bottom:12px}
+.eyebrow,.count-label{font:600 clamp(.78rem,1.4vw,.95rem)/1.35 "Cormorant Garamond",Georgia,serif;letter-spacing:.12em;color:var(--gold)}
+h1{color:var(--cream);font-size:clamp(38px,5.5vw,66px);line-height:1.05;text-shadow:none}
+h1 em{color:var(--gold)}
+.intro,.memorial p{font:500 clamp(1.18rem,1.8vw,1.45rem)/1.48 "Cormorant Garamond",Georgia,serif;max-width:680px;color:var(--cream);text-shadow:none}
+.intro{margin:20px auto 26px}
+.clock{max-width:620px;gap:clamp(6px,1.5vw,14px)}
+.unit{background:#071827;border:1px solid #f1cf8570;border-radius:14px;box-shadow:none;padding:16px 4px}
+.digit{font-weight:600;color:var(--gold)}
+.unit-label{color:var(--cream);font:500 clamp(.7rem,1.2vw,.9rem)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.06em}
+.date-note{color:var(--gold);font:500 17px/1.5 "Cormorant Garamond",Georgia,serif}
+.sky-objects{margin-block:12px 0;height:90px}
+.separator{margin:12px auto 22px;max-width:520px}
+.separator:before,.separator:after{background:linear-gradient(90deg,transparent,#f1cf85)}
+.memorial{width:100%;max-width:none;padding:clamp(22px,4vw,44px) clamp(16px,4vw,44px);background:#0b2338;border:1px solid var(--christmas-border);border-radius:22px;box-shadow:none}
+.candle-art{width:clamp(176px,25vw,245px);height:auto;aspect-ratio:240/220;margin:0 auto 10px;overflow:visible}
+.flame{opacity:0;transform-origin:120px 102px;transition:opacity .65s}
+.lit .flame{opacity:1;animation:christmasCandleFlicker 2.4s ease-in-out infinite alternate}
+.lit .candle-glow{opacity:1;animation:christmasCandleGlow 3.1s ease-in-out infinite alternate}
+@keyframes christmasCandleFlicker{0%{transform:rotate(-1.4deg) scale(.97,1.02)}43%{transform:rotate(1.2deg) scale(1.03,.96)}100%{transform:rotate(-.5deg) scale(.99,1.035)}}
+@keyframes christmasCandleGlow{from{opacity:.75}to{opacity:1}}
+.memorial h2{font-size:clamp(32px,4.2vw,48px);line-height:1.14;color:var(--gold);margin:0 auto 18px;text-shadow:none;text-wrap:balance}
+.memorial p{margin:0 auto 23px}
+.primary,.secondary{font:600 clamp(1.12rem,1.7vw,1.3rem)/1.3 "Cormorant Garamond",Georgia,serif;min-height:48px;padding:11px 26px;max-width:100%;white-space:normal;box-shadow:none}
+.primary{background:linear-gradient(115deg,#e5ba69,#f1cf85,#dcb164);border:1px solid #f1cf85;color:#071827}
+.secondary{background:transparent;border:1px solid #f1cf85;color:#f1cf85}
+.feedback{height:44px;max-width:680px;font-size:1rem!important;color:var(--cream)}
+.foot{margin-top:30px;color:var(--cream)}
+.foot .dedication{font:italic 500 clamp(1.3rem,2.5vw,1.7rem)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--gold)}
+.foot .note{font:400 .85rem/1.6 Inter,Arial,sans-serif;color:var(--cream);max-width:680px}
+@media(max-width:600px){.wrap{padding-inline:16px}.hero,.memorial{border-radius:18px}.hero{margin-top:18px}.sky-objects{height:70px}.top .brand img{height:54px}.top{gap:8px}.top .language button{min-width:29px;padding:6px}.top .christmas-sound-control{flex-basis:34px;width:34px;min-width:34px;height:34px;min-height:34px}.memorial .feedback{height:auto;min-height:44px}}
+@media(prefers-reduced-motion:reduce){.lit .flame,.lit .candle-glow{animation:none!important}}
+
 </style></head><body><main class="scene"><div id="stars" aria-hidden="true"></div><div class="wrap"><header class="top"><a class="brand" id="christmas-brand-link" href="index-de.html" aria-label="Sky’s Bridge"><img id="christmas-brand-logo" src="skys-bridge-wordmark.svg" alt="Sky’s Bridge"></a><button class="christmas-sound-control" id="christmas-sound-control" type="button" aria-label="Ton einschalten" title="Ton einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0 5 6m0-6-5 6"/></svg></button><nav class="language" aria-label="Language"><button data-lang="de" aria-pressed="true">DE</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></nav></header><section class="hero"><img class="hero-star" src="assets/memorial-star.svg?v=55" alt="" aria-hidden="true"><p class="eyebrow" data-i="eyebrow">Für alle Kinder, die wir vermissen</p><h1><span data-i="title1">Weihnachten im</span><br><em data-i="title2">Sternenhimmel</em></h1><p class="intro" data-i="intro">Auch wenn du an Weihnachten nicht bei uns sein kannst, leuchtet dein Stern. In unseren Herzen bist du immer da.</p><div class="count-label" id="countlabel" data-i="count">Bis wir gemeinsam ein Licht entzünden</div><div class="clock" role="group" aria-labelledby="countlabel"><div class="unit"><span class="digit" id="days">–</span><span class="unit-label" data-i="days">Tage</span></div><div class="unit"><span class="digit" id="hours">–</span><span class="unit-label" data-i="hours">Stunden</span></div><div class="unit"><span class="digit" id="minutes">–</span><span class="unit-label" data-i="minutes">Minuten</span></div><div class="unit"><span class="digit" id="seconds">–</span><span class="unit-label" data-i="seconds">Sekunden</span></div></div><p class="date-note" id="date-note" data-i="date">24. Dezember 2026 · 19:00 Uhr</p></section>
 <section class="sky-objects" aria-label="Weihnachtsobjekte im Sternenhimmel">
   
@@ -71,7 +114,33 @@ body{background:#071827}
 </g></svg></a>
 </section>
 
-<div class="separator" aria-hidden="true">✦</div><section class="memorial" id="memorial"><svg class="candle-art" viewBox="0 0 100 105" aria-hidden="true"><defs><radialGradient id="cgl"><stop stop-color="#ffd17d" stop-opacity=".45"/><stop offset="1" stop-color="#ffd17d" stop-opacity="0"/></radialGradient><linearGradient id="wax"><stop stop-color="#b69768"/><stop offset=".45" stop-color="#f3dfb5"/><stop offset="1" stop-color="#c2a87b"/></linearGradient><linearGradient id="fire" x2="0" y2="1"><stop stop-color="#fff4c4"/><stop offset="1" stop-color="#ed9b43"/></linearGradient></defs><circle class="candle-glow" cx="50" cy="30" r="48" fill="url(#cgl)"/><path class="flame" d="M50 7 Q65 25 58 35 Q50 43 42 35 Q37 28 50 7Z" fill="url(#fire)"/><path d="M50 35v12" stroke="#7a6043" stroke-width="2"/><rect x="37" y="44" width="26" height="53" rx="3" fill="url(#wax)"/><ellipse cx="50" cy="44" rx="13" ry="3.5" fill="#f8e5bf"/><ellipse cx="50" cy="98" rx="22" ry="3" fill="#d1ad7366"/></svg><h2 data-i="motto">Ein Licht auf Erden.<br>Ein Stern im Himmel.</h2><p data-i="memory">Zünde eine Kerze an – für dein Kind, für Sky oder für alle Kinder, die uns fehlen. Ein stiller Moment der Verbundenheit, ganz für dich.</p><button class="primary" id="light" data-i="light">Gedenkkerze anzünden</button><p class="feedback" id="feedback" role="status"></p><div class="preview-links"><button class="secondary" id="visit" data-i="visit">Sternenhimmel besuchen</button></div>
+<div class="separator" aria-hidden="true">✦</div><section class="memorial" id="memorial"><svg class="candle-art" viewBox="0 0 240 220" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="cgl"><stop stop-color="#fff1bd" stop-opacity=".85"/><stop offset=".18" stop-color="#ffce78" stop-opacity=".45"/><stop offset=".47" stop-color="#eda33d" stop-opacity=".17"/><stop offset="1" stop-color="#e8b556" stop-opacity="0"/></radialGradient>
+ <radialGradient id="cground"><stop stop-color="#e6b66a" stop-opacity=".25"/><stop offset="1" stop-color="#e6b66a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="wax" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#86602f"/><stop offset=".08" stop-color="#b48a50"/><stop offset=".24" stop-color="#e6c78b"/><stop offset=".39" stop-color="#f7e3b8"/><stop offset=".59" stop-color="#e9ce98"/><stop offset=".85" stop-color="#c09b60"/><stop offset="1" stop-color="#87602e"/></linearGradient>
+ <linearGradient id="cdepth" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff0c6" stop-opacity=".3"/><stop offset=".4" stop-color="#e7bb70" stop-opacity="0"/><stop offset="1" stop-color="#563617" stop-opacity=".36"/></linearGradient>
+ <radialGradient id="ctop"><stop stop-color="#ae854e"/><stop offset=".57" stop-color="#d7b678"/><stop offset=".85" stop-color="#fce8b8"/><stop offset="1" stop-color="#caa46a"/></radialGradient>
+ <radialGradient id="cinner"><stop stop-color="#fffef7"/><stop offset=".6" stop-color="#fff7d4"/><stop offset="1" stop-color="#ffcf68" stop-opacity=".12"/></radialGradient>
+ <linearGradient id="fire" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#8f6335"/><stop offset=".09" stop-color="#fffbe5"/><stop offset=".46" stop-color="#fff1ae"/><stop offset=".83" stop-color="#f9bd55"/><stop offset="1" stop-color="#e38a25" stop-opacity=".24"/></linearGradient>
+ <linearGradient id="cheart"><stop stop-color="#a47b42"/><stop offset=".5" stop-color="#fff2c6"/><stop offset="1" stop-color="#ad824a"/></linearGradient>
+ <filter id="csoft"><feGaussianBlur stdDeviation="1.4"/></filter>
+</defs>
+<ellipse class="candle-glow" cx="120" cy="81" rx="118" ry="81" fill="url(#cgl)"/>
+<ellipse cx="120" cy="207" rx="85" ry="12" fill="url(#cground)"/>
+<ellipse class="candle-glow" cx="120" cy="205" rx="73" ry="11" fill="url(#cgl)"/>
+<path d="M76 114C76 100 164 100 164 114V194C164 208 76 208 76 194Z" fill="url(#wax)"/>
+<path d="M76 114C76 100 164 100 164 114V194C164 208 76 208 76 194Z" fill="url(#cdepth)"/>
+<ellipse cx="120" cy="114" rx="44" ry="11" fill="url(#ctop)"/>
+<ellipse cx="120" cy="114" rx="18" ry="4.4" fill="#98703d" opacity=".54"/>
+<path d="M77 114C83 125 157 125 163 114" fill="none" stroke="#fff0c5" stroke-width=".9" opacity=".76"/>
+<path d="M120 171C106 164 96 155 102 147C107 140 115 143 120 150C125 143 133 140 138 147C144 155 134 164 120 171Z" fill="none" stroke="url(#cheart)" stroke-width="1.35" opacity=".7"/>
+<path d="M120 115Q118 108 121 101" fill="none" stroke="#38281f" stroke-width="2.6" stroke-linecap="round"/>
+<g class="flame">
+ <path d="M120 103C96 99 102 80 124 36C119 64 143 86 120 103Z" fill="#f5b94f" opacity=".5" filter="url(#csoft)"/>
+ <path d="M120 102C98 95 107 76 124 37C121 62 141 87 120 102Z" fill="url(#fire)"/>
+ <path d="M120 100C109 96 112 83 122 67C121 82 132 94 120 100Z" fill="url(#cinner)"/>
+</g></svg><h2 data-i="motto">Ein Licht auf Erden.<br>Ein Stern im Himmel.</h2><p data-i="memory">Zünde eine Kerze an – für dein Kind, für Sky oder für alle Kinder, die uns fehlen. Ein stiller Moment der Verbundenheit, ganz für dich.</p><button class="primary" id="light" data-i="light">Gedenkkerze anzünden</button><p class="feedback" id="feedback" role="status"></p><div class="preview-links"><button class="secondary" id="visit" data-i="visit">Sternenhimmel besuchen</button></div>
 </section><footer class="foot"><p class="dedication" data-i="dedication">Für alle Kinder, die für immer geliebt werden.</p><p class="note" data-i="note">Die Gedenkkerze leuchtet nur in deinem Browser. Es werden dafür keine Daten gespeichert oder übertragen.</p></footer></div></main>
 
 <script>
