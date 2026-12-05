@@ -1201,7 +1201,7 @@
           ? "Remembering their birthday"
           : "A light remembered";
     const dateLine = memorialDateLine(item);
-    const canWriteMemory = Boolean(item.is_star_owner);
+    const canWriteMemory = Boolean(item.is_star_owner || item.is_family);
     const canSendLove = Boolean(item.is_owner || currentProfile?.is_admin);
 
     openModal(`
@@ -1384,7 +1384,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       button.disabled = true;
       const notice = document.createElement("p");
       notice.className = "notice success";
-      notice.textContent = "Your request was sent to the child’s family. They can invite you to read this star.";
+      notice.textContent = "Your request was sent to the child’s family. They can invite you to share memories on this star.";
       button.insertAdjacentElement("afterend", notice);
     });
   }
@@ -1862,7 +1862,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
           <div class="review-item">
             <strong>${escapeHtml(invite.invited_email)}</strong>
             <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Joined" : "Pending"}</span>
-            <p>${acceptedByOwner.has(invite.id) ? "Can read your family’s stars" : "Invitation pending acceptance"}</p>
+            <p>${acceptedByOwner.has(invite.id) ? "Can view your family’s stars and add memories and photos" : "Invitation pending acceptance"}</p>
             <button class="button button-outline family-remove-access" type="button" data-invite-id="${escapeHtml(invite.id)}">Remove access</button>
           </div>
         `).join("")
@@ -1872,7 +1872,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
       ? incoming.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.owner_name || "Skysbridge")}</strong>
-            <p>${escapeHtml(invite.owner_name || "Skysbridge")} invited you to read their family memorials.</p>
+            <p>${escapeHtml(invite.owner_name || "Skysbridge")} invited you to share memories and photos on their family memorials.</p>
             <button class="button button-gold family-accept-access" type="button"
               data-invite-id="${escapeHtml(invite.id)}"
               data-owner-id="${escapeHtml(invite.owner_user_id)}">Accept family access</button>

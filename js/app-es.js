@@ -1158,7 +1158,7 @@
           ? "En su cumpleaños, le recordamos"
           : "Una luz que permanece";
     const dateLine = memorialDateLine(item);
-    const canWriteMemory = Boolean(item.is_star_owner);
+    const canWriteMemory = Boolean(item.is_star_owner || item.is_family);
     const canSendLove = Boolean(item.is_owner || currentProfile?.is_admin);
 
     openModal(`
@@ -1798,7 +1798,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
           <div class="review-item">
             <strong>${escapeHtml(invite.invited_email)}</strong>
             <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Acceso activo" : "Pendiente"}</span>
-            <p>${acceptedByOwner.has(invite.id) ? "Puede leer las estrellas de tu familia" : "Invitación pendiente de aceptación"}</p>
+            <p>${acceptedByOwner.has(invite.id) ? "Puede ver las estrellas de tu familia y añadir recuerdos y fotos" : "Invitación pendiente de aceptación"}</p>
             <button class="button button-outline family-remove-access" type="button" data-invite-id="${escapeHtml(invite.id)}">Retirar acceso</button>
           </div>
         `).join("")
@@ -1808,7 +1808,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
       ? incoming.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.owner_name || "Skysbridge")}</strong>
-            <p>${escapeHtml(invite.owner_name || "Skysbridge")} te ha invitado a leer sus recuerdos familiares.</p>
+            <p>${escapeHtml(invite.owner_name || "Skysbridge")} te ha invitado a compartir recuerdos y fotos en sus estrellas familiares.</p>
             <button class="button button-gold family-accept-access" type="button"
               data-invite-id="${escapeHtml(invite.id)}"
               data-owner-id="${escapeHtml(invite.owner_user_id)}">Aceptar acceso familiar</button>

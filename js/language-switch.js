@@ -439,6 +439,9 @@
           preview.hidden = true;
         }
         setNotice(status, text.success, 'success');
+        if (form.isConnected && form.closest('.memory-section') && !form.closest('#modal')?.hidden) {
+          void showApprovedMemories(memorialId ? { memorialId } : starSlug);
+        }
       } catch (error) {
         if (photoPath) {
           await db.storage.from(PHOTO_BUCKET).remove([photoPath]);
