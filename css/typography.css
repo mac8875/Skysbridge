@@ -295,3 +295,38 @@ footer nav{row-gap:.8rem}
 body,body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,option,label,legend,summary,small,span,li,dt,dd,th,td,article,section,nav,header,footer,blockquote,figcaption,strong,em,div){font-family:var(--book-font)!important}
 body :is(code,pre,kbd,samp){font-family:monospace!important}
 input,textarea,select{line-height:1.4}
+
+
+/* V160 — Garamond needs a larger optical size than the former sans-serif.
+   Do not resize or reposition the interactive star symbols or their map labels. */
+:root{
+  --type-body:1.1875rem;
+  --type-label:1rem;
+  --type-title:clamp(2.625rem,calc(1.65rem + 2.5vw),3.875rem);
+  --type-section:clamp(2rem,calc(1.5rem + 1.5vw),2.875rem);
+  --type-card:clamp(1.625rem,calc(1.45rem + .6vw),2rem);
+}
+body{font-size:var(--type-body);line-height:1.58}
+main p,main li,.hero-copy .hero-intro,.hero-copy>p:last-of-type,.wall-first-intro p:last-child,.section-heading>p:last-child,.story-text,.sky-story-copy,.star-story-copy,.memorial-detail-story,.memory-intro,.help-card p,.support-card p,.room-card p,.dashboard-card p,.seo-content p,.seo-content li{font-size:var(--type-body);line-height:1.62}
+.main-nav a,.main-nav .button,.form-grid label,.memory-form label,.wall-controls label,.sky-layer-toggle,.notice,.hero-copy .hero-note,.wall-status,footer nav,footer p{font-size:var(--type-label)}
+.eyebrow,.hero-copy .eyebrow,.room-card>span,.help-card .eyebrow{font-size:.9375rem;letter-spacing:.1em}
+.button,.text-link,.hero .text-link{font-size:1.125rem;line-height:1.4}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),textarea,select){font-size:1.125rem}
+.star-modal-card .memory-form textarea{font-size:1.25rem;line-height:1.5}
+.star-modal-card .memorial-love-button{font-size:1rem;min-height:44px}
+.star-modal-card .memorial-love-status{font-size:.9375rem}
+.trust-strip{font-size:1rem}
+.hero h1{font-size:var(--type-title);line-height:1.12;letter-spacing:-.02em}
+.hero-copy .hero-intro{font-size:clamp(1.125rem,1.65vw,1.375rem);line-height:1.5;max-width:40rem}
+.section-heading h2,.wall-first-intro h2{font-size:var(--type-section);line-height:1.16}
+.contact-section h2 a{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:901px){.main-nav{gap:clamp(.55rem,1vw,1rem)}}
+@media(max-width:700px){
+ :root{--type-body:1.125rem;--type-label:1rem}
+ .hero h1{font-size:clamp(2.25rem,9vw,3.125rem);line-height:1.12}
+ .hero-copy .hero-intro,.hero-copy>p:last-of-type{font-size:1.125rem;line-height:1.55}
+ .section-heading h2,.wall-first-intro h2{font-size:clamp(1.875rem,7vw,2.5rem)}
+ .contact-section h2{font-size:clamp(1.25rem,5vw,1.65rem)}
+ .main-nav a{font-size:1.0625rem}
+ .button,.text-link{font-size:1.0625rem}
+}
