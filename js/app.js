@@ -38,7 +38,6 @@
   const headerAuthButton = document.querySelector("[data-header-auth]");
   let activeGreetingAudio = null;
   let greetingFadeFrame = 0;
-  let seasonalAnimationTimer = null;
 
   function stopGreetingAudio(fadeMs = 0) {
     if (greetingFadeFrame) window.cancelAnimationFrame(greetingFadeFrame);
@@ -223,10 +222,41 @@
     if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
   });
+  function toggleMemorialSnowfall(button, status, childName) {
+    if (!modalCard) return;
+    const wasEnabled = modalCard.classList.contains("is-snowing");
+    modalCard.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard.classList.remove("is-snowing");
+    button.setAttribute("aria-pressed", String(!wasEnabled));
+    if (wasEnabled) {
+      if (status) status.textContent = "Choose a greeting for this star";
+      return;
+    }
+    const snowfall = document.createElement("span");
+    snowfall.className = "memorial-card-snowfall";
+    snowfall.setAttribute("aria-hidden", "true");
+    const distance = Math.max(280, modalCard.clientHeight + 30);
+    snowfall.style.setProperty("--snowfall-distance", distance + "px");
+    const count = Math.min(60, Math.max(22, Math.ceil(distance / 40)));
+    for (let index = 0; index < count; index += 1) {
+      const flake = document.createElement("i");
+      flake.textContent = "❄";
+      const duration = Math.max(12, distance / 38) * (.85 + Math.random() * .35);
+      flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-size", (8 + Math.random() * 9).toFixed(1) + "px");
+      flake.style.setProperty("--flake-duration", duration.toFixed(2) + "s");
+      flake.style.setProperty("--flake-delay", (-Math.random() * duration).toFixed(2) + "s");
+      flake.style.setProperty("--flake-static-y", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-drift", (Math.random() * 36 - 18).toFixed(1) + "px");
+      snowfall.append(flake);
+    }
+    modalCard.append(snowfall);
+    modalCard.classList.add("is-snowing");
+    if (status) status.textContent = "Snow is falling across " + childName + "’s card.";
+  }
+
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
-    window.clearTimeout(seasonalAnimationTimer);
-    seasonalAnimationTimer = null;
     modalCard?.querySelector(".memorial-card-snowfall")?.remove();
     stopGreetingAudio();
     modalRequestGeneration += 1;
@@ -255,8 +285,6 @@
 
   function closeModal() {
     if (!modal || !modalContent) return;
-    window.clearTimeout(seasonalAnimationTimer);
-    seasonalAnimationTimer = null;
     modalCard?.querySelector(".memorial-card-snowfall")?.remove();
     modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
@@ -892,35 +920,8 @@
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
     snowButton?.addEventListener("click", () => {
-      if (!canSendLove || !modalCard) return;
-      window.clearTimeout(seasonalAnimationTimer);
-      modalCard.querySelector(".memorial-card-snowfall")?.remove();
-      modalCard.classList.remove("is-snowing");
-      const snowfall = document.createElement("span");
-      snowfall.className = "memorial-card-snowfall";
-      snowfall.setAttribute("aria-hidden", "true");
-      snowfall.style.setProperty("--snowfall-distance", Math.max(280, modalCard.clientHeight + 24) + "px");
-      for (let index = 0; index < 18; index += 1) {
-        const flake = document.createElement("i");
-        flake.textContent = "❄";
-        flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-        flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
-        flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
-        flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
-        flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
-        snowfall.append(flake);
-      }
-      modalCard.append(snowfall);
-      modalCard.classList.add("is-snowing");
-      snowButton.setAttribute("aria-pressed", "true");
-      if (loveStatus) loveStatus.textContent = "Snow is falling across Sky’s card.";
-      seasonalAnimationTimer = window.setTimeout(() => {
-        snowfall.remove();
-        modalCard.classList.remove("is-snowing");
-        snowButton.setAttribute("aria-pressed", "false");
-        if (loveStatus) loveStatus.textContent = "Choose a greeting for this star";
-        seasonalAnimationTimer = null;
-      }, 5200);
+      if (!canSendLove) return;
+      toggleMemorialSnowfall(snowButton, loveStatus, slug === "sky" ? "Sky" : (star.name || "this star"));
     });
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
@@ -1289,42 +1290,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     });
     const seasonalButtons = modalContent.querySelectorAll(".memorial-seasonal-choice");
     seasonalButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const effect = button.dataset.seasonal;
-      if (effect === "snow") {
-        window.clearTimeout(seasonalAnimationTimer);
-        modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-        modalCard?.classList.remove("is-snowing");
-        const snowfall = document.createElement("span");
-        snowfall.className = "memorial-card-snowfall";
-        snowfall.setAttribute("aria-hidden", "true");
-        const distance = Math.max(280, (modalCard?.clientHeight || window.innerHeight) + 24);
-        snowfall.style.setProperty("--snowfall-distance", distance + "px");
-        for (let index = 0; index < 18; index += 1) {
-          const flake = document.createElement("i");
-          flake.textContent = "❄";
-          flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-          flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
-          flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
-          flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
-          flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
-          snowfall.append(flake);
-        }
-        if (modalCard) {
-          modalCard.append(snowfall);
-          modalCard.classList.add("is-snowing");
-        }
-        button.setAttribute("aria-pressed", "true");
-        if (loveStatus) loveStatus.textContent = "Snow is falling across " + (item.child_name || "this star") + "’s card.";
-        seasonalAnimationTimer = window.setTimeout(() => {
-          snowfall.remove();
-          modalCard?.classList.remove("is-snowing");
-          button.setAttribute("aria-pressed", "false");
-          if (loveStatus) loveStatus.textContent = "Choose a greeting for this star";
-          seasonalAnimationTimer = null;
-        }, 5200);
-        return;
-      }
+      if (!canSendLove || !loveTarget || button.dataset.seasonal !== "snow") return;
+      toggleMemorialSnowfall(button, loveStatus, item.child_name || "this star");
     }));
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
