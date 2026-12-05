@@ -91,3 +91,21 @@ html body.sb-story-page .sky-story-emblem {
 @media(prefers-reduced-motion:reduce){
  html body.sb-story-page .sky-story-emblem {animation:none;transform:none;filter:drop-shadow(0 0 18px #f1cf85a0)}
 }
+
+/* Professional help: keep the memorial link separate from the introductory copy. */
+html body.sb-subpage .help-hero > p:not(.eyebrow){
+  max-width:min(100%,48rem);margin:1.1rem auto 0;text-wrap:pretty;
+}
+html body.sb-subpage .help-hero .help-memorial-action{
+  display:flex;justify-content:center;width:100%;margin:1.25rem auto 0;
+}
+html body.sb-subpage .help-hero .help-memorial-action .button{
+  max-width:min(100%,32rem);min-width:0;min-height:46px;padding:12px 22px;
+  color:var(--subpage-gold);background:#0b2338;border:1px solid #e8bf7190;
+  border-radius:14px;white-space:normal;text-align:center;text-wrap:balance;
+  line-height:1.3;text-decoration:none;box-shadow:none;
+}
+html body.sb-subpage .help-hero .help-memorial-action .button:hover,
+html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
+  color:#071827;background:#f1cf85;border-color:#f1cf85;
+}
