@@ -138,17 +138,24 @@
     nav?.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
 
-    const memberPanel = document.querySelector("#memberPanel");
-    const target =
-      memberPanel && !memberPanel.hidden
-        ? memberPanel
-        : document.querySelector("#community");
-
-    target?.scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
+    // Use the already-rendered authorized panel; never reveal a hidden account panel.
+    const targetPanel = () => {
+      const panel = document.querySelector("#memberPanel");
+      return panel && !panel.hidden ? panel : document.querySelector("#community");
+    };
+    const scrollToArea = () => {
+      const target = targetPanel();
+      if (!target) return;
+      target.style.scrollMarginTop = "6rem";
+      target.scrollIntoView({ behavior: "auto", block: "start" });
+    };
+    window.requestAnimationFrame(scrollToArea);
   }
+
+  nav?.querySelector('a[href="#community"]')?.addEventListener("click", event => {
+    event.preventDefault();
+    openMemberArea();
+  });
 
   menuButton?.addEventListener("click", () => {
     nav?.classList.toggle("open");
