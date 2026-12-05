@@ -109,3 +109,11 @@ dialog.sb-wcl .wcl-top{background:#071827f5}
 dialog.sb-wcl .wcl-scene{max-width:330px}
 dialog.sb-wcl h2{font-size:clamp(27px,6vw,38px)}
 @media(max-width:480px){.sb-wcl-static{width:calc(100% - 20px);padding:16px 12px 22px;border-radius:18px}.sb-wcl .wcl-brand-home{margin:8px auto 12px}.sb-wcl .wcl-over{letter-spacing:.08em;gap:5px}.sb-wcl .wcl-over::before,.sb-wcl .wcl-over::after{max-width:22px}.sb-wcl .wcl-top a:not(.wcl-close){padding:6px 9px}}
+
+
+/* V14 — photographic Earth and a dimensional gold-wax candle. */
+.sb-wcl .wcl-candle{width:46%;bottom:-.5%;filter:none}
+.sb-wcl .wcl-scene{max-width:520px;margin-bottom:8px}
+.sb-wcl .wcl-flame{transform-origin:75px 92px}
+.sb-wcl .wcl-scene canvas{image-rendering:auto}
+dialog.sb-wcl .wcl-scene{max-width:330px}

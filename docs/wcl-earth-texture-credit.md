@@ -1,0 +1,1 @@
+Earth surface texture: Three.js example asset earth_atmos_2048.jpg (https://github.com/mrdoob/three.js/blob/dev/examples/textures/planets/earth_atmos_2048.jpg). The globe renderer uses a darkened photographic surface; memorial lights are separately rendered from actual user-submitted counts. The existing Natural Earth geographic datasets remain unchanged.
