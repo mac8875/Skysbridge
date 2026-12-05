@@ -185,3 +185,38 @@ html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .stor
 @media(prefers-reduced-motion:reduce){
   html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .story-heading > .story-sky-emblem{animation:none}
 }
+
+/* Native-only 4K welcome image: frame the entire lantern, independently of copy length.
+   A separate scenic area preserves the original proportions and fades into the night sky.
+   The public website continues using its original landscape composition. */
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+  --native-welcome-image-height:clamp(220px,72vw,520px);
+  min-height:0;
+  align-items:start;
+  padding-top:calc(var(--native-welcome-image-height) + 12px);
+  background:none;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape::before {
+  inset:0 0 auto;
+  height:var(--native-welcome-image-height);
+  background-image:url("../assets/welcome-landscape-4k.webp");
+  background-size:cover;
+  background-position:left center;
+  background-repeat:no-repeat;
+  image-rendering:auto;
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 85%,#000b 93%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 85%,#000b 93%,transparent 100%);
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy {
+  width:min(100%,850px);
+  max-width:850px;
+  margin:0 auto;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .welcome-emblem {
+  margin:0 auto 12px;
+}
+@media(min-width:900px){
+  html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+    --native-welcome-image-height:clamp(480px,56.25vw,800px);
+  }
+}
