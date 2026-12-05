@@ -2229,7 +2229,8 @@ html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;backgrou
 .star-modal-card .star-remembrance-header,.star-modal-card .memorial-detail-card{isolation:isolate}
 .star-modal-card .star-remembrance-header h2,.star-modal-card .memorial-detail-card h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif!important;font-size:clamp(2.6rem,6vw,4.3rem);font-style:normal;font-weight:600;color:#fff0d5;text-shadow:0 2px 16px #061624}
 .star-modal-card .memory-section{background:radial-gradient(ellipse at 8% 5%,#d4ac6817,transparent 55%),linear-gradient(145deg,#19344b,#0a1e2f);border-color:#deb77a60}
-.star-modal-card .memorial-wing-orbit img{filter:drop-shadow(0 0 9px #e8cc9940)}
+/* Strengthen the translucent wing artwork without changing its silhouette or reveal animation. */
+.star-modal-card .memorial-wing-orbit img{opacity:1;mix-blend-mode:normal;filter:drop-shadow(0 0 0 #f5eee1e6) drop-shadow(0 0 0 #f5eee1e6) drop-shadow(0 0 9px #e8cc9940)}
 .star-modal-card .memorial-love-orbit i{color:#ffe0a2;text-shadow:0 0 8px #e8b56b,0 0 16px #b98745;line-height:1}
 .star-modal-card .memorial-card-snowfall i,.star-modal-card .memorial-snowfall i{color:#f6f5ee;text-shadow:0 0 5px #f0eaddbb;filter:blur(.18px)}
 @keyframes glLantern{0%,100%{opacity:.91;filter:brightness(.98)}35%{opacity:.97;filter:brightness(1.10)}60%{opacity:.93;filter:brightness(1.03)}80%{opacity:.98;filter:brightness(1.07)}}
