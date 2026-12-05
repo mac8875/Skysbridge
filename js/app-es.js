@@ -843,39 +843,25 @@
       soundToggle.title = label;
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
-    let loveAnimationTimer = null;
-    loveButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const greeting = button.dataset.greeting;
-      const classByGreeting = {
-        heart: "is-sending-love",
-        wings: "is-sending-wings"
-      };
-      const statusByGreeting = {
+    loveButtons.forEach(button => {
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        if (!canSendLove || !loveTarget) return;
+        const greeting = button.dataset.greeting;
+        const classByGreeting = { heart: "is-sending-love", wings: "is-sending-wings" };
+        const statusByGreeting = {
         heart: "Un corazón dorado rodea la estrella.",
         wings: "Unas alas suaves se abren detrás de la estrella."
       };
-      const greetingDuration = greeting === "wings" ? 3600 : 3800;
-      const nextClass = classByGreeting[greeting];
-      if (!nextClass) return;
-      window.clearTimeout(loveAnimationTimer);
-      ["is-sending-love", "is-sending-wings"].forEach(className => {
-        loveTarget.classList.remove(className);
+        const nextClass = classByGreeting[greeting];
+        if (!nextClass) return;
+        const enabled = loveTarget.classList.toggle(nextClass);
+        button.classList.toggle("is-active", enabled);
+        button.setAttribute("aria-pressed", String(enabled));
+        if (enabled && greetingSoundsEnabled) playGreetingSound(greeting);
+        if (loveStatus) loveStatus.textContent = enabled ? statusByGreeting[greeting] : "Solo para ti y tu familia";
       });
-      void loveTarget.offsetWidth;
-      loveTarget.classList.add(nextClass);
-      if (greetingSoundsEnabled) playGreetingSound(greeting);
-      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
-      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
-      loveAnimationTimer = window.setTimeout(() => {
-        stopGreetingAudio(420);
-        ["is-sending-love", "is-sending-wings"].forEach(className => {
-          loveTarget.classList.remove(className);
-        });
-        loveButtons.forEach(choice => choice.classList.remove("is-active"));
-        if (loveStatus) loveStatus.textContent = "Solo para ti y tu familia";
-      }, greetingDuration);
-    }));
+    });
     const form = document.querySelector("#memoryForm");
     const status = document.querySelector("#memoryStatus");
 
@@ -1236,39 +1222,25 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
         return;
       }
     }));
-    let loveAnimationTimer = null;
-    loveButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const greeting = button.dataset.greeting;
-      const classByGreeting = {
-        heart: "is-sending-love",
-        wings: "is-sending-wings"
-      };
-      const statusByGreeting = {
+    loveButtons.forEach(button => {
+      button.setAttribute("aria-pressed", "false");
+      button.addEventListener("click", () => {
+        if (!canSendLove || !loveTarget) return;
+        const greeting = button.dataset.greeting;
+        const classByGreeting = { heart: "is-sending-love", wings: "is-sending-wings" };
+        const statusByGreeting = {
         heart: "Un corazón dorado rodea la estrella.",
         wings: "Unas alas suaves se abren detrás de la estrella."
       };
-      const greetingDuration = greeting === "wings" ? 3600 : 3800;
-      const nextClass = classByGreeting[greeting];
-      if (!nextClass) return;
-      window.clearTimeout(loveAnimationTimer);
-      ["is-sending-love", "is-sending-wings"].forEach(className => {
-        loveTarget.classList.remove(className);
+        const nextClass = classByGreeting[greeting];
+        if (!nextClass) return;
+        const enabled = loveTarget.classList.toggle(nextClass);
+        button.classList.toggle("is-active", enabled);
+        button.setAttribute("aria-pressed", String(enabled));
+        if (enabled && greetingSoundsEnabled) playGreetingSound(greeting);
+        if (loveStatus) loveStatus.textContent = enabled ? statusByGreeting[greeting] : "Solo para ti y tu familia";
       });
-      void loveTarget.offsetWidth;
-      loveTarget.classList.add(nextClass);
-      if (greetingSoundsEnabled) playGreetingSound(greeting);
-      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
-      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
-      loveAnimationTimer = window.setTimeout(() => {
-        stopGreetingAudio(420);
-        ["is-sending-love", "is-sending-wings"].forEach(className => {
-          loveTarget.classList.remove(className);
-        });
-        loveButtons.forEach(choice => choice.classList.remove("is-active"));
-        if (loveStatus) loveStatus.textContent = "Solo para ti y tu familia";
-      }, greetingDuration);
-    }));
+    });
     const photoGeneration = modalRequestGeneration;
     if (item.photo_path) {
       memorialPhotoUrl(item.photo_path).then(photoUrl => {
