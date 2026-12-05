@@ -180,10 +180,36 @@
   });
 
   let previousModalFocus = null;
+  const memorialModalHome = modal?.parentNode;
+  const memorialModalNext = modal?.nextSibling;
+  function positionMemorialPanel(cardClass) {
+    const grid = document.querySelector("#memorialGrid");
+    const inline = Boolean(cardClass === "star-modal-card" && grid?.isConnected &&
+      grid.getClientRects().length && !grid.classList.contains("is-fullscreen"));
+    if (inline) {
+      grid.insertAdjacentElement("afterend", modal);
+      modal.classList.add("memorial-inline");
+      modalCard?.setAttribute("role", "region");
+      modalCard?.removeAttribute("aria-modal");
+    } else {
+      restoreMemorialModalPosition();
+    }
+    return inline;
+  }
+  function restoreMemorialModalPosition() {
+    if (!modal) return;
+    modal.classList.remove("memorial-inline");
+    modalCard?.setAttribute("role", "dialog");
+    modalCard?.setAttribute("aria-modal", "true");
+    if (memorialModalHome?.isConnected && modal.parentNode !== memorialModalHome) {
+      memorialModalHome.insertBefore(modal, memorialModalNext?.parentNode === memorialModalHome ? memorialModalNext : null);
+    }
+  }
+
   document.addEventListener("keydown", event => {
     if (!modal || modal.hidden) return;
     if (event.key === "Escape") { event.preventDefault(); closeModal(); return; }
-    if (event.key !== "Tab") return;
+    if (event.key !== "Tab" || modal.classList.contains("memorial-inline")) return;
     const focusable = Array.from(modal.querySelectorAll("a[href],button,input,select,textarea,[tabindex]:not([tabindex=\"-1\"])")).filter(el => !el.disabled && el.getClientRects().length);
     if (!focusable.length) { event.preventDefault(); modalCard?.focus(); return; }
     const first=focusable[0], last=focusable[focusable.length-1];
@@ -208,10 +234,16 @@
     }
 
     if (modal.hidden) previousModalFocus = document.activeElement;
+    const inline = positionMemorialPanel(cardClass);
     setHidden(modal, false);
-    document.body.style.overflow = "hidden";
+    document.body.style.overflow = inline ? "" : "hidden";
     modalCard?.setAttribute("tabindex", "-1");
     modalCard?.focus({preventScroll:true});
+    if (inline) requestAnimationFrame(() => {
+      if (!modal.hidden && modal.classList.contains("memorial-inline")) {
+        modal.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+      }
+    });
   }
 
   function closeModal() {
@@ -225,6 +257,7 @@
 
     setHidden(modal, true);
     modalContent.innerHTML = "";
+    restoreMemorialModalPosition();
     if (modalPhotoUrl) URL.revokeObjectURL(modalPhotoUrl);
     modalPhotoUrl = null;
 
@@ -901,8 +934,8 @@
         if (loveStatus) loveStatus.textContent = enabled ? statusByGreeting[greeting] : "For you and your family";
       });
     });
-    const form = document.querySelector("#memoryForm");
-    const status = document.querySelector("#memoryStatus");
+    const form = modalContent.querySelector("#memoryForm");
+    const status = modalContent.querySelector("#memoryStatus");
 
     form.onsubmit = async event => {
       event.preventDefault();
