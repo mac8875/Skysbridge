@@ -78,3 +78,27 @@ html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .w
 @media(max-width:600px){
  html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{background-position:center,25% center}
 }
+
+
+/* Approved welcome composition: the existing Sky symbol and approved wings, no new star asset. */
+html body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy{
+ max-width:850px;width:min(100%,850px);margin:0 auto;
+ font-family:"Cormorant Garamond",Georgia,serif;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy > :is(h1,p),
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy .button{
+ font-family:"Cormorant Garamond",Georgia,serif;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy > p:not(.eyebrow):not(.hero-note){
+ font-size:clamp(1.05rem,1.4vw,1.25rem);font-weight:500;line-height:1.45;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy > .eyebrow{font-weight:600}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy .button{font-size:clamp(1rem,1.35vw,1.25rem);font-weight:600}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy .hero-note{font-size:clamp(.95rem,1.15vw,1.15rem)}
+.welcome-emblem{display:grid;place-items:center;position:relative;width:clamp(170px,22vw,280px);height:clamp(70px,8vw,100px);margin:0 auto 8px;pointer-events:none}
+.welcome-emblem .welcome-wing-art{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:.92}
+html body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol{position:relative;width:clamp(60px,6vw,86px);height:clamp(64px,6.5vw,94px);z-index:1;margin:0;animation:breathe 3.8s ease-in-out infinite}
+@media(min-width:1000px) and (max-width:1350px){
+ html body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy{width:72%;margin-left:24%;margin-right:4%}
+}
+@media(prefers-reduced-motion:reduce){html body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol{animation:none}}
