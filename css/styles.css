@@ -2224,7 +2224,17 @@ html body:has(main > #home.hero) .button-gold,.star-modal-card .button-gold{back
 html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;background:#0c2538b3;color:#f6e5c7}
 /* Leave both inline and fullscreen cards structurally unchanged. The decorative
    lantern is CSS only and is NOT the child's anniversary candle or a new event. */
-.star-modal-card .star-remembrance-header::before,.star-modal-card .memorial-detail-card::before{height:clamp(280px,50vw,400px);background-image:linear-gradient(180deg,#091e3200 0%,#091e3200 35%,#091e3244 72%,#091e32 100%),var(--gl-lake);background-size:100% 100%,100% auto;background-position:center,center bottom;background-repeat:no-repeat;opacity:.82;mask-image:linear-gradient(transparent,#000 25%,#000 72%,transparent)}
+/* Personal memorials: a quiet starry sky instead of the lake panorama. */
+.star-modal-card .star-remembrance-header::before,.star-modal-card .memorial-detail-card::before{
+  height:clamp(340px,52vw,440px);
+  background-image:url("../assets/wcl-starfield.svg"),radial-gradient(ellipse at 50% 36%,#254b7966 0%,#14355977 42%,#091e3200 79%);
+  background-size:clamp(380px,65vw,620px) auto,100% 100%;
+  background-position:center 36%,center;
+  background-repeat:repeat,no-repeat;
+  opacity:.95;
+  -webkit-mask-image:radial-gradient(ellipse at 50% 43%,#000 30%,rgba(0,0,0,.88) 54%,transparent 79%);
+  mask-image:radial-gradient(ellipse at 50% 43%,#000 30%,rgba(0,0,0,.88) 54%,transparent 79%);
+}
 .star-modal-card .star-remembrance-header::after,.star-modal-card .memorial-detail-card::after{content:"";position:absolute;top:40px;left:0;z-index:-1;pointer-events:none;width:clamp(95px,20vw,180px);aspect-ratio:4/5;background:var(--gl-lantern) center/cover no-repeat;mask-image:radial-gradient(ellipse,#000 33%,#000b 48%,transparent 72%);animation:glLantern 4.7s ease-in-out infinite}
 .star-modal-card .star-remembrance-header,.star-modal-card .memorial-detail-card{isolation:isolate}
 .star-modal-card .star-remembrance-header h2,.star-modal-card .memorial-detail-card h2{font-family:"Cormorant Garamond",Garamond,Georgia,serif!important;font-size:clamp(2.6rem,6vw,4.3rem);font-style:normal;font-weight:600;color:#fff0d5;text-shadow:0 2px 16px #061624}
