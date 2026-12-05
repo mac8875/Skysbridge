@@ -2263,10 +2263,10 @@ html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;backgrou
 @media(prefers-reduced-motion:reduce){.celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:none!important}}
 
 
-/* Homepage redesign: one full-width original artwork, no layered bitmaps. */
+/* Compact homepage hero: original artwork, separate candle and short route to the stars. */
 html body:has(main > #home.hero) main > #home.hero{
-  display:block; padding:clamp(38px,5vw,72px) 0 0; overflow:hidden;
-  border-bottom:0; box-shadow:none; background:transparent;
+  display:block; padding:clamp(18px,3vw,34px) 0 clamp(20px,3vw,36px);
+  overflow:hidden;border-bottom:0;box-shadow:none;background:transparent;
 }
 html body:has(main > #home.hero) main > #home.hero::before,
 html body:has(main > #home.hero) main > #home.hero::after{
@@ -2274,15 +2274,22 @@ html body:has(main > #home.hero) main > #home.hero::after{
 }
 html body:has(main > #home.hero) main > #home.hero .hero-glow{display:none}
 html body:has(main > #home.hero) main > #home.hero .hero-grid{
-  width:100%;max-width:none;margin:0;gap:clamp(30px,4vw,58px);
+  width:100%;max-width:1040px;margin:0 auto;gap:clamp(14px,2vw,24px);position:relative;
 }
 html body:has(main > #home.hero) main > #home.hero .hero-copy{
-  width:min(100% - 40px,850px);margin:0 auto;
+  width:min(calc(100% - 40px),850px);margin:0 auto;
 }
+html body:has(main > #home.hero) main > #home.hero .hero-copy h1{
+  font-size:clamp(2rem,4vw,3.4rem);margin:.25em auto .45em;line-height:1.08;
+}
+html body:has(main > #home.hero) main > #home.hero .hero-copy>p:not(.eyebrow){
+  margin:.55rem auto;line-height:1.48;
+}
+html body:has(main > #home.hero) main > #home.hero .actions{margin-top:1rem}
 html body:has(main > #home.hero) main > #home.hero .logo-panel{
   --logo-art-width:100%;
-  display:block;width:100%;min-height:0;max-width:none;margin:0;padding:0;
-  overflow:hidden;background:none;border:0;border-radius:0;
+  display:block;width:min(400px,68vw);max-width:none;min-height:0;margin:0 auto;padding:0;
+  aspect-ratio:1536/1229;overflow:hidden;background:none;border:0;border-radius:0;
   -webkit-mask-image:none;mask-image:none;
 }
 html body:has(main > #home.hero) main > #home.hero .logo-panel::before,
@@ -2297,27 +2304,21 @@ html body:has(main > #home.hero) main > #home.hero .logo-panel img{
   border:0;border-radius:0;box-shadow:none;filter:none;opacity:1;
   -webkit-mask-image:none;mask-image:none;
 }
-html body:has(main > #home.hero) main > .trust-strip{
-  margin-top:clamp(20px,3vw,38px);
+html body:has(main > #home.hero) main > #home.hero .home-candle-link{
+  position:absolute;z-index:3;top:4px;right:clamp(12px,4vw,52px);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  width:clamp(70px,12vw,120px);text-decoration:none;color:#f3d9a3;
+  font-size:clamp(.7rem,1.15vw,.95rem);line-height:1.15;text-align:center;
 }
-html body:has(main > #home.hero) main > .home-candle-callout{
-  display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,48px);
-  width:min(calc(100% - 40px),850px);margin:clamp(28px,5vw,64px) auto;
-  padding:clamp(18px,3vw,32px);background:#0d2539;
-  border:1px solid #c4a36b55;border-radius:14px;text-align:left;
-  -webkit-mask-image:none;mask-image:none;
-}
-.home-candle-callout .home-candle-art{
-  flex:0 0 clamp(76px,13vw,140px);aspect-ratio:4/5;
-  background:var(--gl-lantern) center/cover no-repeat;
-  border-radius:8px;
-}
-.home-candle-callout h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.12;margin:0 0 .5rem;color:#f3d9a3;font-weight:600}
-.home-candle-callout p{margin:0 0 .8rem;color:#e6e9ed;line-height:1.5}
-.home-candle-callout .button{width:fit-content}
+.home-candle-link img{display:block;width:clamp(48px,8vw,78px);height:auto}
+.home-candle-link:hover,.home-candle-link:focus-visible{color:#fff1c6;text-decoration:underline}
+html body:has(main > #home.hero) main > .trust-strip{margin-top:clamp(12px,2vw,24px)}
 @media(max-width:520px){
-  html body:has(main > #home.hero) main > .home-candle-callout{gap:14px;padding:16px;width:calc(100% - 28px)}
-  .home-candle-callout .button{font-size:.9rem;padding:.65rem .9rem}
+  html body:has(main > #home.hero) main > #home.hero .logo-panel{width:min(250px,64vw);margin-left:10vw;margin-right:auto}
+  html body:has(main > #home.hero) main > #home.hero .home-candle-link{right:8px;width:64px}
+  html body:has(main > #home.hero) main > #home.hero .home-candle-link img{width:42px}
+  html body:has(main > #home.hero) main > #home.hero .hero-copy{width:calc(100% - 30px)}
 }
+@media(prefers-reduced-motion:reduce){html body:has(main > #home.hero) main > #home.hero .logo-star-glow{animation:none}}
 
 @media(prefers-reduced-motion:reduce){.memorial-card-snowfall i{animation:none!important;opacity:.45;top:var(--flake-static-y,30%);transform:none}}
