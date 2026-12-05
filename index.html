@@ -9,13 +9,12 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=166">
+  <link rel="stylesheet" href="css/styles.css?v=156">
   <link rel="stylesheet" href="css/web-first-visit.css?v=6">
   <script src="js/web-first-visit.js?v=11"></script>
-  <link rel="stylesheet" href="css/typography.css?v=96">
+  <link rel="stylesheet" href="css/typography.css?v=94">
   <link rel="stylesheet" href="css/member-area-spacing.css?v=1">
   <link rel="stylesheet" href="css/sky-footprints.css?v=1">
-  <link rel="stylesheet" href="css/homepage-refinement.css?v=168">
   <noscript><style>#memorialGrid[aria-busy="true"] .memorial-card{visibility:visible;pointer-events:auto}</style></noscript>
 
   <link rel="canonical" href="https://skysbridge.org/">
@@ -76,22 +75,27 @@
   </header>
   <main>
     <section class="hero" id="home">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="cinematic-brand">
-            <img class="cinematic-star" src="memorial-star.svg?v=168" alt="" width="200" height="200">
-            <img class="cinematic-wordmark" src="assets/hero-wordmark.svg" alt="Sky’s Bridge — Building Bridges Through Grief" width="640" height="175">
-          </div>
           <p class="eyebrow">A memorial for babies and children who have died</p>
           <h1>Every child deserves to be remembered.</h1>
-          <div class="cinematic-divider" aria-hidden="true">✦</div>
-          <p class="hero-note">Because a short life can leave a love without end.</p>
+          <p class="hero-intro">
+  Skysbridge is a quiet remembrance space for bereaved parents who carry a child in their heart but can no longer hold them in their arms. After miscarriage, stillbirth or the loss of a child, families can remember in their own way. Families can create a memorial star and choose the name that appears with it in the shared sky. The story, photos and other details are private by default. Families can ask to share them with signed-in members after moderation. Everything here is held with love and care.
+</p>
+          <p><a class="text-link" href="child-loss-memorial.html">Learn more about child loss, remembrance and memorials →</a></p>
           <div class="actions">
             <a class="button button-gold" href="#stars">Visit A Sky Full of Stars</a>
-            <a class="button button-outline" href="worldwide-candle-lighting.html">Light a Candle</a>
+            <button class="button button-outline" data-open-memorial>Create a memorial star</button>
           </div>
-          <button class="cinematic-create" type="button" data-open-memorial>Create a memorial star</button>
+          <p class="hero-note">Because a short life can leave a love without end.</p>
+          <p class="hero-note"><a class="text-link" href="worldwide-candle-lighting.html">Worldwide Candle Lighting – light a free memorial candle online →</a></p>
         </div>
+        <figure class="logo-panel">
+          <img src="assets/skysbridge-logo.png" alt="Skysbridge logo showing a golden bridge, stars and water">
+          <span class="logo-star-glow" aria-hidden="true"></span>
+        </figure>
       </div>
     </section>
     <section class="trust-strip trust-interactive" aria-label="Skysbridge values">
@@ -112,13 +116,6 @@
         <p>Every child and every family deserves respect. There is no right or wrong way to grieve; each remembrance is treated with care, compassion and dignity.</p>
       </details>
     </section>
-    <details class="home-about"><summary>About Sky’s Bridge</summary>
-      <div class="home-about-content"><p class="hero-intro">
-  Skysbridge is a quiet remembrance space for bereaved parents who carry a child in their heart but can no longer hold them in their arms. After miscarriage, stillbirth or the loss of a child, families can remember in their own way. Families can create a memorial star and choose the name that appears with it in the shared sky. The story, photos and other details are private by default. Families can ask to share them with signed-in members after moderation. Everything here is held with love and care.
-</p>
-          <p><a class="text-link" href="child-loss-memorial.html">Learn more about child loss, remembrance and memorials →</a></p>
-      </div>
-    </details>
     <section class="section stars-section" id="stars">
       <div class="wall-first-intro">
         <p class="eyebrow">The heart of Skysbridge</p>
@@ -342,9 +339,9 @@
   <script src="js/sky-map.js?v=10"></script>
   <script src="js/map-fullscreen.js?v=6"></script>
   <script src="js/greeting-sounds.js?v=2"></script>
-  <script src="js/app.js?v=163"></script>
+  <script src="js/app.js?v=157"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
-  <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
+  <script src="js/worldwide-candle-lighting.js?v=12" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
 </body>
 </html>

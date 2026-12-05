@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=166">
+  <link rel="stylesheet" href="css/styles.css?v=156">
   <link rel="stylesheet" href="css/web-first-visit.css?v=6">
   <script src="js/web-first-visit.js?v=11"></script>
 
@@ -26,10 +26,9 @@
     }
     a.memorial-card{text-decoration:none}
   </style>
-  <link rel="stylesheet" href="css/typography.css?v=96">
+  <link rel="stylesheet" href="css/typography.css?v=94">
   <link rel="stylesheet" href="css/member-area-spacing.css?v=1">
   <link rel="stylesheet" href="css/sky-footprints.css?v=1">
-  <link rel="stylesheet" href="css/homepage-refinement.css?v=168">
   <noscript><style>#memorialGrid[aria-busy="true"] .memorial-card{visibility:visible;pointer-events:auto}</style></noscript>
 
   <link rel="canonical" href="https://skysbridge.org/index-de.html">
@@ -90,22 +89,25 @@
   </header>
   <main>
     <section class="hero" id="home">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
       <div class="hero-grid">
         <div class="hero-copy">
-          <div class="cinematic-brand">
-            <img class="cinematic-star" src="memorial-star.svg?v=168" alt="" width="200" height="200">
-            <img class="cinematic-wordmark" src="assets/hero-wordmark.svg" alt="Sky’s Bridge — Building Bridges Through Grief" width="640" height="175">
-          </div>
           <p class="eyebrow">Ein Gedenkort für Sternenkinder und verstorbene Kinder</p>
           <h1>Jedes Kind verdient es, in Erinnerung zu bleiben.</h1>
-          <div class="cinematic-divider" aria-hidden="true">✦</div>
-          <p class="hero-note">Denn auch ein kurzes Leben kann eine Liebe ohne Ende hinterlassen.</p>
+          <p>Skysbridge ist ein stiller Ort für verwaiste Eltern, die ihr Kind im Herzen tragen, aber nicht mehr in den Armen halten können. Ob nach einer Fehlgeburt, einer stillen Geburt oder dem Verlust eines Kindes: Hier können Erinnerungen ihren eigenen Platz finden. Familien können einen Gedenkstern für ihr Kind anlegen und den Namen wählen, der mit ihm am gemeinsamen Himmel erscheint. Geschichte, Fotos und weitere Angaben sind zunächst privat. Familien können eine Freigabe für angemeldete Mitglieder beantragen. Alles hier wird mit Liebe und Sorgfalt behütet.</p>
+          <p><a class="text-link" href="sternenkind-kindsverlust.html">Gedenkseiten für Sternenkinder und Erinnern nach Kindsverlust →</a></p>
           <div class="actions">
             <a class="button button-gold" href="#stars">Zum Himmel voller Sterne</a>
-            <a class="button button-outline" href="worldwide-candle-lighting-de.html">Gedenkkerze anzünden</a>
+            <button class="button button-outline" data-open-memorial>Gedenkstern erstellen</button>
           </div>
-          <button class="cinematic-create" type="button" data-open-memorial>Gedenkstern erstellen</button>
+          <p class="hero-note">Denn auch ein kurzes Leben kann eine Liebe ohne Ende hinterlassen.</p>
+          <p class="hero-note"><a class="text-link" href="worldwide-candle-lighting-de.html">Weltgedenktag für verstorbene Kinder – online eine Gedenkkerze anzünden →</a></p>
         </div>
+        <figure class="logo-panel">
+          <img src="assets/skysbridge-logo.png" alt="Skysbridge-Logo mit goldener Brücke, Sternen und Wasser">
+          <span class="logo-star-glow" aria-hidden="true"></span>
+        </figure>
       </div>
     </section>
     <section class="trust-strip trust-interactive" aria-label="Werte von Skysbridge">
@@ -126,11 +128,6 @@
         <p>Jedes Kind und jede Familie verdient Respekt. Es gibt keinen richtigen oder falschen Weg zu trauern. Jede Erinnerung wird mit Fürsorge, Mitgefühl und Würde behandelt.</p>
       </details>
     </section>
-    <details class="home-about"><summary>Über Sky’s Bridge</summary>
-      <div class="home-about-content"><p>Skysbridge ist ein stiller Ort für verwaiste Eltern, die ihr Kind im Herzen tragen, aber nicht mehr in den Armen halten können. Ob nach einer Fehlgeburt, einer stillen Geburt oder dem Verlust eines Kindes: Hier können Erinnerungen ihren eigenen Platz finden. Familien können einen Gedenkstern für ihr Kind anlegen und den Namen wählen, der mit ihm am gemeinsamen Himmel erscheint. Geschichte, Fotos und weitere Angaben sind zunächst privat. Familien können eine Freigabe für angemeldete Mitglieder beantragen. Alles hier wird mit Liebe und Sorgfalt behütet.</p>
-          <p><a class="text-link" href="sternenkind-kindsverlust.html">Gedenkseiten für Sternenkinder und Erinnern nach Kindsverlust →</a></p>
-      </div>
-    </details>
     <section class="section stars-section" id="stars">
       <div class="wall-first-intro">
         <p class="eyebrow">Das Herzstück von Skysbridge</p>
@@ -248,7 +245,7 @@
         <h2>Du darfst sprechen. Du darfst zuhören. Du darfst einfach da sein.</h2>
         <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. Skysbridge ist eine Gemeinschaft, kein Therapieanbieter.</p>
       </div>
-      <div id="guestCommunity">
+      <div id="guestGemeinschaft">
         <div class="room-grid">
           <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Neu Trauernde</h3><p>Ein behutsamer Raum für die ersten Tage und Monate.</p></article>
           <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Raum für Väter</h3><p>Ein geschützter Raum, in dem Väter ohne Bewertung sprechen können.</p></article>
@@ -405,9 +402,9 @@
   <script src="js/sky-map.js?v=9"></script>
   <script src="js/map-fullscreen.js?v=6"></script>
   <script src="js/greeting-sounds.js?v=2"></script>
-  <script src="js/app-de-v41.js?v=163"></script>
+  <script src="js/app-de-v41.js?v=157"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
-  <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
+  <script src="js/worldwide-candle-lighting.js?v=12" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
 </body>
 </html>

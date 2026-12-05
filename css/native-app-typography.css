@@ -138,7 +138,3 @@ html:is(.skysbridge-native, .native-app) :is(.subheading, .admin-heading) .eyebr
   }
 }
 
-
-/* Match the new book typography in the bundled Android/iOS web view. */
-html:is(.skysbridge-native,.native-app) body{font-size:18px}
-html:is(.skysbridge-native,.native-app) main p{line-height:1.6}

@@ -138,24 +138,17 @@
     nav?.classList.remove("open");
     menuButton?.setAttribute("aria-expanded", "false");
 
-    // Use the already-rendered authorized panel; never reveal a hidden account panel.
-    const targetPanel = () => {
-      const panel = document.querySelector("#memberPanel");
-      return panel && !panel.hidden ? panel : document.querySelector("#community");
-    };
-    const scrollToArea = () => {
-      const target = targetPanel();
-      if (!target) return;
-      target.style.scrollMarginTop = "6rem";
-      target.scrollIntoView({ behavior: "auto", block: "start" });
-    };
-    window.requestAnimationFrame(scrollToArea);
-  }
+    const memberPanel = document.querySelector("#memberPanel");
+    const target =
+      memberPanel && !memberPanel.hidden
+        ? memberPanel
+        : document.querySelector("#community");
 
-  nav?.querySelector('a[href="#community"]')?.addEventListener("click", event => {
-    event.preventDefault();
-    openMemberArea();
-  });
+    target?.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  }
 
   menuButton?.addEventListener("click", () => {
     nav?.classList.toggle("open");
@@ -186,79 +179,18 @@
   });
 
   let previousModalFocus = null;
-  const memorialModalHome = modal?.parentNode;
-  const memorialModalNext = modal?.nextSibling;
-  function positionMemorialPanel(cardClass) {
-    const grid = document.querySelector("#memorialGrid");
-    const inline = Boolean(cardClass === "star-modal-card" && grid?.isConnected &&
-      grid.getClientRects().length && !grid.classList.contains("is-fullscreen"));
-    if (inline) {
-      grid.insertAdjacentElement("afterend", modal);
-      modal.classList.add("memorial-inline");
-      modalCard?.setAttribute("role", "region");
-      modalCard?.removeAttribute("aria-modal");
-    } else {
-      restoreMemorialModalPosition();
-    }
-    return inline;
-  }
-  function restoreMemorialModalPosition() {
-    if (!modal) return;
-    modal.classList.remove("memorial-inline");
-    modalCard?.setAttribute("role", "dialog");
-    modalCard?.setAttribute("aria-modal", "true");
-    if (memorialModalHome?.isConnected && modal.parentNode !== memorialModalHome) {
-      memorialModalHome.insertBefore(modal, memorialModalNext?.parentNode === memorialModalHome ? memorialModalNext : null);
-    }
-  }
-
   document.addEventListener("keydown", event => {
     if (!modal || modal.hidden) return;
     if (event.key === "Escape") { event.preventDefault(); closeModal(); return; }
-    if (event.key !== "Tab" || modal.classList.contains("memorial-inline")) return;
+    if (event.key !== "Tab") return;
     const focusable = Array.from(modal.querySelectorAll("a[href],button,input,select,textarea,[tabindex]:not([tabindex=\"-1\"])")).filter(el => !el.disabled && el.getClientRects().length);
     if (!focusable.length) { event.preventDefault(); modalCard?.focus(); return; }
     const first=focusable[0], last=focusable[focusable.length-1];
     if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
   });
-  function toggleMemorialSnowfall(button, status, childName) {
-    if (!modalCard) return;
-    const wasEnabled = modalCard.classList.contains("is-snowing");
-    modalCard.querySelector(".memorial-card-snowfall")?.remove();
-    modalCard.classList.remove("is-snowing");
-    button.setAttribute("aria-pressed", String(!wasEnabled));
-    if (wasEnabled) {
-      if (status) status.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
-      return;
-    }
-    const snowfall = document.createElement("span");
-    snowfall.className = "memorial-card-snowfall";
-    snowfall.setAttribute("aria-hidden", "true");
-    const distance = Math.max(280, modalCard.clientHeight + 30);
-    snowfall.style.setProperty("--snowfall-distance", distance + "px");
-    const count = Math.min(60, Math.max(22, Math.ceil(distance / 40)));
-    for (let index = 0; index < count; index += 1) {
-      const flake = document.createElement("i");
-      flake.textContent = "❄";
-      const duration = Math.max(12, distance / 38) * (.85 + Math.random() * .35);
-      flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-      flake.style.setProperty("--flake-size", (8 + Math.random() * 9).toFixed(1) + "px");
-      flake.style.setProperty("--flake-duration", duration.toFixed(2) + "s");
-      flake.style.setProperty("--flake-delay", (-Math.random() * duration).toFixed(2) + "s");
-      flake.style.setProperty("--flake-static-y", (Math.random() * 100).toFixed(2) + "%");
-      flake.style.setProperty("--flake-drift", (Math.random() * 36 - 18).toFixed(1) + "px");
-      snowfall.append(flake);
-    }
-    modalCard.append(snowfall);
-    modalCard.classList.add("is-snowing");
-    if (status) status.textContent = "Schnee fällt sanft über die Gedenkkarte.";
-  }
-
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
-    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
@@ -272,28 +204,19 @@
     }
 
     if (modal.hidden) previousModalFocus = document.activeElement;
-    const inline = positionMemorialPanel(cardClass);
     setHidden(modal, false);
-    document.body.style.overflow = inline ? "" : "hidden";
+    document.body.style.overflow = "hidden";
     modalCard?.setAttribute("tabindex", "-1");
     modalCard?.focus({preventScroll:true});
-    if (inline) requestAnimationFrame(() => {
-      if (!modal.hidden && modal.classList.contains("memorial-inline")) {
-        modal.scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
-      }
-    });
   }
 
   function closeModal() {
     if (!modal || !modalContent) return;
-    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
     setHidden(modal, true);
     modalContent.innerHTML = "";
-    restoreMemorialModalPosition();
     if (modalPhotoUrl) URL.revokeObjectURL(modalPhotoUrl);
     modalPhotoUrl = null;
 
@@ -929,31 +852,73 @@
       soundToggle.title = label;
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
+    let skySnowTimer = null;
     snowButton?.addEventListener("click", () => {
-      if (!canSendLove) return;
-      toggleMemorialSnowfall(snowButton, loveStatus, "Sky");
+      if (!canSendLove || !modalCard) return;
+      window.clearTimeout(skySnowTimer);
+      modalCard.querySelector(".memorial-card-snowfall")?.remove();
+      modalCard.classList.remove("is-snowing");
+      const snowfall = document.createElement("span");
+      snowfall.className = "memorial-card-snowfall";
+      snowfall.setAttribute("aria-hidden", "true");
+      snowfall.style.setProperty("--snowfall-distance", Math.max(280, modalCard.clientHeight + 24) + "px");
+      for (let index = 0; index < 18; index += 1) {
+        const flake = document.createElement("i");
+        flake.textContent = "❄";
+        flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
+        flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
+        flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
+        flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
+        flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
+        snowfall.append(flake);
+      }
+      modalCard.append(snowfall);
+      modalCard.classList.add("is-snowing");
+      snowButton.setAttribute("aria-pressed", "true");
+      if (loveStatus) loveStatus.textContent = "Schnee fällt über Skys Karte.";
+      skySnowTimer = window.setTimeout(() => {
+        snowfall.remove();
+        modalCard.classList.remove("is-snowing");
+        snowButton.setAttribute("aria-pressed", "false");
+        if (loveStatus) loveStatus.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
+        skySnowTimer = null;
+      }, 5200);
     });
-    loveButtons.forEach(button => {
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener("click", () => {
-        if (!canSendLove || !loveTarget) return;
-        const greeting = button.dataset.greeting;
-        const classByGreeting = { heart: "is-sending-love", wings: "is-sending-wings" };
-        const statusByGreeting = {
+    let loveAnimationTimer = null;
+    loveButtons.forEach(button => button.addEventListener("click", () => {
+      if (!canSendLove || !loveTarget) return;
+      const greeting = button.dataset.greeting;
+      const classByGreeting = {
+        heart: "is-sending-love",
+        wings: "is-sending-wings"
+      };
+      const statusByGreeting = {
         heart: "Ein Herzgruß umkreist den Stern.",
         wings: "Schützende Engelsflügel entfalten sich hinter dem Stern."
       };
-        const nextClass = classByGreeting[greeting];
-        if (!nextClass) return;
-        const enabled = loveTarget.classList.toggle(nextClass);
-        button.classList.toggle("is-active", enabled);
-        button.setAttribute("aria-pressed", String(enabled));
-        if (enabled && greetingSoundsEnabled) playGreetingSound(greeting);
-        if (loveStatus) loveStatus.textContent = enabled ? statusByGreeting[greeting] : "Nur für dich und deine Familie";
+      const greetingDuration = greeting === "wings" ? 3600 : 3800;
+      const nextClass = classByGreeting[greeting];
+      if (!nextClass) return;
+      window.clearTimeout(loveAnimationTimer);
+      ["is-sending-love", "is-sending-wings"].forEach(className => {
+        loveTarget.classList.remove(className);
       });
-    });
-    const form = modalContent.querySelector("#memoryForm");
-    const status = modalContent.querySelector("#memoryStatus");
+      void loveTarget.offsetWidth;
+      loveTarget.classList.add(nextClass);
+      if (greetingSoundsEnabled) playGreetingSound(greeting);
+      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
+      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
+      loveAnimationTimer = window.setTimeout(() => {
+        stopGreetingAudio(420);
+        ["is-sending-love", "is-sending-wings"].forEach(className => {
+          loveTarget.classList.remove(className);
+        });
+        loveButtons.forEach(choice => choice.classList.remove("is-active"));
+        if (loveStatus) loveStatus.textContent = "Nur für dich und deine Familie";
+      }, greetingDuration);
+    }));
+    const form = document.querySelector("#memoryForm");
+    const status = document.querySelector("#memoryStatus");
 
     form.onsubmit = async event => {
       event.preventDefault();
@@ -1295,29 +1260,56 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
     const seasonalButtons = modalContent.querySelectorAll(".memorial-seasonal-choice");
+    let seasonalAnimationTimer = null;
     seasonalButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget || button.dataset.seasonal !== "snow") return;
-      toggleMemorialSnowfall(button, loveStatus, item.child_name || "");
+      if (!canSendLove || !loveTarget) return;
+      const effect = button.dataset.seasonal;
+      if (effect === "snow") {
+        window.clearTimeout(seasonalAnimationTimer);
+        loveTarget.classList.remove("is-snowing");
+        void loveTarget.offsetWidth;
+        loveTarget.classList.add("is-snowing");
+        if (loveStatus) loveStatus.textContent = "Schnee fällt um den Stern.";
+        seasonalAnimationTimer = window.setTimeout(() => {
+          loveTarget.classList.remove("is-snowing");
+          if (loveStatus) loveStatus.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
+        }, 4600);
+        return;
+      }
     }));
-    loveButtons.forEach(button => {
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener("click", () => {
-        if (!canSendLove || !loveTarget) return;
-        const greeting = button.dataset.greeting;
-        const classByGreeting = { heart: "is-sending-love", wings: "is-sending-wings" };
-        const statusByGreeting = {
+    let loveAnimationTimer = null;
+    loveButtons.forEach(button => button.addEventListener("click", () => {
+      if (!canSendLove || !loveTarget) return;
+      const greeting = button.dataset.greeting;
+      const classByGreeting = {
+        heart: "is-sending-love",
+        wings: "is-sending-wings"
+      };
+      const statusByGreeting = {
         heart: "Ein Herzgruß umkreist den Stern.",
         wings: "Schützende Engelsflügel entfalten sich hinter dem Stern."
       };
-        const nextClass = classByGreeting[greeting];
-        if (!nextClass) return;
-        const enabled = loveTarget.classList.toggle(nextClass);
-        button.classList.toggle("is-active", enabled);
-        button.setAttribute("aria-pressed", String(enabled));
-        if (enabled && greetingSoundsEnabled) playGreetingSound(greeting);
-        if (loveStatus) loveStatus.textContent = enabled ? statusByGreeting[greeting] : "Nur für dich und deine Familie";
+      const greetingDuration = greeting === "wings" ? 3600 : 3800;
+      const nextClass = classByGreeting[greeting];
+      if (!nextClass) return;
+      window.clearTimeout(loveAnimationTimer);
+      ["is-sending-love", "is-sending-wings"].forEach(className => {
+        loveTarget.classList.remove(className);
       });
-    });
+      void loveTarget.offsetWidth;
+      loveTarget.classList.add(nextClass);
+      if (greetingSoundsEnabled) playGreetingSound(greeting);
+      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
+      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
+      loveAnimationTimer = window.setTimeout(() => {
+        stopGreetingAudio(420);
+        ["is-sending-love", "is-sending-wings"].forEach(className => {
+          loveTarget.classList.remove(className);
+        });
+        loveButtons.forEach(choice => choice.classList.remove("is-active"));
+        if (loveStatus) loveStatus.textContent = "Nur für dich und deine Familie";
+      }, greetingDuration);
+    }));
     const photoGeneration = modalRequestGeneration;
     if (item.photo_path) {
       memorialPhotoUrl(item.photo_path).then(photoUrl => {

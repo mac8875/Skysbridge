@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><title>Golden remembrance light</title><defs>
-<radialGradient id="halo"><stop stop-color="#fff5c4" stop-opacity=".9"/><stop offset=".22" stop-color="#ffdc91" stop-opacity=".42"/><stop offset=".54" stop-color="#e3a35b" stop-opacity=".13"/><stop offset="1" stop-color="#e3a35b" stop-opacity="0"/></radialGradient>
-<radialGradient id="gold"><stop stop-color="#fffefa"/><stop offset=".28" stop-color="#fff6d0"/><stop offset=".62" stop-color="#f5ce83"/><stop offset="1" stop-color="#d89e52"/></radialGradient>
-<filter id="blur"><feGaussianBlur stdDeviation="2.5"/></filter></defs>
-<circle cx="100" cy="100" r="98" fill="url(#halo)"/>
-<path d="M100 7 Q105 68 113 83 Q132 77 146 57 Q131 78 124 89 Q148 96 193 100 Q148 104 124 111 Q131 122 146 143 Q132 123 113 117 Q105 132 100 193 Q95 132 87 117 Q68 123 54 143 Q69 122 76 111 Q52 104 7 100 Q52 96 76 89 Q69 78 54 57 Q68 77 87 83 Q95 68 100 7Z" fill="#efc079" opacity=".45" filter="url(#blur)"/>
-<path d="M100 8 Q104 66 111 87 Q133 77 145 55 Q125 80 115 93 Q146 97 192 100 Q146 103 115 107 Q125 120 145 145 Q133 123 111 113 Q104 134 100 192 Q96 134 89 113 Q67 123 55 145 Q75 120 85 107 Q54 103 8 100 Q54 97 85 93 Q75 80 55 55 Q67 77 89 87 Q96 66 100 8Z" fill="url(#gold)"/>
-<circle cx="100" cy="100" r="16" fill="#fff9de" opacity=".62" filter="url(#blur)"/><circle cx="100" cy="100" r="5" fill="#fffef6"/></svg>
