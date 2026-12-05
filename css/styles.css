@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap");
 .auth-modal-card .auth-recovery-link{justify-self:start;margin:-8px 0 0;padding:0;border:0;background:none;color:var(--gold-soft);font:inherit;font-size:.9rem;text-decoration:underline;text-underline-offset:.18em;cursor:pointer}
 .auth-modal-card .auth-recovery-link:hover{color:#fff0bd}
 .auth-modal-card .auth-recovery-link:disabled{opacity:.65;cursor:wait}
@@ -2119,3 +2120,20 @@ html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
 .star-modal-card .memory-form .button-gold{background:linear-gradient(120deg,#f5d89c,#d5a157);color:#102033}
 @media(max-width:520px){.star-modal-card .star-remembrance-header{padding-inline:0}.star-modal-card .memorial-wing-orbit{height:125px}.star-modal-card .memorial-love-orbit{max-width:170px}}
 @media(prefers-reduced-motion:reduce){.star-modal-card .memorial-love-target.is-sending-wings .memorial-wing-orbit,.star-modal-card .memorial-love-target.is-sending-love .memorial-love-orbit,.star-modal-card .memorial-candle-image{animation:none!important}.star-modal-card .memorial-love-target.is-sending-wings .memorial-wing-orbit{opacity:1;transform:translate(-50%,-50%)}.star-modal-card .memorial-love-target.is-sending-love .memorial-love-orbit{opacity:.8;transform:translate(-50%,-50%)}}
+
+/* Book typography: original Garamond when available, open-source EB Garamond otherwise. */
+:root{--book-font:Garamond,"EB Garamond",Georgia,"Times New Roman",serif}
+body,body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,option,label,legend,summary,small,span,li,dt,dd,th,td,article,section,nav,header,footer,blockquote,figcaption,strong,em,div){font-family:var(--book-font)!important}
+body :is(code,pre,kbd,samp){font-family:monospace!important}
+input,textarea,select{line-height:1.4}
+
+/* Non-modal memorial reading area, only when opened from the ordinary sky map. */
+#modal.memorial-inline:not([hidden]){position:relative;inset:auto;display:block;z-index:auto;isolation:isolate;width:100%;max-width:820px;margin:24px auto 0;padding:0;background:transparent;scroll-margin-top:90px}
+#modal.memorial-inline>.star-modal-card{width:100%;max-width:100%;max-height:none;overflow:visible;overscroll-behavior:auto;margin:0 auto;padding:clamp(20px,4vw,44px);border-radius:22px;animation:memorialPanelIn .38s ease-out both}
+#modal.memorial-inline .star-modal-card .modal-close{position:absolute;top:14px;right:14px}
+#modal.memorial-inline .memorial-detail-card,#modal.memorial-inline .star-remembrance{max-width:100%}
+#modal.memorial-inline .memorial-detail-symbol{min-height:190px}
+#modal.memorial-inline .star-remembrance-header::before,#modal.memorial-inline .memorial-detail-card::before{height:320px}
+#modal.memorial-inline .memorial-greeting-controls{flex-wrap:wrap}
+@keyframes memorialPanelIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#modal.memorial-inline>.star-modal-card{animation:none!important}}
