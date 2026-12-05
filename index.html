@@ -49,7 +49,7 @@
   @media(max-width:300px){.trust-strip.trust-interactive{grid-template-columns:minmax(0,1fr)}.trust-interactive .trust-item+.trust-item{border-inline-start:0;border-top:1px solid rgba(244,215,146,.12)}}
 </style>
   <link rel="stylesheet" href="css/welcome-landscape.css?v=5">
-  <link rel="stylesheet" href="css/family-access-design.css?v=4">
+  <link rel="stylesheet" href="css/family-access-design.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -229,19 +229,6 @@
       </div>
     </section>
     <section class="section community-section" id="community">
-      <div class="section-heading">
-        <p class="eyebrow">Optional protected community</p>
-        <h2>You may speak. You may listen. You may simply be here.</h2>
-        <p>The protected rooms are for approved members. Take your time, listen quietly or share when it feels right. Skysbridge is a community, not a therapy provider.</p>
-      </div>
-      <div id="guestCommunity">
-        <div class="room-grid">
-          <article class="room-card"><span>🔒 Approval required</span><h3>Newly Bereaved</h3><p>A gentle place for the days when everything still feels unreal.</p></article>
-          <article class="room-card"><span>🔒 Approval required</span><h3>Fathers' Space</h3><p>A protected place for fathers whose grief is too often left unspoken.</p></article>
-          <article class="room-card"><span>🔒 Approval required</span><h3>Remembering Together</h3><p>A place for names, anniversaries, memories and the rituals that keep love close.</p></article>
-        </div>
-        <div class="center community-login"><button class="button button-gold" data-open-auth>Sign in to request access</button></div>
-      </div>
       <div class="member-panel" id="memberPanel" hidden data-nosnippet>
         <div><p class="eyebrow">Member area</p><div class="member-welcome-row"><h2 id="memberGreeting">Welcome to Skysbridge</h2><button class="button button-outline" id="signOut">Sign out</button></div><p id="memberEmail"></p><p class="admin-badge" id="adminBadge" hidden>Administrator</p><button class="button button-outline member-name-toggle" id="changeMemberName" type="button" hidden>Change name</button></div>
         <form class="form-grid member-name-form" id="memberNameForm" hidden>
@@ -284,6 +271,19 @@
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
       </section>
+      <div class="section-heading community-room-intro">
+        <p class="eyebrow">Optional protected community</p>
+        <h2>You may speak. You may listen. You may simply be here.</h2>
+        <p>The protected rooms are for approved members. Take your time, listen quietly or share when it feels right. Skysbridge is a community, not a therapy provider.</p>
+      </div>
+      <div id="guestCommunity">
+        <div class="room-grid">
+          <article class="room-card"><span>🔒 Approval required</span><h3>Newly Bereaved</h3><p>A gentle place for the days when everything still feels unreal.</p></article>
+          <article class="room-card"><span>🔒 Approval required</span><h3>Fathers' Space</h3><p>A protected place for fathers whose grief is too often left unspoken.</p></article>
+          <article class="room-card"><span>🔒 Approval required</span><h3>Remembering Together</h3><p>A place for names, anniversaries, memories and the rituals that keep love close.</p></article>
+        </div>
+        <div class="center community-login"><button class="button button-gold" data-open-auth>Sign in to request access</button></div>
+      </div>
       <section id="roomArea" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">Your community</p><h2>Protected rooms</h2></div><p>Request access to a room. An administrator reviews every request.</p></div>
         <div class="room-grid" id="roomList"></div>

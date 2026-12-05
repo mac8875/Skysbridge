@@ -187,3 +187,13 @@ html body #adminPanel [data-admin-published-memorials="true"] :is(#publishedMemo
  html body #adminPanel .admin-heading{flex-direction:column;align-items:flex-start;gap:12px}
  html body #adminPanel #refreshAdmin{align-self:flex-start}
 }
+
+
+/* V5: place the community invitation immediately beside the actual room area. */
+#community > #familySharingSection:not([hidden]) + .community-room-intro{
+ margin-top:clamp(38px,5vw,64px);
+}
+#community > .community-room-intro{scroll-margin-top:100px}
+#community > #guestCommunity[hidden] + #roomArea:not([hidden]) > .subheading{
+ margin-top:0;
+}

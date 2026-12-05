@@ -63,7 +63,7 @@
   @media(max-width:300px){.trust-strip.trust-interactive{grid-template-columns:minmax(0,1fr)}.trust-interactive .trust-item+.trust-item{border-inline-start:0;border-top:1px solid rgba(244,215,146,.12)}}
 </style>
   <link rel="stylesheet" href="css/welcome-landscape.css?v=5">
-  <link rel="stylesheet" href="css/family-access-design.css?v=4">
+  <link rel="stylesheet" href="css/family-access-design.css?v=5">
 </head>
 <body>
   <header class="site-header">
@@ -241,19 +241,6 @@
       </div>
     </section>
     <section class="section community-section" id="community">
-      <div class="section-heading">
-        <p class="eyebrow">Optionale geschützte Gemeinschaft</p>
-        <h2>Du darfst sprechen. Du darfst zuhören. Du darfst einfach da sein.</h2>
-        <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. Skysbridge ist eine Gemeinschaft, kein Therapieanbieter.</p>
-      </div>
-      <div id="guestGemeinschaft">
-        <div class="room-grid">
-          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Neu Trauernde</h3><p>Ein behutsamer Raum für die ersten Tage und Monate.</p></article>
-          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Raum für Väter</h3><p>Ein geschützter Raum, in dem Väter ohne Bewertung sprechen können.</p></article>
-          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Gemeinsam erinnern</h3><p>Teile Jahrestage, Erinnerungen und Rituale des Gedenkens.</p></article>
-        </div>
-        <div class="center community-login"><button class="button button-gold" data-open-auth>Anmelden und Zugang beantragen</button></div>
-      </div>
       <div class="member-panel" id="memberPanel" hidden>
         <div><p class="eyebrow">Mitgliederbereich</p><div class="member-welcome-row"><h2 id="memberGreeting">Willkommen bei Skysbridge</h2><button class="button button-outline" id="signOut">Abmelden</button></div><p id="memberEmail"></p><p class="admin-badge" id="adminBadge" hidden>Administrator</p><button class="button button-outline member-name-toggle" id="changeMemberName" type="button" hidden>Namen ändern</button></div>
         <form class="form-grid member-name-form" id="memberNameForm" hidden>
@@ -296,6 +283,19 @@
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
       </section>
+      <div class="section-heading community-room-intro">
+        <p class="eyebrow">Optionale geschützte Gemeinschaft</p>
+        <h2>Du darfst sprechen. Du darfst zuhören. Du darfst einfach da sein.</h2>
+        <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. Skysbridge ist eine Gemeinschaft, kein Therapieanbieter.</p>
+      </div>
+      <div id="guestCommunity">
+        <div class="room-grid">
+          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Neu Trauernde</h3><p>Ein behutsamer Raum für die ersten Tage und Monate.</p></article>
+          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Raum für Väter</h3><p>Ein geschützter Raum, in dem Väter ohne Bewertung sprechen können.</p></article>
+          <article class="room-card"><span>🔒 Freigabe erforderlich</span><h3>Gemeinsam erinnern</h3><p>Teile Jahrestage, Erinnerungen und Rituale des Gedenkens.</p></article>
+        </div>
+        <div class="center community-login"><button class="button button-gold" data-open-auth>Anmelden und Zugang beantragen</button></div>
+      </div>
       <section id="roomArea" hidden>
         <div class="subheading"><div><p class="eyebrow">Deine Gemeinschaft</p><h2>Geschützte Räume</h2></div><p>Beantrage den Zugang zu einem Raum. Jede Anfrage wird von einer Administratorin oder einem Administrator geprüft.</p></div>
         <div class="room-grid" id="roomList"></div>
