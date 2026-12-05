@@ -2081,3 +2081,11 @@ html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
     padding-inline:12px;
   }
 }
+
+/* Restore the approved feather artwork only; preserve the existing greeting logic. */
+.star-modal-card .memorial-wing-orbit{width:min(330px,78vw);height:160px;z-index:1}
+.star-modal-card .memorial-wing-orbit img{content:url("../assets/memorial-wings-approved.svg");opacity:1;mix-blend-mode:normal;filter:drop-shadow(0 0 7px #e8cc9940)}
+.star-modal-card .memorial-love-target.is-sending-wings .memorial-wing-orbit{animation:approvedWingsOpen 3.6s ease-in-out 1}
+@keyframes approvedWingsOpen{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}20%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+@media(max-width:520px){.star-modal-card .memorial-wing-orbit{height:125px}}
+@media(prefers-reduced-motion:reduce){.star-modal-card .memorial-love-target.is-sending-wings .memorial-wing-orbit{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
