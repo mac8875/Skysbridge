@@ -102,3 +102,33 @@ html body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol{position
  html body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy{width:72%;margin-left:24%;margin-right:4%}
 }
 @media(prefers-reduced-motion:reduce){html body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol{animation:none}}
+
+/* Homepage only: dissolve the welcome landscape directly into the trust strip.
+   The header wordmark and the original bridge artwork remain available. */
+html:not(.native-app) body:has(main > #home.hero) main > #home.hero {
+  padding-bottom:0;
+  border-bottom:0;
+  box-shadow:none;
+}
+html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid {
+  gap:0;
+}
+html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .logo-panel {
+  display:none;
+}
+html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+  padding-bottom:clamp(74px,8vw,112px);
+}
+html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before {
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.36) 88%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.36) 88%,transparent 100%);
+}
+html:not(.native-app) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {
+  border-top:0;
+  padding-top:.65rem;
+}
+@media(max-width:600px){
+  html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+    padding-bottom:64px;
+  }
+}
