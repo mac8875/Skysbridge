@@ -78,3 +78,16 @@ html body.sb-story-page .sky-story-return{margin:0 auto;max-width:100%;white-spa
  html body.sb-story-page .sky-story-article{padding-inline:18px}
 }
 @media(prefers-reduced-motion:reduce){html body.sb-story-page .sky-story-emblem{animation:none}}
+
+/* Sky's original star: a gentle golden pulse, never a rapid flash. */
+html body.sb-story-page .sky-story-emblem {
+  animation: sky-story-golden-pulse 5.6s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes sky-story-golden-pulse {
+  0%,100% {transform:scale(1);filter:brightness(1) drop-shadow(0 0 10px #f1cf8580) drop-shadow(0 0 22px #e8b55635)}
+  45%,55% {transform:scale(1.055);filter:brightness(1.28) drop-shadow(0 0 17px #fff2bd) drop-shadow(0 0 38px #e8b556b0) drop-shadow(0 0 64px #e8b55650)}
+}
+@media(prefers-reduced-motion:reduce){
+ html body.sb-story-page .sky-story-emblem {animation:none;transform:none;filter:drop-shadow(0 0 18px #f1cf85a0)}
+}
