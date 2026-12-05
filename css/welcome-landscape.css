@@ -41,28 +41,28 @@ html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-note {displ
 
 
 /* Continuous night sky — homepage only; no changes to the memorial map or card behavior. */
-html:not(.native-app):has(main > #home.hero){background:#071827}
-html:not(.native-app) body:has(main > #home.hero){
+html:is(:not(.native-app),.native-app):has(main > #home.hero){background:#071827}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero){
  background:#071827 url("../assets/continuous-night-sky.svg") center top / max(1440px,100vw) auto repeat-y;
 }
-html:not(.native-app) body:has(main > #home.hero) .site-header{background:#071827f5}
-html:not(.native-app) body:has(main > #home.hero) main > :is(.hero,.trust-strip,.stars-section,.story-section,.support-paths,.community-section){
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .site-header{background:#071827f5}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > :is(.hero,.trust-strip,.stars-section,.story-section,.support-paths,.community-section){
  background:transparent;mask-image:none;-webkit-mask-image:none;
 }
-html:not(.native-app) body:has(main > #home.hero) main > :is(.story-section,.support-paths){color:#f8f3e9}
-html:not(.native-app) body:has(main > #home.hero) main > :is(.story-section,.support-paths) :is(.eyebrow,h2){color:#f1cf85}
-html:not(.native-app) body:has(main > #home.hero) .story-section .story-text,
-html:not(.native-app) body:has(main > #home.hero) .story-section .story-text p,
-html:not(.native-app) body:has(main > #home.hero) .support-paths .section-heading > p:not(.eyebrow){color:#f8f3e9}
-html:not(.native-app) body:has(main > #home.hero) .story-section .story-text > .text-link{background:#0b2338;border-color:#f1cf8566;color:#f1cf85}
-html:not(.native-app) body:has(main > #home.hero) .support-card{background:#0b2338f2;border-color:#f1cf8540}
-html:not(.native-app) body:has(main > #home.hero) .support-card :is(h3,.eyebrow){color:#f1cf85}
-html:not(.native-app) body:has(main > #home.hero) .support-card p:not(.eyebrow){color:#f8f3e9}
-html:not(.native-app) body:has(main > #home.hero) .support-card .button-outline{color:#f8f3e9;background:#091e32;border-color:#f1cf8566}
-html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape{
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > :is(.story-section,.support-paths){color:#f8f3e9}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > :is(.story-section,.support-paths) :is(.eyebrow,h2){color:#f1cf85}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .story-section .story-text,
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .story-section .story-text p,
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .support-paths .section-heading > p:not(.eyebrow){color:#f8f3e9}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .story-section .story-text > .text-link{background:#0b2338;border-color:#f1cf8566;color:#f1cf85}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .support-card{background:#0b2338f2;border-color:#f1cf8540}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .support-card :is(h3,.eyebrow){color:#f1cf85}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .support-card p:not(.eyebrow){color:#f8f3e9}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) .support-card .button-outline{color:#f8f3e9;background:#091e32;border-color:#f1cf8566}
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape{
  background:none;
 }
-html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{
  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background-image:linear-gradient(90deg,transparent 0%,#030d1a38 27%,#030d1a9c 47%,#030d1a80 76%,#030d1a24 100%),url("../assets/welcome-landscape-4k.webp");
  background-position:center,center 65%;background-size:cover;background-repeat:no-repeat;
@@ -70,13 +70,13 @@ html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .w
  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 80%,transparent 100%);
 }
 @media(max-width:999px){
- html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{
+ html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{
  background-image:linear-gradient(90deg,#03101e60,#03101eaa 35%,#03101eaa 80%,#03101e65),url("../assets/welcome-landscape-4k.webp");
  background-position:center,center 62%;
  }
 }
 @media(max-width:600px){
- html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{background-position:center,25% center}
+ html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before{background-position:center,25% center}
 }
 
 
@@ -105,30 +105,30 @@ html body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol{position
 
 /* Homepage only: dissolve the welcome landscape directly into the trust strip.
    The header wordmark and the original bridge artwork remain available. */
-html:not(.native-app) body:has(main > #home.hero) main > #home.hero {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero {
   padding-bottom:0;
   border-bottom:0;
   box-shadow:none;
 }
-html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid {
   gap:0;
 }
-html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .logo-panel {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .logo-panel {
   display:none;
 }
-html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
   padding-bottom:clamp(74px,8vw,112px);
 }
-html:not(.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > .hero > .hero-grid > .welcome-landscape::before {
   -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.36) 88%,transparent 100%);
   mask-image:linear-gradient(to bottom,#000 0%,#000 60%,rgba(0,0,0,.78) 72%,rgba(0,0,0,.36) 88%,transparent 100%);
 }
-html:not(.native-app) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {
+html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {
   border-top:0;
   padding-top:.65rem;
 }
 @media(max-width:600px){
-  html:not(.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+  html:is(:not(.native-app),.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
     padding-bottom:64px;
   }
 }

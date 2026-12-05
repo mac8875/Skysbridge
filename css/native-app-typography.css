@@ -138,3 +138,50 @@ html:is(.skysbridge-native, .native-app) :is(.subheading, .admin-heading) .eyebr
   }
 }
 
+
+/* Native homepage parity: use the shared web cards and night sky, with mobile-safe spacing.
+   Do not change the fullscreen sky, dialog layout, seasonal page or admin permissions. */
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero){
+  background:#071827 url("../assets/continuous-night-sky.svg") center top / max(1440px,100vw) auto repeat-y;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) .site-header{
+  background:#071827f5;border-bottom:1px solid #f1cf8540;box-shadow:none;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > .contact-section{
+  margin:0 auto clamp(28px,4vw,48px);
+  padding:clamp(24px,4vw,48px) clamp(14px,4vw,36px);
+  background:#0b2338;border:1px solid #f1cf8590;
+  border-radius:18px;box-shadow:none;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > .contact-section::before,
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > .contact-section::after{
+  content:none;display:none;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) > footer{
+  background:linear-gradient(180deg,#07182700,#071827);border-color:#f1cf8540;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) .section-heading,
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) .section-heading>p:last-child{
+  margin-inline:auto;text-align:center;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) .section-heading > .eyebrow{
+  margin-inline:auto;text-align:center;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .story-heading > .story-sky-emblem{
+  animation:native-story-starlight 5.6s ease-in-out infinite;transform-origin:center;
+}
+@keyframes native-story-starlight{
+  0%,100%{transform:scale(1);filter:brightness(1) drop-shadow(0 0 9px #ffe5a180) drop-shadow(0 0 22px #e8b55655)}
+  50%{transform:scale(1.055);filter:brightness(1.24) drop-shadow(0 0 15px #fff2bd) drop-shadow(0 0 30px #e8b556b0)}
+}
+@media(max-width:600px){
+  html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .story-text{
+    font-size:1.18rem;line-height:1.55;
+  }
+  html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .story-heading > h2{
+    font-size:clamp(1.8rem,7.5vw,2.15rem);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #story .story-heading > .story-sky-emblem{animation:none}
+}
