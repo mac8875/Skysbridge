@@ -69,3 +69,43 @@ dialog.sb-wcl .wcl-top{background:#0b2437f5}
 .wcl-home-banner .wcl-banner-sub{font-family:Inter,Arial,sans-serif}
 .sb-wcl-page .wcl-intro h2,.sb-wcl-page .wcl-intro h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
 @media(prefers-reduced-motion:reduce){.sb-wcl-stars .wcl-twinkle{animation:none!important}}
+
+
+/* V13 — approved midnight-blue and gold remembrance design.
+   Shared homepage sky, with a quiet inner card and high-resolution rotating globe. */
+.sb-wcl-page{background:#071827 url("../assets/continuous-night-sky.svg") center top / max(1440px,100vw) auto repeat-y}
+.sb-wcl{
+ color:#f8f3e9;border:1px solid #e8bf71;border-radius:24px;
+ background:#061625 url("../assets/continuous-night-sky.svg") center top / max(1440px,100vw) auto repeat-y;
+ box-shadow:0 12px 56px #020a1350;
+}
+.sb-wcl .sb-wcl-stars{opacity:.35}
+.sb-wcl-static{max-width:760px;width:min(760px,calc(100% - 32px));padding:clamp(20px,4vw,40px);margin:clamp(16px,3vw,36px) auto}
+.sb-wcl-page main{padding:0 0 42px}
+.sb-wcl .wcl-top a:not(.wcl-close){font-size:14px;letter-spacing:.08em;padding:8px 12px;color:#f8f3e9}
+.sb-wcl .wcl-top [aria-current=true]{color:#f1cf85;border-bottom:2px solid #f1cf85}
+.sb-wcl .wcl-top .wcl-close,dialog.sb-wcl .wcl-top .wcl-close{background:#071827;color:#f1cf85;border-color:#f1cf85}
+.sb-wcl .wcl-brand-home{width:min(300px,78%);margin:12px auto 18px}
+.sb-wcl .wcl-over{display:flex;align-items:center;justify-content:center;gap:12px;font-size:clamp(10px,1.5vw,14px);font-weight:500;letter-spacing:.17em;color:#f1cf85;margin:12px auto 16px}
+.sb-wcl .wcl-over::before,.sb-wcl .wcl-over::after{content:"";height:1px;flex:1;max-width:90px;background:linear-gradient(90deg,transparent,#f1cf85)}
+.sb-wcl .wcl-over::after{transform:scaleX(-1)}
+.sb-wcl h1,.sb-wcl h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.08;font-size:clamp(32px,5.5vw,56px);color:#f8f3e9;text-shadow:none}
+.sb-wcl h1 em,.sb-wcl h2 em{font-weight:500;color:#f1cf85}
+.sb-wcl .wcl-title-switch{color:#d9d0bd;-webkit-text-stroke:0 transparent;text-shadow:none}
+.sb-wcl.wcl-special .wcl-title-switch{color:#fff2c6;text-shadow:0 0 12px #ffd889,0 0 35px #e8b55688,0 0 60px #e8b55644}
+.sb-wcl .wcl-event{font-size:clamp(14px,2vw,18px);color:#f8f3e9;margin:18px 0 6px}
+.sb-wcl .wcl-date{font-size:clamp(13px,1.8vw,16px);color:#f1cf85}
+.sb-wcl .wcl-scene{max-width:520px;margin:12px auto 0}
+.sb-wcl canvas{display:block;aspect-ratio:340/320;height:auto}
+.sb-wcl .wcl-candle{width:43%;bottom:0;filter:drop-shadow(0 6px 14px #0006)}
+.sb-wcl .wcl-tile{background:#0b2338;border-color:#e8bf7155}
+.sb-wcl .wcl-tile b,.sb-wcl .wcl-total,.sb-wcl .wcl-motto,.sb-wcl .wcl-status{color:#f1cf85}
+.sb-wcl .wcl-note,.sb-wcl .wcl-feedback,.sb-wcl .wcl-privacy,.sb-wcl .wcl-location-note,.sb-wcl .wcl-pause,.sb-wcl .wcl-source{color:#e4e2da}
+.sb-wcl .wcl-quote{font-size:clamp(19px,2.5vw,23px);color:#f8f3e9}
+.sb-wcl .wcl-light{background:linear-gradient(110deg,#d7a34f,#f1cf85,#e5b75e);border-color:#f1cf85;color:#071827}
+.sb-wcl-page .wcl-intro{color:#f8f3e9;font-size:15px}
+.sb-wcl-page section.wcl-intro{max-width:760px;width:min(760px,calc(100% - 32px));background:#0b2338e8;border:1px solid #e8bf7155}
+dialog.sb-wcl .wcl-top{background:#071827f5}
+dialog.sb-wcl .wcl-scene{max-width:330px}
+dialog.sb-wcl h2{font-size:clamp(27px,6vw,38px)}
+@media(max-width:480px){.sb-wcl-static{width:calc(100% - 20px);padding:16px 12px 22px;border-radius:18px}.sb-wcl .wcl-brand-home{margin:8px auto 12px}.sb-wcl .wcl-over{letter-spacing:.08em;gap:5px}.sb-wcl .wcl-over::before,.sb-wcl .wcl-over::after{max-width:22px}.sb-wcl .wcl-top a:not(.wcl-close){padding:6px 9px}}

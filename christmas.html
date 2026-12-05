@@ -21,6 +21,15 @@ h1 em{font-weight:500}
 #stars .star.bright{box-shadow:0 0 4px var(--star-color,#e6edf8)}
 #stars .star.twinkling{animation:twinkle var(--duration,7s) ease-in-out infinite alternate;animation-delay:var(--delay,0s)}
 @media(prefers-reduced-motion:reduce){#stars .star.twinkling{animation:none}}
+
+/* Identical page-wide starfield to the Sky's Bridge homepage. */
+body,.scene{background:#071827 url("assets/continuous-night-sky.svg") center top / max(1440px,100vw) auto repeat-y}
+body{background:#071827}
+#stars{visibility:hidden}
+:root{--gold:#f1cf85;--cream:#f8f3e9;--muted:#e4e2da;--night:#071827}
+.memorial,.unit{background:#0b2338e8;border-color:#e8bf7155}
+.intro,.memorial p,.date-note,.unit-label,.foot,.foot .note{color:#f8f3e9}
+
 </style></head><body><main class="scene"><div id="stars" aria-hidden="true"></div><div class="wrap"><header class="top"><a class="brand" id="christmas-brand-link" href="index-de.html" aria-label="Sky’s Bridge"><img id="christmas-brand-logo" src="skys-bridge-wordmark.svg" alt="Sky’s Bridge"></a><button class="christmas-sound-control" id="christmas-sound-control" type="button" aria-label="Ton einschalten" title="Ton einschalten" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Zm12 0 5 6m0-6-5 6"/></svg></button><nav class="language" aria-label="Language"><button data-lang="de" aria-pressed="true">DE</button><button data-lang="en" aria-pressed="false">EN</button><button data-lang="es" aria-pressed="false">ES</button></nav></header><section class="hero"><img class="hero-star" src="assets/memorial-star.svg?v=55" alt="" aria-hidden="true"><p class="eyebrow" data-i="eyebrow">Für alle Kinder, die wir vermissen</p><h1><span data-i="title1">Weihnachten im</span><br><em data-i="title2">Sternenhimmel</em></h1><p class="intro" data-i="intro">Auch wenn du an Weihnachten nicht bei uns sein kannst, leuchtet dein Stern. In unseren Herzen bist du immer da.</p><div class="count-label" id="countlabel" data-i="count">Bis wir gemeinsam ein Licht entzünden</div><div class="clock" role="group" aria-labelledby="countlabel"><div class="unit"><span class="digit" id="days">–</span><span class="unit-label" data-i="days">Tage</span></div><div class="unit"><span class="digit" id="hours">–</span><span class="unit-label" data-i="hours">Stunden</span></div><div class="unit"><span class="digit" id="minutes">–</span><span class="unit-label" data-i="minutes">Minuten</span></div><div class="unit"><span class="digit" id="seconds">–</span><span class="unit-label" data-i="seconds">Sekunden</span></div></div><p class="date-note" id="date-note" data-i="date">24. Dezember 2026 · 19:00 Uhr</p></section>
 <section class="sky-objects" aria-label="Weihnachtsobjekte im Sternenhimmel">
   
@@ -82,4 +91,4 @@ let lang='de',lit=false;const $=id=>document.getElementById(id);function tick(){
  }
  layer.append(fragment);
 }const requested=new URLSearchParams(location.search).get('lang');changeLanguage(Object.hasOwn(translations,requested)?requested:'de');setInterval(tick,1000);
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js?v=26-1"></script><script src="js/worldwide-candle-lighting.js?v=12" defer></script><script src="js/christmas-special.js?v=19" defer></script></body></html>
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="js/config.js?v=26-1"></script><script src="js/worldwide-candle-lighting.js?v=13" defer></script><script src="js/christmas-special.js?v=19" defer></script></body></html>
