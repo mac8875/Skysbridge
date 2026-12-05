@@ -76,3 +76,14 @@ dialog.sb-wcl .wcl-top{background:#0b2437f5}
 body,body :is(h1,h2,h3,h4,h5,h6,p,a,button,input,textarea,select,option,label,legend,summary,small,span,li,dt,dd,th,td,article,section,nav,header,footer,blockquote,figcaption,strong,em,div){font-family:var(--book-font)!important}
 body :is(code,pre,kbd,samp){font-family:monospace!important}
 input,textarea,select{line-height:1.4}
+
+
+/* Larger reading text in the seasonal remembrance pages. Counters, globe,
+   candle timing and interactive elements are not altered. */
+body.sb-wcl-page{font-size:18px;line-height:1.55}
+.sb-wcl{font-size:18px;line-height:1.45}
+.sb-wcl :is(p,li),.sb-wcl-page .wcl-intro :is(p,li){font-size:18px;line-height:1.55}
+.sb-wcl :is(button,a.wcl-back-home){font-size:16px}
+.wcl-banner-sub{font-size:16px;line-height:1.4}
+.wcl-banner-link{font-size:16px;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:480px){.wcl-banner-sub,.wcl-banner-link{font-size:15px}}
