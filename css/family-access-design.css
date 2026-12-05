@@ -134,3 +134,56 @@ html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) #famil
 @media(max-width:540px){
  #adminPanel [data-admin-published-memorials="true"] :is(#publishedMemorials,#anonymousMemorials){grid-template-columns:minmax(0,1fr);gap:10px}
 }
+
+
+/* V4 — visually separate the existing administrator workspace from the memorial website.
+   Do not alter visibility, authorization, data access, actions or memorial grid behavior. */
+html body #adminPanel:not([hidden]){
+ box-sizing:border-box;position:relative;isolation:isolate;
+ width:100%;max-width:100%;min-width:0;
+ margin:clamp(40px,6vw,72px) auto 0;
+ padding:clamp(16px,3vw,36px);
+ border:1px solid #bc995d;border-top:3px solid #d7b675;border-radius:20px;
+ background:#111c29;box-shadow:0 16px 44px #0005;
+ color:#f8f3e9;
+}
+html body #adminPanel .admin-heading{
+ display:flex;flex-direction:row;justify-content:space-between;align-items:center;
+ gap:16px;margin:0 0 24px;padding:0 0 20px;border-bottom:1px solid #f1cf8540;text-align:left;
+}
+html body #adminPanel .admin-heading>div{min-width:0}
+html body #adminPanel .admin-heading .eyebrow{
+ display:flex;align-items:center;justify-content:flex-start;gap:8px;
+ color:#f1cf85;font:600 12px/1.4 Inter,Arial,sans-serif;
+ letter-spacing:.10em;text-transform:uppercase;margin:0 0 7px;text-align:left;
+}
+html body #adminPanel .admin-lock{width:16px;height:16px;flex:none;color:#f1cf85}
+html body #adminPanel .admin-heading h2{
+ color:#f1cf85;font-size:clamp(29px,3.2vw,42px);line-height:1.15;
+ margin:0;text-shadow:none;text-align:left;
+}
+html body #adminPanel .admin-workspace-note{
+ color:#c6cbd2;font:400 13px/1.5 Inter,Arial,sans-serif;
+ margin:9px 0 0;text-align:left;max-width:62ch;
+}
+html body #adminPanel #refreshAdmin{
+ flex:none;min-height:42px;padding:9px 18px;background:#1d2c3b;
+ border-color:#bca16b;color:#f1cf85;box-shadow:none;
+}
+html body #adminPanel .admin-grid{gap:16px}
+html body #adminPanel .admin-grid > .admin-card{
+ background:#1a2837;border:1px solid #bca16b80;border-radius:14px;
+ box-shadow:none;padding:clamp(15px,2vw,23px);
+}
+html body #adminPanel .admin-card h3{
+ color:#f1cf85;font-size:clamp(23px,2.1vw,29px);line-height:1.2;text-shadow:none;
+}
+html body #adminPanel .admin-card p.muted{color:#e2e4e7}
+html body #adminPanel [data-admin-published-memorials="true"] :is(#publishedMemorials,#anonymousMemorials) > .review-item{
+ background:#111c29;border-color:#bca16b55;
+}
+@media(max-width:600px){
+ html body #adminPanel:not([hidden]){padding:14px;border-radius:15px}
+ html body #adminPanel .admin-heading{flex-direction:column;align-items:flex-start;gap:12px}
+ html body #adminPanel #refreshAdmin{align-self:flex-start}
+}
