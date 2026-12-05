@@ -2250,3 +2250,48 @@ html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;backgrou
 .celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:glBirthday 3.6s ease-in-out infinite!important}
 @keyframes glBirthday{0%,100%{transform:scale(1);filter:brightness(1.05) drop-shadow(0 0 8px #ffeac6) drop-shadow(0 0 20px #e8ac5b88)}50%{transform:scale(1.1);filter:brightness(1.23) drop-shadow(0 0 13px #fff1c8) drop-shadow(0 0 34px #e9b26ed0)}}
 @media(prefers-reduced-motion:reduce){.celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:none!important}}
+
+
+/* V162 — safe sharpness correction using existing assets at sensible display sizes.
+   The new full-resolution artwork is staged separately; no broken asset URLs. */
+html body:has(main > #home.hero) main > #home.hero::before{
+  inset:auto 0 0;
+  height:clamp(250px,46vw,596px);
+  background-image:linear-gradient(180deg,#0d293f 0%,#0d293f22 20%,transparent 43%,#0b2135 100%),var(--gl-lake);
+  background-size:100% 100%,min(100%,960px) auto;
+  background-position:center,center bottom;
+  background-repeat:no-repeat;
+  opacity:1;filter:none;mask-image:none;
+}
+html body:has(main > #home.hero) main > #home.hero::after{
+  width:clamp(100px,16vw,180px);
+  background-size:contain;
+  background-position:center bottom;
+  mask-image:radial-gradient(ellipse,#000 48%,#000e 60%,transparent 83%);
+}
+html body:has(main > #home.hero) .hero-copy{text-shadow:0 1px 3px #071827}
+html body:has(main > #home.hero) .logo-panel img{
+  filter:none;image-rendering:auto;object-fit:contain;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 3%,#000 97%,transparent 100%);
+}
+html body:has(main > #home.hero) .logo-panel::before{filter:none;opacity:.2}
+html body:has(main > #home.hero) .logo-panel::after{
+  background:linear-gradient(180deg,#0b213520,transparent 5%,transparent 96%,#0b213520)
+}
+.star-modal-card .star-remembrance-header::before,.star-modal-card .memorial-detail-card::before{
+  background-size:100% 100%,100% auto;
+  filter:none;
+  opacity:.84;
+}
+.star-modal-card .star-remembrance-header::after,.star-modal-card .memorial-detail-card::after{
+  background-size:contain;
+  mask-image:radial-gradient(ellipse,#000 45%,#000e 60%,transparent 80%);
+}
+@media(max-width:700px){
+  html body:has(main > #home.hero) main > #home.hero::before{
+    height:clamp(220px,65vw,430px);
+    background-size:100% 100%,100% auto;
+    background-position:center,center bottom;
+  }
+  html body:has(main > #home.hero) main > #home.hero::after{width:clamp(85px,24vw,110px);left:4px;bottom:0}
+}
