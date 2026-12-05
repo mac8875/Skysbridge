@@ -1,0 +1,40 @@
+/* Only the welcome section. The existing logo panel and all subsequent content are untouched. */
+html body:has(main > #home.hero) main > #home.hero { padding-top:0; }
+html body:has(main > #home.hero) #home.hero > .hero-grid > .welcome-landscape {
+  position:relative; isolation:isolate; width:100vw; max-width:none;
+  margin-inline:calc((100% - 100vw)/2); box-sizing:border-box;
+  display:grid; align-items:center; min-height:clamp(470px,36vw,650px);
+  padding:clamp(28px,4vw,52px) clamp(20px,5vw,80px);
+  background-color:#071827;
+  background-image:linear-gradient(90deg,transparent 0%,rgba(3,13,26,.28) 26%,rgba(3,13,26,.67) 46%,rgba(3,13,26,.66) 76%,rgba(3,13,26,.30) 100%),url('../assets/welcome-landscape-4k.webp');
+  background-size:cover; background-position:center 65%; background-repeat:no-repeat;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy {
+  position:relative; width:min(100%,790px); max-width:790px;
+  margin:0 auto; text-align:center; color:#f8f3e9;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy > .eyebrow {color:#f1cf85;font-size:clamp(.72rem,1vw,.9rem);letter-spacing:.09em;line-height:1.35;margin:0 auto 10px;}
+html body:has(main > #home.hero) #home.hero .welcome-landscape h1 {
+  font-size:clamp(2.25rem,4.2vw,3.75rem);line-height:1.08;max-width:760px;
+  margin:0 auto 16px;color:#fff4df;text-shadow:0 2px 10px #03101e;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-copy > p:not(.eyebrow):not(.hero-note) {
+  font-size:clamp(.95rem,1.15vw,1.1rem);line-height:1.58;font-weight:400;
+  color:#f8f3e9;max-width:730px;margin:0 auto 12px;text-shadow:0 1px 5px #03101e;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .text-link {
+  color:#f1cf85; text-decoration-color:#f1cf85; font-size:inherit; text-underline-offset:.18em;
+}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .actions {margin:18px auto 0;gap:12px;}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .button-outline {color:#fff4df;background:#071827d9;border-color:#f1cf85a0;}
+html body:has(main > #home.hero) #home.hero .welcome-landscape .hero-note {display:flex;width:fit-content;max-width:100%;margin:12px auto 0;color:#f1cf85;font-size:clamp(.85rem,1vw,1rem);line-height:1.45;letter-spacing:0;text-shadow:0 1px 5px #03101e;}
+@media(min-width:1000px){
+ html body:has(main > #home.hero) #home.hero .welcome-landscape > .hero-copy {margin-left:clamp(260px,26vw,1000px);margin-right:auto;width:min(calc(100% - clamp(260px,26vw,1000px)),790px);}
+}
+@media(max-width:999px){
+ html body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {background-image:linear-gradient(90deg,#03101e60,#03101eaa 35%,#03101eaa 80%,#03101e65),url('../assets/welcome-landscape-4k.webp');background-position:center 62%;}
+}
+@media(max-width:600px){
+ html body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {padding:36px 18px 32px;min-height:0;background-position:25% center;}
+ html body:has(main > #home.hero) #home.hero .welcome-landscape .actions .button {max-width:100%;}
+}
