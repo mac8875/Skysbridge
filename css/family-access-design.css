@@ -61,3 +61,40 @@ html body #familySharingSection :is(button,input):focus-visible{outline:2px soli
  html body #familySharingSection .family-heading{gap:10px}
  html body #familySharingSection .family-heading-icon{width:42px}
 }
+
+
+/* V2: consistent gold trim and aligned full-width cards on the web homepage.
+   Keep existing multi-column grids, star-map geometry and member behavior. */
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero){
+ --panel-gold:#f1cf85;
+ --panel-gold-border:#f1cf8590;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) :is(#familySharingSection,#myMemorialSection,#memberPanel,#roomView):not([hidden]){
+ box-sizing:border-box;width:100%;max-width:100%;min-width:0;margin-inline:0;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) #familySharingSection:not([hidden]){
+ margin-block:28px;
+ border-color:var(--panel-gold-border);
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main :is(.member-panel,.member-stars,.admin-card,.dashboard-card,.room-card,.support-card,.post-form,.post-card,.room-view,.celestial-wall:not(.is-fullscreen)){
+ border:1px solid var(--panel-gold-border);
+ border-radius:22px;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > .contact-section{
+ border:1px solid var(--panel-gold-border);border-radius:22px;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main :is(.member-panel,.member-stars,.admin-card,.dashboard-card,.room-card,.support-card,.room-view,.post-card) :is(h2,h3,h4){
+ color:var(--panel-gold);font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;text-shadow:none;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main :is(.section-heading,.wall-first-intro,.story-layout,.subheading,.admin-heading,.contact-section) > :is(h2,h3),
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main :is(.subheading,.admin-heading) h2,
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > .contact-section h2 a{
+ color:var(--panel-gold);text-shadow:none;
+}
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) #familySharingSection .family-sharing-lists{
+ width:100%;max-width:none;
+}
+@media(max-width:600px){
+ html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main :is(.member-panel,.member-stars,.admin-card,.dashboard-card,.room-card,.support-card,.post-form,.post-card,.room-view,.celestial-wall:not(.is-fullscreen)),
+ html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > .contact-section{border-radius:18px}
+}
