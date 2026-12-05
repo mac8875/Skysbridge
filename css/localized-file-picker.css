@@ -1,0 +1,26 @@
+/* Gold-trimmed native file picker, with localized visible labels. */
+.sb-file-picker {
+  position:relative; display:flex; align-items:center; flex-wrap:wrap;
+  gap:8px 12px; width:100%; min-width:0; box-sizing:border-box;
+  margin-top:6px; padding:10px 12px; min-height:48px;
+  border:1px solid rgba(232,181,86,.24); border-radius:12px;
+  background:#03101c; color:var(--ivory,#f8efdf);
+}
+.sb-file-picker > input[type="file"] {
+  position:absolute!important; inset:0!important; z-index:1;
+  width:100%!important; height:100%!important; margin:0!important;
+  padding:0!important; opacity:0!important; cursor:pointer;
+}
+.sb-file-picker-action {
+  display:inline-flex; align-items:center; justify-content:center;
+  border:1px solid #e6c78d; border-radius:9px; padding:8px 12px;
+  background:rgba(232,181,86,.10); color:#f4d792;
+  font-size:.95em; line-height:1.25; font-weight:600;
+}
+.sb-file-picker-status {
+  flex:1 1 120px; min-width:0; overflow-wrap:anywhere; color:#c7d3df;
+  font-size:.95em; line-height:1.35;
+}
+.sb-file-picker:focus-within {outline:2px solid #f4d792; outline-offset:2px;}
+.sb-file-picker:has(input:disabled) {opacity:.55;}
+.sb-file-picker > input:disabled {cursor:not-allowed;}
