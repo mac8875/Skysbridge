@@ -222,8 +222,43 @@
     if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
   });
+  function toggleMemorialSnowfall(button, status, childName) {
+    if (!modalCard) return;
+    const wasEnabled = modalCard.classList.contains("is-snowing");
+    modalCard.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard.classList.remove("is-snowing");
+    button.setAttribute("aria-pressed", String(!wasEnabled));
+    if (wasEnabled) {
+      if (status) status.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
+      return;
+    }
+    const snowfall = document.createElement("span");
+    snowfall.className = "memorial-card-snowfall";
+    snowfall.setAttribute("aria-hidden", "true");
+    const distance = Math.max(280, modalCard.clientHeight + 30);
+    snowfall.style.setProperty("--snowfall-distance", distance + "px");
+    const count = Math.min(60, Math.max(22, Math.ceil(distance / 40)));
+    for (let index = 0; index < count; index += 1) {
+      const flake = document.createElement("i");
+      flake.textContent = "❄";
+      const duration = Math.max(12, distance / 38) * (.85 + Math.random() * .35);
+      flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-size", (8 + Math.random() * 9).toFixed(1) + "px");
+      flake.style.setProperty("--flake-duration", duration.toFixed(2) + "s");
+      flake.style.setProperty("--flake-delay", (-Math.random() * duration).toFixed(2) + "s");
+      flake.style.setProperty("--flake-static-y", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-drift", (Math.random() * 36 - 18).toFixed(1) + "px");
+      snowfall.append(flake);
+    }
+    modalCard.append(snowfall);
+    modalCard.classList.add("is-snowing");
+    if (status) status.textContent = "Schnee fällt sanft über die Gedenkkarte.";
+  }
+
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
+    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
@@ -251,6 +286,8 @@
 
   function closeModal() {
     if (!modal || !modalContent) return;
+    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
@@ -892,37 +929,9 @@
       soundToggle.title = label;
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
-    let skySnowTimer = null;
     snowButton?.addEventListener("click", () => {
-      if (!canSendLove || !modalCard) return;
-      window.clearTimeout(skySnowTimer);
-      modalCard.querySelector(".memorial-card-snowfall")?.remove();
-      modalCard.classList.remove("is-snowing");
-      const snowfall = document.createElement("span");
-      snowfall.className = "memorial-card-snowfall";
-      snowfall.setAttribute("aria-hidden", "true");
-      snowfall.style.setProperty("--snowfall-distance", Math.max(280, modalCard.clientHeight + 24) + "px");
-      for (let index = 0; index < 18; index += 1) {
-        const flake = document.createElement("i");
-        flake.textContent = "❄";
-        flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-        flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
-        flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
-        flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
-        flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
-        snowfall.append(flake);
-      }
-      modalCard.append(snowfall);
-      modalCard.classList.add("is-snowing");
-      snowButton.setAttribute("aria-pressed", "true");
-      if (loveStatus) loveStatus.textContent = "Schnee fällt über Skys Karte.";
-      skySnowTimer = window.setTimeout(() => {
-        snowfall.remove();
-        modalCard.classList.remove("is-snowing");
-        snowButton.setAttribute("aria-pressed", "false");
-        if (loveStatus) loveStatus.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
-        skySnowTimer = null;
-      }, 5200);
+      if (!canSendLove) return;
+      toggleMemorialSnowfall(snowButton, loveStatus, "Sky");
     });
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
@@ -1286,22 +1295,9 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
     const seasonalButtons = modalContent.querySelectorAll(".memorial-seasonal-choice");
-    let seasonalAnimationTimer = null;
     seasonalButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const effect = button.dataset.seasonal;
-      if (effect === "snow") {
-        window.clearTimeout(seasonalAnimationTimer);
-        loveTarget.classList.remove("is-snowing");
-        void loveTarget.offsetWidth;
-        loveTarget.classList.add("is-snowing");
-        if (loveStatus) loveStatus.textContent = "Schnee fällt um den Stern.";
-        seasonalAnimationTimer = window.setTimeout(() => {
-          loveTarget.classList.remove("is-snowing");
-          if (loveStatus) loveStatus.textContent = "Wähle einen Gruß – nur für dich und deine Familie";
-        }, 4600);
-        return;
-      }
+      if (!canSendLove || !loveTarget || button.dataset.seasonal !== "snow") return;
+      toggleMemorialSnowfall(button, loveStatus, item.child_name || "");
     }));
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
