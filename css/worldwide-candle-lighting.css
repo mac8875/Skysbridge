@@ -87,3 +87,9 @@ body.sb-wcl-page{font-size:18px;line-height:1.55}
 .wcl-banner-sub{font-size:16px;line-height:1.4}
 .wcl-banner-link{font-size:16px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:480px){.wcl-banner-sub,.wcl-banner-link{font-size:15px}}
+
+/* Golden Light: seasonal pages retain their unique layouts and controls. */
+.sb-wcl{border-color:#e4ba7f88;background-color:#0a2033;box-shadow:0 18px 70px #0005,inset 0 0 70px #d6a3640e}
+.sb-wcl .wcl-tile{border-color:#d3b37d55;background:linear-gradient(145deg,#17354c,#0b2336)}
+.wcl-home-banner{border-color:#d8b47770;background:radial-gradient(ellipse at 9% 50%,#b78e4a30,transparent 44%),linear-gradient(140deg,#1c384c,#0b2336)}
+.sb-wcl h1,.sb-wcl h2,.sb-wcl-page .wcl-intro h2{color:#f7e3c1}
