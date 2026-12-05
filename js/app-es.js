@@ -224,8 +224,43 @@
     if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
     else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
   });
+  function toggleMemorialSnowfall(button, status, childName) {
+    if (!modalCard) return;
+    const wasEnabled = modalCard.classList.contains("is-snowing");
+    modalCard.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard.classList.remove("is-snowing");
+    button.setAttribute("aria-pressed", String(!wasEnabled));
+    if (wasEnabled) {
+      if (status) status.textContent = "Elige un saludo para esta estrella";
+      return;
+    }
+    const snowfall = document.createElement("span");
+    snowfall.className = "memorial-card-snowfall";
+    snowfall.setAttribute("aria-hidden", "true");
+    const distance = Math.max(280, modalCard.clientHeight + 30);
+    snowfall.style.setProperty("--snowfall-distance", distance + "px");
+    const count = Math.min(60, Math.max(22, Math.ceil(distance / 40)));
+    for (let index = 0; index < count; index += 1) {
+      const flake = document.createElement("i");
+      flake.textContent = "❄";
+      const duration = Math.max(12, distance / 38) * (.85 + Math.random() * .35);
+      flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-size", (8 + Math.random() * 9).toFixed(1) + "px");
+      flake.style.setProperty("--flake-duration", duration.toFixed(2) + "s");
+      flake.style.setProperty("--flake-delay", (-Math.random() * duration).toFixed(2) + "s");
+      flake.style.setProperty("--flake-static-y", (Math.random() * 100).toFixed(2) + "%");
+      flake.style.setProperty("--flake-drift", (Math.random() * 36 - 18).toFixed(1) + "px");
+      snowfall.append(flake);
+    }
+    modalCard.append(snowfall);
+    modalCard.classList.add("is-snowing");
+    if (status) status.textContent = "La nieve cae suavemente sobre la tarjeta.";
+  }
+
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
+    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
@@ -253,6 +288,8 @@
 
   function closeModal() {
     if (!modal || !modalContent) return;
+    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
+    modalCard?.classList.remove("is-snowing");
     stopGreetingAudio();
     modalRequestGeneration += 1;
 
@@ -828,7 +865,7 @@
           <h2 id="modalTitle">${starName}</h2>
           <p class="star-remembrance-subtitle">Su vida fue breve. Su luz permanece.</p>
           ${slug === "sky" ? '<p class="memorial-detail-meta">Nació el <time datetime="2019-02-09">9 de febrero de 2019</time></p>' : ""}
-          ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Elige un saludo o efecto de temporada"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Corazón</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Alas</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Desactivar sonido" title="Desactivar sonido" data-sound-on-label="Desactivar sonido" data-sound-off-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Elige un saludo para esta estrella</p>' : ""}
+          ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Elige un saludo o efecto de temporada"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Corazón</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Alas</button><button type="button" class="memorial-love-button memorial-seasonal-choice" data-seasonal="snow" aria-pressed="false"><span aria-hidden="true">❄</span>Nieve</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Desactivar sonido" title="Desactivar sonido" data-sound-on-label="Desactivar sonido" data-sound-off-label="Activar sonido"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Elige un saludo para esta estrella</p>' : ""}
         </header>
 
         ${slug === "sky" ? `<figure class="sky-footprints">
@@ -882,6 +919,10 @@
       soundToggle.setAttribute("aria-label", label);
       soundToggle.title = label;
       if (!greetingSoundsEnabled) stopGreetingAudio();
+    });
+    modalContent.querySelector('[data-seasonal="snow"]')?.addEventListener("click", event => {
+      if (!canSendLove) return;
+      toggleMemorialSnowfall(event.currentTarget, loveStatus, "Sky");
     });
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
@@ -1245,22 +1286,9 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
       if (!greetingSoundsEnabled) stopGreetingAudio();
     });
     const seasonalButtons = modalContent.querySelectorAll(".memorial-seasonal-choice");
-    let seasonalAnimationTimer = null;
     seasonalButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const effect = button.dataset.seasonal;
-      if (effect === "snow") {
-        window.clearTimeout(seasonalAnimationTimer);
-        loveTarget.classList.remove("is-snowing");
-        void loveTarget.offsetWidth;
-        loveTarget.classList.add("is-snowing");
-        if (loveStatus) loveStatus.textContent = "La nieve cae alrededor de la estrella.";
-        seasonalAnimationTimer = window.setTimeout(() => {
-          loveTarget.classList.remove("is-snowing");
-          if (loveStatus) loveStatus.textContent = "Elige un saludo para esta estrella";
-        }, 4600);
-        return;
-      }
+      if (!canSendLove || !loveTarget || button.dataset.seasonal !== "snow") return;
+      toggleMemorialSnowfall(button, loveStatus, item.child_name || "");
     }));
     loveButtons.forEach(button => {
       button.setAttribute("aria-pressed", "false");
