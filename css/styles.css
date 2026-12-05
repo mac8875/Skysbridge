@@ -2251,3 +2251,38 @@ html body:has(main > #home.hero) .button-outline{border-color:#d9b77d85;backgrou
 .celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:glBirthday 3.6s ease-in-out infinite!important}
 @keyframes glBirthday{0%,100%{transform:scale(1);filter:brightness(1.05) drop-shadow(0 0 8px #ffeac6) drop-shadow(0 0 20px #e8ac5b88)}50%{transform:scale(1.1);filter:brightness(1.23) drop-shadow(0 0 13px #fff1c8) drop-shadow(0 0 34px #e9b26ed0)}}
 @media(prefers-reduced-motion:reduce){.celestial-wall .memorial-card.is-birthday .memorial-star-shape,.celestial-wall .memorial-card.is-birthday .sky-symbol,.star-modal-card .is-birthday .memorial-star-shape,.star-modal-card .is-birthday .memorial-star-image{animation:none!important}}
+
+
+/* Homepage artwork: feather the bitmap seams without blurring the artwork or logo. */
+html body:has(main > #home.hero) main > #home.hero .logo-panel{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 90%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 90%,transparent 100%);
+}
+html body:has(main > #home.hero) main > #home.hero .logo-panel img{
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 86%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 88%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+html body:has(main > #home.hero) main > #home.hero .logo-panel::before{
+  opacity:.25;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 28%,rgba(0,0,0,.65) 53%,transparent 78%);
+  mask-image:radial-gradient(ellipse at center,#000 28%,rgba(0,0,0,.65) 53%,transparent 78%);
+}
+html body:has(main > #home.hero) main > #home.hero .logo-panel::after{
+  background:none;
+}
+html body:has(main > #home.hero) main > #home.hero::before{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 13%,#000 35%,#000 72%,transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 13%,#000 35%,#000 72%,transparent 100%);
+}
+html body:has(main > #home.hero) main > #home.hero::after{
+  -webkit-mask-image:radial-gradient(ellipse at 50% 53%,#000 35%,rgba(0,0,0,.9) 48%,rgba(0,0,0,.45) 65%,transparent 82%);
+  mask-image:radial-gradient(ellipse at 50% 53%,#000 35%,rgba(0,0,0,.9) 48%,rgba(0,0,0,.45) 65%,transparent 82%);
+}
+@media(max-width:700px){
+  html body:has(main > #home.hero) main > #home.hero .logo-panel img{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+    mask-image:linear-gradient(to right,transparent 0%,#000 7%,#000 93%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 9%,#000 91%,transparent 100%);
+  }
+}
