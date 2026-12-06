@@ -212,8 +212,21 @@ html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .
   max-width:850px;
   margin:0 auto;
 }
+/* Move the single approved winged star into the clear sky above the lake.
+   Keep the original artwork and the existing scenic image untouched. */
 html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .welcome-emblem {
-  margin:0 auto 12px;
+  position:absolute;
+  top:calc(-.64 * var(--native-welcome-image-height) - 12px);
+  left:56%;
+  transform:translate(-50%,-50%);
+  width:clamp(120px,32vw,280px);
+  height:clamp(55px,14vw,110px);
+  margin:0;
+  z-index:3;
+}
+html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .welcome-emblem .sky-symbol {
+  width:clamp(48px,11vw,86px);
+  height:clamp(52px,12vw,94px);
 }
 @media(min-width:900px){
   html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
