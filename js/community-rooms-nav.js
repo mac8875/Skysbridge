@@ -3,6 +3,9 @@
 (() => {
   "use strict";
   const link = document.querySelector("[data-community-rooms-link]");
+  const nav = document.querySelector(".site-header .main-nav");
+  const menuButton = document.querySelector(".site-header .menu-button");
+  const menuLinks = Array.from(nav?.querySelectorAll('a[href="#community"]') || []);
   const intro = document.getElementById("communityRoomsIntro");
   const memberPanel = document.getElementById("memberPanel");
   const roomArea = document.getElementById("roomArea");
@@ -26,16 +29,20 @@
     target.focus({preventScroll: true});
     target.scrollIntoView({block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
   }
-  link.addEventListener("click", event => {
+  function openRooms(event) {
     if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
+    // Close the mobile menu before measuring the sticky header.
+    nav?.classList.remove("open");
+    menuButton?.setAttribute("aria-expanded", "false");
     if (isMember()) {
       if (roomView && !roomView.hidden) document.getElementById("closeRoom")?.click();
       scrollToTarget(roomArea.hidden ? intro : roomArea);
     } else {
       scrollToTarget(intro);
     }
-  });
+  }
+  [link, ...menuLinks].forEach(item => item.addEventListener("click", openRooms));
   const observer = new MutationObserver(updateLabel);
   if (memberPanel) observer.observe(memberPanel, {attributes: true, attributeFilter: ["hidden"]});
   if (auth) observer.observe(auth, {attributes: true, attributeFilter: ["data-signed-in"]});
