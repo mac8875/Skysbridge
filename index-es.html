@@ -222,7 +222,7 @@
           <p class="eyebrow">Una comunidad tranquila</p>
           <h3>Un lugar protegido donde no tienes que explicar nada</h3>
           <p>Los miembros aprobados pueden entrar en salas privadas, escuchar en silencio y compartir cuando estén preparados. No hace falta explicar nada.</p>
-          <a class="button button-outline" href="#community">Explorar la comunidad</a>
+          <a class="button button-outline" href="#communityRoomsIntro" data-community-rooms-link data-approved-label="Abrir salas de la comunidad" data-access-label="Ver acceso a las salas">Explorar la comunidad</a>
         </article>
         <article class="support-card">
           <p class="eyebrow">Apoyo de confianza</p>
@@ -275,7 +275,7 @@
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
       </section>
-      <div class="section-heading community-room-intro">
+      <div class="section-heading community-room-intro" id="communityRoomsIntro" tabindex="-1">
         <p class="eyebrow">Una comunidad protegida, si la deseas</p>
         <h2>Puedes hablar. Puedes escuchar. Puedes simplemente estar aquí.</h2>
         <p>Las salas protegidas son para miembros aprobados. Tómate tu tiempo, escucha o comparte cuando te sientas preparado. Skysbridge es una comunidad, no un servicio de terapia.</p>
@@ -288,7 +288,7 @@
         </div>
         <div class="center community-login"><button class="button button-gold" data-open-auth>Iniciar sesión para solicitar acceso</button></div>
       </div>
-      <section id="roomArea" hidden>
+      <section id="roomArea" tabindex="-1" hidden>
         <div class="subheading"><div><p class="eyebrow">Tu comunidad</p><h2>Salas protegidas</h2></div><p>Solicita acceso a una sala. Un administrador revisa cada solicitud.</p></div>
         <div class="room-grid" id="roomList"></div>
       </section>
@@ -348,5 +348,6 @@
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
+  <script src="js/community-rooms-nav.js?v=1" defer></script>
 </body>
 </html>

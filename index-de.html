@@ -234,7 +234,7 @@
           <p class="eyebrow">Eine stille Gemeinschaft</p>
           <h3>Ein geschützter Ort, an dem nichts erklärt werden muss</h3>
           <p>Freigeschaltete Mitglieder können geschützte Räume betreten, still mitlesen und etwas teilen, wenn sie bereit sind. Nichts muss erklärt werden.</p>
-          <a class="button button-outline" href="#community">Gemeinschaft kennenlernen</a>
+          <a class="button button-outline" href="#communityRoomsIntro" data-community-rooms-link data-approved-label="Gemeinschaftsräume öffnen" data-access-label="Raumzugang ansehen">Gemeinschaft kennenlernen</a>
         </article>
         <article class="support-card">
           <p class="eyebrow">Verlässliche Unterstützung</p>
@@ -287,7 +287,7 @@
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
       </section>
-      <div class="section-heading community-room-intro">
+      <div class="section-heading community-room-intro" id="communityRoomsIntro" tabindex="-1">
         <p class="eyebrow">Optionale geschützte Gemeinschaft</p>
         <h2>Du darfst sprechen. Du darfst zuhören. Du darfst einfach da sein.</h2>
         <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. Skysbridge ist eine Gemeinschaft, kein Therapieanbieter.</p>
@@ -300,7 +300,7 @@
         </div>
         <div class="center community-login"><button class="button button-gold" data-open-auth>Anmelden und Zugang beantragen</button></div>
       </div>
-      <section id="roomArea" hidden>
+      <section id="roomArea" tabindex="-1" hidden>
         <div class="subheading"><div><p class="eyebrow">Deine Gemeinschaft</p><h2>Geschützte Räume</h2></div><p>Beantrage den Zugang zu einem Raum. Jede Anfrage wird von einer Administratorin oder einem Administrator geprüft.</p></div>
         <div class="room-grid" id="roomList"></div>
       </section>
@@ -411,5 +411,6 @@
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
+  <script src="js/community-rooms-nav.js?v=1" defer></script>
 </body>
 </html>

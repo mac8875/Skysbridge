@@ -222,7 +222,7 @@
           <p class="eyebrow">A quiet community</p>
           <h3>A protected place where nothing has to be explained</h3>
           <p>Approved members can enter private rooms, listen quietly and share when they are ready. Nothing has to be explained.</p>
-          <a class="button button-outline" href="#community">Explore the community</a>
+          <a class="button button-outline" href="#communityRoomsIntro" data-community-rooms-link data-approved-label="Open community rooms" data-access-label="View room access">Explore the community</a>
         </article>
         <article class="support-card">
           <p class="eyebrow">Trusted support</p>
@@ -275,7 +275,7 @@
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
       </section>
-      <div class="section-heading community-room-intro">
+      <div class="section-heading community-room-intro" id="communityRoomsIntro" tabindex="-1">
         <p class="eyebrow">Optional protected community</p>
         <h2>You may speak. You may listen. You may simply be here.</h2>
         <p>The protected rooms are for approved members. Take your time, listen quietly or share when it feels right. Skysbridge is a community, not a therapy provider.</p>
@@ -288,7 +288,7 @@
         </div>
         <div class="center community-login"><button class="button button-gold" data-open-auth>Sign in to request access</button></div>
       </div>
-      <section id="roomArea" hidden data-nosnippet>
+      <section id="roomArea" tabindex="-1" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">Your community</p><h2>Protected rooms</h2></div><p>Request access to a room. An administrator reviews every request.</p></div>
         <div class="room-grid" id="roomList"></div>
       </section>
@@ -348,5 +348,6 @@
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
+  <script src="js/community-rooms-nav.js?v=1" defer></script>
 </body>
 </html>
