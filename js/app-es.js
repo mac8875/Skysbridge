@@ -1620,7 +1620,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
   async function ensureProfile(user) {
     const { data, error } = await db
       .from("profiles")
-      .select("id,display_name,country,is_admin")
+      .select("id,display_name,country,is_admin,private_greeting")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -1644,7 +1644,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
     const { data: inserted, error: insertError } = await db
       .from("profiles")
       .insert({ id: user.id, display_name: displayName })
-      .select("id,display_name,country,is_admin")
+      .select("id,display_name,country,is_admin,private_greeting")
       .single();
 
     if (insertError) throw insertError;
@@ -1993,9 +1993,9 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
 
     if (memberGreeting) {
       const memberName = getProfileDisplayName(currentProfile, currentUser);
-      memberGreeting.textContent = memberName
+      memberGreeting.textContent = currentProfile?.private_greeting?.trim() || (memberName
         ? `Hola, ${memberName}`
-        : "Te damos la bienvenida a Skysbridge";
+        : "Te damos la bienvenida a Skysbridge");
       const nameInput = document.querySelector("#memberNameForm input[name=\"display_name\"]");
       if (nameInput) nameInput.value = memberName;
       setHidden(document.querySelector("#memberNameForm"), Boolean(memberName));
@@ -2702,7 +2702,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
 
     currentProfile = { ...currentProfile, display_name: displayName };
     const greeting = document.querySelector("#memberGreeting");
-    if (greeting) greeting.textContent = `Hola, ${displayName}`;
+    if (greeting) greeting.textContent = currentProfile?.private_greeting?.trim() || `Hola, ${displayName}`;
     setStatus(status, "Tu nombre se ha guardado.", "success");
     setHidden(event.currentTarget, true);
     setHidden(document.querySelector("#changeMemberName"), false);
