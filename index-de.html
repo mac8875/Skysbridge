@@ -283,6 +283,9 @@
           <label>E-Mail-Adresse des Skysbridge-Kontos
             <input type="email" name="family_email" required maxlength="254" autocomplete="email" placeholder="name@beispiel.de">
           </label>
+          <label>Wer ist diese Person für dein Kind? (freiwillig)
+            <select name="family_relationship"><option value="">Ohne persönliche Anrede</option><option value="mother">Mama</option><option value="father">Papa</option><option value="grandmother">Oma</option><option value="grandfather">Opa</option><option value="sister">Schwester</option><option value="brother">Bruder</option><option value="aunt">Tante</option><option value="uncle">Onkel</option></select>
+          </label>
           <button class="button button-gold" type="submit">Familienmitglied einladen</button>
         </form>
         <div class="notice" id="familySharingStatus" hidden></div>
@@ -407,7 +410,7 @@
   <script src="js/sky-map.js?v=9"></script>
   <script src="js/map-fullscreen.js?v=6"></script>
   <script src="js/greeting-sounds.js?v=2"></script>
-  <script src="js/app-de-v41.js?v=161"></script>
+  <script src="js/app-de-v41.js?v=162"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=14" defer></script>
   <script src="js/christmas-special.js?v=19" defer></script>
