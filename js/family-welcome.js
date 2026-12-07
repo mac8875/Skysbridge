@@ -10,7 +10,7 @@
   const lang=()=>words[document.documentElement.lang?.slice(0,2)]||words.en;
   const valid=(key)=>Object.prototype.hasOwnProperty.call(lang().roles,key);
   const key=(id)=>"sb-family-welcome-v1:"+id;
-  let context=null, running=false, timer=null, lastTouch=0, nextCheck=0;
+  let context=null, running=false, timer=null, lastTouch=0, nextCheck=0, explicitPending=false;
   const volatile=new Map();
   function read(id){
     try {const raw=localStorage.getItem(key(id));if(raw)return JSON.parse(raw)||{};}catch{}
@@ -26,13 +26,13 @@
   function options(selected){const w=lang();return '<option value="">'+escape(w.none)+'</option>'+Object.entries(w.roles).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+escape(v)+'</option>').join("");}
   function blocked(c){return document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
   function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
-  function clear(){context=null;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
+  function clear(){context=null;explicitPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
   function touch(){
     const c=context;
     if(!c||document.visibilityState==="hidden")return;
     const now=Date.now(),s=read(c.id);
     if(s.enabled===false)return;
-    if(!due(s,now)){if(now-lastTouch>=30000){update(c.id,{lastActive:now});lastTouch=now;}return;}
+    if(!explicitPending&&!due(s,now)){if(now-lastTouch>=30000){update(c.id,{lastActive:now});lastTouch=now;}return;}
     consider();
   }
   function settings(c){
@@ -44,6 +44,8 @@
     el=document.createElement("details");el.id="sbWelcomeSettings";el.className="sb-welcome-settings";el.dataset.account=c.id;
     const w=lang(),s=read(c.id);
     el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>';
+    const preview=document.createElement("button");preview.type="button";preview.className="button button-outline";preview.textContent=({de:"Begrüßung anzeigen",en:"Show welcome",es:"Mostrar bienvenida"})[document.documentElement.lang?.slice(0,2)]||"Show welcome";
+    preview.addEventListener("click",()=>{if(context?.id!==c.id)return;update(c.id,{enabled:true});el.querySelector("[data-welcome-enabled]").checked=true;explicitPending=true;nextCheck=0;consider();});el.appendChild(preview);
     el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;consider();}});
     el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
     panel.appendChild(el);
@@ -72,7 +74,8 @@
     const w=lang();let role="";
     if(stars.length===1){
       const star=stars[0];
-      if(star.own&&valid(state.ownRole))role=state.ownRole;
+      if(star.own&&Object.prototype.hasOwnProperty.call(state,"ownRole"))role=valid(state.ownRole)?state.ownRole:"";
+      else if(star.sky&&star.own&&c.profile?.is_admin)role="father";
       else if(valid(star.role))role=star.role;
       else if(star.sky&&c.profile?.private_greeting==="Hallo Mama")role="mother";
     }
@@ -82,7 +85,7 @@
     const c=context;if(!c||running)return;
     const s=read(c.id),now=Date.now();
     if(s.enabled===false)return;
-    if(!due(s,now)){touch();return;}
+    if(!explicitPending&&!due(s,now)){touch();return;}
     if(now<nextCheck)return;
     if(blocked(c)){if(document.visibilityState!=="hidden")retry();return;}
     running=true;nextCheck=now+30000;
@@ -95,7 +98,7 @@
       if(verify.error||verify.data?.user?.id!==c.id||context?.id!==c.id)return;
       if(blocked(c)){nextCheck=0;if(document.visibilityState!=="hidden")retry();return;}
       const current=read(c.id);
-      if(current.enabled===false||!due(current,Date.now()))return;
+      if(current.enabled===false||(!explicitPending&&!due(current,Date.now())))return;
       const w=lang(),hello=greeting(c,stars,current);
       const sentence=current.seen?w.again:w.first;
       const join=(salutation)=>salutation?salutation+", "+(sentence.startsWith("It\u0027s")?sentence:sentence.charAt(0).toLocaleLowerCase()+sentence.slice(1)):sentence;
@@ -104,7 +107,7 @@
       const own=stars.length===1&&stars[0].own;
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+escape(text)+'</h2>'+(own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(current.ownRole)+'</select></label>':'')+'<button class="button button-gold" type="button" data-welcome-next>'+escape(w.next)+'</button><button class="button button-outline sb-welcome-hide" type="button" data-welcome-hide>'+escape(w.hide)+'</button></article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
-      update(c.id,{seen:true,lastActive:Date.now()});lastTouch=Date.now();
+      update(c.id,{seen:true,lastActive:Date.now()});explicitPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
       root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
@@ -117,6 +120,10 @@
     if(!c?.user||c.user.is_anonymous){clear();return;}
     if(context?.id!==c.user.id){clear();lastTouch=0;nextCheck=0;}
     context={...c,id:c.user.id};
+    if(c.explicitLogin){
+      if(document.querySelector('.sb-welcome-content')){explicitPending=false;}
+      else {explicitPending=true;nextCheck=0;}
+    }
     settings(context);
     consider();
   }

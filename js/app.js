@@ -525,7 +525,7 @@
       if (mode === "signup" && !result.data?.session) return;
       setTimeout(async () => {
         closeModal();
-        await refreshSession();
+        await refreshSession({ welcomeLogin: !forMemorial });
         if (forMemorial && currentUser && !currentUser.is_anonymous) {
           showMemorial();
         } else {
@@ -2032,7 +2032,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     await loadFamilySharing();
   });
 
-  async function refreshSession() {
+  async function refreshSession({ welcomeLogin = false } = {}) {
     if (!db) return;
 
     const { data: { session }, error: sessionError } = await db.auth.getSession();
@@ -2118,7 +2118,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     await loadRooms();
     await loadMyMemorials();
     await loadFamilySharing();
-    window.SkysbridgeFamilyWelcome?.start({ db, user:currentUser, profile:currentProfile, symbol:memorialSymbolMarkup, open:openModal, close:closeModal, isBlocked:()=>!modal?.hidden });
+    window.SkysbridgeFamilyWelcome?.start({ db, user:currentUser, profile:currentProfile, symbol:memorialSymbolMarkup, open:openModal, close:closeModal, isBlocked:()=>!modal?.hidden, explicitLogin:welcomeLogin });
 
     setHidden(adminPanel, !currentProfile.is_admin);
 
