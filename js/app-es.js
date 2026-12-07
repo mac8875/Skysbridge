@@ -1736,7 +1736,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
     });
   }
 
-  const familyRelationshipLabels = Object.freeze({"mother":"Mamá","father":"Papá","grandmother":"Abuela","grandfather":"Abuelo","sister":"Hermana","brother":"Hermano","aunt":"Tía","uncle":"Tío"});
+  const familyRelationshipLabels = Object.freeze({"mother":"Mamá","father":"Papá","grandmother":"Abuela","grandfather":"Abuelo","greatgrandmother":"Bisabuela","greatgrandfather":"Bisabuelo","sister":"Hermana","brother":"Hermano","aunt":"Tía","uncle":"Tío","greataunt":"Tía abuela","greatuncle":"Tío abuelo","female_cousin":"Prima","male_cousin":"Primo","godmother":"Madrina","godfather":"Padrino","stepmother":"Madrastra","stepfather":"Padrastro","halfsister":"Media hermana","halfbrother":"Medio hermano","stepsister":"Hermanastra","stepbrother":"Hermanastro","fostermother":"Mamá de acogida","fosterfather":"Papá de acogida","female_friend":"Amiga","male_friend":"Amigo","other":"Otra persona cercana"});
   let familyRelationshipGreeting = "";
   function familyRelationshipOptions(value = "") {
     return '<option value="">Sin saludo personal</option>' + Object.entries(familyRelationshipLabels).map(([key, label]) => '<option value="' + key + '"' + (value === key ? ' selected' : '') + '>' + label + '</option>').join("");
@@ -1747,7 +1747,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se rev
   }
   function applyFamilyRelationshipGreeting(roles) {
     const distinct = [...new Set(roles.filter(key => Object.prototype.hasOwnProperty.call(familyRelationshipLabels, key)))];
-    familyRelationshipGreeting = distinct.length === 1 ? "Hola " + familyRelationshipLabels[distinct[0]] : "";
+    familyRelationshipGreeting = distinct.length === 1 && distinct[0] !== "other" ? "Hola " + familyRelationshipLabels[distinct[0]] : "";
     const greeting = document.querySelector("#memberGreeting");
     const name = getProfileDisplayName(currentProfile, currentUser);
     if (greeting && currentUser && !currentUser.is_anonymous) {

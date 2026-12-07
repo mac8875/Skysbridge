@@ -1800,7 +1800,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     });
   }
 
-  const familyRelationshipLabels = Object.freeze({"mother":"Mom","father":"Dad","grandmother":"Grandma","grandfather":"Grandpa","sister":"Sister","brother":"Brother","aunt":"Aunt","uncle":"Uncle"});
+  const familyRelationshipLabels = Object.freeze({"mother":"Mom","father":"Dad","grandmother":"Grandma","grandfather":"Grandpa","greatgrandmother":"Great-Grandma","greatgrandfather":"Great-Grandpa","sister":"Sister","brother":"Brother","aunt":"Aunt","uncle":"Uncle","greataunt":"Great-Aunt","greatuncle":"Great-Uncle","female_cousin":"Cousin","male_cousin":"Cousin","godmother":"Godmother","godfather":"Godfather","stepmother":"Stepmom","stepfather":"Stepdad","halfsister":"Half-Sister","halfbrother":"Half-Brother","stepsister":"Stepsister","stepbrother":"Stepbrother","fostermother":"Foster Mom","fosterfather":"Foster Dad","female_friend":"Friend","male_friend":"Friend","other":"Other loved one"});
   let familyRelationshipGreeting = "";
   function familyRelationshipOptions(value = "") {
     return '<option value="">No personal greeting</option>' + Object.entries(familyRelationshipLabels).map(([key, label]) => '<option value="' + key + '"' + (value === key ? ' selected' : '') + '>' + label + '</option>').join("");
@@ -1811,7 +1811,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
   }
   function applyFamilyRelationshipGreeting(roles) {
     const distinct = [...new Set(roles.filter(key => Object.prototype.hasOwnProperty.call(familyRelationshipLabels, key)))];
-    familyRelationshipGreeting = distinct.length === 1 ? "Hello " + familyRelationshipLabels[distinct[0]] : "";
+    familyRelationshipGreeting = distinct.length === 1 && distinct[0] !== "other" ? "Hello " + familyRelationshipLabels[distinct[0]] : "";
     const greeting = document.querySelector("#memberGreeting");
     const name = getProfileDisplayName(currentProfile, currentUser);
     if (greeting && currentUser && !currentUser.is_anonymous) {

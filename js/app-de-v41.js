@@ -1777,7 +1777,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     });
   }
 
-  const familyRelationshipLabels = Object.freeze({"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel"});
+  const familyRelationshipLabels = Object.freeze({"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","greatgrandmother":"Uroma","greatgrandfather":"Uropa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel","greataunt":"Großtante","greatuncle":"Großonkel","female_cousin":"Cousine","male_cousin":"Cousin","godmother":"Patentante","godfather":"Patenonkel","stepmother":"Stiefmama","stepfather":"Stiefpapa","halfsister":"Halbschwester","halfbrother":"Halbbruder","stepsister":"Stiefschwester","stepbrother":"Stiefbruder","fostermother":"Pflegemama","fosterfather":"Pflegepapa","female_friend":"Freundin","male_friend":"Freund","other":"Andere nahestehende Person"});
   let familyRelationshipGreeting = "";
   function familyRelationshipOptions(value = "") {
     return '<option value="">Ohne persönliche Anrede</option>' + Object.entries(familyRelationshipLabels).map(([key, label]) => '<option value="' + key + '"' + (value === key ? ' selected' : '') + '>' + label + '</option>').join("");
@@ -1788,7 +1788,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
   }
   function applyFamilyRelationshipGreeting(roles) {
     const distinct = [...new Set(roles.filter(key => Object.prototype.hasOwnProperty.call(familyRelationshipLabels, key)))];
-    familyRelationshipGreeting = distinct.length === 1 ? "Hallo " + familyRelationshipLabels[distinct[0]] : "";
+    familyRelationshipGreeting = distinct.length === 1 && distinct[0] !== "other" ? "Hallo " + familyRelationshipLabels[distinct[0]] : "";
     const greeting = document.querySelector("#memberGreeting");
     const name = getProfileDisplayName(currentProfile, currentUser);
     if (greeting && currentUser && !currentUser.is_anonymous) {
