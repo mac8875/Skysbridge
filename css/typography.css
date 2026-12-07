@@ -289,3 +289,74 @@ footer nav{row-gap:.8rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
+
+
+/* Golden Light: shared readable public copy (web + Capacitor, all languages).
+   Keep the memorial canvas, interactive controls, overlays and private forms untouched. */
+:root{
+  --public-copy-size:clamp(1.2rem,calc(1.12rem + .35vw),1.4rem);
+  --public-label-size:clamp(1rem,calc(.96rem + .2vw),1.12rem);
+  --public-card-title:clamp(1.65rem,calc(1.45rem + .65vw),2rem);
+  --public-section-title:clamp(2rem,calc(1.65rem + 1.3vw),2.8rem);
+  --public-copy-color:#f8f3e9;
+  --public-label-color:#f5d997;
+}
+html body:is(.sb-subpage,:has(main > #home.hero)) main :is(
+  .hero-copy,.section-heading,.wall-first-intro,.story-heading,.help-region-heading,
+  .support-card,.room-card,.how-note,.help-hero,.help-card,.guideline-card,.seo-callout,
+  .contact-section
+) .eyebrow{
+  color:var(--public-label-color)!important;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:var(--public-label-size)!important;font-weight:600;
+  line-height:1.4!important;letter-spacing:.075em;opacity:1;text-shadow:none;
+}
+html body.sb-subpage main :is(
+  .section-heading,.hero-copy,.room-card,.help-card,.guideline-card,.how-note,
+  .special-day-preview,.seo-content,.seo-callout,.help-hero,.help-region-heading,
+  .help-disclaimer,.story-text
+) :is(p,li):not(.eyebrow),
+html body:has(main > #home.hero) main :is(
+  .hero-copy,.wall-first-intro,.section-heading,.support-card,.room-card,.story-text
+) > p:not(.eyebrow):not(.hero-note){
+  color:var(--public-copy-color)!important;
+  font-family:"Cormorant Garamond",Georgia,serif;
+  font-size:var(--public-copy-size)!important;font-weight:500;
+  line-height:1.6!important;opacity:1;text-shadow:none;letter-spacing:0;
+  overflow-wrap:break-word;
+}
+html body.sb-subpage main :is(.section-heading,.help-region-heading,.seo-content) h2,
+html body:has(main > #home.hero) main :is(.section-heading,.wall-first-intro,.story-heading) h2{
+  font-size:var(--public-section-title)!important;line-height:1.18!important;
+  color:var(--public-label-color)!important;text-wrap:balance;
+}
+html body:is(.sb-subpage,:has(main > #home.hero)) main :is(
+  .room-card,.support-card,.help-card,.guideline-card,.special-day-preview,.how-note
+) h3{
+  font-size:var(--public-card-title)!important;line-height:1.2!important;
+  font-weight:600;color:var(--public-label-color)!important;text-wrap:balance;
+}
+html body.sb-subpage main .how-steps .room-card > .how-step-number{
+  display:grid;place-items:center;box-sizing:border-box;
+  width:2.5rem;height:2.5rem;min-width:2.5rem;flex:0 0 auto;
+  margin:0 auto .85rem;padding:0;border-radius:50%;
+  background:#f4d38b;color:#102337;
+  font:700 1.375rem/1 Inter,Arial,sans-serif;letter-spacing:0;
+  opacity:1;text-shadow:none;box-shadow:none;
+}
+html body.sb-subpage main .how-steps .room-card{
+  min-width:0;padding:clamp(1.25rem,2.5vw,2rem);
+}
+html body.sb-subpage main .how-steps .room-card h3{margin:0 0 .75rem}
+html body.sb-subpage main .how-steps .room-card p{margin:0}
+html body.sb-subpage main .special-day-previews .section-heading > p:not(.eyebrow){
+  color:var(--public-copy-color)!important;opacity:1;
+}
+html body.sb-story-page main .sky-story-copy,
+html body.sb-story-page main .sky-story-copy p{
+  font-size:var(--public-copy-size)!important;line-height:1.6!important;
+}
+@media(max-width:600px){
+  html body.sb-subpage main .how-steps .room-card{padding:1.25rem}
+  html body:is(.sb-subpage,:has(main > #home.hero)) main .section-heading{margin-bottom:1.5rem}
+}
