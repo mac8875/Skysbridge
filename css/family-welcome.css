@@ -19,3 +19,47 @@
 .sb-welcome-settings label:has(input){display:flex;align-items:center;gap:.55rem}
 @keyframes sbWelcomeGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #e8b55688)}50%{transform:scale(1.06);filter:drop-shadow(0 0 25px #ffe9a6cc)}}
 @media(prefers-reduced-motion:reduce){.sb-welcome-star{animation:none}}
+
+/* Center the welcome on its own axis, not the generic modal heading's close-button gutter. */
+html body .modal-card.sb-family-welcome-card #modalContent{
+  width:100%;max-width:100%;min-width:0;margin-inline:auto;padding-inline:0;text-align:center;
+}
+html body .modal-card.sb-family-welcome-card #modalContent > article.sb-welcome-content{
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;
+  gap:clamp(12px,2.5vw,18px);padding:0;margin:0 auto;text-align:center;
+}
+html body .modal-card.sb-family-welcome-card #modalContent > article.sb-welcome-content > h2#modalTitle{
+  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:.3em;
+  box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  margin:0 auto;padding:0!important;text-align:center!important;
+  text-indent:0;letter-spacing:0;hyphens:none;line-height:1.2;
+  color:var(--gold-soft);font-size:clamp(1.65rem,5.7vw,2.4rem);
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-salutation,
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-sentence{
+  display:block;width:100%;max-width:100%;min-width:0;margin:0;
+  padding:0;text-align:center;overflow-wrap:anywhere;text-wrap:balance;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-sentence{
+  font-size:.83em;line-height:1.25;font-weight:500;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-kicker{
+  box-sizing:border-box;width:100%;margin:0;padding-inline:32px;text-align:center;
+  text-wrap:balance;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-children,
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-child,
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-child strong{
+  text-align:center;margin-inline:auto;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-content .button{
+  box-sizing:border-box;display:flex;align-items:center;justify-content:center;
+  width:100%;max-width:100%;margin:0 auto;text-align:center;min-height:44px;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-role{
+  text-align:center;justify-items:center;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-role select{
+  justify-self:center;
+}

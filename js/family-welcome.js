@@ -101,18 +101,17 @@
       if(current.enabled===false||(!explicitPending&&!due(current,Date.now())))return;
       const w=lang(),hello=greeting(c,stars,current);
       const sentence=current.seen?w.again:w.first;
-      const join=(salutation)=>salutation?salutation+", "+(sentence.startsWith("It\u0027s")?sentence:sentence.charAt(0).toLocaleLowerCase()+sentence.slice(1)):sentence;
-      const text=join(hello);
+      const salutationMarkup='<span class="sb-welcome-salutation" data-welcome-salutation'+(hello?'':' hidden')+'>'+escape(hello)+'</span>';
       const cards=stars.slice(0,8).map(star=>'<div class="sb-welcome-child"><span class="sb-welcome-star" aria-hidden="true">'+(star.sky?'<img src="assets/memorial-star.svg" alt="">':c.symbol("standard",false,star.style))+'</span><strong>'+escape(star.name)+'</strong></div>').join("");
       const own=stars.length===1&&stars[0].own;
-      c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+escape(text)+'</h2>'+(own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(current.ownRole)+'</select></label>':'')+'<button class="button button-gold" type="button" data-welcome-next>'+escape(w.next)+'</button><button class="button button-outline sb-welcome-hide" type="button" data-welcome-hide>'+escape(w.hide)+'</button></article>',"sb-family-welcome-card");
+      c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2>'+(own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(current.ownRole)+'</select></label>':'')+'<button class="button button-gold" type="button" data-welcome-next>'+escape(w.next)+'</button><button class="button button-outline sb-welcome-hide" type="button" data-welcome-hide>'+escape(w.hide)+'</button></article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
       update(c.id,{seen:true,lastActive:Date.now()});explicitPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
       root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
         const ownRole=valid(e.target.value)?e.target.value:"";update(c.id,{ownRole});const select=document.querySelector("#sbWelcomeSettings [data-welcome-role]");if(select)select.value=ownRole;
-        const newHello=greeting(c,stars,{...current,ownRole});root.querySelector("[data-welcome-text]").textContent=join(newHello);
+        const newHello=greeting(c,stars,{...current,ownRole});const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
       });
     }catch(e){console.warn("Personal welcome unavailable:",e);}finally{running=false;}
   }
