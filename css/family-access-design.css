@@ -298,3 +298,60 @@ html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native
  html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) #story .story-heading > .eyebrow::before,html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) #story .story-heading > .eyebrow::after{width:12px}
 }
 @media(prefers-reduced-motion:reduce){html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) #story .story-sky-emblem{animation:none}}
+
+
+/* V8 — family relationship fields in the established Sky's Bridge palette.
+   Native select semantics and all invitation actions remain intact. */
+html body #familySharingSection .review-item:has(.family-relationship-select){
+  grid-template-columns:minmax(0,1fr);align-items:start;gap:9px;
+  padding-block:18px;
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>strong{
+  grid-column:1;grid-row:auto;margin:0 0 3px;max-width:100%;
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>label{
+  grid-column:1;display:grid;justify-items:start;gap:7px;
+  min-width:0;margin:0 0 0 30px;font-size:1.125rem;line-height:1.4;color:var(--ivory);
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>.family-access-status{
+  grid-column:1;grid-row:auto;justify-self:start;margin:3px 0 0 30px;
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>.button{
+  grid-column:1;justify-self:start;margin:0 0 0 30px;
+  max-width:calc(100% - 30px);min-height:44px;font-size:1.125rem;
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>.family-save-relationship{
+  border-color:var(--gold-soft);color:var(--gold-soft);
+}
+html body #familySharingSection .review-item:has(.family-relationship-select)>p{
+  font-size:1.125rem;line-height:1.45;
+}
+html body #familySharingSection #familyInviteForm label:has(select){
+  display:grid;justify-items:start;gap:7px;
+}
+/* Use a native accessible picker, replacing the white closed field and arrow. */
+html body #familySharingSection :is(select.family-relationship-select,select[name="family_relationship"]),
+html body :is(.sb-welcome-role,.sb-welcome-settings) select[data-welcome-role]{
+  appearance:none;-webkit-appearance:none;box-sizing:border-box;
+  display:block;width:auto;width:fit-content;min-width:min(100%,8.5rem);max-width:100%;
+  min-height:44px;margin:0;padding:9px 36px 9px 15px;
+  border:1px solid var(--gold-soft);border-radius:12px;
+  background-color:var(--gold-soft);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 8 5 5 5-5' fill='none' stroke='%230a2135' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 10px center;background-size:18px;
+  color:var(--ink);color-scheme:dark;
+  font:600 1.2rem/1.25 "Cormorant Garamond",Georgia,serif;
+  text-shadow:none;box-shadow:none;cursor:pointer;
+}
+html body #familySharingSection select.family-relationship-select option,
+html body #familySharingSection select[name="family_relationship"] option,
+html body :is(.sb-welcome-role,.sb-welcome-settings) select[data-welcome-role] option{
+  background:var(--panel-deep);color:var(--ivory);
+}
+html body #familySharingSection :is(select.family-relationship-select,select[name="family_relationship"]):focus-visible,
+html body :is(.sb-welcome-role,.sb-welcome-settings) select[data-welcome-role]:focus-visible{
+  outline:2px solid var(--gold-soft);outline-offset:3px;
+}
+@media(max-width:360px){
+  html body #familySharingSection .review-item:has(.family-relationship-select)>:is(label,p,.button,.family-access-status){margin-left:0;max-width:100%}
+}
