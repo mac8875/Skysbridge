@@ -3,9 +3,9 @@
   "use strict";
   const RETURN_INTERVAL=60*60*1000;
   const words={
-    de:{roles:{"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","greatgrandmother":"Uroma","greatgrandfather":"Uropa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel","greataunt":"Großtante","greatuncle":"Großonkel","female_cousin":"Cousine","male_cousin":"Cousin","godmother":"Patentante","godfather":"Patenonkel","stepmother":"Stiefmama","stepfather":"Stiefpapa","halfsister":"Halbschwester","halfbrother":"Halbbruder","stepsister":"Stiefschwester","stepbrother":"Stiefbruder","fostermother":"Pflegemama","fosterfather":"Pflegepapa","female_friend":"Freundin","male_friend":"Freund","other":"Andere nahestehende Person"},hello:"Hallo",first:"Schön, dass du da bist.",again:"Willkommen zurück.",next:"Weiter",hide:"Nicht mehr automatisch anzeigen",settings:"Persönliche Begrüßung",enabled:"Willkommensfenster anzeigen",role:"Meine Anrede (freiwillig)",none:"Ohne persönliche Anrede",title:"Ein Licht für dich"},
-    en:{roles:{"mother":"Mom","father":"Dad","grandmother":"Grandma","grandfather":"Grandpa","greatgrandmother":"Great-Grandma","greatgrandfather":"Great-Grandpa","sister":"Sister","brother":"Brother","aunt":"Aunt","uncle":"Uncle","greataunt":"Great-Aunt","greatuncle":"Great-Uncle","female_cousin":"Cousin","male_cousin":"Cousin","godmother":"Godmother","godfather":"Godfather","stepmother":"Stepmom","stepfather":"Stepdad","halfsister":"Half-Sister","halfbrother":"Half-Brother","stepsister":"Stepsister","stepbrother":"Stepbrother","fostermother":"Foster Mom","fosterfather":"Foster Dad","female_friend":"Friend","male_friend":"Friend","other":"Other loved one"},hello:"Hello",first:"It's lovely to have you here.",again:"Welcome back.",next:"Continue",hide:"Don't show automatically again",settings:"Personal welcome",enabled:"Show welcome message",role:"My greeting (optional)",none:"No personal greeting",title:"A light for you"},
-    es:{roles:{"mother":"Mamá","father":"Papá","grandmother":"Abuela","grandfather":"Abuelo","greatgrandmother":"Bisabuela","greatgrandfather":"Bisabuelo","sister":"Hermana","brother":"Hermano","aunt":"Tía","uncle":"Tío","greataunt":"Tía abuela","greatuncle":"Tío abuelo","female_cousin":"Prima","male_cousin":"Primo","godmother":"Madrina","godfather":"Padrino","stepmother":"Madrastra","stepfather":"Padrastro","halfsister":"Media hermana","halfbrother":"Medio hermano","stepsister":"Hermanastra","stepbrother":"Hermanastro","fostermother":"Mamá de acogida","fosterfather":"Papá de acogida","female_friend":"Amiga","male_friend":"Amigo","other":"Otra persona cercana"},hello:"Hola",first:"Qué alegría que estés aquí.",again:"Te damos la bienvenida de nuevo.",next:"Continuar",hide:"No volver a mostrar automáticamente",settings:"Bienvenida personal",enabled:"Mostrar el mensaje de bienvenida",role:"Mi saludo (opcional)",none:"Sin saludo personal",title:"Una luz para ti"}
+    de:{roles:{"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","greatgrandmother":"Uroma","greatgrandfather":"Uropa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel","greataunt":"Großtante","greatuncle":"Großonkel","female_cousin":"Cousine","male_cousin":"Cousin","godmother":"Patentante","godfather":"Patenonkel","stepmother":"Stiefmama","stepfather":"Stiefpapa","halfsister":"Halbschwester","halfbrother":"Halbbruder","stepsister":"Stiefschwester","stepbrother":"Stiefbruder","fostermother":"Pflegemama","fosterfather":"Pflegepapa","female_friend":"Freundin","male_friend":"Freund","mommy":"Mami","daddy":"Papi","granny":"Omi","granddad":"Opi","little_sister":"Schwesterchen","little_brother":"Brüderchen","big_sister":"Große Schwester","big_brother":"Großer Bruder","twin_sister":"Zwillingsschwester","twin_brother":"Zwillingsbruder","best_female_friend":"Beste Freundin","best_male_friend":"Bester Freund","other":"Andere nahestehende Person"},hello:"Hallo",first:"Schön, dass du da bist.",again:"Willkommen zurück.",next:"Weiter",hide:"Nicht mehr automatisch anzeigen",settings:"Persönliche Begrüßung",enabled:"Willkommensfenster anzeigen",role:"Meine Anrede (freiwillig)",none:"Ohne persönliche Anrede",title:"Ein Licht für dich"},
+    en:{roles:{"mother":"Mom","father":"Dad","grandmother":"Grandma","grandfather":"Grandpa","greatgrandmother":"Great-Grandma","greatgrandfather":"Great-Grandpa","sister":"Sister","brother":"Brother","aunt":"Aunt","uncle":"Uncle","greataunt":"Great-Aunt","greatuncle":"Great-Uncle","female_cousin":"Cousin","male_cousin":"Cousin","godmother":"Godmother","godfather":"Godfather","stepmother":"Stepmom","stepfather":"Stepdad","halfsister":"Half-Sister","halfbrother":"Half-Brother","stepsister":"Stepsister","stepbrother":"Stepbrother","fostermother":"Foster Mom","fosterfather":"Foster Dad","female_friend":"Friend","male_friend":"Friend","mommy":"Mommy","daddy":"Daddy","granny":"Granny","granddad":"Granddad","little_sister":"Little sister","little_brother":"Little brother","big_sister":"Big sister","big_brother":"Big brother","twin_sister":"Twin sister","twin_brother":"Twin brother","best_female_friend":"Best friend","best_male_friend":"Best friend","other":"Other loved one"},hello:"Hello",first:"It's lovely to have you here.",again:"Welcome back.",next:"Continue",hide:"Don't show automatically again",settings:"Personal welcome",enabled:"Show welcome message",role:"My greeting (optional)",none:"No personal greeting",title:"A light for you"},
+    es:{roles:{"mother":"Mamá","father":"Papá","grandmother":"Abuela","grandfather":"Abuelo","greatgrandmother":"Bisabuela","greatgrandfather":"Bisabuelo","sister":"Hermana","brother":"Hermano","aunt":"Tía","uncle":"Tío","greataunt":"Tía abuela","greatuncle":"Tío abuelo","female_cousin":"Prima","male_cousin":"Primo","godmother":"Madrina","godfather":"Padrino","stepmother":"Madrastra","stepfather":"Padrastro","halfsister":"Media hermana","halfbrother":"Medio hermano","stepsister":"Hermanastra","stepbrother":"Hermanastro","fostermother":"Mamá de acogida","fosterfather":"Papá de acogida","female_friend":"Amiga","male_friend":"Amigo","mommy":"Mamita","daddy":"Papito","granny":"Abuelita","granddad":"Abuelito","little_sister":"Hermanita","little_brother":"Hermanito","big_sister":"Hermana mayor","big_brother":"Hermano mayor","twin_sister":"Hermana gemela","twin_brother":"Hermano gemelo","best_female_friend":"Mejor amiga","best_male_friend":"Mejor amigo","other":"Otra persona cercana"},hello:"Hola",first:"Qué alegría que estés aquí.",again:"Te damos la bienvenida de nuevo.",next:"Continuar",hide:"No volver a mostrar automáticamente",settings:"Bienvenida personal",enabled:"Mostrar el mensaje de bienvenida",role:"Mi saludo (opcional)",none:"Sin saludo personal",title:"Una luz para ti"}
   };
   const language=()=>Object.prototype.hasOwnProperty.call(words,document.documentElement.lang?.slice(0,2))?document.documentElement.lang.slice(0,2):"en";
   const lang=()=>words[language()];
@@ -39,6 +39,8 @@
   const due=(state,now)=>!state.seen||!state.lastActive||now-state.lastActive>=RETURN_INTERVAL;
   const escape=(s)=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   function options(selected){const w=lang();return '<option value="">'+escape(w.none)+'</option>'+Object.entries(w.roles).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+escape(v)+'</option>').join("");}
+  const cleanCustom=value=>Array.from(String(value??"").replace(/[\u0000-\u001f\u007f]/g,"").trim()).slice(0,40).join("");
+  function customField(value){return '<label class="sb-welcome-custom-label">'+escape({"de":"Eigene Anrede (freiwillig)","en":"Custom greeting name (optional)","es":"Nombre afectivo personalizado (opcional)"}[language()])+'<input type="text" maxlength="40" autocomplete="off" data-welcome-custom value="'+escape(cleanCustom(value))+'"></label>';}
   function blocked(c){return document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
   function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
   function clear(){context=null;explicitPending=false;returnPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
@@ -70,11 +72,12 @@
     el?.remove();
     el=document.createElement("details");el.id="sbWelcomeSettings";el.className="sb-welcome-settings";el.dataset.account=c.id;
     const w=lang(),s=read(c.id);
-    el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>';
+    el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>'+customField(s.customGreeting);
     const preview=document.createElement("button");preview.type="button";preview.className="button button-outline";preview.textContent=({de:"Begrüßung anzeigen",en:"Show welcome",es:"Mostrar bienvenida"})[document.documentElement.lang?.slice(0,2)]||"Show welcome";
     preview.addEventListener("click",()=>{if(context?.id!==c.id)return;update(c.id,{enabled:true});el.querySelector("[data-welcome-enabled]").checked=true;explicitPending=true;nextCheck=0;consider();});el.appendChild(preview);
     el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;onReturn();}else{returnPending=false;explicitPending=false;}});
     el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
+    el.querySelector("[data-welcome-custom]").addEventListener("input",e=>{if(context?.id!==c.id)return;update(c.id,{customGreeting:cleanCustom(e.target.value)});});
     panel.appendChild(el);
   }
   async function children(c){
@@ -83,24 +86,27 @@
     const byInvite=new Map((members||[]).map(m=>[m.invite_id,m.owner_user_id]));
     let invites=[];
     if(byInvite.size){
-      const result=await c.db.from("memorial_family_invites").select("id,owner_user_id,family_relationship").in("id",[...byInvite.keys()]);
+      const result=await c.db.from("memorial_family_invites").select("id,owner_user_id,family_relationship,family_custom_greeting").in("id",[...byInvite.keys()]);
       if(result.error)throw result.error;
       invites=(result.data||[]).filter(i=>byInvite.get(i.id)===i.owner_user_id);
     }
     const ownerIds=[...new Set([c.id,...invites.map(i=>i.owner_user_id)])];
     const roleByOwner=new Map(invites.map(i=>[i.owner_user_id,i.family_relationship]));
+    const customByOwner=new Map(invites.map(i=>[i.owner_user_id,cleanCustom(i.family_custom_greeting)]));
     const [mem,legacy]=await Promise.all([
       c.db.from("memorials").select("id,user_id,child_name,star_style").in("user_id",ownerIds).eq("archived",false).is("rejection_reason",null),
       c.db.from("stars").select("slug,created_by,child_name,name").in("created_by",ownerIds)
     ]);
     if(mem.error)throw mem.error;if(legacy.error)throw legacy.error;
     return [...(mem.data||[]).map(m=>({id:m.id,owner:m.user_id,name:m.child_name,style:m.star_style,sky:false})),...(legacy.data||[]).map(m=>({id:m.slug,owner:m.created_by,name:m.child_name||m.name,style:"radiant",sky:m.slug==="sky"}))]
-      .filter(m=>m.name&&ownerIds.includes(m.owner)).map(m=>({...m,role:roleByOwner.get(m.owner)||null,own:m.owner===c.id}));
+      .filter(m=>m.name&&ownerIds.includes(m.owner)).map(m=>({...m,role:roleByOwner.get(m.owner)||null,custom:customByOwner.get(m.owner)||"",own:m.owner===c.id}));
   }
   function greeting(c,stars,state){
     const w=lang();let role="";
     if(stars.length===1){
       const star=stars[0];
+      const custom=cleanCustom(state.customGreeting)||star.custom;
+      if(custom)return w.hello+" "+custom;
       if(star.own&&Object.prototype.hasOwnProperty.call(state,"ownRole"))role=valid(state.ownRole)?state.ownRole:"";
       else if(star.sky&&star.own&&c.profile?.is_admin)role="father";
       else if(valid(star.role))role=star.role;
@@ -137,15 +143,19 @@
       const preferencesLabel=({de:"Einstellungen ändern",en:"Change settings",es:"Cambiar ajustes"})[language()];
       const effectiveRole=Object.prototype.hasOwnProperty.call(current,"ownRole")?current.ownRole:(own&&stars[0].sky&&c.profile?.is_admin?"father":"");
       const roleField=own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(effectiveRole)+'</select></label>':'';
-      const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
+      const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+(stars.length===1?customField(current.customGreeting):'')+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2><button class="button button-gold sb-welcome-continue" type="button" data-welcome-next>'+escape(w.next)+'</button>'+preferences+'</article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
       update(c.id,{seen:true,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
+      root.querySelector("[data-welcome-custom]")?.addEventListener("input",e=>{
+        const customGreeting=cleanCustom(e.target.value);update(c.id,{customGreeting});const input=document.querySelector("#sbWelcomeSettings [data-welcome-custom]");if(input)input.value=e.target.value;
+        const newHello=greeting(c,stars,read(c.id));const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
+      });
       root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
         const ownRole=valid(e.target.value)?e.target.value:"";update(c.id,{ownRole});const select=document.querySelector("#sbWelcomeSettings [data-welcome-role]");if(select)select.value=ownRole;
-        const newHello=greeting(c,stars,{...current,ownRole});const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
+        const newHello=greeting(c,stars,read(c.id));const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
       });
     }catch(e){console.warn("Personal welcome unavailable:",e);}finally{running=false;}
   }

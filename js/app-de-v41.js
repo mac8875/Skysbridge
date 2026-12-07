@@ -1777,7 +1777,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     });
   }
 
-  const familyRelationshipLabels = Object.freeze({"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","greatgrandmother":"Uroma","greatgrandfather":"Uropa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel","greataunt":"Großtante","greatuncle":"Großonkel","female_cousin":"Cousine","male_cousin":"Cousin","godmother":"Patentante","godfather":"Patenonkel","stepmother":"Stiefmama","stepfather":"Stiefpapa","halfsister":"Halbschwester","halfbrother":"Halbbruder","stepsister":"Stiefschwester","stepbrother":"Stiefbruder","fostermother":"Pflegemama","fosterfather":"Pflegepapa","female_friend":"Freundin","male_friend":"Freund","other":"Andere nahestehende Person"});
+  const familyRelationshipLabels = Object.freeze({"mother":"Mama","father":"Papa","grandmother":"Oma","grandfather":"Opa","greatgrandmother":"Uroma","greatgrandfather":"Uropa","sister":"Schwester","brother":"Bruder","aunt":"Tante","uncle":"Onkel","greataunt":"Großtante","greatuncle":"Großonkel","female_cousin":"Cousine","male_cousin":"Cousin","godmother":"Patentante","godfather":"Patenonkel","stepmother":"Stiefmama","stepfather":"Stiefpapa","halfsister":"Halbschwester","halfbrother":"Halbbruder","stepsister":"Stiefschwester","stepbrother":"Stiefbruder","fostermother":"Pflegemama","fosterfather":"Pflegepapa","female_friend":"Freundin","male_friend":"Freund","mommy":"Mami","daddy":"Papi","granny":"Omi","granddad":"Opi","little_sister":"Schwesterchen","little_brother":"Brüderchen","big_sister":"Große Schwester","big_brother":"Großer Bruder","twin_sister":"Zwillingsschwester","twin_brother":"Zwillingsbruder","best_female_friend":"Beste Freundin","best_male_friend":"Bester Freund","other":"Andere nahestehende Person"});
   let familyRelationshipGreeting = "";
   function familyRelationshipOptions(value = "") {
     return '<option value="">Ohne persönliche Anrede</option>' + Object.entries(familyRelationshipLabels).map(([key, label]) => '<option value="' + key + '"' + (value === key ? ' selected' : '') + '>' + label + '</option>').join("");
@@ -1786,9 +1786,11 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     const key = element?.value || "";
     return Object.prototype.hasOwnProperty.call(familyRelationshipLabels, key) ? key : null;
   }
+  function cleanFamilyGreeting(value) { return Array.from(String(value ?? "").replace(/[\u0000-\u001f\u007f]/g, "").trim()).slice(0, 40).join(""); }
+  function readFamilyCustomGreeting(root) { return cleanFamilyGreeting(root?.querySelector("[name=family_custom_greeting]")?.value) || null; }
   function applyFamilyRelationshipGreeting(roles) {
-    const distinct = [...new Set(roles.filter(key => Object.prototype.hasOwnProperty.call(familyRelationshipLabels, key)))];
-    familyRelationshipGreeting = distinct.length === 1 && distinct[0] !== "other" ? "Hallo " + familyRelationshipLabels[distinct[0]] : "";
+    const distinct = [...new Set(roles.map(item => cleanFamilyGreeting(item.family_custom_greeting) || (item.family_relationship !== "other" && Object.prototype.hasOwnProperty.call(familyRelationshipLabels,item.family_relationship) ? familyRelationshipLabels[item.family_relationship] : "")).filter(Boolean))];
+    familyRelationshipGreeting = distinct.length === 1 ? "Hallo " + distinct[0] : "";
     const greeting = document.querySelector("#memberGreeting");
     const name = getProfileDisplayName(currentProfile, currentUser);
     if (greeting && currentUser && !currentUser.is_anonymous) {
@@ -1820,7 +1822,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     const email = String(currentUser.email || "").trim().toLowerCase();
     const [invitesResult, membershipsResult, incomingResult, acceptedResult, requestsResult] = await Promise.all([
       db.from("memorial_family_invites")
-        .select("id,owner_user_id,owner_name,invited_email,created_at,family_relationship")
+        .select("id,owner_user_id,owner_name,invited_email,created_at,family_relationship,family_custom_greeting")
         .eq("owner_user_id", currentUser.id)
         .order("created_at", { ascending: false }),
       db.from("memorial_family_members")
@@ -1828,7 +1830,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
         .eq("owner_user_id", currentUser.id),
       email
         ? db.from("memorial_family_invites")
-            .select("id,owner_user_id,owner_name,invited_email,created_at,family_relationship")
+            .select("id,owner_user_id,owner_name,invited_email,created_at,family_relationship,family_custom_greeting")
             .eq("invited_email", email)
         : Promise.resolve({ data: [], error: null }),
       db.from("memorial_family_members")
@@ -1852,13 +1854,14 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     const acceptedForUser = new Set((acceptedResult.data || []).map(item => item.invite_id));
     const outgoing = invitesResult.data || [];
     const incoming = (incomingResult.data || []).filter(item => !acceptedForUser.has(item.id));
-    applyFamilyRelationshipGreeting((incomingResult.data || []).filter(item => acceptedForUser.has(item.id)).map(item => item.family_relationship));
+    applyFamilyRelationshipGreeting((incomingResult.data || []).filter(item => acceptedForUser.has(item.id)).map(item => item));
 
     outgoingList.innerHTML = outgoing.length
       ? outgoing.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.invited_email)}</strong>
             <label>Wer ist diese Person für dein Kind? (freiwillig)<select class="family-relationship-select">${familyRelationshipOptions(invite.family_relationship)}</select></label>
+            <label class="family-custom-greeting-label">Eigene Anrede (freiwillig)<input class="family-custom-greeting" name="family_custom_greeting" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Nana oder Tati" value="${escapeHtml(invite.family_custom_greeting || '')}"></label>
             <button class="button button-outline family-save-relationship" type="button" data-invite-id="${escapeHtml(invite.id)}">Anrede speichern</button>
             <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Zugang aktiv" : "Ausstehend"}</span>
             <p>${acceptedByOwner.has(invite.id) ? "Kann die Sterne deiner Familie ansehen und Erinnerungen und Fotos hinzufügen" : "Einladung noch nicht angenommen"}</p>
@@ -1871,7 +1874,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
       ? incoming.map(invite => `
           <div class="review-item">
             <strong>${escapeHtml(invite.owner_name || "Skysbridge")}</strong>
-            ${invite.family_relationship && familyRelationshipLabels[invite.family_relationship] ? `<p>${escapeHtml(familyRelationshipLabels[invite.family_relationship])}</p>` : ""}
+            ${invite.family_custom_greeting || familyRelationshipLabels[invite.family_relationship] ? `<p>${escapeHtml(invite.family_custom_greeting || familyRelationshipLabels[invite.family_relationship])}</p>` : ""}
             <p>${escapeHtml(invite.owner_name || "Skysbridge")} hat dich eingeladen, Erinnerungen und Fotos zu den Familiengedenksternen hinzuzufügen.</p>
             <button class="button button-gold family-accept-access" type="button"
               data-invite-id="${escapeHtml(invite.id)}"
@@ -1886,6 +1889,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
             <strong>${escapeHtml(request.requester_name || request.requester_email)}</strong>
             <p>${escapeHtml(request.requester_email)} möchte zur Familie hinzugefügt werden</p>
             <label>Wer ist diese Person für dein Kind? (freiwillig)<select class="family-relationship-select">${familyRelationshipOptions()}</select></label>
+            <label class="family-custom-greeting-label">Eigene Anrede (freiwillig)<input class="family-custom-greeting" name="family_custom_greeting" type="text" maxlength="40" autocomplete="off" placeholder="z. B. Nana oder Tati"></label>
             <button class="button button-gold family-request-approve" type="button" data-request-id="${escapeHtml(request.id)}">Familieneinladung senden</button>
             <button class="button button-outline family-request-reject" type="button" data-request-id="${escapeHtml(request.id)}">Anfrage ablehnen</button>
           </div>
@@ -1901,7 +1905,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
           owner_user_id: currentUser.id,
           owner_name: String(currentProfile?.display_name || currentUser.email?.split("@")[0] || "Mitglied bei Skysbridge").trim().slice(0, 80),
           invited_email: request.requester_email,
-          family_relationship: readFamilyRelationship(button.closest(".review-item")?.querySelector(".family-relationship-select"))
+          family_relationship: readFamilyRelationship(button.closest(".review-item")?.querySelector(".family-relationship-select")),
+          family_custom_greeting: readFamilyCustomGreeting(button.closest(".review-item"))
         });
         if (error) {
           button.disabled = false;
@@ -1936,7 +1941,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
         if (!currentUser || currentUser.is_anonymous) return;
         const select = button.closest(".review-item")?.querySelector(".family-relationship-select");
         button.disabled = true;
-        const { data, error } = await db.from("memorial_family_invites").update({ family_relationship: readFamilyRelationship(select) })
+        const { data, error } = await db.from("memorial_family_invites").update({ family_relationship: readFamilyRelationship(select), family_custom_greeting: readFamilyCustomGreeting(button.closest(".review-item")) })
           .eq("id", button.dataset.inviteId).eq("owner_user_id", currentUser.id).select("id").maybeSingle();
         button.disabled = false;
         if (error || !data) { setStatus(status, "Die Anrede konnte nicht gespeichert werden.", "error"); return; }
@@ -1996,7 +2001,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
       owner_user_id: currentUser.id,
       owner_name: String(currentProfile?.display_name || currentUser.email?.split("@")[0] || "Mitglied bei Skysbridge").trim().slice(0, 80),
       invited_email: email,
-      family_relationship: readFamilyRelationship(form.querySelector("[name=family_relationship]"))
+      family_relationship: readFamilyRelationship(form.querySelector("[name=family_relationship]")),
+      family_custom_greeting: readFamilyCustomGreeting(form)
     });
     if (error) {
       console.warn("Family invitation failed:", error);

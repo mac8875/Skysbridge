@@ -355,3 +355,8 @@ html body :is(.sb-welcome-role,.sb-welcome-settings) select[data-welcome-role]:f
 @media(max-width:360px){
   html body #familySharingSection .review-item:has(.family-relationship-select)>:is(label,p,.button,.family-access-status){margin-left:0;max-width:100%}
 }
+
+/* Optional family nickname: restrained gold/navy field, only in preferences or invitation controls. */
+html body :is(#familySharingSection,.sb-welcome-settings,.sb-welcome-preferences) :is(input.family-custom-greeting,input[data-welcome-custom]){box-sizing:border-box;display:block;width:min(100%,18rem);min-height:44px;padding:8px 12px;border:1px solid var(--gold-soft);border-radius:12px;background:var(--panel-deep);color:var(--ivory);font:500 1.125rem/1.3 "Cormorant Garamond",Georgia,serif;}
+html body .sb-welcome-custom-label{display:grid;justify-items:center;gap:6px;width:100%;text-align:center;color:var(--ivory)}
+html body :is(#familySharingSection,.sb-welcome-settings,.sb-welcome-preferences) :is(input.family-custom-greeting,input[data-welcome-custom]):focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
