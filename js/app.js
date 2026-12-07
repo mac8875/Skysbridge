@@ -2051,6 +2051,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     const memberEmail = document.querySelector("#memberEmail");
 
     if (!session) {
+      window.SkysbridgeFamilyWelcome?.clear();
       if (modalPhotoUrl || (currentUser && modal && !modal.hidden)) closeModal();
       clearReviewPhotoUrls();
       currentUser = null;
@@ -2117,6 +2118,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
     await loadRooms();
     await loadMyMemorials();
     await loadFamilySharing();
+    window.SkysbridgeFamilyWelcome?.start({ db, user:currentUser, profile:currentProfile, symbol:memorialSymbolMarkup, open:openModal, close:closeModal, isBlocked:()=>!modal?.hidden });
 
     setHidden(adminPanel, !currentProfile.is_admin);
 

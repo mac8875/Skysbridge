@@ -1,0 +1,21 @@
+/* Personal welcome: no sound, no forced countdown, responsive and accessible. */
+.modal-card.sb-family-welcome-card{max-width:520px;width:min(100%,520px);background:#081d30;border:1px solid #e9c77e;border-radius:24px;box-shadow:0 0 45px #edc46926;padding:clamp(22px,5vw,40px);color:#f8f3e9}
+.sb-welcome-content{display:grid;gap:1rem;justify-items:center;text-align:center;font-family:"Cormorant Garamond",Georgia,serif}
+.sb-welcome-content .sb-welcome-kicker{color:#f4d792;font-size:1.05rem;letter-spacing:.09em;text-transform:uppercase;margin:0}
+.sb-welcome-children{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;width:100%}
+.sb-welcome-child{display:grid;justify-items:center;gap:.25rem;min-width:0;max-width:100%}
+.sb-welcome-child strong{font-size:1.65rem;color:#f8f3e9;overflow-wrap:anywhere}
+.sb-welcome-star{width:100px;height:100px;display:grid;place-items:center;position:relative;filter:drop-shadow(0 0 16px #e8b556aa);animation:sbWelcomeGlow 3s ease-in-out infinite}
+.sb-welcome-star img{width:90px;height:90px;object-fit:contain}
+.sb-welcome-star .memorial-star-volume{position:relative;width:76px;height:76px}
+.sb-welcome-content h2#modalTitle{font:600 clamp(1.9rem,6vw,2.6rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#f4d792;margin:0;padding:0;text-wrap:balance;overflow-wrap:anywhere}
+.sb-welcome-content .button{max-width:100%;width:100%;font-size:1.12rem;white-space:normal}
+.sb-welcome-content .sb-welcome-hide{font-size:1rem;color:#f5d997}
+.sb-welcome-role,.sb-welcome-settings label{display:grid;gap:.4rem;color:#f8f3e9;text-align:left;width:100%;font-size:1.05rem}
+.sb-welcome-role select,.sb-welcome-settings select{width:100%;max-width:100%;background:#102b40;color:#f8f3e9;border:1px solid #e9c77e;border-radius:8px;padding:.5rem;font:inherit}
+.sb-welcome-settings{width:100%;max-width:100%;margin:1rem 0;color:#f4d792;text-align:left}
+.sb-welcome-settings summary{cursor:pointer;font-size:1.1rem}
+.sb-welcome-settings label{margin:.65rem 0}
+.sb-welcome-settings label:has(input){display:flex;align-items:center;gap:.55rem}
+@keyframes sbWelcomeGlow{0%,100%{transform:scale(1);filter:drop-shadow(0 0 10px #e8b55688)}50%{transform:scale(1.06);filter:drop-shadow(0 0 25px #ffe9a6cc)}}
+@media(prefers-reduced-motion:reduce){.sb-welcome-star{animation:none}}

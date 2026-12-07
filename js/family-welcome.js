@@ -1,0 +1,129 @@
+/* Private, device-local memorial welcome. No analytics, notifications or new database fields. */
+(() => {
+  "use strict";
+  const DAY=24*60*60*1000;
+  const words={
+    de:{roles:{mother:"Mama",father:"Papa",grandmother:"Oma",grandfather:"Opa",sister:"Schwester",brother:"Bruder",aunt:"Tante",uncle:"Onkel"},hello:"Hallo",first:"Schön, dass du da bist.",again:"Willkommen zurück.",next:"Weiter",hide:"Nicht mehr automatisch anzeigen",settings:"Persönliche Begrüßung",enabled:"Willkommensfenster anzeigen",role:"Meine Anrede (freiwillig)",none:"Ohne persönliche Anrede",title:"Ein Licht für dich"},
+    en:{roles:{mother:"Mom",father:"Dad",grandmother:"Grandma",grandfather:"Grandpa",sister:"Sister",brother:"Brother",aunt:"Aunt",uncle:"Uncle"},hello:"Hello",first:"It's lovely to have you here.",again:"Welcome back.",next:"Continue",hide:"Don't show automatically again",settings:"Personal welcome",enabled:"Show welcome message",role:"My greeting (optional)",none:"No personal greeting",title:"A light for you"},
+    es:{roles:{mother:"Mamá",father:"Papá",grandmother:"Abuela",grandfather:"Abuelo",sister:"Hermana",brother:"Hermano",aunt:"Tía",uncle:"Tío"},hello:"Hola",first:"Qué alegría que estés aquí.",again:"Te damos la bienvenida de nuevo.",next:"Continuar",hide:"No volver a mostrar automáticamente",settings:"Bienvenida personal",enabled:"Mostrar el mensaje de bienvenida",role:"Mi saludo (opcional)",none:"Sin saludo personal",title:"Una luz para ti"}
+  };
+  const lang=()=>words[document.documentElement.lang?.slice(0,2)]||words.en;
+  const valid=(key)=>Object.prototype.hasOwnProperty.call(lang().roles,key);
+  const key=(id)=>"sb-family-welcome-v1:"+id;
+  let context=null, running=false, timer=null, lastTouch=0, nextCheck=0;
+  const volatile=new Map();
+  function read(id){
+    try {const raw=localStorage.getItem(key(id));if(raw)return JSON.parse(raw)||{};}catch{}
+    return volatile.get(id)||{};
+  }
+  function write(id,state){
+    volatile.set(id,state);
+    try{localStorage.setItem(key(id),JSON.stringify(state));}catch{}
+  }
+  function update(id,patch){write(id,{...read(id),...patch});}
+  const due=(state,now)=>!state.seen||!state.lastActive||now-state.lastActive>=DAY;
+  const escape=(s)=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  function options(selected){const w=lang();return '<option value="">'+escape(w.none)+'</option>'+Object.entries(w.roles).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+escape(v)+'</option>').join("");}
+  function blocked(c){return document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
+  function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
+  function clear(){context=null;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
+  function touch(){
+    const c=context;
+    if(!c||document.visibilityState==="hidden")return;
+    const now=Date.now(),s=read(c.id);
+    if(s.enabled===false)return;
+    if(!due(s,now)){if(now-lastTouch>=30000){update(c.id,{lastActive:now});lastTouch=now;}return;}
+    consider();
+  }
+  function settings(c){
+    const panel=document.getElementById("memberPanel");
+    if(!panel)return;
+    let el=document.getElementById("sbWelcomeSettings");
+    if(el?.dataset.account===c.id)return;
+    el?.remove();
+    el=document.createElement("details");el.id="sbWelcomeSettings";el.className="sb-welcome-settings";el.dataset.account=c.id;
+    const w=lang(),s=read(c.id);
+    el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>';
+    el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;consider();}});
+    el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
+    panel.appendChild(el);
+  }
+  async function children(c){
+    const {data:members,error:memberError}=await c.db.from("memorial_family_members").select("invite_id,owner_user_id").eq("member_user_id",c.id).not("accepted_at","is",null);
+    if(memberError)throw memberError;
+    const byInvite=new Map((members||[]).map(m=>[m.invite_id,m.owner_user_id]));
+    let invites=[];
+    if(byInvite.size){
+      const result=await c.db.from("memorial_family_invites").select("id,owner_user_id,family_relationship").in("id",[...byInvite.keys()]);
+      if(result.error)throw result.error;
+      invites=(result.data||[]).filter(i=>byInvite.get(i.id)===i.owner_user_id);
+    }
+    const ownerIds=[...new Set([c.id,...invites.map(i=>i.owner_user_id)])];
+    const roleByOwner=new Map(invites.map(i=>[i.owner_user_id,i.family_relationship]));
+    const [mem,legacy]=await Promise.all([
+      c.db.from("memorials").select("id,user_id,child_name,star_style").in("user_id",ownerIds).eq("archived",false).is("rejection_reason",null),
+      c.db.from("stars").select("slug,created_by,child_name,name").in("created_by",ownerIds)
+    ]);
+    if(mem.error)throw mem.error;if(legacy.error)throw legacy.error;
+    return [...(mem.data||[]).map(m=>({id:m.id,owner:m.user_id,name:m.child_name,style:m.star_style,sky:false})),...(legacy.data||[]).map(m=>({id:m.slug,owner:m.created_by,name:m.child_name||m.name,style:"radiant",sky:m.slug==="sky"}))]
+      .filter(m=>m.name&&ownerIds.includes(m.owner)).map(m=>({...m,role:roleByOwner.get(m.owner)||null,own:m.owner===c.id}));
+  }
+  function greeting(c,stars,state){
+    const w=lang();let role="";
+    if(stars.length===1){
+      const star=stars[0];
+      if(star.own&&valid(state.ownRole))role=state.ownRole;
+      else if(valid(star.role))role=star.role;
+      else if(star.sky&&c.profile?.private_greeting==="Hallo Mama")role="mother";
+    }
+    return role?w.hello+" "+w.roles[role]:"";
+  }
+  async function consider(){
+    const c=context;if(!c||running)return;
+    const s=read(c.id),now=Date.now();
+    if(s.enabled===false)return;
+    if(!due(s,now)){touch();return;}
+    if(now<nextCheck)return;
+    if(blocked(c)){if(document.visibilityState!=="hidden")retry();return;}
+    running=true;nextCheck=now+30000;
+    try{
+      const auth=await c.db.auth.getUser();
+      if(auth.error||auth.data?.user?.id!==c.id||auth.data.user.is_anonymous||context?.id!==c.id)return;
+      const stars=await children(c);
+      if(!stars.length||context?.id!==c.id)return;
+      const verify=await c.db.auth.getUser();
+      if(verify.error||verify.data?.user?.id!==c.id||context?.id!==c.id)return;
+      if(blocked(c)){nextCheck=0;if(document.visibilityState!=="hidden")retry();return;}
+      const current=read(c.id);
+      if(current.enabled===false||!due(current,Date.now()))return;
+      const w=lang(),hello=greeting(c,stars,current);
+      const sentence=current.seen?w.again:w.first;
+      const join=(salutation)=>salutation?salutation+", "+(sentence.startsWith("It\u0027s")?sentence:sentence.charAt(0).toLocaleLowerCase()+sentence.slice(1)):sentence;
+      const text=join(hello);
+      const cards=stars.slice(0,8).map(star=>'<div class="sb-welcome-child"><span class="sb-welcome-star" aria-hidden="true">'+(star.sky?'<img src="assets/memorial-star.svg" alt="">':c.symbol("standard",false,star.style))+'</span><strong>'+escape(star.name)+'</strong></div>').join("");
+      const own=stars.length===1&&stars[0].own;
+      c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+escape(text)+'</h2>'+(own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(current.ownRole)+'</select></label>':'')+'<button class="button button-gold" type="button" data-welcome-next>'+escape(w.next)+'</button><button class="button button-outline sb-welcome-hide" type="button" data-welcome-hide>'+escape(w.hide)+'</button></article>',"sb-family-welcome-card");
+      const root=document.querySelector(".sb-welcome-content");if(!root)return;
+      update(c.id,{seen:true,lastActive:Date.now()});lastTouch=Date.now();
+      root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
+      root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
+      root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
+        const ownRole=valid(e.target.value)?e.target.value:"";update(c.id,{ownRole});const select=document.querySelector("#sbWelcomeSettings [data-welcome-role]");if(select)select.value=ownRole;
+        const newHello=greeting(c,stars,{...current,ownRole});root.querySelector("[data-welcome-text]").textContent=join(newHello);
+      });
+    }catch(e){console.warn("Personal welcome unavailable:",e);}finally{running=false;}
+  }
+  function start(c){
+    if(!c?.user||c.user.is_anonymous){clear();return;}
+    if(context?.id!==c.user.id){clear();lastTouch=0;nextCheck=0;}
+    context={...c,id:c.user.id};
+    settings(context);
+    consider();
+  }
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")touch();});
+  window.addEventListener("pointerdown",touch,{passive:true});
+  window.addEventListener("keydown",touch);
+  window.addEventListener("focus",touch);
+  window.addEventListener("pagehide",()=>{if(context){const s=read(context.id);if(s.enabled!==false&&s.seen&&!due(s,Date.now()))update(context.id,{lastActive:Date.now()});}});
+  window.SkysbridgeFamilyWelcome={start,clear};
+})();
