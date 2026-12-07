@@ -762,11 +762,11 @@
     let star = {
       name: "Sky",
       story:
-        "Vivió solo unos meses. Pero ninguna medida del tiempo puede expresar lo que significa para nosotros. Nos enseñó que el amor no se cuenta en años, sino en la profundidad del vínculo que permanece.\n\nDespués de perderlo, descubrimos lo silencioso y solitario que puede ser el duelo. Seguimos amando y echando de menos a nuestro hijo; sigue siendo parte de la familia. Sin embargo, el mundo suele guardar silencio en torno a su nombre.\n\nAños después, el amor por Sky dio origen a Skysbridge: un lugar donde los hijos que se fueron demasiado pronto pueden tener un nombre, ser honrados y recordados con dignidad, y donde sus historias pueden permanecer.\n\nSky es la primera luz del cielo lleno de estrellas. Con su estrella comenzó este lugar y, junto a él, cada hijo puede tener su propia luz."
+        "Vivió solo unos meses. Pero ninguna medida del tiempo puede expresar lo que significa para nosotros. Para su madre y para mí, siempre será una parte infinitamente amada de nuestras vidas. Nos enseñó que el amor no se cuenta en años, sino en la profundidad del vínculo que permanece.\n\nDespués de perderlo, descubrimos lo silencioso y solitario que puede ser el duelo. Seguimos amando y echando de menos a nuestro hijo; sigue siendo parte de la familia. Sin embargo, el mundo suele guardar silencio en torno a su nombre.\n\nAños después, el amor por Sky dio origen a Skysbridge: un lugar donde los hijos que se fueron demasiado pronto pueden tener un nombre, ser honrados y recordados con dignidad, y donde sus historias pueden permanecer.\n\nSky es la primera luz del cielo lleno de estrellas. Con su estrella comenzó este lugar y, junto a él, cada hijo puede tener su propia luz."
     };
 
     const personalSkyOpening =
-      "El momento en que supe que Sky existía fue uno de los más felices de mi vida. Tener que despedirme de él se convirtió en el dolor más profundo que he conocido.";
+      "El momento en que supimos que Sky existía fue uno de los más felices de nuestras vidas. Tener que despedirnos de él se convirtió en nuestro dolor más profundo.";
     const legacySkyOpening = "El momento en que supe que Sky existía fue uno de los más felices de mi vida. Tener que dejarlo ir se convirtió en el dolor más profundo que he conocido.";
 
     if (slug === "sky") {

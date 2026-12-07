@@ -768,11 +768,11 @@
     let star = {
       name: "Sky",
       story:
-        "Sky lived only a short time, but he changed our lives forever. His life taught us that love is not measured in years, but in the depth of the bond we share.\n\nAfter losing him, we discovered how lonely grief can become. Many parents carry their pain in silence, believing they are alone.\n\nSkysbridge was created in Sky’s memory so that children who left too soon can be named, honoured and remembered with dignity.\n\nSky is the first star in A Sky Full of Stars. His light became the beginning of a place where every child’s story may continue to shine."
+        "Sky lived only a short time, but he changed our lives forever. For his mother and me, he will always remain an infinitely loved part of our lives. His life taught us that love is not measured in years, but in the depth of the bond we share.\n\nAfter losing him, we discovered how lonely grief can become. Many parents carry their pain in silence, believing they are alone.\n\nSkysbridge was created in Sky’s memory so that children who left too soon can be named, honoured and remembered with dignity.\n\nSky is the first star in A Sky Full of Stars. His light became the beginning of a place where every child’s story may continue to shine."
     };
 
     const personalSkyOpening =
-      "The moment I learned that Sky existed was one of the happiest moments of my life. Having to let him go became the deepest pain I have ever known.";
+      "The moment we learned that Sky existed was one of the happiest moments of our lives. Having to let him go became our deepest pain.";
     const legacySkyOpening =
       "The moment I first learned of Sky was the greatest happiness of my life. Having to let him go became my deepest pain.";
 
