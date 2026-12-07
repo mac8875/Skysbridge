@@ -77,3 +77,31 @@ html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-role sele
 @keyframes sbWelcomeHeart{0%{opacity:0;transform:translate(-6px,8px) scale(.8)}25%{opacity:.9}60%{opacity:.8}100%{opacity:0;transform:translate(7px,-22px) scale(1.02)}}
 @keyframes sbWelcomeDust{0%{opacity:0;transform:translateY(4px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-13px)}}
 @media(prefers-reduced-motion:reduce){.sb-welcome-star .sb-welcome-heart{animation:none;opacity:.8}.sb-welcome-star .sb-welcome-dust{animation:none;opacity:0}}
+
+/* Quiet welcome: settings stay collapsed until the visitor asks for them. */
+html body .modal-card.sb-family-welcome-card{padding:clamp(22px,4.5vw,34px)}
+html body .modal-card.sb-family-welcome-card #modalContent > article.sb-welcome-content{
+  gap:clamp(12px,2.4vw,17px);
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-content .sb-welcome-continue{
+  width:auto;min-width:min(100%,132px);max-width:100%;padding:9px 28px;
+  margin:5px auto 0;font-size:1.12rem;min-height:44px;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-preferences{
+  width:100%;min-width:0;text-align:center;margin:0;color:var(--gold-soft);
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-preferences summary{
+  list-style:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  cursor:pointer;min-height:44px;padding:4px 10px;
+  font:500 1rem/1.3 "Cormorant Garamond",Georgia,serif;
+  color:var(--gold-soft);text-decoration:none;
+}
+.sb-welcome-preferences summary::-webkit-details-marker{display:none}
+.sb-welcome-preferences summary::after{content:"";width:7px;height:7px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.sb-welcome-preferences[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.sb-welcome-preferences-body{display:grid;justify-items:center;gap:12px;margin:4px auto 0;padding:15px 0 0;border-top:1px solid #f1cf8540}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-preferences .sb-welcome-quiet-action{
+  border:0;background:none;color:var(--gold-soft);font:500 1rem/1.3 "Cormorant Garamond",Georgia,serif;
+  min-height:44px;padding:5px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;
+}
+.sb-welcome-preferences summary:focus-visible,.sb-welcome-quiet-action:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:5px}
