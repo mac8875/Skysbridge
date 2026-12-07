@@ -63,3 +63,17 @@ html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-role{
 html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-role select{
   justify-self:center;
 }
+
+/* One soft golden heart and four faint sparks, once on opening. No extra colors or sound. */
+.sb-welcome-star .sb-welcome-heart,.sb-welcome-star .sb-welcome-dust{position:absolute;pointer-events:none;color:var(--gold-soft)}
+.sb-welcome-star .sb-welcome-heart{width:20px;height:20px;right:2px;top:12px;opacity:0;animation:sbWelcomeHeart 3.8s ease-in-out .35s 1 both}
+.sb-welcome-star .sb-welcome-heart svg{width:100%;height:100%;display:block}
+.sb-welcome-star .sb-welcome-dust{inset:0;opacity:0;animation:sbWelcomeDust 3.3s ease-out 1.3s 1 both}
+.sb-welcome-star .sb-welcome-dust i{position:absolute;display:block;width:3px;height:3px;border-radius:50%;background:currentColor;box-shadow:0 0 6px currentColor}
+.sb-welcome-star .sb-welcome-dust i:nth-child(1){top:7%;right:18%}
+.sb-welcome-star .sb-welcome-dust i:nth-child(2){top:18%;right:2%;width:2px;height:2px}
+.sb-welcome-star .sb-welcome-dust i:nth-child(3){top:32%;right:9%}
+.sb-welcome-star .sb-welcome-dust i:nth-child(4){top:2%;right:5%;width:2px;height:2px}
+@keyframes sbWelcomeHeart{0%{opacity:0;transform:translate(-6px,8px) scale(.8)}25%{opacity:.9}60%{opacity:.8}100%{opacity:0;transform:translate(7px,-22px) scale(1.02)}}
+@keyframes sbWelcomeDust{0%{opacity:0;transform:translateY(4px)}30%{opacity:.7}100%{opacity:0;transform:translateY(-13px)}}
+@media(prefers-reduced-motion:reduce){.sb-welcome-star .sb-welcome-heart{animation:none;opacity:.8}.sb-welcome-star .sb-welcome-dust{animation:none;opacity:0}}

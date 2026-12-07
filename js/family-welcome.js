@@ -7,7 +7,21 @@
     en:{roles:{mother:"Mom",father:"Dad",grandmother:"Grandma",grandfather:"Grandpa",sister:"Sister",brother:"Brother",aunt:"Aunt",uncle:"Uncle"},hello:"Hello",first:"It's lovely to have you here.",again:"Welcome back.",next:"Continue",hide:"Don't show automatically again",settings:"Personal welcome",enabled:"Show welcome message",role:"My greeting (optional)",none:"No personal greeting",title:"A light for you"},
     es:{roles:{mother:"Mamá",father:"Papá",grandmother:"Abuela",grandfather:"Abuelo",sister:"Hermana",brother:"Hermano",aunt:"Tía",uncle:"Tío"},hello:"Hola",first:"Qué alegría que estés aquí.",again:"Te damos la bienvenida de nuevo.",next:"Continuar",hide:"No volver a mostrar automáticamente",settings:"Bienvenida personal",enabled:"Mostrar el mensaje de bienvenida",role:"Mi saludo (opcional)",none:"Sin saludo personal",title:"Una luz para ti"}
   };
-  const lang=()=>words[document.documentElement.lang?.slice(0,2)]||words.en;
+  const language=()=>Object.prototype.hasOwnProperty.call(words,document.documentElement.lang?.slice(0,2))?document.documentElement.lang.slice(0,2):"en";
+  const lang=()=>words[language()];
+  // Language-independent phrase IDs: shuffle without repetition, including across language switches.
+  const welcomePhrases=Object.freeze({"de":["Schön, dass du da bist.","Hier hat deine Liebe ihren Platz.","Ein kleines Licht nur für dich.","Wie schön, dass du wieder da bist.","Willkommen zurück.","Was uns verbindet, bleibt.","Liebe bleibt, auch wenn Worte fehlen.","Hier darf die Erinnerung leuchten.","Manche Verbindungen bleiben für immer.","Ein stiller Moment der Nähe.","In der Erinnerung bleiben wir verbunden.","Du darfst hier einfach sein."],"en":["It's lovely to have you here.","There is a place for your love here.","A little light just for you.","It's so lovely to see you again.","Welcome back.","What connects us endures.","Love remains, even when words fail.","Here, memories can shine.","Some bonds last forever.","A quiet moment of closeness.","In remembrance, we stay connected.","Here, you can simply be."],"es":["Qué alegría que estés aquí.","Aquí hay un lugar para tu amor.","Una pequeña luz solo para ti.","Qué alegría volver a verte.","Qué bueno tenerte de vuelta.","Lo que nos une permanece.","El amor permanece, incluso cuando faltan las palabras.","Aquí los recuerdos pueden brillar.","Hay vínculos que duran para siempre.","Un instante de cercanía.","En el recuerdo seguimos unidos.","Aquí puedes simplemente estar."]});
+  const phraseIds=Object.freeze(welcomePhrases.en.map((_,i)=>i));
+  function pickWelcomePhrase(state,random=Math.random){
+    const last=Number.isInteger(state.lastPhrase)&&phraseIds.includes(state.lastPhrase)?state.lastPhrase:null;
+    let remaining=Array.isArray(state.remainingPhrases)?[...new Set(state.remainingPhrases.filter(i=>phraseIds.includes(i)&&i!==last))]:phraseIds.filter(i=>i!==last);
+    if(!remaining.length)remaining=[...phraseIds];
+    const eligible=remaining.filter(i=>i!==last);
+    const firstChoices=eligible.filter(i=>i<3);
+    const choices=!state.seen&&firstChoices.length?firstChoices:eligible;
+    const id=choices[Math.floor(random()*choices.length)];
+    return {id,remaining:remaining.filter(i=>i!==id)};
+  }
   const valid=(key)=>Object.prototype.hasOwnProperty.call(lang().roles,key);
   const key=(id)=>"sb-family-welcome-v1:"+id;
   let context=null, running=false, timer=null, lastTouch=0, nextCheck=0, explicitPending=false;
@@ -100,13 +114,14 @@
       const current=read(c.id);
       if(current.enabled===false||(!explicitPending&&!due(current,Date.now())))return;
       const w=lang(),hello=greeting(c,stars,current);
-      const sentence=current.seen?w.again:w.first;
+      const phrase=pickWelcomePhrase(current);
+      const sentence=welcomePhrases[language()][phrase.id];
       const salutationMarkup='<span class="sb-welcome-salutation" data-welcome-salutation'+(hello?'':' hidden')+'>'+escape(hello)+'</span>';
-      const cards=stars.slice(0,8).map(star=>'<div class="sb-welcome-child"><span class="sb-welcome-star" aria-hidden="true">'+(star.sky?'<img src="assets/memorial-star.svg" alt="">':c.symbol("standard",false,star.style))+'</span><strong>'+escape(star.name)+'</strong></div>').join("");
+      const cards=stars.slice(0,8).map(star=>'<div class="sb-welcome-child"><span class="sb-welcome-star" aria-hidden="true">'+(star.sky?'<img src="assets/memorial-star.svg" alt="">':c.symbol("standard",false,star.style))+('<span class="sb-welcome-heart" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20.5 3.8 12.4C-2 6.5 6.5 0 12 7.2 17.5 0 26 6.5 20.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="sb-welcome-dust" aria-hidden="true"><i></i><i></i><i></i><i></i></span>')+'</span><strong>'+escape(star.name)+'</strong></div>').join("");
       const own=stars.length===1&&stars[0].own;
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2>'+(own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(current.ownRole)+'</select></label>':'')+'<button class="button button-gold" type="button" data-welcome-next>'+escape(w.next)+'</button><button class="button button-outline sb-welcome-hide" type="button" data-welcome-hide>'+escape(w.hide)+'</button></article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
-      update(c.id,{seen:true,lastActive:Date.now()});explicitPending=false;lastTouch=Date.now();
+      update(c.id,{seen:true,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
       root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
