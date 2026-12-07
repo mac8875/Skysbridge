@@ -105,3 +105,51 @@ html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-preferenc
   min-height:44px;padding:5px 10px;cursor:pointer;text-decoration:underline;text-underline-offset:.2em;
 }
 .sb-welcome-preferences summary:focus-visible,.sb-welcome-quiet-action:focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px;border-radius:5px}
+
+/* V6: center the complete member card on its own axis in the app and on the web. */
+html body #memberPanel:not([hidden]){
+  display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;justify-content:center;
+  text-align:center;gap:18px;
+}
+html body #memberPanel > div{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;max-width:100%;min-width:0;text-align:center;
+}
+html body #memberPanel > div > .eyebrow{
+  width:100%;text-align:center;justify-content:center;margin-inline:auto;
+}
+html body #memberPanel .member-welcome-row{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  width:100%;min-width:0;gap:12px;text-align:center;
+}
+html body #memberPanel #memberGreeting{
+  margin:.1em auto;max-width:100%;text-align:center;overflow-wrap:anywhere;
+}
+html body #memberPanel #signOut{
+  align-self:center;flex:0 0 auto;margin:0 auto;max-width:100%;
+}
+html body #memberPanel #memberEmail{
+  width:100%;max-width:100%;margin:10px auto 0;text-align:center;overflow-wrap:anywhere;
+}
+html body #memberPanel #adminBadge:not([hidden]),
+html body #memberPanel #changeMemberName:not([hidden]){
+  align-self:center;max-width:100%;margin:12px auto 0;
+}
+html body #memberPanel #memberNameForm:not([hidden]){
+  flex:0 1 auto;width:min(100%,420px);margin:0 auto;text-align:center;
+}
+html body #memberPanel .member-name-form-actions{justify-content:center}
+html body #memberPanel .sb-welcome-settings{
+  align-self:center;width:100%;max-width:100%;margin:0 auto;text-align:center;
+}
+html body #memberPanel .sb-welcome-settings summary{
+  width:fit-content;max-width:100%;margin-inline:auto;text-align:center;
+}
+html body #memberPanel .sb-welcome-settings label{
+  text-align:center;justify-items:center;justify-content:center;
+}
+html body #memberPanel .sb-welcome-settings .sb-welcome-custom-label{
+  display:grid;justify-items:center;justify-content:stretch;
+}
+html body #memberPanel .sb-welcome-settings select{justify-self:center;margin-inline:auto}
+html body #memberPanel .sb-welcome-settings > .button{display:flex;width:fit-content;max-width:100%;margin:12px auto 0}
