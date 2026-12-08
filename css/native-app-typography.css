@@ -233,3 +233,41 @@ html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .
     --native-welcome-image-height:clamp(480px,56.25vw,800px);
   }
 }
+
+
+/* Native action buttons: one compact, multilingual size throughout the app.
+   Main CTAs share a width and minimum height; longer translations may wrap
+   and grow naturally. Keep navigation, map controls and inline utility
+   actions compact, and preserve the original gold/outline visual treatment. */
+html:is(.skysbridge-native,.native-app) {
+  --native-action-width: 18rem;
+  --native-action-min-height: 56px;
+  --native-action-font-size: 1.0625rem;
+}
+html:is(.skysbridge-native,.native-app) body :is(main,.modal-card) .button:is(.button-gold,.button-outline):not(
+  .header-auth-button,.member-name-toggle,.member-name-cancel,
+  .help-return,#signOut,
+  #adminPanel *,.review-item *,.review-actions *,.member-name-form-actions *,
+  .member-welcome-row *,.wall-controls *,.tabs *
+) {
+  box-sizing:border-box;
+  width:min(100%,var(--native-action-width))!important;
+  max-width:100%!important;
+  min-width:0;
+  min-height:var(--native-action-min-height)!important;
+  height:auto;
+  padding:8px 12px!important;
+  font-size:var(--native-action-font-size)!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  text-wrap:balance;
+  text-align:center;
+  justify-content:center;
+  justify-self:center;
+  align-self:center;
+}
+html:is(.skysbridge-native,.native-app) body :is(.support-card,.dashboard-card,.help-card,.room-card,.sb-welcome-content) > .button:is(.button-gold,.button-outline) {
+  margin-inline:auto;
+}
