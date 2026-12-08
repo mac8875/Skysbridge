@@ -26,6 +26,10 @@
   const valid=(key)=>Object.prototype.hasOwnProperty.call(lang().roles,key);
   const key=(id)=>"sb-family-welcome-v1:"+id;
   let context=null, running=false, timer=null, lastTouch=0, nextCheck=0, explicitPending=false, returnPending=false;
+  // Android WebView can stay alive when Home or screen lock is used.
+  // Keep the first departure timestamp across duplicate pause/visibility events.
+  const native=Boolean(window.Capacitor?.isNativePlatform?.()||["android","ios"].includes(window.Capacitor?.getPlatform?.())||document.documentElement.classList.contains("skysbridge-native"));
+  let departed=false,nativePaused=false;
   const volatile=new Map();
   function read(id){
     try {const raw=localStorage.getItem(key(id));if(raw)return JSON.parse(raw)||{};}catch{}
@@ -41,12 +45,12 @@
   function options(selected){const w=lang();return '<option value="">'+escape(w.none)+'</option>'+Object.entries(w.roles).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+escape(v)+'</option>').join("");}
   const cleanCustom=value=>Array.from(String(value??"").replace(/[\u0000-\u001f\u007f]/g,"").trim()).slice(0,40).join("");
   function customField(value){return '<label class="sb-welcome-custom-label">'+escape({"de":"Eigene Anrede (freiwillig)","en":"Custom greeting name (optional)","es":"Nombre afectivo personalizado (opcional)"}[language()])+'<input type="text" maxlength="40" autocomplete="off" data-welcome-custom value="'+escape(cleanCustom(value))+'"></label>';}
-  function blocked(c){return document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
+  function blocked(c){return nativePaused||departed||document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
   function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
   function clear(){context=null;explicitPending=false;returnPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
   function touch(){
     const c=context;
-    if(!c||document.visibilityState==="hidden")return;
+    if(!c||nativePaused||departed||document.visibilityState==="hidden")return;
     const now=Date.now(),s=read(c.id);
     if(s.enabled===false)return;
     // Activity inside an already-open page never starts a new welcome.
@@ -54,13 +58,23 @@
     if(s.seen&&now-lastTouch>=30000){update(c.id,{lastActive:now});lastTouch=now;}
   }
   function onReturn(){
-    const c=context;if(!c||document.visibilityState==="hidden")return;
+    if(nativePaused||document.visibilityState==="hidden")return;
+    const wasDeparted=departed;departed=false;
+    const c=context;if(!c)return;
     const s=read(c.id);if(s.enabled===false)return;
     if(explicitPending){consider();return;}
     if(due(s,Date.now())){returnPending=true;nextCheck=0;consider();}
-    else{ returnPending=false;touch(); }
+    else{
+      returnPending=false;
+      // Resume of a short visit starts a fresh foreground session. It must
+      // not carry the previous absence into the next screen lock.
+      if(wasDeparted&&s.seen){const now=Date.now();update(c.id,{lastActive:now});lastTouch=now;}
+      else touch();
+    }
   }
   function recordDeparture(){
+    if(departed)return;
+    departed=true;
     const c=context;if(!c||explicitPending||returnPending)return;
     const s=read(c.id);if(s.enabled!==false&&s.seen)update(c.id,{lastActive:Date.now()});
   }
@@ -177,5 +191,30 @@
   window.addEventListener("keydown",touch);
   window.addEventListener("pagehide",recordDeparture);
   window.addEventListener("pageshow",event=>{if(event.persisted)onReturn();});
+  if(native){
+    const pause=()=>{nativePaused=true;recordDeparture();};
+    const resume=()=>{nativePaused=false;onReturn();};
+    // Capacitor Android dispatches Cordova-compatible document lifecycle events
+    // even when the WebView document has not changed its visibility state.
+    document.addEventListener("pause",pause);
+    document.addEventListener("resume",resume);
+    // Optional App plugin, if present in a future native build.
+    const app=window.Capacitor?.Plugins?.App;
+    if(app&&window.Capacitor?.isPluginAvailable?.("App")){
+      Promise.resolve(app.addListener("pause",pause)).catch(()=>{});
+      Promise.resolve(app.addListener("resume",resume)).catch(()=>{});
+    }
+    // Focus and a foreground heartbeat are fallback signals for a WebView
+    // that misses lifecycle callbacks or is suspended without a pause event.
+    window.addEventListener("blur",recordDeparture);
+    window.addEventListener("focus",()=>{if(!nativePaused)onReturn();});
+    let heartbeat=Date.now();
+    setInterval(()=>{
+      const now=Date.now(),gap=now-heartbeat;heartbeat=now;
+      if(nativePaused||departed||document.visibilityState==="hidden")return;
+      if(gap>=RETURN_INTERVAL)onReturn();
+      else touch();
+    },30000);
+  }
   window.SkysbridgeFamilyWelcome={start,clear};
 })();
