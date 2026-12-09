@@ -95,6 +95,8 @@
 
     const close = () => {
       if (!intro.isConnected || intro.classList.contains('is-leaving')) return;
+      // The opaque intro covers the already loaded app until the exit starts.
+      document.documentElement.classList.remove('skysbridge-intro-pending');
       intro.classList.add('is-leaving');
       video?.pause();
       window.setTimeout(() => {
