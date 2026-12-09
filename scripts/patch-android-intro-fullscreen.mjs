@@ -34,10 +34,21 @@ const classOpen = 'public class MainActivity extends BridgeActivity {';
 if (!source.includes(classOpen)) throw new Error('Unexpected Capacitor MainActivity template');
 
 const bridge = `
+    // Store the Activity departure independently of the WebView and its JS timers.
+    private volatile boolean welcomeForeground = false;
+    private volatile long welcomePausedAt = 0;
+    private volatile long welcomeResumedAt = 0;
+
     @Override
     public void onCreate(android.os.Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        welcomePausedAt = getSharedPreferences("skysbridge_welcome_lifecycle", MODE_PRIVATE)
+            .getLong("paused_at", 0L);
         getBridge().getWebView().addJavascriptInterface(new Object() {
+            @JavascriptInterface
+            public String getWelcomeLifecycle() {
+                return (welcomeForeground ? "1" : "0") + "|" + welcomePausedAt + "|" + welcomeResumedAt;
+            }
             @JavascriptInterface
             public void setFullscreen(boolean enabled) {
                 runOnUiThread(() -> getWindow().getDecorView().setSystemUiVisibility(
@@ -53,10 +64,32 @@ const bridge = `
             }
         }, "SkysbridgeNative");
     }
+
+    @Override
+    public void onPause() {
+        if (welcomeForeground) {
+            welcomePausedAt = System.currentTimeMillis();
+            welcomeForeground = false;
+            getSharedPreferences("skysbridge_welcome_lifecycle", MODE_PRIVATE)
+                .edit().putLong("paused_at", welcomePausedAt).commit();
+        }
+        super.onPause();
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        welcomeResumedAt = System.currentTimeMillis();
+        welcomeForeground = true;
+        if (getBridge() != null && getBridge().getWebView() != null) {
+            getBridge().getWebView().post(() -> getBridge().getWebView().evaluateJavascript(
+                "window.dispatchEvent(new Event('skysbridge:native-return'))", null));
+        }
+    }
 `;
 
 const closingBrace = source.lastIndexOf('}');
 if (closingBrace < 0) throw new Error('MainActivity class has no closing brace');
 source = source.slice(0, closingBrace) + bridge + source.slice(closingBrace);
 await writeFile(activityPath, source);
-console.log('Installed Android immersive mode for the intro sequence');
+console.log('Installed Android immersive mode and persistent welcome lifecycle bridge');
