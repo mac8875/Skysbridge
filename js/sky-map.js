@@ -164,7 +164,21 @@
     s.plus=make("+",t.zoomIn,()=>zoomAt(s,s.zoom*1.35));
     s.minus=make("−",t.zoomOut,()=>zoomAt(s,s.zoom/1.35));
     make("⌖",t.home,()=>focusStar(s,s.items[0]));
-    make("✦",t.all,()=>overview(s));
+    const galaxy=make("",t.all,()=>overview(s));
+    galaxy.classList.add("sky-map-galaxy");
+    const ns="http://www.w3.org/2000/svg";
+    const svg=document.createElementNS(ns,"svg");
+    svg.setAttribute("viewBox","0 0 32 32");
+    svg.setAttribute("aria-hidden","true");
+    svg.setAttribute("focusable","false");
+    for(const [x,y,r] of [[16,16,6],[7,7,3],[24,6,2.8],[5,21,2.5],[25,25,3.5],[15,3,1.4],[13,28,1.5],[29,15,1.3]]){
+      const star=document.createElementNS(ns,"path");
+      star.setAttribute("d","M0 -5 L1.1 -1.1 L5 0 L1.1 1.1 L0 5 L-1.1 1.1 L-5 0 L-1.1 -1.1Z");
+      star.setAttribute("transform","translate("+x+" "+y+") scale("+(r/5)+")");
+      star.setAttribute("fill","currentColor");
+      svg.append(star);
+    }
+    galaxy.append(svg);
     const footer=document.createElement("div");footer.className="sky-map-footer";
     const form=document.createElement("form");form.className="sky-map-find";
     const input=document.createElement("input");input.type="search";input.placeholder=t.find;
