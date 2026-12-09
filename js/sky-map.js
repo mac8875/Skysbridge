@@ -56,9 +56,9 @@
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
   const language = () => (document.documentElement.lang || "en").slice(0, 2);
   const strings = {
-    de: { zoomIn:"Vergrößern", zoomOut:"Verkleinern", home:"Zum eigenen Stern", all:"Alle Sterne", find:"Stern suchen", search:"Suchen", noMatch:"Kein Stern gefunden", names:"Zum Lesen der Namen hineinzoomen", help:"Sternenhimmel. Mit den Pfeiltasten bewegen, Plus und Minus zum Zoomen.", count:n => n === 1 ? "1 Stern" : n+" Sterne" },
-    en: { zoomIn:"Zoom in", zoomOut:"Zoom out", home:"Return to your star", all:"All stars", find:"Find a star", search:"Search", noMatch:"No star found", names:"Zoom in to read names", help:"Sky map. Arrow keys to move, plus and minus to zoom.", count:n => n === 1 ? "1 star" : n+" stars" },
-    es: { zoomIn:"Acercar", zoomOut:"Alejar", home:"Volver a tu estrella", all:"Todas las estrellas", find:"Buscar una estrella", search:"Buscar", noMatch:"No se encontró ninguna estrella", names:"Acerca para leer los nombres", help:"Mapa de estrellas. Usa las flechas para mover y más o menos para acercar o alejar.", count:n => n === 1 ? "1 estrella" : n+" estrellas" }
+    de: { zoomIn:"Vergrößern", zoomOut:"Verkleinern", home:"Zum eigenen Stern", all:"Alle Sterne", find:"Stern suchen", search:"Suchen", noMatch:"Kein Stern gefunden", names:"Zum Lesen der Namen hineinzoomen", explore:"Vollbild zum Wischen und Zoomen", help:"Sternenhimmel. Mit den Pfeiltasten bewegen, Plus und Minus zum Zoomen.", count:n => n === 1 ? "1 Stern" : n+" Sterne" },
+    en: { zoomIn:"Zoom in", zoomOut:"Zoom out", home:"Return to your star", all:"All stars", find:"Find a star", search:"Search", noMatch:"No star found", names:"Zoom in to read names", explore:"Open fullscreen to swipe and pinch", help:"Sky map. Arrow keys to move, plus and minus to zoom.", count:n => n === 1 ? "1 star" : n+" stars" },
+    es: { zoomIn:"Acercar", zoomOut:"Alejar", home:"Volver a tu estrella", all:"Todas las estrellas", find:"Buscar una estrella", search:"Buscar", noMatch:"No se encontró ninguna estrella", names:"Acerca para leer los nombres", explore:"Abre la pantalla completa para mover y ampliar", help:"Mapa de estrellas. Usa las flechas para mover y más o menos para acercar o alejar.", count:n => n === 1 ? "1 estrella" : n+" estrellas" }
   };
   const copy = () => strings[language()] || strings.en;
 
@@ -117,7 +117,7 @@
     const leo=s.wall.querySelector("[data-leo-constellation]");
     if (leo) leo.style.visibility=sky && sky.card.style.visibility!=="hidden"?"":"hidden";
     if (sky && sky.card.style.visibility!=="hidden") positionLeoConstellation(s.wall);
-    s.caption.textContent=copy().count(s.items.length)+(z<.62?" · "+copy().names:"");
+    s.caption.textContent=copy().count(s.items.length)+(z<.62?" · "+copy().names:"")+(!s.wall.classList.contains("is-fullscreen")&&window.matchMedia?.("(pointer: coarse)").matches?" · "+copy().explore:"");
     s.minus.disabled=z<=s.minZoom+1e-6;
     s.plus.disabled=z>=2-1e-6;
   }
@@ -267,7 +267,7 @@
     s.worldX=points.reduce((max,p)=>Math.max(max,Math.abs(p.x)+s.extentX),s.extentX);
     s.worldY=points.reduce((max,p)=>Math.max(max,Math.abs(p.y)+s.extentY),s.extentY);
     const fit=fitZoom(s);s.minZoom=fit;
-    if(!sameStars){s.zoom=fit;s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
+    if(!sameStars){s.zoom=Math.max(.8,fit);s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
     else{s.zoom=clamp(s.zoom,s.minZoom,2);constrain(s);}
     // The existing page search also locates a sole matching memorial.
     const q=normalName(document.querySelector("#memorialSearch")?.value);
