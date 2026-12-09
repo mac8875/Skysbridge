@@ -1,7 +1,7 @@
 [build]
   publish = "."
   # Optional CC0 seasonal sound; the rest of the website never depends on audio availability.
-  command = "python3 scripts/bundle-christmas-bells.py"
+  command = "python3 scripts/bundle-christmas-bells.py && python3 scripts/stamp-version.py --root . --platform web"
 
 [[headers]]
   for = "/*"

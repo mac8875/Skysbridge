@@ -1,0 +1,31 @@
+import importlib.util
+import tempfile
+import unittest
+from pathlib import Path
+
+spec = importlib.util.spec_from_file_location("stamp", Path(__file__).with_name("stamp-version.py"))
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+
+class VersionStampTests(unittest.TestCase):
+    def test_web_and_app(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rev = "0123456789abcdef" * 2
+            for lang in ("de", "en", "es"):
+                (root / f"index-{lang}.html").write_text(f'<html lang="{lang}"><body><footer><p class="site-version">App version 1.0.12</p></footer></body></html>', encoding="utf-8")
+            (root / "privacy.html").write_text('<html lang="en"><body>Privacy</body></html>', encoding="utf-8")
+            module.stamp(root, "web", rev)
+            for page in root.glob("*.html"):
+                text = page.read_text()
+                self.assertIn(rev[:12], text)
+                self.assertNotIn("1.0.12", text)
+            module.stamp(root, "android", rev, "874")
+            for page in root.glob("*.html"):
+                text = page.read_text()
+                self.assertIn("1.0.874", text)
+                self.assertEqual(text.count('class="site-version"'), 1)
+                self.assertIn(f'data-source-revision="{rev}"', text)
+
+if __name__ == "__main__":
+    unittest.main()
