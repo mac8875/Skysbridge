@@ -56,126 +56,100 @@
       a.bottom + gap > b.top;
   }
 
-  function layoutWithoutLabelOverlaps(stars, center, container, baseHeight, initialExtra, fullscreen) {
+  function layoutWithoutLabelOverlaps(stars, center, container, fullscreen) {
     const wall = container.getBoundingClientRect();
     if (!wall.width || !wall.height) return 0;
-
+    const width = container.clientWidth || wall.width;
+    const height = container.clientHeight || wall.height;
+    const edge = 16;
+    const gap = 24;
+    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+    const originX = wall.left + (container.clientLeft || 0);
+    const originY = wall.top + (container.clientTop || 0);
     const items = stars.map((card, index) => {
-      const cardRect = card.getBoundingClientRect();
-      const cx = cardRect.left + cardRect.width / 2 - wall.left;
-      const cy = cardRect.top + cardRect.height / 2 - wall.top;
-      const label = card.querySelector("strong");
-      const labelRect = label?.getBoundingClientRect() || cardRect;
-      const symbol = card.querySelector(".memorial-symbol") || card.querySelector(".sky-symbol") || card;
-      const symbolRect = symbol.getBoundingClientRect();
+      const rect = card.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      // Reserve the whole card, its wrapped label and the visible symbol.
+      const parts = [rect, ...Array.from(card.querySelectorAll(
+        "strong, .memorial-symbol, .memorial-star-volume, .memorial-star-shape, .sky-symbol, .memorial-candle-image"
+      )).map(el => el.getBoundingClientRect()).filter(r => r.width && r.height)];
+      const padding = 10; // room for the animated glow and hover growth
       return {
-        card,
-        index,
-        x: cx,
-        y: cy,
-        isCenter: card === center,
-        label: {
-          left: labelRect.left - (cardRect.left + cardRect.width / 2),
-          right: labelRect.right - (cardRect.left + cardRect.width / 2),
-          top: labelRect.top - (cardRect.top + cardRect.height / 2),
-          bottom: labelRect.bottom - (cardRect.top + cardRect.height / 2)
-        },
-        symbol: {
-          left: symbolRect.left - (cardRect.left + cardRect.width / 2),
-          right: symbolRect.right - (cardRect.left + cardRect.width / 2),
-          top: symbolRect.top - (cardRect.top + cardRect.height / 2),
-          bottom: symbolRect.bottom - (cardRect.top + cardRect.height / 2)
-        }
+        card, index, x: cx - originX, y: cy - originY,
+        left: Math.min(...parts.map(r => r.left)) - cx - padding,
+        right: Math.max(...parts.map(r => r.right)) - cx + padding,
+        top: Math.min(...parts.map(r => r.top)) - cy - padding,
+        bottom: Math.max(...parts.map(r => r.bottom)) - cy + padding
       };
     });
-
-    const centerItem = items.find(item => item.isCenter);
+    const centerItem = items.find(item => item.card === center);
     if (!centerItem) return 0;
-
-    const occupied = [centerItem];
-    const satellites = items
-      .filter(item => !item.isCenter)
-      .sort((a, b) => {
-        const areaA = (a.label.right - a.label.left) * (a.label.bottom - a.label.top);
-        const areaB = (b.label.right - b.label.left) * (b.label.bottom - b.label.top);
-        return areaB - areaA || a.index - b.index;
-      });
-
-    const maxHeight = fullscreen
-      ? container.clientHeight
-      : baseHeight + initialExtra + Math.max(420, satellites.length * 190);
-    const makeRect = (item, kind, x, y) => ({
-      left: x + item[kind].left,
-      right: x + item[kind].right,
-      top: y + item[kind].top,
-      bottom: y + item[kind].bottom
+    const occupied = [];
+    const bounds = (item, x, y) => ({
+      left: x + item.left, right: x + item.right,
+      top: y + item.top, bottom: y + item.bottom
     });
-
-    const conflicts = (item, x, y) => {
-      const labelRect = makeRect(item, "label", x, y);
-      const symbolRect = makeRect(item, "symbol", x, y);
-      return occupied.some(other => {
-        const otherLabel = makeRect(other, "label", other.x, other.y);
-        const otherSymbol = makeRect(other, "symbol", other.x, other.y);
-        return overlaps(labelRect, otherLabel, 16) ||
-          overlaps(labelRect, otherSymbol, 12) ||
-          overlaps(symbolRect, otherLabel, 12) ||
-          overlaps(symbolRect, otherSymbol, 18);
-      });
+    const fits = (item, x, y) => !occupied.some(other =>
+      overlaps(bounds(item, x, y), bounds(other, other.x, other.y), gap)
+    );
+    const xRange = item => {
+      const min = edge - item.left, max = width - edge - item.right;
+      return min <= max ? [min, max] : [width / 2, width / 2];
     };
+    const place = (item, x, y) => {
+      item.x = x;
+      item.y = y;
+      item.card.style.setProperty("--star-x", `${x}px`);
+      item.card.style.setProperty("--star-y", `${y}px`);
+      occupied.push(item);
+    };
+    // Pixel coordinates prevent the centre moving when the wall grows.
+    const [centerMin, centerMax] = xRange(centerItem);
+    place(centerItem, clamp(centerItem.x, centerMin, centerMax),
+      Math.max(edge - centerItem.top, centerItem.y));
 
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const step = 58;
+    const satellites = items.filter(item => item !== centerItem).sort((a, b) =>
+      (b.right - b.left) * (b.bottom - b.top) -
+      (a.right - a.left) * (a.bottom - a.top) || a.index - b.index
+    );
+    const step = 48;
     satellites.forEach((item, order) => {
-      const minX = Math.max(12, 12 - item.label.left);
-      const maxX = Math.min(wall.width - 12, wall.width - 12 - item.label.right);
-      const minY = Math.max(12, 12 - item.label.top);
-      const maxY = Math.min(maxHeight - 12, maxHeight - 12 - item.label.bottom);
+      const [minX, maxX] = xRange(item);
+      const minY = edge - item.top;
+      const maxY = Math.max(minY, height - edge - item.bottom);
       const anchorX = clamp(item.x, minX, maxX);
       const anchorY = clamp(item.y, minY, maxY);
-      const candidates = [{ x: anchorX, y: anchorY }];
-
-      for (let ring = 1; ring <= Math.ceil((wall.width + maxHeight) / step); ring += 1) {
-        const radius = ring * step;
-        for (let point = 0; point < 20; point += 1) {
-          const angle = (point / 20) * Math.PI * 2 + order * 2.399963229728653;
-          candidates.push({
-            x: clamp(anchorX + Math.cos(angle) * radius, minX, maxX),
-            y: clamp(anchorY + Math.sin(angle) * radius, minY, maxY)
-          });
+      let chosen = fits(item, anchorX, anchorY) ? { x: anchorX, y: anchorY } : null;
+      // Try nearby points first so the map still feels like a natural sky.
+      for (let ring = 1; !chosen && ring <= Math.ceil(Math.hypot(width, height) / step); ring++) {
+        for (let point = 0; point < 20 && !chosen; point++) {
+          const angle = point / 20 * Math.PI * 2 + order * 2.399963229728653;
+          const x = clamp(anchorX + Math.cos(angle) * ring * step, minX, maxX);
+          const y = clamp(anchorY + Math.sin(angle) * ring * step, minY, maxY);
+          if (fits(item, x, y)) chosen = { x, y };
         }
       }
-
-      let chosen = candidates.find(candidate => !conflicts(item, candidate.x, candidate.y));
+      // A finite viewport can fill up. Never fall back to a colliding anchor.
+      // A new row below all existing content guarantees vertical separation.
       if (!chosen) {
-        const columns = Math.max(1, Math.floor((wall.width - 24) / 150));
-        for (let row = 0; row < satellites.length + 2 && !chosen; row += 1) {
-          for (let column = 0; column < columns && !chosen; column += 1) {
-            const candidate = {
-              x: clamp(minX + column * 150, minX, maxX),
-              y: clamp(baseHeight + initialExtra + row * 150, minY, maxY)
-            };
-            if (!conflicts(item, candidate.x, candidate.y)) chosen = candidate;
-          }
-        }
+        const bottom = Math.max(...occupied.map(other => other.y + other.bottom));
+        chosen = { x: anchorX, y: Math.max(minY, bottom + gap - item.top) };
       }
-
-      if (!chosen) chosen = { x: anchorX, y: anchorY };
-      item.x = chosen.x;
-      item.y = chosen.y;
-      item.card.style.setProperty("--star-x", `${chosen.x}px`);
-      item.card.style.setProperty("--star-y", `${chosen.y}px`);
-      occupied.push(item);
+      place(item, chosen.x, chosen.y);
     });
-
-    return Math.max(...occupied.map(item => item.y + item.label.bottom), 0);
+    const lowest = Math.max(...occupied.map(item => item.y + item.bottom), 0);
+    if (fullscreen && lowest + edge > height) {
+      container.style.setProperty("overflow-y", "auto", "important");
+    }
+    return lowest + edge;
   }
 
   function layout(cards, preferredCenter, plane) {
     const container = plane || preferredCenter?.closest(".celestial-wall") || document.querySelector(".celestial-wall");
     if (!container) return;
 
-    const stars = [...new Set(cards || [])].filter(card => card && container.contains(card));
+    const stars = [...new Set([...(cards || []), preferredCenter])].filter(card => card && container.contains(card));
     const center = preferredCenter && stars.includes(preferredCenter)
       ? preferredCenter
       : preferredCenter && container.contains(preferredCenter)
@@ -183,6 +157,8 @@
         : stars[0];
     if (!center) return;
 
+    container.style.removeProperty("overflow-y");
+    if (container.classList.contains("is-fullscreen")) container.scrollTop = 0;
     const centerX = 50;
     const centerY = 50;
     center.style.setProperty("--star-x", `${centerX}%`);
@@ -251,21 +227,25 @@
       ? 0
       : Math.max(0, Math.ceil(satellites.length / positions.length) - 1) * 560;
     container.style.setProperty("--wall-extra-height", `${initialExtra}px`);
-    const lowestLabel = layoutWithoutLabelOverlaps(
-      stars,
-      center,
-      container,
-      baseHeight,
-      initialExtra,
-      fullscreenViewport
-    );
+    const initialHeight = container.clientHeight || baseHeight + initialExtra;
+    const lowestContent = layoutWithoutLabelOverlaps(stars, center, container, fullscreenViewport);
     const collisionExtra = fullscreenViewport
       ? 0
-      : Math.max(0, Math.ceil((lowestLabel + 32 - (baseHeight + initialExtra)) / 120)) * 120;
+      : Math.max(0, Math.ceil((lowestContent - initialHeight) / 120)) * 120;
     container.style.setProperty("--wall-extra-height", `${initialExtra + collisionExtra}px`);
     positionLeoConstellation(container);
     positionAquariusConstellation(container);
   }
 
   window.SkysbridgeSkyMap = { layout };
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(() => {
+      const wall = document.querySelector(".celestial-wall");
+      if (!wall) return;
+      const stars = [...wall.querySelectorAll(".memorial-card")];
+      const center = stars.find(star => star.classList.contains("is-viewer-center"))
+        || stars.find(star => star.dataset.star === "sky") || stars[0];
+      if (center) layout(stars, center, wall);
+    }).catch(() => {});
+  }
 })();
