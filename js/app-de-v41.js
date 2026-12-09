@@ -2333,35 +2333,111 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     grid.appendChild(card);
   }
 
+
+  // Admin-only server pagination. Keep moderation actions and database policies unchanged.
+  function adminPager(root, reload, columns, defaultSort = "new") {
+    const words = ["Name oder Land suchen","Name suchen","Autor oder Stern suchen","Neueste zuerst","Älteste zuerst","Alphabetisch","Zurück","Weiter","Seite","von","Einträge","Ausblenden","Anzeigen","Aktionen","Wird geladen …","Administratorzugang ist erforderlich."];
+    if (!root._sbAdminPager || !root.contains(root._sbAdminPager.list)) {
+      const state = { page: 0, size: 20, term: "", sort: defaultSort, request: 0 };
+      const searchLabel = columns.includes("country") ? words[0] : columns.includes("author_name") ? words[2] : words[1];
+      root.innerHTML = '<div class="sb-admin-overview"><span data-admin-count aria-live="polite"></span><button type="button" class="button button-outline" data-admin-toggle aria-expanded="true">'+words[11]+'</button></div><div data-admin-body><div class="sb-admin-controls">'+
+        (columns.length ? '<input type="search" maxlength="100" data-admin-search aria-label="'+searchLabel+'" placeholder="'+searchLabel+'">' : '')+
+        '<select data-admin-sort aria-label="'+words[3]+'"><option value="new">'+words[3]+'</option><option value="old">'+words[4]+'</option>'+(columns.length ? '<option value="name">'+words[5]+'</option>' : '')+'</select></div><div data-admin-list></div><div class="sb-admin-pagination"><button type="button" class="button button-outline" data-admin-prev disabled>'+words[6]+'</button><span data-admin-page aria-live="polite"></span><button type="button" class="button button-outline" data-admin-next disabled>'+words[7]+'</button></div></div>';
+      state.list = root.querySelector("[data-admin-list]");
+      state.count = root.querySelector("[data-admin-count]");
+      state.pageLabel = root.querySelector("[data-admin-page]");
+      state.prev = root.querySelector("[data-admin-prev]");
+      state.next = root.querySelector("[data-admin-next]");
+      const search = root.querySelector("[data-admin-search]");
+      const sort = root.querySelector("[data-admin-sort]");
+      sort.value = state.sort;
+      let timer;
+      if (search) search.addEventListener("input", () => {
+        clearTimeout(timer);
+        state.term = search.value.trim();
+        state.page = 0;
+        state.request++;
+        state.prev.disabled = state.next.disabled = true;
+        state.list.textContent = words[14];
+        timer = setTimeout(reload, 300);
+      });
+      sort.addEventListener("change", () => { clearTimeout(timer); state.sort = sort.value; state.page = 0; reload(); });
+      state.prev.onclick = () => { if (state.page > 0) { state.page--; reload(); } };
+      state.next.onclick = () => { state.page++; reload(); };
+      const toggle = root.querySelector("[data-admin-toggle]");
+      const body = root.querySelector("[data-admin-body]");
+      toggle.onclick = () => {
+        body.hidden = !body.hidden;
+        toggle.setAttribute("aria-expanded", String(!body.hidden));
+        toggle.textContent = body.hidden ? words[12] : words[11];
+      };
+      root._sbAdminPager = state;
+      if (!document.getElementById("sb-admin-pager-css")) {
+        const style = document.createElement("style");
+        style.id = "sb-admin-pager-css";
+        style.textContent = ".sb-admin-overview,.sb-admin-pagination{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin:.55rem 0}.sb-admin-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;margin:.65rem 0}.sb-admin-controls input,.sb-admin-controls select{width:100%;min-width:0;box-sizing:border-box;padding:.55rem .7rem;border:1px solid #a9905f;border-radius:8px;background:#102131;color:#f5e7cc;font:inherit;font-size:14px}.sb-admin-overview button,.sb-admin-pagination button,#adminPanel .sb-admin-star-row button{min-height:36px!important;padding:.4rem .7rem!important;font-size:13px!important;line-height:1.25!important;width:auto!important;max-width:100%}.sb-admin-pagination span,.sb-admin-overview span{font-size:.85rem;color:#e6c78d}.sb-admin-pagination button:disabled{opacity:.4}.sb-admin-star-row{padding:.65rem .7rem!important;margin:.4rem 0!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:.25rem .5rem;align-items:center}.sb-admin-star-row>strong{grid-column:1/-1;font-size:1rem!important;overflow-wrap:anywhere}.sb-admin-star-row p{margin:0!important;font-size:.85rem!important;line-height:1.35!important;overflow-wrap:anywhere}.sb-admin-star-row details{grid-column:1/-1}.sb-admin-star-row summary{cursor:pointer;font-size:.85rem;color:#e6c78d}.sb-admin-star-row .review-actions{margin:.4rem 0 0!important}.sb-admin-star-row .sb-admin-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.25rem .65rem}[data-admin-body][hidden]{display:none!important}@media(min-width:700px){.sb-admin-controls{grid-template-columns:minmax(0,1fr) minmax(125px,auto)}}";
+        document.head.appendChild(style);
+      }
+    }
+    return root._sbAdminPager;
+  }
+
+  async function adminPageQuery(pager, makeQuery, columns, dateColumn, tieColumns, reload) {
+    const request = ++pager.request;
+    pager.prev.disabled = pager.next.disabled = true;
+    pager.list.textContent = ["Name oder Land suchen","Name suchen","Autor oder Stern suchen","Neueste zuerst","Älteste zuerst","Alphabetisch","Zurück","Weiter","Seite","von","Einträge","Ausblenden","Anzeigen","Aktionen","Wird geladen …","Administratorzugang ist erforderlich."][14];
+    const term = pager.term;
+    let query = makeQuery();
+    if (term && columns.length) {
+      // Quote PostgREST filter values so punctuation cannot change the filter expression.
+      const pattern = JSON.stringify("%" + term.replace(/[%_*]/g, " ") + "%");
+      query = query.or(columns.map(column => column + ".ilike." + pattern).join(","));
+    }
+    if (pager.sort === "name" && columns.length) query = query.order(columns[0], { ascending: true, nullsFirst: false });
+    query = query.order(dateColumn, { ascending: pager.sort === "old" });
+    for (const column of tieColumns) query = query.order(column, { ascending: true });
+    const from = pager.page * pager.size;
+    let result = await query.range(from, from + pager.size - 1);
+    if (request !== pager.request || !currentProfile?.is_admin || !pager.list.isConnected) return null;
+    if (result.error) return result;
+    const total = result.count ?? 0;
+    const pages = Math.max(1, Math.ceil(total / pager.size));
+    if (pager.page >= pages) { pager.page = pages - 1; reload(); return null; }
+    const words = ["Name oder Land suchen","Name suchen","Autor oder Stern suchen","Neueste zuerst","Älteste zuerst","Alphabetisch","Zurück","Weiter","Seite","von","Einträge","Ausblenden","Anzeigen","Aktionen","Wird geladen …","Administratorzugang ist erforderlich."];
+    pager.count.textContent = total.toLocaleString(document.documentElement.lang) + " " + words[10];
+    pager.pageLabel.textContent = words[8] + " " + (pager.page + 1) + " " + words[9] + " " + pages;
+    pager.prev.disabled = pager.page === 0;
+    pager.next.disabled = pager.page + 1 >= pages;
+    return result;
+  }
+
   async function loadPublishedMemorials() {
     ensurePublishedMemorialAdminSection();
 
-    const target = document.querySelector("#publishedMemorials");
-    if (!target) return;
+    const root = document.querySelector("#publishedMemorials");
+    if (!root) return;
 
     if (!currentProfile?.is_admin) {
-      target.innerHTML = `<p class="notice error">Administratorzugang ist erforderlich.</p>`;
+      root.innerHTML = `<p class="notice error">Administratorzugang ist erforderlich.</p>`;
       return;
     }
 
-    target.innerHTML = `<p class="muted">Wird geladen …</p>`;
-
-    let result = await db
+    const pager = adminPager(root, loadPublishedMemorials, ["child_name","country"], "new");
+    const target = pager.list;
+    let result = await adminPageQuery(pager, () => db
       .from("memorials")
-      .select("id,child_name,country,photo_path,created_at")
+      .select("id,child_name,country,photo_path,created_at", { count: "exact" })
       .eq("approved", true)
-      .eq("public_requested", true)
-      .order("created_at", { ascending: false });
-
+      .eq("public_requested", true), ["child_name","country"], "created_at", ["id"], loadPublishedMemorials);
+    if (!result) return;
     if (result.error && /country/i.test(result.error.message || "")) {
-      result = await db
-        .from("memorials")
-        .select("id,child_name,created_at")
-        .eq("approved", true)
-        .eq("public_requested", true)
-        .order("created_at", { ascending: false });
+      result = await adminPageQuery(pager, () => db
+      .from("memorials")
+      .select("id,child_name,photo_path,created_at", { count: "exact" })
+      .eq("approved", true)
+      .eq("public_requested", true), ["child_name"], "created_at", ["id"], loadPublishedMemorials);
+      if (!result) return;
     }
-
     if (result.error) {
       target.innerHTML = `<p class="notice error">${escapeHtml(result.error.message)}</p>`;
       return;
@@ -2375,11 +2451,11 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     }
 
     target.innerHTML = memorials.map(item => `
-      <div class="review-item">
+      <div class="review-item sb-admin-star-row">
         <strong>${escapeHtml(item.child_name)}</strong>
         ${item.country ? `<p>${escapeHtml(item.country)}</p>` : ""}
         <p>${escapeHtml(formatDate(item.created_at))}</p>
-        <div class="review-actions">
+        <details><summary>Aktionen</summary><div class="review-actions">
           <button
             class="button button-danger delete-published-memorial"
             type="button"
@@ -2387,7 +2463,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
             data-name="${escapeHtml(item.child_name)}">
             Stern löschen
           </button>
-        </div>
+        </div></details>
       </div>
     `).join("");
 
@@ -2461,23 +2537,23 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
   }
 
   async function loadAnonymousMemorials() {
-    const target = document.querySelector("#anonymousMemorials");
-    if (!target) return;
+    const root = document.querySelector("#anonymousMemorials");
+    if (!root) return;
 
     if (!currentProfile?.is_admin) {
-      target.innerHTML = `<p class="notice error">Administratorzugang ist erforderlich.</p>`;
+      root.innerHTML = `<p class="notice error">Administratorzugang ist erforderlich.</p>`;
       return;
     }
 
-    target.innerHTML = `<p class="muted">Wird geladen …</p>`;
-    const result = await db
+    const pager = adminPager(root, loadAnonymousMemorials, ["child_name"], "new");
+    const target = pager.list;
+    let result = await adminPageQuery(pager, () => db
       .from("memorials")
-      .select("id,child_name,created_at,photo_path")
+      .select("id,child_name,created_at,photo_path", { count: "exact" })
       .eq("public_requested", false)
       .eq("archived", false)
-      .is("rejection_reason", null)
-      .order("created_at", { ascending: false });
-
+      .is("rejection_reason", null), ["child_name"], "created_at", ["id"], loadAnonymousMemorials);
+    if (!result) return;
     if (result.error) {
       target.innerHTML = `<p class="notice error">Private Sterne konnten nicht geladen werden: ${escapeHtml(result.error.message)}</p>`;
       return;
@@ -2490,12 +2566,12 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
     }
 
     target.innerHTML = memorials.map(item => `
-      <div class="review-item">
+      <div class="review-item sb-admin-star-row">
         <strong>${escapeHtml(item.child_name || "Für immer geliebt")}</strong>
         <p>${escapeHtml(formatDate(item.created_at))}</p>
-        <div class="review-actions">
+        <details><summary>Aktionen</summary><div class="review-actions">
           <button class="button button-danger delete-anonymous-memorial" type="button" data-id="${escapeHtml(item.id)}">Stern löschen</button>
-        </div>
+        </div></details>
       </div>
     `).join("");
 
@@ -2540,16 +2616,18 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
   }
 
   async function loadPendingMembers() {
-    const target = document.querySelector("#pendingMembers");
-    if (!target) return;
+    const root = document.querySelector("#pendingMembers");
+    if (!root) return;
 
-    target.innerHTML = `<p class="muted">Wird geladen …</p>`;
-
-    const { data: requests, error } = await db
+    if (!currentProfile?.is_admin) { root.textContent = "Administratorzugang ist erforderlich."; return; }
+    const pager = adminPager(root, loadPendingMembers, [], "old");
+    const target = pager.list;
+    let result = await adminPageQuery(pager, () => db
       .from("group_members")
-      .select("group_id,user_id,status,joined_at")
-      .eq("status", "pending")
-      .order("joined_at", { ascending: true });
+      .select("group_id,user_id,status,joined_at", { count: "exact" })
+      .eq("status", "pending"), [], "joined_at", ["group_id","user_id"], loadPendingMembers);
+    if (!result) return;
+    const { data: requests, error } = result;
 
     if (error) {
       target.innerHTML = `<p class="notice error">${escapeHtml(error.message)}</p>`;
@@ -2630,17 +2708,19 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
 
   async function loadPendingMemorials() {
     clearReviewPhotoUrls();
-    const target = document.querySelector("#pendingMemorials");
-    if (!target) return;
+    const root = document.querySelector("#pendingMemorials");
+    if (!root) return;
 
-    target.innerHTML = `<p class="muted">Wird geladen …</p>`;
-
-    const { data, error } = await db
+    if (!currentProfile?.is_admin) { root.textContent = "Administratorzugang ist erforderlich."; return; }
+    const pager = adminPager(root, loadPendingMemorials, ["child_name","country"], "old");
+    const target = pager.list;
+    let result = await adminPageQuery(pager, () => db
       .from("memorials")
-      .select("id,child_name,remembrance,country,public_requested,photo_path,created_at")
+      .select("id,child_name,remembrance,country,public_requested,photo_path,created_at", { count: "exact" })
       .eq("approved", false)
-      .is("rejection_reason", null)
-      .order("created_at", { ascending: true });
+      .is("rejection_reason", null), ["child_name","country"], "created_at", ["id"], loadPendingMemorials);
+    if (!result) return;
+    const { data, error } = result;
 
     if (error) {
       target.innerHTML = `<p class="notice error">${escapeHtml(error.message)}</p>`;
@@ -2698,17 +2778,19 @@ ${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird 
   }
 
   async function loadPendingMemories() {
-    const target = document.querySelector("#pendingMemories");
-    if (!target) return;
+    const root = document.querySelector("#pendingMemories");
+    if (!root) return;
 
-    target.innerHTML = `<p class="muted">Wird geladen …</p>`;
-
-    const { data, error } = await db
+    if (!currentProfile?.is_admin) { root.textContent = "Administratorzugang ist erforderlich."; return; }
+    const pager = adminPager(root, loadPendingMemories, ["author_name","star_slug"], "old");
+    const target = pager.list;
+    let result = await adminPageQuery(pager, () => db
       .from("memories")
-      .select("id,star_slug,memorial_id,author_name,message,created_at")
+      .select("id,star_slug,memorial_id,author_name,message,created_at", { count: "exact" })
       .eq("approved", false)
-      .is("rejection_reason", null)
-      .order("created_at", { ascending: true });
+      .is("rejection_reason", null), ["author_name","star_slug"], "created_at", ["id"], loadPendingMemories);
+    if (!result) return;
+    const { data, error } = result;
 
     if (error) {
       target.innerHTML = `<p class="notice error">${escapeHtml(error.message)}</p>`;
