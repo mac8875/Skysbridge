@@ -2,6 +2,7 @@ import importlib.util
 import tempfile
 import unittest
 from pathlib import Path
+from datetime import date
 
 spec = importlib.util.spec_from_file_location("stamp", Path(__file__).with_name("stamp-version.py"))
 module = importlib.util.module_from_spec(spec)
@@ -15,15 +16,18 @@ class VersionStampTests(unittest.TestCase):
             for lang in ("de", "en", "es"):
                 (root / f"index-{lang}.html").write_text(f'<html lang="{lang}"><body><footer><p class="site-version">App version 1.0.12</p></footer></body></html>', encoding="utf-8")
             (root / "privacy.html").write_text('<html lang="en"><body>Privacy</body></html>', encoding="utf-8")
-            module.stamp(root, "web", rev)
+            module.stamp(root, "web", rev, build_date=date(2026, 12, 9))
             for page in root.glob("*.html"):
                 text = page.read_text()
-                self.assertIn(rev[:12], text)
+                self.assertIn(f'data-source-revision="{rev}"', text)
+                self.assertNotIn(rev[:12], text.split('style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">')[-1])
+                self.assertTrue(any(d in text for d in ("09.12.2026", "09/12/2026", "Dec 9, 2026")))
                 self.assertNotIn("1.0.12", text)
-            module.stamp(root, "android", rev, "874")
+            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 9))
             for page in root.glob("*.html"):
                 text = page.read_text()
                 self.assertIn("1.0.874", text)
+                self.assertNotIn(rev[:12], text.split('style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">')[-1])
                 self.assertEqual(text.count('class="site-version"'), 1)
                 self.assertIn(f'data-source-revision="{rev}"', text)
 

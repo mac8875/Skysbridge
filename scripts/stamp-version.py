@@ -5,16 +5,18 @@ import os
 import re
 import subprocess
 from pathlib import Path
+from datetime import datetime, timezone
 
-def stamp(root, platform, revision, build=None):
+def stamp(root, platform, revision, build=None, build_date=None):
+    build_date = build_date or datetime.now(timezone.utc).date()
     if not re.fullmatch(r"[0-9a-f]{7,40}", revision):
         raise ValueError("A valid source revision is required")
     if platform != "web" and (not build or not re.fullmatch(r"[1-9][0-9]*", build)):
         raise ValueError("Native builds require their real numeric build number")
     labels = {
-        "de": ("Web-Version", "App-Version", "Revision"),
-        "en": ("Web version", "App version", "Revision"),
-        "es": ("Versión web", "Versión de la app", "Revisión"),
+        "de": ("Web-Version", "App-Version", "Stand"),
+        "en": ("Web version", "App version", "Updated"),
+        "es": ("Versión web", "Versión de la app", "Actualización"),
     }
     version_re = re.compile(r'<p\b[^>]*class=["\'][^"\']*\bsite-version\b[^"\']*["\'][^>]*>.*?</p>', re.I | re.S)
     count = 0
@@ -24,8 +26,14 @@ def stamp(root, platform, revision, build=None):
         html = page.read_text(encoding="utf-8")
         match = re.search(r'<html\b[^>]*\blang=["\']([a-z]{2})', html, re.I)
         lang = match.group(1).lower() if match else "en"
-        web_label, app_label, rev_label = labels.get(lang, labels["en"])
-        label = f"{web_label} · {rev_label} {revision[:12]}" if platform == "web" else f"{app_label} 1.0.{build} · {rev_label} {revision[:12]}"
+        web_label, app_label, date_label = labels.get(lang, labels["en"])
+        if lang == "de":
+            date_text = build_date.strftime("%d.%m.%Y")
+        elif lang == "es":
+            date_text = build_date.strftime("%d/%m/%Y")
+        else:
+            date_text = f"{build_date.strftime('%b')} {build_date.day}, {build_date.year}"
+        label = f"{date_label}: {date_text}" if platform == "web" else f"{app_label} 1.0.{build} · {date_text}"
         markup = f'<p class="site-version" data-source-revision="{revision}" style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">{label}</p>'
         if version_re.search(html):
             html = version_re.sub(lambda _: markup, html)
