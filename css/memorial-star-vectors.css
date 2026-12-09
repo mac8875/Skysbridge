@@ -1,10 +1,10 @@
 /* Scalable memorial vectors. Sky's original signature and legacy selections are untouched. */
-:is(.star-choice-preview,.memorial-star-shape).star-radiant{background:url("../assets/star-shapes/radiant.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-radiant::before,:is(.star-choice-preview,.memorial-star-shape).star-radiant::after{content:none!important;}
-:is(.star-choice-preview,.memorial-star-shape).star-classic{background:url("../assets/star-shapes/classic.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-classic::before,:is(.star-choice-preview,.memorial-star-shape).star-classic::after{content:none!important;}
-:is(.star-choice-preview,.memorial-star-shape).star-guiding{background:url("../assets/star-shapes/guiding.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-guiding::before,:is(.star-choice-preview,.memorial-star-shape).star-guiding::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-radiant_v2{background:url("../assets/star-shapes/radiant.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-radiant_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-radiant_v2::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-classic_v2{background:url("../assets/star-shapes/classic.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-classic_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-classic_v2::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-guiding_v2{background:url("../assets/star-shapes/guiding.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-guiding_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-guiding_v2::after{content:none!important;}
 :is(.star-choice-preview,.memorial-star-shape).star-six_point{background:url("../assets/star-shapes/six_point.svg") center/contain no-repeat;aspect-ratio:1;}
 :is(.star-choice-preview,.memorial-star-shape).star-six_point::before,:is(.star-choice-preview,.memorial-star-shape).star-six_point::after{content:none!important;}
 :is(.star-choice-preview,.memorial-star-shape).star-seven_point{background:url("../assets/star-shapes/seven_point.svg") center/contain no-repeat;aspect-ratio:1;}
@@ -15,12 +15,12 @@
 :is(.star-choice-preview,.memorial-star-shape).star-north_star::before,:is(.star-choice-preview,.memorial-star-shape).star-north_star::after{content:none!important;}
 :is(.star-choice-preview,.memorial-star-shape).star-double_star{background:url("../assets/star-shapes/double_star.svg") center/contain no-repeat;aspect-ratio:1;}
 :is(.star-choice-preview,.memorial-star-shape).star-double_star::before,:is(.star-choice-preview,.memorial-star-shape).star-double_star::after{content:none!important;}
-:is(.star-choice-preview,.memorial-star-shape).star-heart{background:url("../assets/star-shapes/heart.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-heart::before,:is(.star-choice-preview,.memorial-star-shape).star-heart::after{content:none!important;}
-:is(.star-choice-preview,.memorial-star-shape).star-spark{background:url("../assets/star-shapes/spark.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-spark::before,:is(.star-choice-preview,.memorial-star-shape).star-spark::after{content:none!important;}
-:is(.star-choice-preview,.memorial-star-shape).star-north{background:url("../assets/star-shapes/north.svg") center/contain no-repeat;aspect-ratio:1;}
-:is(.star-choice-preview,.memorial-star-shape).star-north::before,:is(.star-choice-preview,.memorial-star-shape).star-north::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-heart_v2{background:url("../assets/star-shapes/heart.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-heart_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-heart_v2::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-spark_v2{background:url("../assets/star-shapes/spark.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-spark_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-spark_v2::after{content:none!important;}
+:is(.star-choice-preview,.memorial-star-shape).star-north_v2{background:url("../assets/star-shapes/north.svg") center/contain no-repeat;aspect-ratio:1;}
+:is(.star-choice-preview,.memorial-star-shape).star-north_v2::before,:is(.star-choice-preview,.memorial-star-shape).star-north_v2::after{content:none!important;}
 :is(.star-choice-preview,.memorial-star-shape).star-silver{background:url("../assets/star-shapes/silver.svg") center/contain no-repeat;aspect-ratio:1;}
 :is(.star-choice-preview,.memorial-star-shape).star-silver::before,:is(.star-choice-preview,.memorial-star-shape).star-silver::after{content:none!important;}
 :is(.star-choice-preview,.memorial-star-shape).star-amber{background:url("../assets/star-shapes/amber.svg") center/contain no-repeat;aspect-ratio:1;}
