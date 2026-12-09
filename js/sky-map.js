@@ -83,13 +83,54 @@
     return points.slice(0,count);
   }
 
+  // For small skies, pack measured star/name rectangles in staggered positions.
+  // The large-sky ring layout remains the fallback and never expands the page.
+  function compactWorld(boxes,w,h,safeY) {
+    const gap=24, edge=14;
+    const preferred=[-2.20,.80,-.65,2.30,-1.55,1.65,.05,3.10];
+    const angleDistance=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)));
+    const collide=(a,b)=>a.x+a.right+gap>b.x+b.left &&
+      a.x+a.left<b.x+b.right+gap && a.y+a.bottom+gap>b.y+b.top &&
+      a.y+a.top<b.y+b.bottom+gap;
+    for(const z of [1,.94,.88,.82,.76,.70,.66,.62,.56,.50,.44]){
+      const halfW=(w/2-edge)/z,halfH=(h/2-safeY)/z;
+      if(halfW<=0||halfH<=0)continue;
+      const first={...boxes[0],x:0,y:0};
+      const inside=p=>p.x+p.left>=-halfW && p.x+p.right<=halfW &&
+        p.y+p.top>=-halfH && p.y+p.bottom<=halfH;
+      if(!inside(first))continue;
+      const placed=[first];
+      let success=true;
+      for(let i=1;i<boxes.length;i++){
+        const b=boxes[i], angle=preferred[(i-1)%preferred.length];
+        let best=null,bestScore=Infinity;
+        const minX=-halfW-b.left,maxX=halfW-b.right,minY=-halfH-b.top,maxY=halfH-b.bottom;
+        // Twelve-pixel lattice; irregular angles are intentionally preferred.
+        for(let y=Math.ceil(minY/12)*12;y<=maxY;y+=12){
+          for(let x=Math.ceil(minX/12)*12;x<=maxX;x+=12){
+            const p={...b,x,y};
+            if(placed.some(q=>collide(p,q)))continue;
+            const distance=Math.hypot(x,y);
+            const score=distance+angleDistance(Math.atan2(y,x),angle)*65+
+              (x%36===0&&y%36===0?2:0);
+            if(score<bestScore){best=p;bestScore=score;}
+          }
+        }
+        if(!best){success=false;break;}
+        placed.push(best);
+      }
+      if(success)return placed.map(({x,y})=>({x,y}));
+    }
+    return null;
+  }
+
   function viewport(s) {
     return { w:s.wall.clientWidth, h:s.wall.clientHeight };
   }
   function fitZoom(s) {
     const {w,h} = viewport(s);
     const x = s.worldX, y = s.worldY;
-    return Math.min(1, Math.max(1,w-36)/(2*x), Math.max(1,h-150)/(2*y));
+    return Math.min(1, Math.max(1,w-28)/(2*x), Math.max(1,h-2*(s.safeY||75))/(2*y));
   }
   function constrain(s) {
     const {w,h}=viewport(s);
@@ -102,11 +143,12 @@
     const {w,h}=viewport(s);
     const z=s.zoom;
     s.wall.style.setProperty("--sky-zoom",String(z));
-    s.wall.classList.toggle("sky-overview",z<.62);
+    const hideNames=z<(s.items.length<=5?.56:.62);
+    s.wall.classList.toggle("sky-overview",hideNames);
     for (const i of s.items) {
       const x=w/2+s.x+i.x*z, y=h/2+s.y+i.y*z;
-      const visible=x+s.extentX*z>=0 && x-s.extentX*z<=w &&
-        y+s.extentY*z>=0 && y-s.extentY*z<=h;
+      const visible=x+i.right*z>=0 && x+i.left*z<=w &&
+        y+i.bottom*z>=0 && y+i.top*z<=h;
       if(visible){
         i.card.style.setProperty("--star-x",x+"px");
         i.card.style.setProperty("--star-y",y+"px");
@@ -117,7 +159,7 @@
     const leo=s.wall.querySelector("[data-leo-constellation]");
     if (leo) leo.style.visibility=sky && sky.card.style.visibility!=="hidden"?"":"hidden";
     if (sky && sky.card.style.visibility!=="hidden") positionLeoConstellation(s.wall);
-    s.caption.textContent=copy().count(s.items.length)+(z<.62?" · "+copy().names:"")+(!s.wall.classList.contains("is-fullscreen")&&window.matchMedia?.("(pointer: coarse)").matches?" · "+copy().explore:"");
+    s.caption.textContent=copy().count(s.items.length)+(hideNames?" · "+copy().names:"")+(!s.wall.classList.contains("is-fullscreen")&&window.matchMedia?.("(pointer: coarse)").matches?" · "+copy().explore:"");
     s.minus.disabled=z<=s.minZoom+1e-6;
     s.plus.disabled=z>=2-1e-6;
   }
@@ -126,6 +168,7 @@
     s.frame=requestAnimationFrame(()=>{s.frame=0;paint(s);});
   }
   function zoomAt(s,z,x=0,y=0) {
+    s.viewMode="custom";
     z=clamp(z,s.minZoom,2);
     const factor=z/s.zoom;
     s.x=x-(x-s.x)*factor;
@@ -134,12 +177,16 @@
     constrain(s);schedule(s);
   }
   function overview(s) {
-    s.zoom=fitZoom(s);s.x=0;s.y=0;
+    s.viewMode="overview";s.zoom=fitZoom(s);s.x=0;s.y=0;
+    constrain(s);schedule(s);
+  }
+  function home(s) {
+    s.viewMode="home";s.zoom=s.homeZoom;s.x=0;s.y=0;
     constrain(s);schedule(s);
   }
   function focusStar(s,item) {
     if (!item) return;
-    s.zoom=1;
+    s.viewMode="custom";s.zoom=1;
     s.x=-item.x;s.y=-item.y;
     constrain(s);schedule(s);
   }
@@ -163,7 +210,7 @@
     };
     s.plus=make("+",t.zoomIn,()=>zoomAt(s,s.zoom*1.35));
     s.minus=make("−",t.zoomOut,()=>zoomAt(s,s.zoom/1.35));
-    make("⌖",t.home,()=>focusStar(s,s.items[0]));
+    make("⌖",t.home,()=>home(s));
     const galaxy=make("",t.all,()=>overview(s));
     galaxy.classList.add("sky-map-galaxy");
     const ns="http://www.w3.org/2000/svg";
@@ -188,7 +235,7 @@
     form.addEventListener("submit",e=>{e.preventDefault();if(findStar(s,input.value))input.blur();});
     form.append(input,submit);footer.append(form);
     s.caption=document.createElement("p");s.caption.className="sky-map-caption";s.caption.setAttribute("aria-live","off");footer.append(s.caption);
-    s.search=input;
+    s.search=input;s.controls=controls;s.footer=footer;
     wall.append(controls,footer);
     wall.tabIndex=0;wall.setAttribute("aria-label",t.help);
     wall.classList.add("sky-interactive");
@@ -225,7 +272,7 @@
         const r=wall.getBoundingClientRect();
         zoomAt(s,s.zoom*next.d/previous.d,previous.x-r.left-r.width/2,previous.y-r.top-r.height/2);
       }
-      s.x+=dx;s.y+=dy;constrain(s);schedule(s);previous=next;
+      s.viewMode="custom";s.x+=dx;s.y+=dy;constrain(s);schedule(s);previous=next;
       if(e.cancelable)e.preventDefault();
     });
     const end=e=>{
@@ -247,10 +294,10 @@
     wall.addEventListener("keydown",e=>{
       if(e.target!==wall)return;
       const directions={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]};
-      if(directions[e.key]){s.x+=directions[e.key][0];s.y+=directions[e.key][1];constrain(s);schedule(s);}
+      if(directions[e.key]){s.viewMode="custom";s.x+=directions[e.key][0];s.y+=directions[e.key][1];constrain(s);schedule(s);}
       else if(e.key==="+"||e.key==="=")zoomAt(s,s.zoom*1.35);
       else if(e.key==="-")zoomAt(s,s.zoom/1.35);
-      else if(e.key==="Home")focusStar(s,s.items[0]);else return;
+      else if(e.key==="Home")home(s);else return;
       e.preventDefault();
     });
   }
@@ -267,21 +314,39 @@
     wall.style.setProperty("--wall-extra-height","0px");
     wall.style.removeProperty("overflow-y");
     wall.style.setProperty("--sky-zoom","1");wall.classList.remove("sky-overview");
-    // Read layout in the unscaled view so labels of any length reserve their full footprint.
-    let ex=0,ey=0;
-    for(const card of stars){
+    // Measure actual glyphs instead of reserving the same wide rectangle for every name.
+    // Keep the complete clickable card in the footprint, with room for star animation.
+    const boxes=stars.map(card=>{
       card.style.visibility="";
       const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-      const parts=[r,...Array.from(card.querySelectorAll("strong,.memorial-symbol,.memorial-star-volume,.memorial-star-shape,.sky-symbol,.memorial-candle-image")).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)];
-      for(const p of parts){ex=Math.max(ex,cx-p.left,p.right-cx);ey=Math.max(ey,cy-p.top,p.bottom-cy);}
-    }
-    s.extentX=Math.max(55,ex+16);s.extentY=Math.max(65,ey+16);
-    const points=makeWorld(stars.length,s.extentX,s.extentY);
-    s.items=stars.map((card,i)=>({card,...points[i]}));
-    s.worldX=points.reduce((max,p)=>Math.max(max,Math.abs(p.x)+s.extentX),s.extentX);
-    s.worldY=points.reduce((max,p)=>Math.max(max,Math.abs(p.y)+s.extentY),s.extentY);
+      const parts=[r,...Array.from(card.querySelectorAll(".memorial-symbol,.memorial-star-volume,.memorial-star-shape,.sky-symbol,.memorial-candle-image")).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)];
+      const label=card.querySelector("strong");
+      if(label){
+        const range=document.createRange?.();
+        if(range){range.selectNodeContents(label);parts.push(...Array.from(range.getClientRects()).filter(r=>r.width&&r.height));}
+        else parts.push(label.getBoundingClientRect());
+      }
+      const padding=8;
+      return {left:Math.min(...parts.map(p=>p.left-cx))-padding,
+        right:Math.max(...parts.map(p=>p.right-cx))+padding,
+        top:Math.min(...parts.map(p=>p.top-cy))-padding,
+        bottom:Math.max(...parts.map(p=>p.bottom-cy))+padding};
+    });
+    s.extentX=Math.max(55,...boxes.map(b=>Math.max(-b.left,b.right)));
+    s.extentY=Math.max(65,...boxes.map(b=>Math.max(-b.top,b.bottom)));
+    const {w,h}=viewport(s),wr=wall.getBoundingClientRect();
+    const tr=s.controls.getBoundingClientRect(),fr=s.footer.getBoundingClientRect();
+    s.safeY=Math.max(55,tr.bottom-wr.top+12,wr.bottom-fr.top+12);
+    const compact=stars.length<=12?compactWorld(boxes,w,h,s.safeY):null;
+    const points=compact||makeWorld(stars.length,s.extentX,s.extentY);
+    s.items=stars.map((card,i)=>({card,...boxes[i],...points[i]}));
+    s.worldX=s.items.reduce((max,p)=>Math.max(max,Math.abs(p.x+p.left),Math.abs(p.x+p.right)),1);
+    s.worldY=s.items.reduce((max,p)=>Math.max(max,Math.abs(p.y+p.top),Math.abs(p.y+p.bottom)),1);
     const fit=fitZoom(s);s.minZoom=fit;
-    if(!sameStars){s.zoom=Math.max(.8,fit);s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
+    s.homeZoom=stars.length<=12?fit:Math.max(.8,fit);
+    if(!sameStars){s.viewMode="home";s.zoom=s.homeZoom;s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
+    else if(s.viewMode==="home"){s.zoom=s.homeZoom;s.x=0;s.y=0;}
+    else if(s.viewMode==="overview"){s.zoom=fit;s.x=0;s.y=0;}
     else{s.zoom=clamp(s.zoom,s.minZoom,2);constrain(s);}
     // The existing page search also locates a sole matching memorial.
     const q=normalName(document.querySelector("#memorialSearch")?.value);
