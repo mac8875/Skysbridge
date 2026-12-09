@@ -1,0 +1,19 @@
+/* Interactive two-dimensional memorial sky. */
+.celestial-wall.sky-interactive{overflow:hidden;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;--sky-zoom:1}
+.celestial-wall.sky-interactive.is-fullscreen{touch-action:none!important;overscroll-behavior:contain}
+.celestial-wall.sky-interactive .memorial-card{transform:translate(-50%,-50%) scale(var(--sky-zoom,1))!important;transform-origin:center;transition:none!important;animation:none!important;touch-action:inherit!important}
+.celestial-wall.sky-interactive.sky-overview .memorial-card strong{visibility:hidden!important}
+.celestial-wall.sky-interactive.sky-overview .memorial-card{cursor:zoom-in}
+.sky-map-controls,.sky-map-footer{position:absolute;z-index:12;left:12px;display:flex;gap:6px;align-items:center;color:#f3cf7b}
+.sky-map-controls{top:12px}
+.sky-map-controls button,.sky-map-find button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(210,178,112,.5);border-radius:10px;background:rgba(3,16,31,.88);color:#f3cf7b;font:600 23px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.sky-map-controls button:disabled{opacity:.4;cursor:default}
+.sky-map-controls button:focus-visible,.sky-map-find button:focus-visible,.sky-map-find input:focus-visible,.sky-interactive:focus-visible{outline:2px solid #f3cf7b;outline-offset:2px}
+.sky-map-footer{bottom:12px;right:12px;flex-wrap:wrap;justify-content:space-between;pointer-events:none}
+.sky-map-find{display:flex;align-items:center;gap:5px;min-width:0;max-width:100%;pointer-events:auto;margin:0}
+.sky-map-find input{box-sizing:border-box;width:clamp(120px,38vw,210px);min-width:0;height:42px;margin:0;padding:0 10px;border:1px solid rgba(210,178,112,.5);border-radius:10px;background:rgba(3,16,31,.9);color:#fff3d4;font:400 16px/1.2 system-ui,sans-serif;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+.sky-map-find input::placeholder{color:#d9c89c;opacity:1}
+.sky-map-caption{margin:0;padding:5px 8px;border-radius:6px;background:rgba(3,16,31,.84);color:#f3d9a0;font:400 12px/1.35 system-ui,sans-serif;pointer-events:none}
+.is-fullscreen .sky-map-controls{top:calc(env(safe-area-inset-top,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 12px)}
+.is-fullscreen .sky-map-footer{bottom:calc(env(safe-area-inset-bottom,0px) + 12px);left:calc(env(safe-area-inset-left,0px) + 12px);right:calc(env(safe-area-inset-right,0px) + 12px)}
+@media(max-width:380px){.sky-map-controls{gap:4px}.sky-map-controls button{width:38px;height:42px}}
