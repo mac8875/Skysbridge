@@ -240,9 +240,9 @@ html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .
    and grow naturally. Keep navigation, map controls and inline utility
    actions compact, and preserve the original gold/outline visual treatment. */
 html:is(.skysbridge-native,.native-app) {
-  --native-action-width: 18rem;
-  --native-action-min-height: 56px;
-  --native-action-font-size: 1.0625rem;
+  --native-action-width: 16rem;
+  --native-action-min-height: var(--action-button-min-height,44px);
+  --native-action-font-size: var(--action-button-text,.875rem);
 }
 html:is(.skysbridge-native,.native-app) body :is(main,.modal-card) .button:is(.button-gold,.button-outline):not(
   .header-auth-button,.member-name-toggle,.member-name-cancel,
@@ -251,12 +251,12 @@ html:is(.skysbridge-native,.native-app) body :is(main,.modal-card) .button:is(.b
   .member-welcome-row *,.wall-controls *,.tabs *
 ) {
   box-sizing:border-box;
-  width:min(100%,var(--native-action-width))!important;
+  width:fit-content!important;
   max-width:100%!important;
   min-width:0;
   min-height:var(--native-action-min-height)!important;
-  height:auto;
-  padding:8px 12px!important;
+  height:auto!important;
+  padding:var(--action-button-pad-block,7px) var(--action-button-pad-inline,14px)!important;
   font-size:var(--native-action-font-size)!important;
   line-height:1.25!important;
   white-space:normal!important;
@@ -270,4 +270,22 @@ html:is(.skysbridge-native,.native-app) body :is(main,.modal-card) .button:is(.b
 }
 html:is(.skysbridge-native,.native-app) body :is(.support-card,.dashboard-card,.help-card,.room-card,.sb-welcome-content) > .button:is(.button-gold,.button-outline) {
   margin-inline:auto;
+}
+
+/* Keep paired headline actions equal, while standalone actions fit their labels. */
+html:is(.skysbridge-native,.native-app) body :is(.wall-primary-actions,#home.hero .actions) {
+  width:min(100%,var(--native-action-width));
+  margin-inline:auto;
+  grid-auto-rows:1fr;
+}
+html:is(.skysbridge-native,.native-app) body :is(.wall-primary-actions,#home.hero .actions) > .button:is(.button-gold,.button-outline) {
+  width:100%!important;
+  min-height:var(--native-action-min-height)!important;
+  font-size:var(--native-action-font-size)!important;
+  align-self:stretch;
+}
+@media(min-width:601px){
+  html:is(.skysbridge-native,.native-app) body :is(.wall-primary-actions,#home.hero .actions){
+    width:min(100%,calc(2 * var(--native-action-width) + 12px));
+  }
 }
