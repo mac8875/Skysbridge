@@ -69,6 +69,8 @@
       '</div>' +
       '</div>';
     document.body.appendChild(intro);
+    // A language redirect must not consume the session's intro before it is mounted.
+    markSeen();
 
     const video = intro.querySelector('video');
     const skip = intro.querySelector('.web-first-visit__skip');
@@ -185,9 +187,19 @@
     if (entryIsProtected() || document.querySelector('.web-first-visit')) return;
     if (!force && (hasSignedInSession() || alreadySeen())) return;
     if (document.documentElement.classList.contains('web-first-visit-pending')) return;
-    markSeen();
     document.documentElement.classList.remove('web-first-visit-done');
     document.documentElement.classList.add('web-first-visit-pending');
+    // Fail open if a script or DOM initialization error prevents mounting.
+    window.setTimeout(() => {
+      if (!document.querySelector('.web-first-visit')) {
+        document.documentElement.classList.remove('web-first-visit-pending');
+      }
+    }, 15000);
+    // site-language.js has already requested navigation to the localized page.
+    // Keep this transient document covered without counting the intro as seen.
+    if (!force && ['/', '/index.html'].includes(window.location.pathname) &&
+        !window.location.search && !window.location.hash &&
+        ['de', 'es'].includes(window.SkysbridgeLanguage?.preferred?.())) return;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start, { once: true });
     } else {
