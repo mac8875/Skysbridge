@@ -40,43 +40,73 @@
     try{localStorage.setItem(key(id),JSON.stringify(state));}catch{}
   }
   function update(id,patch){write(id,{...read(id),...patch});}
-  const due=(state,now)=>!state.seen||!state.lastActive||now-state.lastActive>=RETURN_INTERVAL;
+  const due=(state,now)=>!state.seen||!(state.awaySince||state.lastActive)||now-(state.awaySince||state.lastActive)>=RETURN_INTERVAL;
+  // Android's Activity is the authoritative lifecycle source when available.
+  // Its timestamps survive process death and are not written by background JS.
+  function nativeLifecycle(){
+    try {
+      const raw=window.SkysbridgeNative?.getWelcomeLifecycle?.();
+      if(typeof raw!=="string")return null;
+      const [active,pause,resume]=raw.split("|");
+      const pausedAt=Number(pause),resumedAt=Number(resume);
+      if(!["0","1"].includes(active)||!Number.isFinite(pausedAt)||!Number.isFinite(resumedAt))return null;
+      return {active:active==="1",pausedAt,resumedAt};
+    }catch{return null;}
+  }
   const escape=(s)=>String(s??"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   function options(selected){const w=lang();return '<option value="">'+escape(w.none)+'</option>'+Object.entries(w.roles).map(([k,v])=>'<option value="'+k+'"'+(k===selected?' selected':'')+'>'+escape(v)+'</option>').join("");}
   const cleanCustom=value=>Array.from(String(value??"").replace(/[\u0000-\u001f\u007f]/g,"").trim()).slice(0,40).join("");
   function customField(value){return '<label class="sb-welcome-custom-label">'+escape({"de":"Eigene Anrede (freiwillig)","en":"Custom greeting name (optional)","es":"Nombre afectivo personalizado (opcional)"}[language()])+'<input type="text" maxlength="40" autocomplete="off" data-welcome-custom value="'+escape(cleanCustom(value))+'"></label>';}
-  function blocked(c){return nativePaused||departed||document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
+  function blocked(c){return nativeLifecycle()?.active===false||nativePaused||departed||document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
   function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
   function clear(){context=null;explicitPending=false;returnPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
   function touch(){
     const c=context;
-    if(!c||nativePaused||departed||document.visibilityState==="hidden")return;
-    const now=Date.now(),s=read(c.id);
-    if(s.enabled===false)return;
-    // Activity inside an already-open page never starts a new welcome.
+    if(!c)return;
+    const life=nativeLifecycle();
+    if(life&&!life.active){recordDeparture(life.pausedAt);return;}
+    const s=read(c.id);
+    if(life&&life.resumedAt&&life.resumedAt!==s.nativeResumeAt){onReturn();return;}
+    if(nativePaused||departed||document.visibilityState==="hidden"||s.enabled===false)return;
     if(explicitPending||returnPending){consider();return;}
+    const now=Date.now();
     if(s.seen&&now-lastTouch>=30000){update(c.id,{lastActive:now});lastTouch=now;}
   }
-  function onReturn(){
+  function onReturn(initial=false){
+    const life=nativeLifecycle();
+    if(life&&!life.active)return;
+    if(life?.active)nativePaused=false;
     if(nativePaused||document.visibilityState==="hidden")return;
     const wasDeparted=departed;departed=false;
     const c=context;if(!c)return;
-    const s=read(c.id);if(s.enabled===false)return;
-    if(explicitPending){consider();return;}
-    if(due(s,Date.now())){returnPending=true;nextCheck=0;consider();}
-    else{
-      returnPending=false;
-      // Resume of a short visit starts a fresh foreground session. It must
-      // not carry the previous absence into the next screen lock.
-      if(wasDeparted&&s.seen){const now=Date.now();update(c.id,{lastActive:now});lastTouch=now;}
-      else touch();
+    const now=Date.now();
+    let s=read(c.id);
+    const newNativeResume=Boolean(life?.resumedAt&&life.resumedAt!==s.nativeResumeAt);
+    if(newNativeResume){
+      const patch={nativeResumeAt:life.resumedAt};
+      // Preserve an already-due return until the welcome actually opens.
+      if(!returnPending&&!(s.awaySince&&due(s,now))&&life.pausedAt>0&&life.resumedAt>=life.pausedAt){
+        if(life.resumedAt-life.pausedAt>=RETURN_INTERVAL)patch.awaySince=life.pausedAt;
+        else {patch.awaySince=null;patch.lastActive=now;}
+      }
+      update(c.id,patch);s=read(c.id);
     }
+    if(s.enabled===false)return;
+    if(explicitPending||returnPending){nextCheck=0;consider();return;}
+    if(!initial&&!wasDeparted&&!newNativeResume&&!s.awaySince)return;
+    if(due(s,now)){returnPending=true;nextCheck=0;consider();}
+    else if(s.seen){update(c.id,{awaySince:null,lastActive:now});lastTouch=now;}
   }
-  function recordDeparture(){
+  function recordDeparture(at=Date.now()){
+    const life=nativeLifecycle();
+    // Blur can mean a keyboard/system dialog, not an Android Activity departure.
+    if(life?.active)return;
     if(departed)return;
     departed=true;
     const c=context;if(!c||explicitPending||returnPending)return;
-    const s=read(c.id);if(s.enabled!==false&&s.seen)update(c.id,{lastActive:Date.now()});
+    const s=read(c.id);
+    const when=life?.pausedAt||((typeof at==="number"&&at>0)?at:Date.now());
+    if(s.enabled!==false&&s.seen&&!s.awaySince)update(c.id,{awaySince:when});
   }
   function settings(c){
     const panel=document.getElementById("memberPanel");
@@ -89,7 +119,7 @@
     el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>'+customField(s.customGreeting);
     const preview=document.createElement("button");preview.type="button";preview.className="button button-outline";preview.textContent=({de:"Begrüßung anzeigen",en:"Show welcome",es:"Mostrar bienvenida"})[document.documentElement.lang?.slice(0,2)]||"Show welcome";
     preview.addEventListener("click",()=>{if(context?.id!==c.id)return;update(c.id,{enabled:true});el.querySelector("[data-welcome-enabled]").checked=true;explicitPending=true;nextCheck=0;consider();});el.appendChild(preview);
-    el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;onReturn();}else{returnPending=false;explicitPending=false;}});
+    el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;onReturn(true);}else{returnPending=false;explicitPending=false;}});
     el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
     el.querySelector("[data-welcome-custom]").addEventListener("input",e=>{if(context?.id!==c.id)return;update(c.id,{customGreeting:cleanCustom(e.target.value)});});
     panel.appendChild(el);
@@ -160,7 +190,7 @@
       const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+(stars.length===1?customField(current.customGreeting):'')+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2><button class="button button-gold sb-welcome-continue" type="button" data-welcome-next>'+escape(w.next)+'</button>'+preferences+'</article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
-      update(c.id,{seen:true,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
+      update(c.id,{seen:true,awaySince:null,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
       root.querySelector("[data-welcome-custom]")?.addEventListener("input",e=>{
@@ -183,17 +213,21 @@
       else {explicitPending=true;nextCheck=0;}
     }
     settings(context);
-    if(accountChanged||c.explicitLogin)onReturn();
+    if(accountChanged||c.explicitLogin)onReturn(true);
     else if(explicitPending||returnPending)consider();
   }
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")onReturn();else recordDeparture();});
   window.addEventListener("pointerdown",touch,{passive:true});
   window.addEventListener("keydown",touch);
-  window.addEventListener("pagehide",recordDeparture);
+  window.addEventListener("pagehide",()=>{
+    if(nativeLifecycle()?.active&&context&&!returnPending&&!explicitPending){const s=read(context.id);if(s.seen&&s.enabled!==false&&!s.awaySince)update(context.id,{awaySince:Date.now()});}
+    else recordDeparture();
+  });
   window.addEventListener("pageshow",event=>{if(event.persisted)onReturn();});
   if(native){
     const pause=()=>{nativePaused=true;recordDeparture();};
     const resume=()=>{nativePaused=false;onReturn();};
+    window.addEventListener("skysbridge:native-return",resume);
     // Capacitor Android dispatches Cordova-compatible document lifecycle events
     // even when the WebView document has not changed its visibility state.
     document.addEventListener("pause",pause);
@@ -206,14 +240,16 @@
     }
     // Focus and a foreground heartbeat are fallback signals for a WebView
     // that misses lifecycle callbacks or is suspended without a pause event.
-    window.addEventListener("blur",recordDeparture);
+    window.addEventListener("blur",()=>recordDeparture());
     window.addEventListener("focus",()=>{if(!nativePaused)onReturn();});
     let heartbeat=Date.now();
     setInterval(()=>{
       const now=Date.now(),gap=now-heartbeat;heartbeat=now;
+      const life=nativeLifecycle();
+      if(life){if(life.active)touch();else recordDeparture(life.pausedAt);return;}
       if(nativePaused||departed||document.visibilityState==="hidden")return;
-      if(gap>=RETURN_INTERVAL)onReturn();
-      else touch();
+      if(gap>=RETURN_INTERVAL){if(context&&!returnPending&&!explicitPending){const s=read(context.id);if(s.seen&&!s.awaySince)update(context.id,{awaySince:now-gap});}onReturn(true);}
+      else if(document.hasFocus?.())touch();
     },30000);
   }
   window.SkysbridgeFamilyWelcome={start,clear};
