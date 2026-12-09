@@ -360,3 +360,43 @@ html body.sb-story-page main .sky-story-copy p{
   html body.sb-subpage main .how-steps .room-card{padding:1.25rem}
   html body:is(.sb-subpage,:has(main > #home.hero)) main .section-heading{margin-bottom:1.5rem}
 }
+
+
+/* Shared compact action-button scale. Keep icon controls, star cards and
+   the space-constrained header independent of text-action sizing. */
+:root{
+  --action-button-text:.875rem;
+  --action-button-min-height:44px;
+  --action-button-pad-block:7px;
+  --action-button-pad-inline:14px;
+}
+html body :is(.button:not(.header-auth-button),button.memorial-love-button,.sb-editions button,.sb-editions a){
+  box-sizing:border-box;
+  max-width:100%;
+  min-height:var(--action-button-min-height)!important;
+  height:auto!important;
+  padding:var(--action-button-pad-block) var(--action-button-pad-inline)!important;
+  font-size:var(--action-button-text)!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+}
+html body .wall-primary-actions{
+  gap:10px;
+  margin-top:1.25rem;
+}
+html body .wall-primary-actions > .button{
+  width:100%;
+}
+@media(max-width:600px){
+  html body .wall-primary-actions,
+  html body #home.hero .actions{
+    width:min(100%,320px);
+    grid-auto-rows:1fr;
+    gap:10px;
+  }
+  html body #home.hero .actions > .button{
+    width:100%;
+  }
+}
