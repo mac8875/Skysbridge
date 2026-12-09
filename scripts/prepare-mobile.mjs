@@ -62,13 +62,10 @@ if (posterResult.status !== 0 || !(await stat(poster).catch(() => null))?.size) 
 const entry = await stat(path.join(output, 'index.html')).catch(() => null);
 if (!entry?.isFile()) throw new Error('Mobile web bundle is missing index.html');
 
-const mobileIndexPath = path.join(output, 'index.html');
-let mobileIndex = await readFile(mobileIndexPath, 'utf8');
 const introBootstrap = `
-  <link id="app-intro-stylesheet" rel="stylesheet" href="/css/app-intro.css?v=18">
   <style>
     html.skysbridge-intro-pending,html.skysbridge-intro-pending body{background:#020914!important}
-    html.skysbridge-intro-pending body>:not(.app-intro){visibility:hidden!important}
+    html.skysbridge-intro-pending body>:not(.app-intro){opacity:0!important;visibility:hidden!important;pointer-events:none!important}
   </style>
   <script>
     (() => {
@@ -80,12 +77,20 @@ const introBootstrap = `
       if (!native) return;
       try { if (sessionStorage.getItem('skysbridge-intro-shown') === '1') return; } catch {}
       document.documentElement.classList.add('skysbridge-intro-pending');
-      setTimeout(() => document.documentElement.classList.remove('skysbridge-intro-pending'), 15000);
+      setTimeout(() => {
+        if (!document.querySelector('.app-intro')) document.documentElement.classList.remove('skysbridge-intro-pending');
+      }, 15000);
     })();
-  </script>`;
-if (!/<head[^>]*>/i.test(mobileIndex)) throw new Error('Mobile index is missing its head element');
-mobileIndex = mobileIndex.replace(/<head[^>]*>/i, match => match + introBootstrap);
-await writeFile(mobileIndexPath, mobileIndex);
+  </script>
+  <link id="app-intro-stylesheet" rel="stylesheet" href="/css/app-intro.css?v=18">`;
+// Language redirects create a new document before the intro runs. Guard every landing page.
+for (const page of ['index.html', 'index-de.html', 'index-es.html']) {
+  const mobileIndexPath = path.join(output, page);
+  let mobileIndex = await readFile(mobileIndexPath, 'utf8');
+  if (!/<head[^>]*>/i.test(mobileIndex)) throw new Error('Mobile index is missing its head element: ' + page);
+  mobileIndex = mobileIndex.replace(/<head[^>]*>/i, match => match + introBootstrap);
+  await writeFile(mobileIndexPath, mobileIndex);
+}
 
 // Keep the APK's typography independent from the public website layout.
 async function addNativeTypography(source) {
