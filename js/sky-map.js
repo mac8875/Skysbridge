@@ -49,203 +49,233 @@
   }
 
 
-  function overlaps(a, b, gap = 0) {
-    return a.left < b.right + gap &&
-      a.right + gap > b.left &&
-      a.top < b.bottom + gap &&
-      a.bottom + gap > b.top;
-  }
+  // A two-dimensional, stable world; the viewport never grows with the star count.
+  const states = new WeakMap();
+  const GAP = 24;
+  const JITTER = 12;
+  const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const language = () => (document.documentElement.lang || "en").slice(0, 2);
+  const strings = {
+    de: { zoomIn:"Vergrößern", zoomOut:"Verkleinern", home:"Zum eigenen Stern", all:"Alle Sterne", find:"Stern suchen", search:"Suchen", noMatch:"Kein Stern gefunden", names:"Zum Lesen der Namen hineinzoomen", help:"Sternenhimmel. Mit den Pfeiltasten bewegen, Plus und Minus zum Zoomen.", count:n => n === 1 ? "1 Stern" : n+" Sterne" },
+    en: { zoomIn:"Zoom in", zoomOut:"Zoom out", home:"Return to your star", all:"All stars", find:"Find a star", search:"Search", noMatch:"No star found", names:"Zoom in to read names", help:"Sky map. Arrow keys to move, plus and minus to zoom.", count:n => n === 1 ? "1 star" : n+" stars" },
+    es: { zoomIn:"Acercar", zoomOut:"Alejar", home:"Volver a tu estrella", all:"Todas las estrellas", find:"Buscar una estrella", search:"Buscar", noMatch:"No se encontró ninguna estrella", names:"Acerca para leer los nombres", help:"Mapa de estrellas. Usa las flechas para mover y más o menos para acercar o alejar.", count:n => n === 1 ? "1 estrella" : n+" estrellas" }
+  };
+  const copy = () => strings[language()] || strings.en;
 
-  function layoutWithoutLabelOverlaps(stars, center, container, fullscreen) {
-    const wall = container.getBoundingClientRect();
-    if (!wall.width || !wall.height) return 0;
-    const width = container.clientWidth || wall.width;
-    const height = container.clientHeight || wall.height;
-    const edge = 16;
-    const gap = 24;
-    const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
-    const originX = wall.left + (container.clientLeft || 0);
-    const originY = wall.top + (container.clientTop || 0);
-    const items = stars.map((card, index) => {
-      const rect = card.getBoundingClientRect();
-      const cx = rect.left + rect.width / 2;
-      const cy = rect.top + rect.height / 2;
-      // Reserve the whole card, its wrapped label and the visible symbol.
-      const parts = [rect, ...Array.from(card.querySelectorAll(
-        "strong, .memorial-symbol, .memorial-star-volume, .memorial-star-shape, .sky-symbol, .memorial-candle-image"
-      )).map(el => el.getBoundingClientRect()).filter(r => r.width && r.height)];
-      const padding = 10; // room for the animated glow and hover growth
-      return {
-        card, index, x: cx - originX, y: cy - originY,
-        left: Math.min(...parts.map(r => r.left)) - cx - padding,
-        right: Math.max(...parts.map(r => r.right)) - cx + padding,
-        top: Math.min(...parts.map(r => r.top)) - cy - padding,
-        bottom: Math.max(...parts.map(r => r.bottom)) - cy + padding
-      };
-    });
-    const centerItem = items.find(item => item.card === center);
-    if (!centerItem) return 0;
-    const occupied = [];
-    const bounds = (item, x, y) => ({
-      left: x + item.left, right: x + item.right,
-      top: y + item.top, bottom: y + item.bottom
-    });
-    const fits = (item, x, y) => !occupied.some(other =>
-      overlaps(bounds(item, x, y), bounds(other, other.x, other.y), gap)
-    );
-    const xRange = item => {
-      const min = edge - item.left, max = width - edge - item.right;
-      return min <= max ? [min, max] : [width / 2, width / 2];
-    };
-    const place = (item, x, y) => {
-      item.x = x;
-      item.y = y;
-      item.card.style.setProperty("--star-x", `${x}px`);
-      item.card.style.setProperty("--star-y", `${y}px`);
-      occupied.push(item);
-    };
-    // Pixel coordinates prevent the centre moving when the wall grows.
-    const [centerMin, centerMax] = xRange(centerItem);
-    place(centerItem, clamp(centerItem.x, centerMin, centerMax),
-      Math.max(edge - centerItem.top, centerItem.y));
-
-    const satellites = items.filter(item => item !== centerItem).sort((a, b) =>
-      (b.right - b.left) * (b.bottom - b.top) -
-      (a.right - a.left) * (a.bottom - a.top) || a.index - b.index
-    );
-    const step = 48;
-    satellites.forEach((item, order) => {
-      const [minX, maxX] = xRange(item);
-      const minY = edge - item.top;
-      const maxY = Math.max(minY, height - edge - item.bottom);
-      const anchorX = clamp(item.x, minX, maxX);
-      const anchorY = clamp(item.y, minY, maxY);
-      let chosen = fits(item, anchorX, anchorY) ? { x: anchorX, y: anchorY } : null;
-      // Try nearby points first so the map still feels like a natural sky.
-      for (let ring = 1; !chosen && ring <= Math.ceil(Math.hypot(width, height) / step); ring++) {
-        for (let point = 0; point < 20 && !chosen; point++) {
-          const angle = point / 20 * Math.PI * 2 + order * 2.399963229728653;
-          const x = clamp(anchorX + Math.cos(angle) * ring * step, minX, maxX);
-          const y = clamp(anchorY + Math.sin(angle) * ring * step, minY, maxY);
-          if (fits(item, x, y)) chosen = { x, y };
-        }
+  // Ring order keeps earlier stars nearby, without a one-dimensional scroll list.
+  function makeWorld(count, extentX, extentY) {
+    const sx = 2 * extentX + GAP + 2 * JITTER;
+    const sy = 2 * extentY + GAP + 2 * JITTER;
+    const points = [{ x:0, y:0 }];
+    for (let ring=1; points.length<count; ring++) {
+      const cells = [];
+      for (let x=-ring; x<=ring; x++) cells.push([x,-ring],[x,ring]);
+      for (let y=-ring+1; y<ring; y++) cells.push([-ring,y],[ring,y]);
+      cells.sort((a,b) => (a[0]*a[0]+a[1]*a[1])-(b[0]*b[0]+b[1]*b[1]) ||
+        Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+      for (const [x,y] of cells) {
+        if (points.length>=count) break;
+        const i=points.length;
+        points.push({x:x*sx + Math.sin(i*2.399963)*JITTER,
+          y:y*sy + Math.cos(i*2.399963)*JITTER});
       }
-      // A finite viewport can fill up. Never fall back to a colliding anchor.
-      // A new row below all existing content guarantees vertical separation.
-      if (!chosen) {
-        const bottom = Math.max(...occupied.map(other => other.y + other.bottom));
-        chosen = { x: anchorX, y: Math.max(minY, bottom + gap - item.top) };
-      }
-      place(item, chosen.x, chosen.y);
-    });
-    const lowest = Math.max(...occupied.map(item => item.y + item.bottom), 0);
-    if (fullscreen && lowest + edge > height) {
-      container.style.setProperty("overflow-y", "auto", "important");
     }
-    return lowest + edge;
+    return points.slice(0,count);
   }
 
-  function layout(cards, preferredCenter, plane) {
-    const container = plane || preferredCenter?.closest(".celestial-wall") || document.querySelector(".celestial-wall");
-    if (!container) return;
-
-    const stars = [...new Set([...(cards || []), preferredCenter])].filter(card => card && container.contains(card));
-    const center = preferredCenter && stars.includes(preferredCenter)
-      ? preferredCenter
-      : preferredCenter && container.contains(preferredCenter)
-        ? preferredCenter
-        : stars[0];
-    if (!center) return;
-
-    container.style.removeProperty("overflow-y");
-    if (container.classList.contains("is-fullscreen")) container.scrollTop = 0;
-    const centerX = 50;
-    const centerY = 50;
-    center.style.setProperty("--star-x", `${centerX}%`);
-    center.style.setProperty("--star-y", `${centerY}%`);
-    positionLeoConstellation(container);
-    positionAquariusConstellation(container);
-    container.style.setProperty("--wall-extra-height", "0px");
-
-    const satellites = stars.filter(card => card !== center);
-    if (!satellites.length) {
-      positionLeoConstellation(container);
-      positionAquariusConstellation(container);
-      return;
+  function viewport(s) {
+    return { w:s.wall.clientWidth, h:s.wall.clientHeight };
+  }
+  function fitZoom(s) {
+    const {w,h} = viewport(s);
+    const x = Math.max(s.extentX, ...s.items.map(i=>Math.abs(i.x)+s.extentX));
+    const y = Math.max(s.extentY, ...s.items.map(i=>Math.abs(i.y)+s.extentY));
+    return Math.min(1, Math.max(1,w-36)/(2*x), Math.max(1,h-150)/(2*y));
+  }
+  function constrain(s) {
+    const {w,h}=viewport(s);
+    const x=Math.max(s.extentX,...s.items.map(i=>Math.abs(i.x)+s.extentX));
+    const y=Math.max(s.extentY,...s.items.map(i=>Math.abs(i.y)+s.extentY));
+    // Always allow the centre and outermost stars to be brought into view.
+    s.x=clamp(s.x,-x*s.zoom-w*.25,x*s.zoom+w*.25);
+    s.y=clamp(s.y,-y*s.zoom-h*.25,y*s.zoom+h*.25);
+  }
+  function paint(s) {
+    const {w,h}=viewport(s);
+    const z=s.zoom;
+    s.wall.style.setProperty("--sky-zoom",String(z));
+    s.wall.classList.toggle("sky-overview",z<.62);
+    for (const i of s.items) {
+      const x=w/2+s.x+i.x*z, y=h/2+s.y+i.y*z;
+      i.card.style.setProperty("--star-x",x+"px");
+      i.card.style.setProperty("--star-y",y+"px");
+      const visible=x+s.extentX*z>=0 && x-s.extentX*z<=w &&
+        y+s.extentY*z>=0 && y-s.extentY*z<=h;
+      i.card.style.visibility=visible?"":"hidden";
     }
+    const sky=s.items.find(i=>i.card.dataset.star==="sky");
+    const leo=s.wall.querySelector("[data-leo-constellation]");
+    if (leo) leo.style.visibility=sky && sky.card.style.visibility!=="hidden"?"":"hidden";
+    if (sky && sky.card.style.visibility!=="hidden") positionLeoConstellation(s.wall);
+    s.caption.textContent=copy().count(s.items.length)+(z<.62?" · "+copy().names:"");
+    s.minus.disabled=z<=s.minZoom+1e-6;
+    s.plus.disabled=z>=2-1e-6;
+  }
+  function schedule(s) {
+    if (s.frame) return;
+    s.frame=requestAnimationFrame(()=>{s.frame=0;paint(s);});
+  }
+  function zoomAt(s,z,x=0,y=0) {
+    z=clamp(z,s.minZoom,2);
+    const factor=z/s.zoom;
+    s.x=x-(x-s.x)*factor;
+    s.y=y-(y-s.y)*factor;
+    s.zoom=z;
+    constrain(s);schedule(s);
+  }
+  function overview(s) {
+    s.zoom=fitZoom(s);s.x=0;s.y=0;
+    constrain(s);schedule(s);
+  }
+  function focusStar(s,item) {
+    if (!item) return;
+    s.zoom=1;
+    s.x=-item.x;s.y=-item.y;
+    constrain(s);schedule(s);
+  }
+  const normalName = value => String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
+  function findStar(s,value) {
+    const query=normalName(value);
+    if (!query) return;
+    const names=s.items.map(i=>({item:i,name:normalName(i.card.querySelector("strong")?.textContent)}));
+    const match=names.find(n=>n.name===query)||names.find(n=>n.name.startsWith(query))||names.find(n=>n.name.includes(query));
+    if (!match) {s.search.setCustomValidity(copy().noMatch);s.search.reportValidity();return;}
+    s.search.setCustomValidity("");
+    focusStar(s,match.item);
+  }
+  function makeControls(s) {
+    const wall=s.wall,t=copy();
+    const controls=document.createElement("div");controls.className="sky-map-controls";
+    controls.setAttribute("role","group");controls.setAttribute("aria-label",t.help);
+    const make=(glyph,label,fn)=>{
+      const b=document.createElement("button");b.type="button";b.textContent=glyph;
+      b.title=label;b.setAttribute("aria-label",label);b.addEventListener("click",fn);controls.append(b);return b;
+    };
+    s.plus=make("+",t.zoomIn,()=>zoomAt(s,s.zoom*1.35));
+    s.minus=make("−",t.zoomOut,()=>zoomAt(s,s.zoom/1.35));
+    make("⌖",t.home,()=>focusStar(s,s.items[0]));
+    make("✦",t.all,()=>overview(s));
+    const footer=document.createElement("div");footer.className="sky-map-footer";
+    const form=document.createElement("form");form.className="sky-map-find";
+    const input=document.createElement("input");input.type="search";input.placeholder=t.find;
+    input.setAttribute("aria-label",t.find);input.autocomplete="off";input.maxLength=120;
+    const submit=document.createElement("button");submit.type="submit";submit.textContent="⌕";submit.title=t.search;submit.setAttribute("aria-label",t.search);
+    input.addEventListener("input",()=>input.setCustomValidity(""));
+    form.addEventListener("submit",e=>{e.preventDefault();findStar(s,input.value);input.blur();});
+    form.append(input,submit);footer.append(form);
+    s.caption=document.createElement("p");s.caption.className="sky-map-caption";s.caption.setAttribute("aria-live","off");footer.append(s.caption);
+    s.search=input;
+    wall.append(controls,footer);
+    wall.tabIndex=0;wall.setAttribute("aria-label",t.help);
+    wall.classList.add("sky-interactive");
+  }
 
-    const positions = [
-      [72, 34], [76, 62], [25, 66], [19, 35], [87, 43], [61, 76],
-      [35, 79], [31, 24], [90, 72], [12, 56], [66, 19], [44, 88]
-    ];
-    const viewportWidth = window.innerWidth || container.clientWidth;
-    const planeWidth = container.clientWidth || viewportWidth;
-    const fullscreen = container.classList.contains("is-fullscreen");
-    const availableHeight = container.clientHeight || window.innerHeight;
-    const fullscreenViewport = fullscreen;
-    const baseHeight = fullscreen
-      ? Math.max(630, availableHeight)
-      : viewportWidth <= 760
-        ? 630
-        : Math.max(620, Math.min(770, viewportWidth * .66));
-    const labelWidth = Math.min(230, viewportWidth * .5 - 18);
-    const edgePadding = 12;
-    const minX = Math.min(50, (labelWidth / 2 + edgePadding) / planeWidth * 100);
-    const maxX = 100 - minX;
-    const centerIsSky = center.dataset.star === "sky";
-
-    satellites.forEach((card, index) => {
-      const positionIndex = centerIsSky
-        ? index
-        : card.dataset.star === "sky"
-          ? 0
-          : index + 1;
-      const label = card.querySelector("strong");
-
-      if (fullscreenViewport) {
-        // Spread memorial stars evenly through the viewport instead of stacking
-        // additional rows below the visible portion of the expanded map.
-        const radius = Math.sqrt((index + 0.5) / satellites.length) * 0.9;
-        const angle = index * 2.399963229728653 + Math.PI / 4;
-        const x = 50 + Math.cos(angle) * 44 * radius;
-        const y = 50 + Math.sin(angle) * 43 * radius;
-        const placedX = label ? Math.max(minX, Math.min(maxX, x)) : x;
-        card.style.setProperty("--star-x", `${placedX}%`);
-        card.style.setProperty("--star-y", `${y}%`);
-        return;
-      }
-
-      const cycle = Math.floor(positionIndex / positions.length);
-      const [x, baseY] = positions[positionIndex % positions.length];
-      const y = (23 + (baseY - 19) * .78) / 100 * baseHeight + cycle * 400;
-      const placedX = label ? Math.max(minX, Math.min(maxX, x)) : x;
-      card.style.setProperty("--star-x", `${placedX}%`);
-      card.style.setProperty("--star-y", `${y}px`);
+  function installGestures(s) {
+    const wall=s.wall;
+    const control=e=>e.target.closest?.(".sky-map-controls,.sky-map-footer,[data-wall-fullscreen-toggle]");
+    const pointers=new Map();
+    let moved=false, previous=null;
+    const sample=()=>{
+      const p=[...pointers.values()];
+      if(p.length===1)return {x:p[0].x,y:p[0].y,d:0};
+      if(p.length>=2)return {x:(p[0].x+p[1].x)/2,y:(p[0].y+p[1].y)/2,d:Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y)};
+      return null;
+    };
+    wall.addEventListener("pointerdown",e=>{
+      if(control(e)||e.button!==0)return;
+      // Keep vertical page scrolling natural on mobile; full-screen is the touch exploration mode.
+      if(e.pointerType==="touch"&&!wall.classList.contains("is-fullscreen"))return;
+      if(!pointers.size){moved=false;previous=null;}
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});previous=sample();
+      if(pointers.size>1){moved=true;s.suppressUntil=Date.now()+500;for(const id of pointers.keys())try{wall.setPointerCapture(id);}catch(_){}}
     });
-
-    const initialExtra = fullscreenViewport
-      ? 0
-      : Math.max(0, Math.ceil(satellites.length / positions.length) - 1) * 560;
-    container.style.setProperty("--wall-extra-height", `${initialExtra}px`);
-    const initialHeight = container.clientHeight || baseHeight + initialExtra;
-    const lowestContent = layoutWithoutLabelOverlaps(stars, center, container, fullscreenViewport);
-    const collisionExtra = fullscreenViewport
-      ? 0
-      : Math.max(0, Math.ceil((lowestContent - initialHeight) / 120)) * 120;
-    container.style.setProperty("--wall-extra-height", `${initialExtra + collisionExtra}px`);
-    positionLeoConstellation(container);
-    positionAquariusConstellation(container);
+    wall.addEventListener("pointermove",e=>{
+      if(!pointers.has(e.pointerId))return;
+      pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+      const next=sample();if(!previous||!next)return;
+      const dx=next.x-previous.x,dy=next.y-previous.y;
+      if(!moved&&Math.hypot(dx,dy)<7)return;
+      if(!moved){moved=true;try{wall.setPointerCapture(e.pointerId);}catch(_){}}
+      s.suppressUntil=Date.now()+500;
+      if(next.d&&previous.d){
+        const r=wall.getBoundingClientRect();
+        zoomAt(s,s.zoom*next.d/previous.d,previous.x-r.left-r.width/2,previous.y-r.top-r.height/2);
+      }
+      s.x+=dx;s.y+=dy;constrain(s);schedule(s);previous=next;
+      if(e.cancelable)e.preventDefault();
+    });
+    const end=e=>{
+      if(!pointers.has(e.pointerId))return;
+      pointers.delete(e.pointerId);previous=sample();
+      if(moved)s.suppressUntil=Date.now()+500;
+      if(!pointers.size)moved=false;
+    };
+    wall.addEventListener("pointerup",end);wall.addEventListener("pointercancel",end);wall.addEventListener("lostpointercapture",end);
+    wall.addEventListener("click",e=>{
+      if(!control(e)&&e.detail!==0&&Date.now()<s.suppressUntil){e.preventDefault();e.stopImmediatePropagation();}
+    },true);
+    wall.addEventListener("wheel",e=>{
+      if(control(e)||(!wall.classList.contains("is-fullscreen")&&!e.ctrlKey))return;
+      e.preventDefault();const r=wall.getBoundingClientRect();
+      zoomAt(s,s.zoom*Math.exp(-clamp(e.deltaY,-150,150)*.004),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
+    },{passive:false});
+    wall.addEventListener("keydown",e=>{
+      if(e.target!==wall)return;
+      const directions={ArrowLeft:[70,0],ArrowRight:[-70,0],ArrowUp:[0,70],ArrowDown:[0,-70]};
+      if(directions[e.key]){s.x+=directions[e.key][0];s.y+=directions[e.key][1];constrain(s);schedule(s);}
+      else if(e.key==="+"||e.key==="=")zoomAt(s,s.zoom*1.35);
+      else if(e.key==="-")zoomAt(s,s.zoom/1.35);
+      else if(e.key==="Home")focusStar(s,s.items[0]);else return;
+      e.preventDefault();
+    });
   }
-
-  window.SkysbridgeSkyMap = { layout };
-  if (document.fonts?.ready) {
-    document.fonts.ready.then(() => {
-      const wall = document.querySelector(".celestial-wall");
-      if (!wall) return;
-      const stars = [...wall.querySelectorAll(".memorial-card")];
-      const center = stars.find(star => star.classList.contains("is-viewer-center"))
-        || stars.find(star => star.dataset.star === "sky") || stars[0];
-      if (center) layout(stars, center, wall);
-    }).catch(() => {});
+  function layout(cards,preferredCenter,plane) {
+    const wall=plane||preferredCenter?.closest(".celestial-wall")||document.querySelector(".celestial-wall");
+    if(!wall)return;
+    const stars=[...new Set([preferredCenter,...(cards||[])])].filter(c=>c&&wall.contains(c));
+    const center=stars[0];if(!center||!wall.clientWidth||!wall.clientHeight)return;
+    let s=states.get(wall);
+    const oldCenter=s?.items[0]?.card;
+    const sameStars=s&&oldCenter===center&&s.items.length===stars.length&&stars.every((c,i)=>s.items[i].card===c);
+    if(!s){s={wall,items:[],x:0,y:0,zoom:1,minZoom:.01,frame:0,suppressUntil:0};states.set(wall,s);makeControls(s);installGestures(s);}
+    if(s.frame){cancelAnimationFrame(s.frame);s.frame=0;}
+    wall.style.setProperty("--wall-extra-height","0px");
+    wall.style.removeProperty("overflow-y");
+    wall.style.setProperty("--sky-zoom","1");wall.classList.remove("sky-overview");
+    // Read layout in the unscaled view so labels of any length reserve their full footprint.
+    let ex=0,ey=0;
+    for(const card of stars){
+      card.style.visibility="";
+      const r=card.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+      const parts=[r,...Array.from(card.querySelectorAll("strong,.memorial-symbol,.memorial-star-volume,.memorial-star-shape,.sky-symbol,.memorial-candle-image")).map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)];
+      for(const p of parts){ex=Math.max(ex,cx-p.left,p.right-cx);ey=Math.max(ey,cy-p.top,p.bottom-cy);}
+    }
+    s.extentX=Math.max(55,ex+16);s.extentY=Math.max(65,ey+16);
+    const points=makeWorld(stars.length,s.extentX,s.extentY);
+    s.items=stars.map((card,i)=>({card,...points[i]}));
+    const fit=fitZoom(s);s.minZoom=Math.min(.10,fit);
+    if(!sameStars){s.zoom=fit;s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
+    else{s.zoom=clamp(s.zoom,s.minZoom,2);constrain(s);}
+    // The existing page search also locates a sole matching memorial.
+    const q=normalName(document.querySelector("#memorialSearch")?.value);
+    if(q&&!sameStars){const matches=s.items.filter(i=>normalName(i.card.querySelector("strong")?.textContent).includes(q));if(matches.length===1)focusStar(s,matches[0]);}
+    paint(s);positionAquariusConstellation(wall);
   }
+  window.SkysbridgeSkyMap={layout,isGesturing:wall=>Date.now()<(states.get(wall)?.suppressUntil||0)};
+  document.fonts?.ready.then(()=>{
+    const wall=document.querySelector(".celestial-wall");if(!wall)return;
+    const stars=[...wall.querySelectorAll(".memorial-card")];
+    const center=stars.find(c=>c.classList.contains("is-viewer-center"))||stars.find(c=>c.dataset.star==="sky")||stars[0];
+    if(center)layout(stars,center,wall);
+  }).catch(()=>{});
 })();
