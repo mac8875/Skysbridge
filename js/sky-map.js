@@ -103,7 +103,7 @@
       let success=true;
       for(let i=1;i<boxes.length;i++){
         const b=boxes[i], angle=preferred[(i-1)%preferred.length];
-        const candidates=[];
+        let best=null,bestScore=Infinity;
         const minX=-halfW-b.left,maxX=halfW-b.right,minY=-halfH-b.top,maxY=halfH-b.bottom;
         // Twelve-pixel lattice; irregular angles are intentionally preferred.
         for(let y=Math.ceil(minY/12)*12;y<=maxY;y+=12){
@@ -112,13 +112,12 @@
             if(placed.some(q=>collide(p,q)))continue;
             const distance=Math.hypot(x,y);
             const score=distance+angleDistance(Math.atan2(y,x),angle)*65+
-              Math.abs(x%36===0&&y%36===0?2:0);
-            candidates.push({p,score});
+              (x%36===0&&y%36===0?2:0);
+            if(score<bestScore){best=p;bestScore=score;}
           }
         }
-        if(!candidates.length){success=false;break;}
-        candidates.sort((a,b)=>a.score-b.score);
-        placed.push(candidates[0].p);
+        if(!best){success=false;break;}
+        placed.push(best);
       }
       if(success)return placed.map(({x,y})=>({x,y}));
     }
@@ -144,7 +143,8 @@
     const {w,h}=viewport(s);
     const z=s.zoom;
     s.wall.style.setProperty("--sky-zoom",String(z));
-    s.wall.classList.toggle("sky-overview",z<.62);
+    const hideNames=z<(s.items.length<=5?.56:.62);
+    s.wall.classList.toggle("sky-overview",hideNames);
     for (const i of s.items) {
       const x=w/2+s.x+i.x*z, y=h/2+s.y+i.y*z;
       const visible=x+i.right*z>=0 && x+i.left*z<=w &&
@@ -159,7 +159,7 @@
     const leo=s.wall.querySelector("[data-leo-constellation]");
     if (leo) leo.style.visibility=sky && sky.card.style.visibility!=="hidden"?"":"hidden";
     if (sky && sky.card.style.visibility!=="hidden") positionLeoConstellation(s.wall);
-    s.caption.textContent=copy().count(s.items.length)+(z<.62?" · "+copy().names:"")+(!s.wall.classList.contains("is-fullscreen")&&window.matchMedia?.("(pointer: coarse)").matches?" · "+copy().explore:"");
+    s.caption.textContent=copy().count(s.items.length)+(hideNames?" · "+copy().names:"")+(!s.wall.classList.contains("is-fullscreen")&&window.matchMedia?.("(pointer: coarse)").matches?" · "+copy().explore:"");
     s.minus.disabled=z<=s.minZoom+1e-6;
     s.plus.disabled=z>=2-1e-6;
   }
