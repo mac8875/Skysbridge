@@ -69,7 +69,7 @@
     });
     wall.addEventListener("pointerup", event => {
       const isNativeApp = Boolean(window.Capacitor?.isNativePlatform?.());
-      if (!isNativeApp || !wall.classList.contains("is-fullscreen")) return;
+      if (!isNativeApp || !wall.classList.contains("is-fullscreen") || window.SkysbridgeSkyMap?.isGesturing(wall)) return;
       const card = event.target instanceof Element ? event.target.closest(".memorial-card") : null;
       if (!card || card.disabled) return;
 
@@ -77,11 +77,11 @@
       // Let the normal button click run first; only provide a fallback if no detail modal opened.
       window.setTimeout(() => {
         const detailModal = document.querySelector("#modal");
-        if (card.isConnected && detailModal?.hidden) card.click();
+        if (card.isConnected && detailModal?.hidden && !window.SkysbridgeSkyMap?.isGesturing(wall)) card.click();
       }, 0);
     }, { capture: true, passive: true });
     wall.addEventListener("click", event => {
-      if (event.target.closest(".memorial-card, button, a[href]")) return;
+      if (wall.classList.contains("sky-interactive") || event.target.closest(".memorial-card, button, a[href]")) return;
       setExpanded(!wall.classList.contains("is-fullscreen"));
     });
     document.addEventListener("keydown", event => {
