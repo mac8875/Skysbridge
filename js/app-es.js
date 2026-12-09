@@ -699,7 +699,7 @@
 
       let { error } = await db.from("memorials").insert(payload);
 
-      if (error && !photoPath && /birth_date|passing_date|star_style/i.test(error.message || "")) {
+      if (error && !photoPath && /birth_date|passing_date|star_style/i.test(error.message || "") && !/23514|check constraint/i.test(String(error.code || "") + " " + (error.message || ""))) {
         delete payload.birth_date;
         delete payload.passing_date;
         delete payload.star_style;
@@ -1115,21 +1115,20 @@
       return `<img class="memorial-candle-image" src="assets/memorial-candle.svg" alt="${detailed ? "Una vela encendida en su memoria" : ""}">`;
     }
 
-    const allowedStyles = ["radiant", "classic", "guiding", "morning", "evening", "heart", "spark", "halo", "signature", "comet", "petal", "north"];
+    const allowedStyles = ["radiant","classic","guiding","six_point","seven_point","eight_point","north_star","signature","double_star","heart","spark","north","silver","amber","evening","morning","comet","petal","halo"];
     const style = allowedStyles.includes(requestedStyle) ? requestedStyle : "radiant";
-    const depth = style === "halo" ? "" : [1, 2, 3, 4, 5].map((layer) => `<span class="memorial-star-depth star-${style}" style="--star-depth:${layer}px"></span>`).join("");
+    const depth = ["radiant","classic","guiding","six_point","seven_point","eight_point","north_star","double_star","heart","spark","north","silver","amber","halo"].includes(style) ? "" : [1, 2, 3, 4, 5].map((layer) => `<span class="memorial-star-depth star-${style}" style="--star-depth:${layer}px"></span>`).join("");
     return `<span class="memorial-star-volume" aria-hidden="true">${depth}<span class="memorial-star-shape star-${style}"></span></span>`;
   }
 
   function starStyleOptionsMarkup(requestedStyle = "radiant") {
-    const optionsByLanguage = {
-      de: [["radiant","Strahlend"],["classic","Klassisch"],["guiding","Wegweiser"],["evening","Abendstern"],["heart","Herzensstern"],["spark","Funkenstern"],["signature","Skys Stern"],["comet","Komet"],["petal","Blütenstern"],["north","Polarstern"],],
-      en: [["radiant","Radiant"],["classic","Classic"],["guiding","Guiding light"],["evening","Evening star"],["heart","Heart star"],["spark","Spark star"],["signature","Sky’s star"],["comet","Comet"],["petal","Blossom star"],["north","North star"],],
-      es: [["radiant","Brillante"],["classic","Clásica"],["guiding","Luz guía"],["evening","Estrella vespertina"],["heart","Estrella corazón"],["spark","Estrella chispeante"],["signature","Estrella de Sky"],["comet","Cometa"],["petal","Estrella flor"],["north","Estrella polar"],]
-    };
+    const optionsByLanguage = {"de":[["radiant","Strahlend"],["classic","Klassisch"],["guiding","Wegweiser"],["six_point","Sechszackig"],["seven_point","Siebenzackig"],["eight_point","Achtzackig"],["north_star","Nordstern"],["signature","Skys Stern"],["double_star","Doppelstern"],["heart","Herzensstern"],["spark","Funkenstern"],["north","Polarstern"],["silver","Silberstern"],["amber","Bernsteinstern"]],"en":[["radiant","Radiant"],["classic","Classic"],["guiding","Guiding"],["six_point","Six-Pointed"],["seven_point","Seven-Pointed"],["eight_point","Eight-Pointed"],["north_star","North Star"],["signature","Sky’s Star"],["double_star","Double Star"],["heart","Heart Star"],["spark","Sparkle Star"],["north","Polar Star"],["silver","Silver Star"],["amber","Amber Star"]],"es":[["radiant","Brillante"],["classic","Clásica"],["guiding","Guía"],["six_point","Seis puntas"],["seven_point","Siete puntas"],["eight_point","Ocho puntas"],["north_star","Estrella del norte"],["signature","Estrella de Sky"],["double_star","Estrella doble"],["heart","Estrella corazón"],["spark","Estrella chispeante"],["north","Estrella polar"],["silver","Estrella plateada"],["amber","Estrella ámbar"]]};
+    const legacyByLanguage = {"de":[["evening","Abendstern"],["morning","Morgenstern"],["comet","Komet"],["petal","Blütenstern"],["halo","Halostern"]],"en":[["evening","Evening star"],["morning","Morning star"],["comet","Comet"],["petal","Blossom star"],["halo","Halo star"]],"es":[["evening","Estrella vespertina"],["morning","Estrella matutina"],["comet","Cometa"],["petal","Estrella flor"],["halo","Estrella halo"]]};
     const lang = (document.documentElement.lang || "en").slice(0, 2);
-    const options = optionsByLanguage[lang] || optionsByLanguage.en;
-    const selectedStyle = requestedStyle;
+    const options = [...(optionsByLanguage[lang] || optionsByLanguage.en)];
+    const legacy = (legacyByLanguage[lang] || legacyByLanguage.en).find(([value]) => value === requestedStyle);
+    if (legacy) options.push(legacy);
+    const selectedStyle = options.some(([value]) => value === requestedStyle) ? requestedStyle : "radiant";
     return options.map(([value, label]) => {
       return `<label class="star-choice"><input type="radio" name="star_style" value="${value}"${value === selectedStyle ? " checked" : ""} required><span class="star-choice-preview star-${value}" aria-hidden="true"></span><span>${label}</span></label>`;
     }).join("");

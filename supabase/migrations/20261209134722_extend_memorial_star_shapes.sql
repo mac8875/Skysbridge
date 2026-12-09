@@ -1,0 +1,1 @@
+ALTER TABLE public.memorials DROP CONSTRAINT IF EXISTS memorials_star_style_check, ADD CONSTRAINT memorials_star_style_check CHECK (star_style IN ('radiant','classic','guiding','halo','signature','comet','petal','north','morning','evening','heart','spark','christmas','snow','six_point','seven_point','eight_point','north_star','double_star','silver','amber'));
