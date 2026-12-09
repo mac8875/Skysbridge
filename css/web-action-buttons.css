@@ -1,0 +1,75 @@
+/* Shared website text-action standard. Native APK sizing stays independent.
+   Exclude header navigation, map/icon controls, admin pagination and destructive actions. */
+html:not(.native-app):not(.skysbridge-native) {
+  --sb-web-button-font: "Cormorant Garamond", Georgia, serif;
+  --sb-web-button-size: 16px;
+  --sb-web-button-min-height: 44px;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(
+  .button:not(.header-auth-button,.button-danger,#adminPanel .button,.tabs .button,.wall-controls .button),
+  #story .story-text > .text-link, .privacy-back-link,
+  .wcl-banner-link, .wcl-light, .wcl-pause,
+  .scene .primary, .scene .secondary
+) {
+  box-sizing:border-box;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  font-family:var(--sb-web-button-font)!important;
+  font-size:var(--sb-web-button-size)!important;
+  font-weight:600!important;
+  line-height:1.25!important;
+  letter-spacing:0!important;
+  width:fit-content!important;
+  min-width:0!important;
+  max-width:100%!important;
+  min-height:var(--sb-web-button-min-height)!important;
+  height:auto!important;
+  padding:10px 20px!important;
+  border-radius:999px!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
+  text-decoration:none;
+  text-shadow:none;
+  justify-self:center;
+  align-self:center;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(
+  .button-gold:not(#adminPanel .button,.tabs .button,.wall-controls .button),
+  .scene .primary, .wcl-light
+) {
+  color:#071827!important;
+  background:linear-gradient(135deg,#f6dc9d,#e8b556 55%,#c98724)!important;
+  border:1px solid #e8b556!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(
+  .button-outline:not(.header-auth-button,#adminPanel .button,.tabs .button,.wall-controls .button),
+  #story .story-text > .text-link,.privacy-back-link,.scene .secondary,.wcl-banner-link,.wcl-pause
+) {
+  color:#f4d792!important;
+  background:#0b2031!important;
+  border:1px solid #e6c78d99!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.wall-primary-actions,#home.hero .actions) {
+  display:flex!important;
+  align-items:center;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  width:100%;
+  max-width:100%;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.wall-primary-actions,#home.hero .actions) > .button {
+  flex:0 1 auto!important;
+  margin-inline:0!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.support-card,.dashboard-card,.help-card,.room-card) > .button {
+  margin-inline:auto;
+}
+@media(max-width:600px) {
+  html:not(.native-app):not(.skysbridge-native) body :is(.wall-primary-actions,#home.hero .actions) {
+    flex-direction:column;
+  }
+}
