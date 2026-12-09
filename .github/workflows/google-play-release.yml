@@ -1,0 +1,115 @@
+name: Sky's Bridge Google Play release AAB
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_code:
+        description: "Unique increasing Play version code (greater than all prior uploads and APK builds)"
+        required: true
+        type: number
+      version_name:
+        description: "Public Android version name, e.g. 1.0.900"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: skysbridge-play-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Check signing configuration and versions
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          test -n "$KEYSTORE_B64" && test -n "$STORE_PASSWORD" && test -n "$KEY_PASSWORD" && test -n "$KEY_ALIAS" || { echo "Play upload signing secrets are missing"; exit 1; }
+          [[ "$VERSION_CODE" =~ ^[0-9]+$ ]] && (( VERSION_CODE > 852 && VERSION_CODE <= 2100000000 )) || exit 1
+          [[ "$VERSION_NAME" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
+          [[ "$VERSION_NAME" == "1.0.$VERSION_CODE" ]] || { echo "Use 1.0.<version_code> to match the existing app build label"; exit 1; }
+      - name: Install FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y ffmpeg
+          fi
+      - run: python3 scripts/test-stamp-version.py
+      - run: npm ci
+      - run: npm run build:mobile
+      - name: Prepare year-round release
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for page in Path('www').rglob('*.html'):
+              html = page.read_text(encoding='utf-8')
+              html = re.sub(r'<script\b[^>]*src=["\'][^"\']*christmas-special\.js[^"\']*["\'][^>]*>\s*</script>', '', html, flags=re.I)
+              page.write_text(html, encoding='utf-8')
+          for path in ['www/christmas.html','www/js/christmas-special.js','www/assets/christmas-sleigh-bells-rhythm.mp3']:
+              Path(path).unlink(missing_ok=True)
+          PY
+      - name: Stamp release
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+        run: python3 scripts/stamp-version.py --root www --platform android --build "$VERSION_CODE" --revision "$GITHUB_SHA"
+      - run: npx cap add android
+      - run: node scripts/patch-android-intro-fullscreen.mjs
+      - run: npx @capacitor/assets generate --android
+      - run: npx cap sync android
+      - name: Set Android release version
+        env:
+          VERSION_CODE: ${{ inputs.version_code }}
+          VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode $VERSION_CODE/" android/app/build.gradle
+          sed -i -E "s/versionName[[:space:]]+\"[^\"]+\"/versionName \"$VERSION_NAME\"/" android/app/build.gradle
+          grep -F "applicationId \"org.skysbridge.app\"" android/app/build.gradle
+          grep -F "versionCode $VERSION_CODE" android/app/build.gradle
+          grep -F "versionName \"$VERSION_NAME\"" android/app/build.gradle
+          for page in index.html index-de.html index-es.html delete-account.html delete-account-de.html delete-account-es.html; do
+            test -s "android/app/src/main/assets/public/$page"
+          done
+      - name: Build release bundle
+        working-directory: android
+        run: ./gradlew --no-daemon bundleRelease
+      - name: Sign AAB and verify signature
+        env:
+          KEYSTORE_B64: ${{ secrets.PLAY_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.PLAY_UPLOAD_STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.PLAY_UPLOAD_KEY_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.PLAY_UPLOAD_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          umask 077
+          keyfile=$(mktemp "$RUNNER_TEMP/play-keystore.XXXXXX")
+          trap 'rm -f "$keyfile"' EXIT
+          printf '%s' "$KEYSTORE_B64" | base64 --decode > "$keyfile"
+          mkdir -p release-output
+          cp android/app/build/outputs/bundle/release/app-release.aab release-output/skysbridge-release.aab
+          jarsigner -keystore "$keyfile" -storepass:env STORE_PASSWORD -keypass:env KEY_PASSWORD release-output/skysbridge-release.aab "$KEY_ALIAS"
+          jarsigner -verify release-output/skysbridge-release.aab | tee "$RUNNER_TEMP/verify-aab.txt"
+          grep -q 'jar verified' "$RUNNER_TEMP/verify-aab.txt"
+          sha256sum release-output/skysbridge-release.aab > release-output/SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: skysbridge-google-play-aab
+          path: release-output/
+          if-no-files-found: error

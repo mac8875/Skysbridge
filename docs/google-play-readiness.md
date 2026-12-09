@@ -1,0 +1,11 @@
+# Google Play readiness — manual deletion and release gates
+This draft introduces a discoverable deletion-request path, not automatic deletion. Do not publish the declaration until the public page, in-app route and request handling are verified.
+- Confirm together@skysbridge.org receives messages and is monitored by the operator.
+- Verify account ownership; never request passwords. For accounts without mailbox access, use a safe alternative verification process.
+- Inventory all data associated with the account, including auth, profiles, memorials, messages, photos/storage objects, access invitations and contributions, moderation records and backup retention. Confirm foreign keys and shared ownership before any deletion. Never remove data owned by another family. Review storage separately; deleting a database row does not remove a storage object.
+- Document actual retention/backup periods and the deletion service deadline. Replace the provisional retention language on the three pages with confirmed policy before publication.
+- Test using an isolated disposable account and synthetic memorial; verify no associated data remains accessible and another family's data is unchanged. No production deletion tests on real family accounts.
+- Implement actual in-app report user/content and block user features using authenticated, server-enforced permissions. Review protected-room moderation, family invitations, public memorial names, RLS and storage. Do not assert these functions in IARC until tested.
+- Verify data safety against the final release, including external dependencies, HTTPS, country-only candle data, authentication, account deletion and service-provider disclosures.
+- For release signing: create a dedicated long-lived upload keystore offline, back it up securely, store it only in GitHub Actions secrets, and enroll in Play App Signing. Never commit credentials. Configure a separate manual release AAB workflow and verify bundle signature, applicationId org.skysbridge.app, target SDK, versionCode and device installation before uploading. Preserve the existing debug workflow. A release-signed Play install may not update a debug-signed sideloaded install.
+- Recruit genuine testers and use fictional content. No tester must access private family data.
