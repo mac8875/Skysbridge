@@ -88,14 +88,12 @@
   }
   function fitZoom(s) {
     const {w,h} = viewport(s);
-    const x = Math.max(s.extentX, ...s.items.map(i=>Math.abs(i.x)+s.extentX));
-    const y = Math.max(s.extentY, ...s.items.map(i=>Math.abs(i.y)+s.extentY));
+    const x = s.worldX, y = s.worldY;
     return Math.min(1, Math.max(1,w-36)/(2*x), Math.max(1,h-150)/(2*y));
   }
   function constrain(s) {
     const {w,h}=viewport(s);
-    const x=Math.max(s.extentX,...s.items.map(i=>Math.abs(i.x)+s.extentX));
-    const y=Math.max(s.extentY,...s.items.map(i=>Math.abs(i.y)+s.extentY));
+    const x=s.worldX, y=s.worldY;
     // Always allow the centre and outermost stars to be brought into view.
     s.x=clamp(s.x,-x*s.zoom-w*.25,x*s.zoom+w*.25);
     s.y=clamp(s.y,-y*s.zoom-h*.25,y*s.zoom+h*.25);
@@ -107,10 +105,12 @@
     s.wall.classList.toggle("sky-overview",z<.62);
     for (const i of s.items) {
       const x=w/2+s.x+i.x*z, y=h/2+s.y+i.y*z;
-      i.card.style.setProperty("--star-x",x+"px");
-      i.card.style.setProperty("--star-y",y+"px");
       const visible=x+s.extentX*z>=0 && x-s.extentX*z<=w &&
         y+s.extentY*z>=0 && y-s.extentY*z<=h;
+      if(visible){
+        i.card.style.setProperty("--star-x",x+"px");
+        i.card.style.setProperty("--star-y",y+"px");
+      }
       i.card.style.visibility=visible?"":"hidden";
     }
     const sky=s.items.find(i=>i.card.dataset.star==="sky");
@@ -146,12 +146,12 @@
   const normalName = value => String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase().trim();
   function findStar(s,value) {
     const query=normalName(value);
-    if (!query) return;
+    if (!query) return false;
     const names=s.items.map(i=>({item:i,name:normalName(i.card.querySelector("strong")?.textContent)}));
     const match=names.find(n=>n.name===query)||names.find(n=>n.name.startsWith(query))||names.find(n=>n.name.includes(query));
-    if (!match) {s.search.setCustomValidity(copy().noMatch);s.search.reportValidity();return;}
+    if (!match) {s.search.setCustomValidity(copy().noMatch);s.search.reportValidity();return false;}
     s.search.setCustomValidity("");
-    focusStar(s,match.item);
+    focusStar(s,match.item);return true;
   }
   function makeControls(s) {
     const wall=s.wall,t=copy();
@@ -171,7 +171,7 @@
     input.setAttribute("aria-label",t.find);input.autocomplete="off";input.maxLength=120;
     const submit=document.createElement("button");submit.type="submit";submit.textContent="⌕";submit.title=t.search;submit.setAttribute("aria-label",t.search);
     input.addEventListener("input",()=>input.setCustomValidity(""));
-    form.addEventListener("submit",e=>{e.preventDefault();findStar(s,input.value);input.blur();});
+    form.addEventListener("submit",e=>{e.preventDefault();if(findStar(s,input.value))input.blur();});
     form.append(input,submit);footer.append(form);
     s.caption=document.createElement("p");s.caption.className="sky-map-caption";s.caption.setAttribute("aria-live","off");footer.append(s.caption);
     s.search=input;
@@ -221,11 +221,12 @@
       if(!pointers.size)moved=false;
     };
     wall.addEventListener("pointerup",end);wall.addEventListener("pointercancel",end);wall.addEventListener("lostpointercapture",end);
+    wall.addEventListener("pointerleave",e=>{if(!moved)end(e);});
     wall.addEventListener("click",e=>{
       if(!control(e)&&e.detail!==0&&Date.now()<s.suppressUntil){e.preventDefault();e.stopImmediatePropagation();}
     },true);
     wall.addEventListener("wheel",e=>{
-      if(control(e)||(!wall.classList.contains("is-fullscreen")&&!e.ctrlKey))return;
+      if(control(e)||e.ctrlKey||!wall.classList.contains("is-fullscreen"))return;
       e.preventDefault();const r=wall.getBoundingClientRect();
       zoomAt(s,s.zoom*Math.exp(-clamp(e.deltaY,-150,150)*.004),e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2);
     },{passive:false});
@@ -263,7 +264,9 @@
     s.extentX=Math.max(55,ex+16);s.extentY=Math.max(65,ey+16);
     const points=makeWorld(stars.length,s.extentX,s.extentY);
     s.items=stars.map((card,i)=>({card,...points[i]}));
-    const fit=fitZoom(s);s.minZoom=Math.min(.10,fit);
+    s.worldX=points.reduce((max,p)=>Math.max(max,Math.abs(p.x)+s.extentX),s.extentX);
+    s.worldY=points.reduce((max,p)=>Math.max(max,Math.abs(p.y)+s.extentY),s.extentY);
+    const fit=fitZoom(s);s.minZoom=fit;
     if(!sameStars){s.zoom=fit;s.x=0;s.y=0;s.search.value="";s.search.setCustomValidity("");}
     else{s.zoom=clamp(s.zoom,s.minZoom,2);constrain(s);}
     // The existing page search also locates a sole matching memorial.
