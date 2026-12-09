@@ -3,7 +3,7 @@
 .celestial-wall.sky-interactive.is-fullscreen{touch-action:none!important;overscroll-behavior:contain}
 .celestial-wall.sky-interactive .memorial-card{transform:translate(-50%,-50%) scale(var(--sky-zoom,1))!important;transform-origin:center;transition:none!important;animation:none!important;touch-action:inherit!important}
 .celestial-wall.sky-interactive.sky-overview .memorial-card strong{visibility:hidden!important}
-.celestial-wall.sky-interactive.sky-overview .memorial-card{cursor:zoom-in}
+.celestial-wall.sky-interactive.sky-overview .memorial-card{cursor:pointer}
 .sky-map-controls,.sky-map-footer{position:absolute;z-index:12;left:12px;display:flex;gap:6px;align-items:center;color:#f3cf7b}
 .sky-map-controls{top:12px}
 .sky-map-controls button,.sky-map-find button{display:grid;place-items:center;width:42px;height:42px;padding:0;border:1px solid rgba(210,178,112,.5);border-radius:10px;background:rgba(3,16,31,.88);color:#f3cf7b;font:600 23px/1 system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
