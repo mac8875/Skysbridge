@@ -1584,7 +1584,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
         const familyMembershipResult = await db
           .from("memorial_family_members")
           .select("owner_user_id")
-          .eq("member_user_id", user.id);
+          .eq("member_user_id", user.id)
+          .not("accepted_at", "is", null);
         if (familyMembershipResult.error) throw familyMembershipResult.error;
         const familyOwnerIds = [...new Set((familyMembershipResult.data || []).map(item => item.owner_user_id))];
         if (familyOwnerIds.length) {
@@ -1607,7 +1608,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Your written memory is rev
           .order("created_at", { ascending: false });
         if (publicResult.error) throw publicResult.error;
         publicDetails = publicResult.data || [];
-        nextViewerMemorialIds = new Set(ownDetails.map(item => item.id));
+        // Own memorials take precedence; otherwise use accepted family memorials.
+        nextViewerMemorialIds = new Set((ownDetails.length ? ownDetails : familyDetails).map(item => item.id));
       }
 
       const shapeResult = await wallDb
