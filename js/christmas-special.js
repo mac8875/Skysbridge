@@ -285,7 +285,7 @@
   }
   const style = document.createElement("style");
   style.textContent = `
-    #christmas-special-link{display:flex;width:fit-content;max-width:100%;min-height:48px;margin:0 auto 1.25rem;padding:.65rem .9rem;gap:.55rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
+    #christmas-special-link{display:flex!important;width:fit-content!important;max-width:100%;min-height:44px;margin:0 auto 1.25rem!important;justify-self:center;align-self:center;padding:.65rem .9rem;gap:.55rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
     #christmas-special-link [aria-hidden]{flex:none;font-size:1.1em;pointer-events:none}
     #christmas-special-link .christmas-link-flake{color:#5c3619;opacity:.8}
     @media(prefers-reduced-motion:no-preference){
