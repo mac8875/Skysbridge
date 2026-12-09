@@ -242,7 +242,8 @@ html:is(.skysbridge-native,.native-app) body:has(main > #home.hero) #home.hero .
 html:is(.skysbridge-native,.native-app) {
   --native-action-width: 16rem;
   --native-action-min-height: var(--action-button-min-height,44px);
-  --native-action-font-size: var(--action-button-text,.875rem);
+  --native-action-font-size: 16px;
+  --native-action-font-family: "Cormorant Garamond", Georgia, serif;
 }
 html:is(.skysbridge-native,.native-app) body :is(main,.modal-card) .button:is(.button-gold,.button-outline):not(
   .header-auth-button,.member-name-toggle,.member-name-cancel,
@@ -288,4 +289,28 @@ html:is(.skysbridge-native,.native-app) body :is(.wall-primary-actions,#home.her
   html:is(.skysbridge-native,.native-app) body :is(.wall-primary-actions,#home.hero .actions){
     width:min(100%,calc(2 * var(--native-action-width) + 12px));
   }
+}
+
+/* Native text actions use the same lettering as the web edition.
+   Keep all existing dimensions and compact navigation/administration layouts. */
+html:is(.skysbridge-native,.native-app) body :is(
+  .button, button.memorial-love-button, .sb-editions button, .sb-editions a,
+  #story .story-text > .text-link, .privacy-back-link,
+  .wcl-banner-link, .wcl-light, .wcl-pause,
+  .scene .primary, .scene .secondary
+) {
+  font-family:var(--native-action-font-family)!important;
+  font-weight:600!important;
+  letter-spacing:0!important;
+}
+html:is(.skysbridge-native,.native-app) body :is(
+  .button:not(.header-auth-button,.button-danger,#adminPanel .button,.tabs .button,.wall-controls .button),
+  #story .story-text > .text-link,.privacy-back-link,
+  .wcl-banner-link,.wcl-light,.wcl-pause,.scene .primary,.scene .secondary
+) {
+  font-size:var(--native-action-font-size)!important;
+  line-height:1.25!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere;
+  text-wrap:balance;
 }
