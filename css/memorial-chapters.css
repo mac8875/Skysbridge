@@ -43,3 +43,11 @@ html body.sb-subpage main .premium-chapters > .seo-actions {justify-content:cent
  html body.sb-subpage main .premium-chapters .chapter-panel .chapter-art{width:min(100%,250px)}
  html body.sb-subpage main .premium-chapters > .seo-actions{flex-direction:column;align-items:center}
 }
+
+/* Preserve a comfortable rhythm between chapter groups on narrow screens. */
+html body.sb-subpage main .premium-chapters > .chapter-divider {
+  text-align:center;margin:clamp(8px,2vw,20px) auto .25rem;max-width:34rem;
+}
+html body.sb-subpage main .premium-chapters .chapter-panel > .eyebrow {
+  margin:0 auto .65rem;
+}
