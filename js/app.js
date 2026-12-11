@@ -768,7 +768,7 @@
     let star = {
       name: "Sky",
       story:
-        "Sky lived only a short time, but he changed our lives forever. For his mother and me, he will always remain an infinitely loved part of our lives. His life taught us that love is not measured in years, but in the depth of the bond we share.\n\nAfter losing him, we discovered how lonely grief can become. Many parents carry their pain in silence, believing they are alone.\n\nSkysbridge was created in Sky’s memory so that children who left too soon can be named, honoured and remembered with dignity.\n\nSky is the first star in A Sky Full of Stars. His light became the beginning of a place where every child’s story may continue to shine."
+        "Sky was born on February 9, 2019. We had only a few months with him, but those months changed our lives forever. To his mother and me, he will always be our beloved son. Through him, we learned that what matters is not how much time we get to spend with someone, but how deeply we love them. And that love will keep us connected to him for the rest of our lives.\n\nAfter losing him, we discovered how lonely grief can become. Many parents carry their pain in silence, believing they are alone.\n\nSkysbridge was created in Sky’s memory so that children who left too soon can be named, honoured and remembered with dignity.\n\nSky is the first star in A Sky Full of Stars. His light became the beginning of a place where every child’s story may continue to shine."
     };
 
     const personalSkyOpening =
