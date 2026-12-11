@@ -8,7 +8,7 @@
   const pageLanguage = (document.documentElement.lang || "en").split("-")[0].toLowerCase();
   const defaultCountriesByLanguage = {
     de: ["DE", "AT", "CH"],
-    en: ["US", "GB"],
+    en: ["US", "GB", "AU", "NZ"],
     es: ["ES", "MX"],
   };
   const defaultCountries = defaultCountriesByLanguage[pageLanguage]
@@ -24,6 +24,8 @@
     ES: "help-spain",
     MX: "help-mexico",
     GB: "help-uk",
+    AU: "help-australia",
+    NZ: "help-new-zealand",
   };
   const spanishSpeakingCountries = new Set([
     "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "SV", "GQ",
@@ -73,7 +75,8 @@
       ...preferredSections,
       ...originalSections.filter((section) => !preferredSections.includes(section)),
     ];
-    orderedSections.forEach((section) => page.append(section));
+    const disclaimer = page.querySelector(":scope > .help-disclaimer");
+    orderedSections.forEach((section) => page.insertBefore(section, disclaimer));
   }
 
   picker.value = initialCountry();
