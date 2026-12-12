@@ -404,6 +404,10 @@
         <button class="button button-outline" id="signupTab">Konto erstellen</button>
       </div>
       <form class="form-grid" id="authForm">
+        <label id="signupCountryField" hidden>Wohnsitzland (freiwillig)
+          <select name="residence_country" autocomplete="country" aria-describedby="signupCountryHint" disabled><option value="">Keine Angabe</option></select>
+          <small id="signupCountryHint">Privat. Hilft uns zu verstehen, in welchen Ländern Sky’s Bridge Menschen erreicht.</small>
+        </label>
         <label id="signupNameField" hidden>Vollständiger Name
           <input type="text" name="display_name" maxlength="80" autocomplete="name">
         </label>
@@ -427,6 +431,13 @@
     const forgotLink = document.querySelector("#forgotPassword");
     const signupNameField = document.querySelector("#signupNameField");
     const signupNameInput = form.querySelector('input[name="display_name"]');
+    const countryField = form.querySelector("#signupCountryField");
+    const countryInput = form.querySelector('select[name="residence_country"]');
+    const countryCodes = "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS YE YT ZA ZM ZW".split(" ");
+    const countryNames = typeof Intl.DisplayNames === "function" ? new Intl.DisplayNames(["de"], { type: "region" }) : null;
+    countryCodes.map(code => ({ code, name: countryNames?.of(code) || code }))
+      .sort((a,b) => a.name.localeCompare(b.name, "de"))
+      .forEach(({code,name}) => countryInput.add(new Option(name,code)));
 
     document.querySelector("#loginTab").onclick = () => setMode("login");
     document.querySelector("#signupTab").onclick = () => setMode("signup");
@@ -441,6 +452,8 @@
         `button ${mode === "signup" ? "button-gold" : "button-outline"}`;
       if (forgotLink) forgotLink.hidden = mode !== "login";
       setHidden(signupNameField, mode !== "signup");
+      setHidden(countryField, mode !== "signup");
+      countryInput.disabled = mode !== "signup";
       if (signupNameInput) signupNameInput.required = mode === "signup";
       const passwordInput = form.querySelector('input[name="password"]');
       const passwordHint = form.querySelector("#signupPasswordHint");
@@ -506,13 +519,15 @@
         return;
       }
       const displayName = String(values.get("display_name") || "").trim();
+      const selectedCountry = String(values.get("residence_country") || "");
+      const residenceCountry = countryCodes.includes(selectedCountry) ? selectedCountry : null;
 
       const result = mode === "login"
         ? await db.auth.signInWithPassword({ email, password })
         : await db.auth.signUp({
             email,
             password,
-            options: { data: { display_name: displayName } }
+            options: { data: { display_name: displayName, ...(residenceCountry ? { residence_country: residenceCountry } : {}) } }
           });
 
       if (result.error) {
