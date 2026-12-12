@@ -808,7 +808,7 @@
           <p class="eyebrow">Palabras para recordar</p>
           <h3 id="memoryHeading">Comparte un recuerdo de ${starName}</h3>
           <p class="memory-intro">
-            Tus palabras permanecerán privadas hasta que se hayan revisado con cuidado.
+            Tú y tus familiares aceptados podéis compartir recuerdos privados aquí.
           </p>
 
           <form class="form-grid memory-form" id="memoryForm">
@@ -818,9 +818,9 @@
             <label>Comparte un recuerdo
               <textarea name="message" maxlength="800" required></textarea>
             </label>
-            <button class="button button-gold" type="submit">Enviar el recuerdo de forma privada</button>
+            <button class="button button-gold" type="submit">Guardar recuerdo</button>
             <div class="notice memory-notice" id="memoryStatus">
-              Los recuerdos se revisan antes de hacerse visibles.
+              Tu recuerdo se guarda inmediatamente y permanece privado para tu familia.
             </div>
           </form>
         </section>
@@ -903,7 +903,7 @@
       }
 
       form.reset();
-      setStatus(status, "Tu recuerdo se ha enviado de forma privada para revisión.", "success");
+      setStatus(status, "Tu recuerdo se ha guardado de forma privada.", "success");
     };
     const starModalGeneration = modalRequestGeneration;
     if (db && slug !== "sky") {
@@ -1189,12 +1189,12 @@
         <section class="memory-section" id="memorySection" aria-labelledby="memoryHeading"${canWriteMemory ? "" : " hidden"}>
           <p class="eyebrow">Palabras para recordar</p>
           <h3 id="memoryHeading">Recuerdos</h3>
-${canWriteMemory ? `          <p class="memory-intro">Tu recuerdo escrito se revisa antes de que pueda hacerse público. Las fotos adjuntas a los recuerdos siempre son privadas y solo las ve quien creó la estrella y sus familiares aceptados.</p>
+${canWriteMemory ? `          <p class="memory-intro">Los recuerdos y las fotos son privados y solo los pueden ver el propietario de la estrella y sus familiares aceptados.</p>
           <form class="form-grid memory-form" id="memoryForm">
             <label>Tu nombre<input type="text" name="author_name" required maxlength="80" autocomplete="name"></label>
-            <label>Tu recuerdo<textarea name="message" required maxlength="3000"></textarea></label>
-            <button class="button button-gold" type="submit">Enviar recuerdo para revisión</button>
-            <div class="notice" id="memoryStatus">Los recuerdos se revisan antes de hacerse visibles.</div>
+            <label>Tu recuerdo<textarea name="message" required maxlength="800"></textarea></label>
+            <button class="button button-gold" type="submit">Guardar recuerdo</button>
+            <div class="notice" id="memoryStatus">Tu recuerdo se guarda inmediatamente y permanece privado para tu familia.</div>
           </form>` : ""}
         </section>
       </article>

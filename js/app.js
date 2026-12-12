@@ -815,7 +815,7 @@
           <p class="eyebrow">Words of remembrance</p>
           <h3 id="memoryHeading">Leave a memory for ${starName}</h3>
           <p class="memory-intro">
-            Your words will remain private until they have been carefully reviewed.
+            You and accepted family members can leave private memories here.
           </p>
 
           <form class="form-grid memory-form" id="memoryForm">
@@ -825,9 +825,9 @@
             <label>Leave a memory
               <textarea name="message" maxlength="800" required></textarea>
             </label>
-            <button class="button button-gold" type="submit">Submit memory for review</button>
+            <button class="button button-gold" type="submit">Save memory</button>
             <div class="notice memory-notice" id="memoryStatus">
-              Memories are reviewed before they become visible.
+              Your memory is saved immediately and remains private to your family.
             </div>
           </form>
         </section>
@@ -942,7 +942,7 @@
       }
 
       form.reset();
-      setStatus(status, "Your memory was submitted privately for review.", "success");
+      setStatus(status, "Your memory was saved privately.", "success");
     };
     const starModalGeneration = modalRequestGeneration;
     if (db) {
@@ -1232,12 +1232,12 @@
         <section class="memory-section" id="memorySection" aria-labelledby="memoryHeading"${canWriteMemory ? "" : " hidden"}>
           <p class="eyebrow">Words of remembrance</p>
           <h3 id="memoryHeading">Memories</h3>
-${canWriteMemory ? `          <p class="memory-intro">Your written memory is reviewed before it may appear publicly. Photos attached to memories always remain private to the star’s owner and accepted family members.</p>
+${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain private to the star’s owner and accepted family members.</p>
           <form class="form-grid memory-form" id="memoryForm">
             <label>Your name<input type="text" name="author_name" required maxlength="80" autocomplete="name"></label>
-            <label>Your memory<textarea name="message" required maxlength="3000"></textarea></label>
-            <button class="button button-gold" type="submit">Submit memory for review</button>
-            <div class="notice" id="memoryStatus">Memories are reviewed before they become visible.</div>
+            <label>Your memory<textarea name="message" required maxlength="800"></textarea></label>
+            <button class="button button-gold" type="submit">Save memory</button>
+            <div class="notice" id="memoryStatus">Your memory is saved immediately and remains private to your family.</div>
           </form>` : ""}
         </section>
       </article>

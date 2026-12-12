@@ -816,7 +816,7 @@
           <p class="eyebrow">Persönliche Worte</p>
           <h3 id="memoryHeading">${memoryHeading}</h3>
           <p class="memory-intro">
-            Du kannst hier ein paar persönliche Worte hinterlassen. Sie bleiben zunächst privat und werden vor einer möglichen Veröffentlichung sorgfältig geprüft.
+            Du und deine bestätigten Familienmitglieder könnt hier private Erinnerungen hinterlassen.
           </p>
 
           <form class="form-grid memory-form" id="memoryForm">
@@ -826,9 +826,9 @@
             <label>Deine persönlichen Worte
               <textarea name="message" maxlength="800" required></textarea>
             </label>
-            <button class="button button-gold" type="submit">Zur Prüfung senden</button>
+            <button class="button button-gold" type="submit">Erinnerung speichern</button>
             <div class="notice memory-notice" id="memoryStatus">
-              Deine Nachricht wird erst nach einer sorgfältigen Prüfung sichtbar.
+              Deine Erinnerung wird sofort gespeichert und bleibt in deiner Familie.
             </div>
           </form>
         </section>
@@ -944,7 +944,7 @@
       }
 
       form.reset();
-      setStatus(status, "Deine persönlichen Worte wurden sicher und zunächst privat zur Prüfung übermittelt.", "success");
+      setStatus(status, "Deine Erinnerung wurde privat gespeichert.", "success");
     };
     const starModalGeneration = modalRequestGeneration;
     if (db && slug !== "sky") {
@@ -1230,12 +1230,12 @@
         <section class="memory-section" id="memorySection" aria-labelledby="memoryHeading"${canWriteMemory ? "" : " hidden"}>
           <p class="eyebrow">Worte der Erinnerung</p>
           <h3 id="memoryHeading">Erinnerungen</h3>
-${canWriteMemory ? `          <p class="memory-intro">Dein Erinnerungstext wird geprüft, bevor er öffentlich erscheinen kann. Fotos zu Erinnerungen bleiben immer privat und sind nur für den Besitzer des Sterns und akzeptierte Familienmitglieder sichtbar.</p>
+${canWriteMemory ? `          <p class="memory-intro">Erinnerungen und Fotos bleiben privat und sind nur für den Sternbesitzer und bestätigte Familienmitglieder sichtbar.</p>
           <form class="form-grid memory-form" id="memoryForm">
             <label>Dein Name<input type="text" name="author_name" required maxlength="80" autocomplete="name"></label>
-            <label>Deine Erinnerung<textarea name="message" required maxlength="3000"></textarea></label>
-            <button class="button button-gold" type="submit">Erinnerung zur Prüfung einreichen</button>
-            <div class="notice" id="memoryStatus">Erinnerungen werden geprüft, bevor sie sichtbar werden.</div>
+            <label>Deine Erinnerung<textarea name="message" required maxlength="800"></textarea></label>
+            <button class="button button-gold" type="submit">Erinnerung speichern</button>
+            <div class="notice" id="memoryStatus">Deine Erinnerung wird sofort privat gespeichert.</div>
           </form>` : ""}
         </section>
       </article>

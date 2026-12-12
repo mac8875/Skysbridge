@@ -139,60 +139,60 @@
     photoLabel: 'Foto (opcional)',
     chooseFile: 'Seleccionar archivo',
     noFile: 'Ningún archivo seleccionado',
-    photoHelp: 'JPG, PNG o WebP, máximo 5 MB. En estrellas privadas solo la ven la familia propietaria y sus familiares aceptados.',
+    photoHelp: 'JPG, PNG o WebP, máximo 5 MB. Solo el propietario y sus familiares aceptados pueden ver la foto.',
     invalidType: 'Elige una imagen JPG, PNG o WebP.',
     tooLarge: 'La foto no puede superar los 5 MB.',
     signIn: 'Inicia sesión antes de compartir un recuerdo.',
     uploading: 'Subiendo la foto de forma segura…',
-    submitting: 'Enviando el recuerdo para revisión…',
-    success: 'Tu recuerdo se ha enviado de forma privada para revisión.',
+    submitting: 'Guardando el recuerdo…',
+    success: 'Tu recuerdo se ha guardado de forma privada.',
     memoriesHeading: 'Recuerdos',
     noApprovedMemories: 'Aún no hay recuerdos.',
     deleteMemory: 'Eliminar recuerdo',
     deleting: 'Eliminando…',
     confirmDelete: author => `¿Eliminar permanentemente este recuerdo de ${author || 'esta persona'}? Esta acción no se puede deshacer.`,
     deleteFailed: message => `No se ha podido eliminar el recuerdo: ${message}`,
-    nothingDeleted: 'No se ha eliminado nada. Comprueba que has iniciado sesión como administrador.',
+    nothingDeleted: 'No se ha eliminado nada. Comprueba tus permisos.',
     photoAlt: author => `Foto de recuerdo de ${author || 'una persona de la comunidad'}`,
     reviewPhotoAlt: 'Foto enviada con este recuerdo'
   } : isGerman ? {
     photoLabel: 'Foto (optional)',
     chooseFile: 'Datei auswählen',
     noFile: 'Keine Datei ausgewählt',
-    photoHelp: 'JPG, PNG oder WebP, maximal 5 MB. Bei privaten Sternen sehen es nur der Besitzer und akzeptierte Familienmitglieder.',
+    photoHelp: 'JPG, PNG oder WebP, maximal 5 MB. Nur der Besitzer und bestätigte Familienmitglieder sehen das Foto.',
     invalidType: 'Bitte wähle ein Foto im Format JPG, PNG oder WebP.',
     tooLarge: 'Das Foto darf höchstens 5 MB groß sein.',
     signIn: 'Bitte melde dich an, bevor du eine Erinnerung einreichst.',
     uploading: 'Foto wird sicher hochgeladen …',
-    submitting: 'Erinnerung wird zur Prüfung gesendet …',
-    success: 'Deine Erinnerung wurde sicher und zunächst privat zur Prüfung übermittelt.',
+    submitting: 'Erinnerung wird gespeichert …',
+    success: 'Deine Erinnerung wurde privat gespeichert.',
     memoriesHeading: 'Erinnerungen',
     noApprovedMemories: 'Es gibt noch keine Erinnerungen.',
     deleteMemory: 'Erinnerung löschen',
     deleting: 'Wird gelöscht …',
     confirmDelete: author => `Diese Erinnerung von ${author || 'dieser Person'} dauerhaft löschen? Das kann nicht rückgängig gemacht werden.`,
     deleteFailed: message => `Die Erinnerung konnte nicht gelöscht werden: ${message}`,
-    nothingDeleted: 'Es wurde nichts gelöscht. Bitte prüfe, ob du als Administrator angemeldet bist.',
+    nothingDeleted: 'Es wurde nichts gelöscht. Prüfe bitte deine Berechtigung.',
     photoAlt: author => `Foto zur Erinnerung von ${author || 'einer Person'}`,
     reviewPhotoAlt: 'Foto zu dieser Erinnerung'
   } : {
     photoLabel: 'Photo (optional)',
     chooseFile: 'Choose file',
     noFile: 'No file selected',
-    photoHelp: 'JPG, PNG or WebP, maximum 5 MB. For private stars, only the owner and accepted family members can see it.',
+    photoHelp: 'JPG, PNG or WebP, maximum 5 MB. Only the owner and accepted family members can see it.',
     invalidType: 'Please choose a JPG, PNG or WebP image.',
     tooLarge: 'The photo must be 5 MB or smaller.',
     signIn: 'Please sign in before leaving a memory.',
     uploading: 'Uploading photo securely…',
-    submitting: 'Submitting memory for review…',
-    success: 'Your memory was submitted privately for review.',
+    submitting: 'Saving memory…',
+    success: 'Your memory was saved privately.',
     memoriesHeading: 'Memories',
     noApprovedMemories: 'There are no memories yet.',
     deleteMemory: 'Delete memory',
     deleting: 'Deleting…',
     confirmDelete: author => `Permanently delete this memory from ${author || 'this author'}? This cannot be undone.`,
     deleteFailed: message => `The memory could not be deleted: ${message}`,
-    nothingDeleted: 'Nothing was deleted. Please confirm that you are signed in as an administrator.',
+    nothingDeleted: 'Nothing was deleted. Please check your permissions.',
     photoAlt: author => `Memory photo from ${author || 'a contributor'}`,
     reviewPhotoAlt: 'Photo submitted with this memory'
   };
@@ -384,7 +384,7 @@
       const originalButtonText = submitButton?.textContent || '';
 
       const { data: { user }, error: userError } = await db.auth.getUser();
-      if (userError || !user) {
+      if (userError || !user || user.is_anonymous) {
         setNotice(status, text.signIn, 'error');
         return;
       }
@@ -476,8 +476,23 @@
     const section = await waitForMemorySection();
     if (!section) return;
 
-    const form = section.querySelector('#memoryForm');
-    if (form) enhanceMemoryForm(form, memorialId ? { memorialId } : starSlug);
+    let form = section.querySelector('#memoryForm');
+    const accessArgs = { p_star_slug: starSlug || null, p_memorial_id: memorialId || null };
+    if (form) form.hidden = true;
+    const { data: { user } } = await db.auth.getUser();
+    const access = user && !user.is_anonymous
+      ? await db.rpc('family_memory_access', { ...accessArgs, p_owner_only: false })
+      : { data: false };
+    const allowed = access.data === true && !access.error;
+    if (!section.isConnected) return;
+    if (form && allowed) {
+      enhanceMemoryForm(form, memorialId ? { memorialId } : starSlug);
+      form.hidden = false;
+    } else if (form) {
+      form.remove();
+      section.querySelector('.memory-intro')?.remove();
+      form = null;
+    }
 
     const previousList = section.querySelector('#approvedMemories');
     previousList?.querySelectorAll('img').forEach(image => {
@@ -489,7 +504,7 @@
     const parentId = memorialId || starSlug;
     let result = await db
       .from('memories')
-      .select('id,author_name,message,photo_path,created_at')
+      .select('id,user_id,author_name,message,photo_path,created_at')
       .eq(parentColumn, parentId)
       .eq('archived', false)
       .order('created_at', { ascending: false });
@@ -497,7 +512,7 @@
     if (result.error && /photo_path/i.test(result.error.message || '')) {
       result = await db
         .from('memories')
-        .select('id,author_name,message,created_at')
+        .select('id,user_id,author_name,message,created_at')
         .eq(parentColumn, parentId)
         .eq('archived', false)
         .order('created_at', { ascending: false });
@@ -512,7 +527,10 @@
     }
     section.hidden = false;
 
-    const canDelete = memories.length ? await currentUserIsAdmin() : false;
+    const ownerAccess = allowed && memories.length
+      ? await db.rpc('family_memory_access', { ...accessArgs, p_owner_only: true })
+      : { data: false };
+    const canDelete = ownerAccess.data === true && !ownerAccess.error;
     const rows = await Promise.all(memories.map(async item => ({
       ...item,
       photoUrl: item.photo_path ? await signedPhotoUrl(item.photo_path) : null
@@ -564,7 +582,7 @@
 
       card.append(message, author);
 
-      if (canDelete) {
+      if (canDelete || (allowed && user?.id === item.user_id)) {
         const actions = document.createElement('div');
         actions.className = 'approved-memory-actions';
 
