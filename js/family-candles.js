@@ -1,5 +1,5 @@
 /*
- * Sky's Bridge — personal family candles on a star card (website only).
+ * Sky's Bridge — personal family candles on a star card (website and native apps).
  *
  * Every signed-in owner or accepted family member can keep one candle burning on a
  * star for 24 hours. All reads and writes go through Supabase RPC functions
@@ -21,8 +21,11 @@
   const T = {
     en: {
       heading: "Your candle",
-      intro: name => `Light a candle for ${name}. It slowly burns down over 24 hours and then goes out by itself. Nobody is notified.`,
-      burning: "Your candle is burning down slowly. It goes out by itself 24 hours after you lit it.",
+      warm: name => name ? `Your light is burning for ${name}.` : "Your light is burning.",
+      start: "Light a candle",
+      manage: "Manage my candle",
+      how: "How it works",
+      howText: "Your candle burns for 24 hours and its wax slowly gets lower. If you choose, your family can see it with your title and roughly how far it has burned down – never exact times, and nobody is notified. You can relight it or put it out at any time.",
       share: "Let my family see my candle and roughly how far it has burned down",
       burnNote: "Your family then sees the candle burn down in steps of about 3 hours – never the exact time you lit it.",
       privateNote: "If you leave this unticked, only you can see your candle.",
@@ -48,8 +51,11 @@
     },
     de: {
       heading: "Deine Kerze",
-      intro: name => `Zünde eine Kerze für ${name} an. Sie brennt in 24 Stunden langsam herunter und erlischt dann von selbst. Niemand wird benachrichtigt.`,
-      burning: "Deine Kerze brennt langsam herunter. Sie erlischt von selbst 24 Stunden, nachdem du sie angezündet hast.",
+      warm: name => name ? `Dein Licht brennt für ${name}.` : "Dein Licht brennt.",
+      start: "Kerze anzünden",
+      manage: "Meine Kerze verwalten",
+      how: "So funktioniert es",
+      howText: "Deine Kerze brennt 24 Stunden, ihr Wachs wird dabei langsam weniger. Wenn du möchtest, sieht deine Familie sie mit deinem Namen und ungefähr, wie weit sie heruntergebrannt ist – nie genaue Uhrzeiten, und niemand wird benachrichtigt. Du kannst sie jederzeit neu anzünden oder löschen.",
       share: "Meine Familie darf meine Kerze sehen – und ungefähr, wie weit sie heruntergebrannt ist",
       burnNote: "Deine Familie sieht die Kerze dann in Schritten von etwa 3 Stunden herunterbrennen – nie die genaue Uhrzeit, zu der du sie angezündet hast.",
       privateNote: "Ohne Häkchen siehst nur du deine Kerze.",
@@ -75,8 +81,11 @@
     },
     es: {
       heading: "Tu vela",
-      intro: name => `Enciende una vela para ${name}. Se consume despacio durante 24 horas y luego se apaga sola. No se avisa a nadie.`,
-      burning: "Tu vela se está consumiendo despacio. Se apaga sola 24 horas después de encenderla.",
+      warm: name => name ? `Tu luz arde por ${name}.` : "Tu luz arde.",
+      start: "Encender una vela",
+      manage: "Gestionar mi vela",
+      how: "Cómo funciona",
+      howText: "Tu vela arde durante 24 horas y su cera baja poco a poco. Si lo eliges, tu familia puede verla con tu nombre y aproximadamente cuánto se ha consumido, nunca horas exactas, y no se avisa a nadie. Puedes volver a encenderla o apagarla cuando quieras.",
       share: "Mi familia puede ver mi vela y aproximadamente cuánto se ha consumido",
       burnNote: "Tu familia verá entonces cómo se consume la vela en pasos de unas 3 horas, nunca la hora exacta en que la encendiste.",
       privateNote: "Si no marcas esta casilla, solo tú verás tu vela.",
@@ -152,7 +161,7 @@
     const mine = state.mine || null;
     const panel = el("section", "sb-fc-panel");
     panel.setAttribute("aria-labelledby", `sbFcHeading${uid}`);
-    const heading = el("h3", "sb-fc-heading", t.heading);
+    const heading = el("h3", "sb-fc-heading sb-visually-hidden", t.heading);
     heading.id = `sbFcHeading${uid}`;
     panel.append(heading);
 
@@ -160,16 +169,22 @@
       ? (mine?.shared ? cleanTitle(mine.title) || roleLabel(mine.title_key) : "")
       : cleanTitle(state.invite_label) || roleLabel(state.invite_label_key);
 
-    if (mine) {
-      panel.append(el("p", "sb-fc-note", t.burning));
-      panel.append(el("p", "sb-fc-note sb-fc-note--state",
-        mine.shared ? (ownLabel ? t.visibleAs(ownLabel) : t.visibleNoLabel) : t.onlyYou));
-    } else {
-      panel.append(el("p", "sb-fc-note", t.intro(name)));
-    }
+    // Main view: one short warm line (own lit candle only) and a single disclosure.
+    // Everything about sharing, titles and the ≈3 h steps lives inside the settings.
+    if (mine) panel.append(el("p", "sb-fc-warm", t.warm(name)));
+    const settings = el("details", mine ? "sb-fc-settings sb-fc-settings--manage" : "sb-fc-settings sb-fc-settings--start");
+    settings.open = Boolean(ctx.open);
+    const summary = el("summary", "sb-fc-summary", mine ? t.manage : t.start);
+    settings.append(summary);
+    settings.addEventListener("toggle", () => { ctx.open = settings.open; });
+    panel.append(settings);
 
     const form = el("form", "sb-fc-form");
     form.noValidate = true;
+    if (mine) {
+      form.append(el("p", "sb-fc-note sb-fc-note--state",
+        mine.shared ? (ownLabel ? t.visibleAs(ownLabel) : t.visibleNoLabel) : t.onlyYou));
+    }
     const shareLabel = el("label", "sb-fc-check");
     const share = el("input");
     share.type = "checkbox";
@@ -234,8 +249,12 @@
     } else {
       actions.append(button(t.light, "light", true));
     }
-    form.append(actions, status);
-    panel.append(form);
+    form.append(actions);
+    settings.append(form);
+
+    const how = el("details", "sb-fc-how");
+    how.append(el("summary", "sb-fc-how__summary", t.how), el("p", "sb-fc-how__text", t.howText));
+    panel.append(how, status);
 
     const choice = () => {
       const on = share.checked;
@@ -256,11 +275,14 @@
       const args = { p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id };
       if (action !== "out") Object.assign(args, { p_share_with_family: share.checked, p_title_key: picked.key, p_title: picked.title });
       const message = action === "out" ? t.out : action === "share" ? t.saved : mine ? t.relit : t.lit;
+      // Saving or relighting keeps the settings as they were; lighting or putting out collapses them.
+      const keepOpen = Boolean(mine) && action !== "out";
       try {
         const { data, error } = await ctx.db.rpc(fn, args);
         if (error || !data || data.access !== true) throw new Error("candle request failed");
         if (!isCurrent(ctx)) return;
-        apply(card, data, ctx, message);
+        ctx.open = keepOpen && settings.open;
+        apply(card, data, ctx, message, keepOpen ? "submit" : "summary");
       } catch {
         if (!isCurrent(ctx)) return;
         form.querySelectorAll("button,input,select").forEach(node => { node.disabled = false; });
@@ -273,7 +295,7 @@
       const b = event.target.closest("button[type=button][data-action]");
       if (b) run(b.dataset.action);
     });
-    return { panel, status };
+    return { panel, status, summary };
   }
 
   function isCurrent(ctx) {
@@ -302,7 +324,7 @@
       }
       const panel = ctx.card.querySelector(".sb-fc-panel");
       const busy = panel?.contains(document.activeElement);
-      if (Boolean(data.mine) !== Boolean(ctx.state?.mine) && !busy) apply(ctx.card, data, ctx, "");
+      if (Boolean(data.mine) !== Boolean(ctx.state?.mine) && !busy) { ctx.open = false; apply(ctx.card, data, ctx, ""); }
       else { renderCandles(ctx.card, data, ctx.annual); scheduleRefresh(ctx, busy ? ctx.state : data); }
     } catch {
       if (isCurrent(ctx)) scheduleRefresh(ctx, ctx.state);
@@ -314,18 +336,19 @@
     if (document.visibilityState === "visible" && ctx?.stale) { ctx.stale = false; refresh(ctx); }
   });
 
-  function apply(card, state, ctx, message) {
+  function apply(card, state, ctx, message, focusTarget = "summary") {
     renderCandles(card, state, ctx.annual);
     scheduleRefresh(ctx, state);
     card.querySelector(".sb-fc-panel")?.remove();
-    const { panel, status } = buildPanel(card, state, ctx);
+    const { panel, status, summary } = buildPanel(card, state, ctx);
     // Keep the memorial greetings directly below the candle ledge, before settings.
     const hero = card.querySelector(".sb-mc-hero");
     const actions = hero?.nextElementSibling;
     (actions?.classList.contains("sb-mc-actions") ? actions : hero)?.after(panel);
     if (message) {
       status.textContent = message;
-      panel.querySelector("button[type=submit]")?.focus({ preventScroll: true });
+      const focus = focusTarget === "submit" && ctx.open ? panel.querySelector("button[type=submit]") : summary;
+      focus?.focus({ preventScroll: true });
     }
   }
 
@@ -335,7 +358,7 @@
    */
   async function attach(card, options = {}) {
     if (!card) return;
-    const ctx = { card, db: options.db, annual: Boolean(options.annual), generation: ++generation, target: target(options), seq: card.dataset.sbMcSeq };
+    const ctx = { card, db: options.db, annual: Boolean(options.annual), generation: ++generation, target: target(options), seq: card.dataset.sbMcSeq, open: false };
     clearTimeout(refreshTimer);
     activeCtx = ctx;
     card.querySelector(".sb-fc-panel")?.remove();

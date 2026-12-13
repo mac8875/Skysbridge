@@ -14,7 +14,7 @@
  *    accepted family member AND the candle explicitly carries
  *    `sharedWithFamily: true`. No counts, times, history or empty placeholders
  *    are ever rendered.
- *  - The native app keeps its current card (website-only rollout).
+ *  - The native apps (Capacitor bundle of these same files) use the same card.
  */
 (() => {
   const STRINGS = {
@@ -54,9 +54,8 @@
   }
 
   function isEnabled() {
-    const root = document.documentElement;
-    if (root.classList.contains("native-app") || root.classList.contains("skysbridge-native")) return false;
-    return !root.hasAttribute("data-memorial-card-legacy");
+    // Website and native apps (Android standard/Classic, iOS) share this card and its family candles.
+    return !document.documentElement.hasAttribute("data-memorial-card-legacy");
   }
 
   function el(tag, className, attrs = {}) {
