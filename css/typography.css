@@ -400,3 +400,8 @@ html body .wall-primary-actions > .button{
     width:100%;
   }
 }
+
+/* Keep star picker labels within their own tiles, including long localized names. */
+.star-picker,.star-picker-grid,.star-picker-grid .star-choice{min-width:0}
+html body .star-picker-grid .star-choice{grid-template-columns:minmax(0,1fr)}
+html body .star-picker-grid .star-choice>span:last-child{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:.8125rem;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
