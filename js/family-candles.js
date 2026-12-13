@@ -12,8 +12,7 @@
  *  - A family member's title is the one the star owner gave them on their invite;
  *    the owner may confirm a title for themselves.
  *  - No times, counts, history or notifications are shown or sent. Burn-down is a
- *    coarse server step (0…7, about 3 hours each) for visible candles only; the
- *    consent text says that family members see roughly how far a candle has burned.
+ *    coarse server step (0…7, about 3 hours each) for visible candles only.
  */
 (() => {
   "use strict";
@@ -25,22 +24,15 @@
       start: "Light a candle",
       manage: "Manage my candle",
       how: "How it works",
-      howText: "Your candle burns for 24 hours, slowly growing smaller. If you wish, your family can see your light too, allowing you to feel connected no matter where in the world you are.\n\nYou choose who you share your light with. You can relight or extinguish your candle at any time.",
-      share: "Let my family see my candle and roughly how far it has burned down",
-      burnNote: "Your family then sees the candle burn down in steps of about 3 hours – never the exact time you lit it.",
-      privateNote: "If you leave this unticked, only you can see your candle.",
-      asLabel: label => `Your family will see it with the title “${label}”.`,
-      noLabel: "Your family will see it without a title.",
-      ownerTitle: "Show me as",
+      howText: "Your candle slowly burns down and goes out after 24 hours. If you wish, your family can see your light too.",
+      share: "Let my family see my light.",
+      ownerTitle: "My title (optional)",
       noTitle: "No title",
       ownTitle: "My own title…",
       ownTitleInput: "My own title",
-      visibleAs: label => `Your family can see it as “${label}” and roughly how far it has burned down.`,
-      visibleNoLabel: "Your family can see it and roughly how far it has burned down.",
-      onlyYou: "Only you can see it.",
       light: "Light my candle",
       relight: "Relight for 24 hours",
-      saveShare: "Save my choice",
+      saveShare: "Save settings",
       putOut: "Put out my candle",
       lit: "Your candle is lit.",
       relit: "Your candle burns for another 24 hours.",
@@ -55,22 +47,15 @@
       start: "Kerze anzünden",
       manage: "Meine Kerze verwalten",
       how: "So funktioniert es",
-      howText: "Deine Kerze brennt 24 Stunden und wird dabei langsam kleiner. Wenn du möchtest, kann deine Familie dein Licht ebenfalls sehen. So könnt ihr euch miteinander verbunden fühlen, ganz gleich, wo auf der Welt ihr gerade seid.\n\nDu entscheidest selbst, mit wem du dein Licht teilst. Du kannst deine Kerze jederzeit erneut anzünden oder erlöschen lassen.",
-      share: "Meine Familie darf meine Kerze sehen – und ungefähr, wie weit sie heruntergebrannt ist",
-      burnNote: "Deine Familie sieht die Kerze dann in Schritten von etwa 3 Stunden herunterbrennen – nie die genaue Uhrzeit, zu der du sie angezündet hast.",
-      privateNote: "Ohne Häkchen siehst nur du deine Kerze.",
-      asLabel: label => `Deine Familie sieht sie mit dem Namen „${label}“.`,
-      noLabel: "Deine Familie sieht sie ohne Namen.",
-      ownerTitle: "Zeige mich als",
+      howText: "Deine Kerze brennt langsam herunter und erlischt nach 24 Stunden. Wenn du möchtest, kann auch deine Familie dein Licht sehen.",
+      share: "Meine Familie darf mein Licht sehen.",
+      ownerTitle: "Meine Anrede (freiwillig)",
       noTitle: "Ohne Namen",
       ownTitle: "Eigener Name …",
       ownTitleInput: "Eigener Name",
-      visibleAs: label => `Deine Familie sieht sie als „${label}“ und ungefähr, wie weit sie heruntergebrannt ist.`,
-      visibleNoLabel: "Deine Familie sieht sie und ungefähr, wie weit sie heruntergebrannt ist.",
-      onlyYou: "Nur du siehst sie.",
       light: "Meine Kerze anzünden",
       relight: "Für 24 Stunden neu anzünden",
-      saveShare: "Auswahl speichern",
+      saveShare: "Einstellung speichern",
       putOut: "Meine Kerze löschen",
       lit: "Deine Kerze brennt.",
       relit: "Deine Kerze brennt weitere 24 Stunden.",
@@ -85,22 +70,15 @@
       start: "Encender una vela",
       manage: "Gestionar mi vela",
       how: "Cómo funciona",
-      howText: "Tu vela permanece encendida durante 24 horas y se consume lentamente. Si lo deseas, tu familia también puede ver tu luz. Así podéis sentiros unidos, sin importar en qué lugar del mundo os encontréis.\n\nTú decides con quién compartir tu luz. Puedes volver a encender o apagar tu vela en cualquier momento.",
-      share: "Mi familia puede ver mi vela y aproximadamente cuánto se ha consumido",
-      burnNote: "Tu familia verá entonces cómo se consume la vela en pasos de unas 3 horas, nunca la hora exacta en que la encendiste.",
-      privateNote: "Si no marcas esta casilla, solo tú verás tu vela.",
-      asLabel: label => `Tu familia la verá con el nombre «${label}».`,
-      noLabel: "Tu familia la verá sin nombre.",
-      ownerTitle: "Mostrarme como",
+      howText: "Tu vela se consume lentamente y se apaga al cabo de 24 horas. Si lo deseas, tu familia también puede ver tu luz.",
+      share: "Permitir que mi familia vea mi luz.",
+      ownerTitle: "Mi nombre afectivo (opcional)",
       noTitle: "Sin nombre",
       ownTitle: "Mi propio nombre…",
       ownTitleInput: "Mi propio nombre",
-      visibleAs: label => `Tu familia la ve como «${label}» y aproximadamente cuánto se ha consumido.`,
-      visibleNoLabel: "Tu familia la ve y aproximadamente cuánto se ha consumido.",
-      onlyYou: "Solo tú la ves.",
       light: "Encender mi vela",
       relight: "Volver a encender 24 horas",
-      saveShare: "Guardar mi elección",
+      saveShare: "Guardar configuración",
       putOut: "Apagar mi vela",
       lit: "Tu vela está encendida.",
       relit: "Tu vela arde otras 24 horas.",
@@ -165,12 +143,19 @@
     heading.id = `sbFcHeading${uid}`;
     panel.append(heading);
 
-    const ownLabel = state.is_owner
-      ? (mine?.shared ? cleanTitle(mine.title) || roleLabel(mine.title_key) : "")
-      : cleanTitle(state.invite_label) || roleLabel(state.invite_label_key);
+    // Invited members always use their server-authorized invitation label.
+    // Owners reuse their personal greeting; an existing candle title is a fallback.
+    const preferred = state.is_owner
+      ? window.SkysbridgeFamilyWelcome?.candleTitle?.(ctx.userId, ctx.target.p_star_slug === "sky")
+      : null;
+    const existing = state.is_owner && mine
+      ? (cleanTitle(mine.title) ? {key:null,title:cleanTitle(mine.title)}
+        : roleLabel(mine.title_key) ? {key:mine.title_key,title:null} : null)
+      : null;
+    const fixedTitle = preferred || existing;
 
     // Main view: one short warm line (own lit candle only) and a single disclosure.
-    // Everything about sharing, titles and the ≈3 h steps lives inside the settings.
+    // Keep the settings short; sharing remains an explicit choice.
     if (mine) panel.append(el("p", "sb-fc-warm", t.warm(name)));
     const settings = el("details", mine ? "sb-fc-settings sb-fc-settings--manage" : "sb-fc-settings sb-fc-settings--start");
     settings.open = Boolean(ctx.open);
@@ -181,22 +166,19 @@
 
     const form = el("form", "sb-fc-form");
     form.noValidate = true;
-    if (mine) {
-      form.append(el("p", "sb-fc-note sb-fc-note--state",
-        mine.shared ? (ownLabel ? t.visibleAs(ownLabel) : t.visibleNoLabel) : t.onlyYou));
-    }
     const shareLabel = el("label", "sb-fc-check");
     const share = el("input");
     share.type = "checkbox";
     share.name = "share";
     share.checked = Boolean(mine?.shared); // never pre-ticked for a new candle
     shareLabel.append(share, el("span", "", t.share));
-    form.append(shareLabel, el("p", "sb-fc-hint sb-fc-hint--burn", t.burnNote));
+    form.append(shareLabel);
 
-    let select = null; let custom = null; let customWrap = null;
-    const hint = el("p", "sb-fc-hint");
-    if (state.is_owner) {
-      const titleWrap = el("label", "sb-fc-field");
+    let select = null; let custom = null; let customWrap = null; let titleWrap = null;
+    // Ask only if no existing title is available: when lighting a new candle,
+    // or when a previously private, untitled candle is first shared.
+    if (state.is_owner && !fixedTitle && (!mine || !mine.shared)) {
+      titleWrap = el("label", "sb-fc-field");
       titleWrap.append(el("span", "", t.ownerTitle));
       select = el("select");
       select.name = "title_key";
@@ -204,30 +186,22 @@
       Object.entries(roles()).filter(([key]) => key !== "other")
         .forEach(([key, label]) => select.append(new Option(label, key)));
       select.append(new Option(t.ownTitle, "__custom"));
-      if (mine?.title_key && roleLabel(mine.title_key)) select.value = mine.title_key;
-      else if (mine?.title) select.value = "__custom";
       titleWrap.append(select);
       customWrap = el("label", "sb-fc-field");
       customWrap.append(el("span", "", t.ownTitleInput));
       custom = el("input");
       custom.type = "text"; custom.name = "title"; custom.maxLength = 40; custom.autocomplete = "off";
-      custom.value = cleanTitle(mine?.title);
       customWrap.append(custom);
       form.append(titleWrap, customWrap);
     }
-    form.append(hint);
-
     const sync = () => {
-      const on = share.checked;
       if (select) {
-        select.disabled = !on;
-        customWrap.hidden = !on || select.value !== "__custom";
+        const show = !mine || share.checked;
+        titleWrap.hidden = !show;
+        select.disabled = !show;
+        customWrap.hidden = !show || select.value !== "__custom";
+        custom.disabled = customWrap.hidden;
       }
-      if (!on) { hint.textContent = t.privateNote; return; }
-      const label = state.is_owner
-        ? (select.value === "__custom" ? cleanTitle(custom.value) : roleLabel(select.value))
-        : ownLabel;
-      hint.textContent = label ? t.asLabel(label) : t.noLabel;
     };
     share.addEventListener("change", sync);
     select?.addEventListener("change", sync);
@@ -257,8 +231,9 @@
     panel.append(how, status);
 
     const choice = () => {
-      const on = share.checked;
-      if (!state.is_owner || !on) return { ok: true, key: null, title: null };
+      if (!state.is_owner) return { ok: true, key: null, title: null };
+      if (fixedTitle) return { ok: true, ...fixedTitle };
+      if (!select || select.disabled) return { ok: true, key: null, title: null };
       if (select.value === "__custom") {
         const title = cleanTitle(custom.value);
         return title ? { ok: true, key: null, title } : { ok: false };
@@ -273,7 +248,8 @@
       const fn = action === "out" ? "extinguish_family_star_candle"
         : action === "share" ? "set_family_star_candle_sharing" : "light_family_star_candle";
       const args = { p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id };
-      if (action !== "out") Object.assign(args, { p_share_with_family: share.checked, p_title_key: picked.key, p_title: picked.title });
+      if (action !== "out") Object.assign(args, { p_share_with_family: share.checked,
+        p_title_key: share.checked ? picked.key : null, p_title: share.checked ? picked.title : null });
       const message = action === "out" ? t.out : action === "share" ? t.saved : mine ? t.relit : t.lit;
       // Saving or relighting keeps the settings as they were; lighting or putting out collapses them.
       const keepOpen = Boolean(mine) && action !== "out";
@@ -281,6 +257,9 @@
         const { data, error } = await ctx.db.rpc(fn, args);
         if (error || !data || data.access !== true) throw new Error("candle request failed");
         if (!isCurrent(ctx)) return;
+        if (action !== "out" && state.is_owner && !preferred && (picked.key || picked.title)) {
+          window.SkysbridgeFamilyWelcome?.rememberCandleTitle?.(ctx.userId, picked);
+        }
         ctx.open = keepOpen && settings.open;
         apply(card, data, ctx, message, keepOpen ? "submit" : "summary");
       } catch {
@@ -367,6 +346,12 @@
     if (!window.SkysbridgeMemorialCard?.isEnabled?.() || !card.classList.contains("sb-memorial-card")) return;
     card.dataset.sbFcTarget = ctx.target.key;
     try {
+      // Match the preference to the actual signed-in account, not another local profile.
+      try {
+        const session = await ctx.db.auth?.getSession?.();
+        ctx.userId = session?.data?.session?.user?.id || null;
+      } catch { ctx.userId = null; }
+      if (!isCurrent(ctx)) return;
       const { data, error } = await ctx.db.rpc("family_star_candles", {
         p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id
       });

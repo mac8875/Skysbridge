@@ -254,5 +254,26 @@
       else if(document.hasFocus?.())touch();
     },30000);
   }
-  window.SkysbridgeFamilyWelcome={start,clear};
+  // Reuse the signed-in owner's greeting preference for their own candle.
+  function candleTitle(userId, isSky){
+    if(!userId||context?.id!==userId)return null;
+    const s=read(userId), custom=cleanCustom(s.customGreeting);
+    if(custom)return {key:null,title:custom};
+    if(valid(s.ownRole)&&s.ownRole!=="other")return {key:s.ownRole,title:null};
+    if(!Object.prototype.hasOwnProperty.call(s,"ownRole")&&isSky&&context.profile?.is_admin)return {key:"father",title:null};
+    return null;
+  }
+  function rememberCandleTitle(userId, picked){
+    if(!userId||context?.id!==userId)return;
+    if(picked.title)update(userId,{customGreeting:cleanCustom(picked.title)});
+    else if(valid(picked.key)&&picked.key!=="other")update(userId,{ownRole:picked.key});
+    const panel=document.getElementById("sbWelcomeSettings");
+    if(panel?.dataset.account===userId){
+      const role=panel.querySelector("[data-welcome-role]"), custom=panel.querySelector("[data-welcome-custom]");
+      const s=read(userId);
+      if(role)role.value=s.ownRole||"";
+      if(custom)custom.value=cleanCustom(s.customGreeting);
+    }
+  }
+  window.SkysbridgeFamilyWelcome={start,clear,candleTitle,rememberCandleTitle};
 })();
