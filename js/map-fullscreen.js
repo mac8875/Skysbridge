@@ -8,11 +8,15 @@
     if (!wall || !toggle) return;
 
     const expandLabel = toggle.getAttribute("aria-label") || "Expand map";
-    const closeLabel = document.documentElement.lang === "de"
-      ? "Vollbild schließen"
-      : document.documentElement.lang === "es"
-        ? "Cerrar pantalla completa"
-        : "Close full-screen map";
+    const closeLabels = {
+      en: "Close full-screen map",
+      de: "Vollbild schließen",
+      es: "Cerrar pantalla completa",
+      fr: "Fermer la carte en plein écran",
+      pt: "Fechar a visualização ampliada do mapa"
+    };
+    const pageLang = document.documentElement.lang;
+    const closeLabel = Object.prototype.hasOwnProperty.call(closeLabels, pageLang) ? closeLabels[pageLang] : closeLabels.en;
     let previousFocus = null;
     let previousScrollY = 0;
     let originalParent = null;

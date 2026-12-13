@@ -4,7 +4,9 @@
   const labels = {
     de: {choose:'Datei auswählen',empty:'Keine Datei ausgewählt',multiple:n=>n+' Dateien ausgewählt'},
     en: {choose:'Choose file',empty:'No file chosen',multiple:n=>n+' files selected'},
-    es: {choose:'Seleccionar archivo',empty:'Ningún archivo seleccionado',multiple:n=>n+' archivos seleccionados'}
+    es: {choose:'Seleccionar archivo',empty:'Ningún archivo seleccionado',multiple:n=>n+' archivos seleccionados'},
+    fr: {choose:'Choisir un fichier',empty:'Aucun fichier choisi',multiple:n=>n+' fichiers sélectionnés'},
+    pt: {choose:'Escolher arquivo',empty:'Nenhum arquivo escolhido',multiple:n=>n+' arquivos selecionados'}
   };
   const selector = 'input[type="file"]:not(.memory-photo-input)';
   const initialized = new WeakSet();

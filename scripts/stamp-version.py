@@ -17,6 +17,8 @@ def stamp(root, platform, revision, build=None, build_date=None):
         "de": ("Web-Version", "App-Version", "Stand"),
         "en": ("Web version", "App version", "Updated"),
         "es": ("Versión web", "Versión de la app", "Actualización"),
+        "fr": ("Version web", "Version de l’app", "Mise à jour"),
+        "pt": ("Versão web", "Versão do app", "Atualização"),
     }
     version_re = re.compile(r'<p\b[^>]*class=["\'][^"\']*\bsite-version\b[^"\']*["\'][^>]*>.*?</p>', re.I | re.S)
     count = 0
@@ -29,11 +31,12 @@ def stamp(root, platform, revision, build=None, build_date=None):
         web_label, app_label, date_label = labels.get(lang, labels["en"])
         if lang == "de":
             date_text = build_date.strftime("%d.%m.%Y")
-        elif lang == "es":
+        elif lang in ("es", "fr", "pt"):
             date_text = build_date.strftime("%d/%m/%Y")
         else:
             date_text = f"{build_date.strftime('%b')} {build_date.day}, {build_date.year}"
-        label = f"{date_label}: {date_text}" if platform == "web" else f"{app_label} 1.0.{build} · {date_text}"
+        colon = "\u00a0: " if lang == "fr" else ": "
+        label = f"{date_label}{colon}{date_text}" if platform == "web" else f"{app_label} 1.0.{build} · {date_text}"
         markup = f'<p class="site-version" data-source-revision="{revision}" style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">{label}</p>'
         if version_re.search(html):
             html = version_re.sub(lambda _: markup, html)

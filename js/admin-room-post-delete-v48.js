@@ -6,23 +6,44 @@
   if (!clientFactory || !cfg.SUPABASE_URL || !cfg.SUPABASE_ANON_KEY) return;
 
   const db = clientFactory(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
-  const isGerman = String(document.documentElement.lang || "").toLowerCase().startsWith("de");
+  const pageLanguage = String(document.documentElement.lang || "").toLowerCase().split("-")[0];
 
-  const text = isGerman ? {
-    deletePost: "Beitrag löschen",
-    deleting: "Wird gelöscht …",
-    confirmDelete: "Diesen Beitrag dauerhaft aus dem privaten Raum löschen? Dies kann nicht rückgängig gemacht werden.",
-    deleteFailed: message => `Der Beitrag konnte nicht gelöscht werden: ${message}`,
-    nothingDeleted: "Es wurde nichts gelöscht. Bitte prüfe, ob du als Administrator angemeldet bist.",
-    emptyRoom: "In diesem Raum ist es noch still. Du kannst als erste Person etwas teilen."
-  } : {
-    deletePost: "Delete post",
-    deleting: "Deleting…",
-    confirmDelete: "Permanently delete this post from the private room? This cannot be undone.",
-    deleteFailed: message => `The post could not be deleted: ${message}`,
-    nothingDeleted: "Nothing was deleted. Please confirm that you are signed in as an administrator.",
-    emptyRoom: "This room is quiet for now. You can be the first to share."
+  // Spanish has no dedicated copy yet and keeps falling back to English.
+  const texts = {
+    de: {
+      deletePost: "Beitrag löschen",
+      deleting: "Wird gelöscht …",
+      confirmDelete: "Diesen Beitrag dauerhaft aus dem privaten Raum löschen? Dies kann nicht rückgängig gemacht werden.",
+      deleteFailed: message => `Der Beitrag konnte nicht gelöscht werden: ${message}`,
+      nothingDeleted: "Es wurde nichts gelöscht. Bitte prüfe, ob du als Administrator angemeldet bist.",
+      emptyRoom: "In diesem Raum ist es noch still. Du kannst als erste Person etwas teilen."
+    },
+    en: {
+      deletePost: "Delete post",
+      deleting: "Deleting…",
+      confirmDelete: "Permanently delete this post from the private room? This cannot be undone.",
+      deleteFailed: message => `The post could not be deleted: ${message}`,
+      nothingDeleted: "Nothing was deleted. Please confirm that you are signed in as an administrator.",
+      emptyRoom: "This room is quiet for now. You can be the first to share."
+    },
+    fr: {
+      deletePost: "Supprimer la publication",
+      deleting: "Suppression …",
+      confirmDelete: "Supprimer définitivement cette publication de l’espace privé ? Cette action est irréversible.",
+      deleteFailed: message => `La publication n’a pas pu être supprimée : ${message}`,
+      nothingDeleted: "Rien n’a été supprimé. Veuillez vérifier que votre session utilise un compte administrateur.",
+      emptyRoom: "Cet espace est encore silencieux. Vous pouvez être la première personne à partager quelque chose."
+    },
+    pt: {
+      deletePost: "Excluir publicação",
+      deleting: "Excluindo…",
+      confirmDelete: "Excluir definitivamente esta publicação do espaço privado? Esta ação não pode ser desfeita.",
+      deleteFailed: message => `Não foi possível excluir a publicação: ${message}`,
+      nothingDeleted: "Nada foi excluído. Verifique se você entrou com uma conta de administrador.",
+      emptyRoom: "Este espaço ainda está em silêncio. Você pode ser a primeira pessoa a compartilhar algo."
+    }
   };
+  const text = Object.prototype.hasOwnProperty.call(texts, pageLanguage) ? texts[pageLanguage] : texts.en;
 
   let activeRoomId = null;
   let adminCache;

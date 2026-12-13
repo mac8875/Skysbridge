@@ -30,10 +30,18 @@
   const start = () => {
     if (!document.body || document.querySelector('.app-intro')) return;
     const lang = (document.documentElement.lang || 'en').slice(0, 2);
-    const skipLabel = lang === 'de' ? 'Überspringen' : lang === 'es' ? 'Saltar' : 'Skip';
-    const soundLabel = lang === 'de' ? 'Ton einschalten' : lang === 'es' ? 'Activar sonido' : 'Enable sound';
-    const muteLabel = lang === 'de' ? 'Ton ausschalten' : lang === 'es' ? 'Desactivar sonido' : 'Mute sound';
-    const label = lang === 'de' ? 'Skysbridge wird geladen' : lang === 'es' ? 'Cargando Skysbridge' : 'Loading Skysbridge';
+    const introCopy = {
+      en: { skip: 'Skip', sound: 'Enable sound', mute: 'Mute sound', label: 'Loading Skysbridge' },
+      de: { skip: 'Überspringen', sound: 'Ton einschalten', mute: 'Ton ausschalten', label: 'Skysbridge wird geladen' },
+      es: { skip: 'Saltar', sound: 'Activar sonido', mute: 'Desactivar sonido', label: 'Cargando Skysbridge' },
+      fr: { skip: 'Passer', sound: 'Activer le son', mute: 'Couper le son', label: 'Chargement de Skysbridge' },
+      pt: { skip: 'Pular', sound: 'Ativar o som', mute: 'Desativar o som', label: 'Carregando Skysbridge' }
+    };
+    const t = Object.prototype.hasOwnProperty.call(introCopy, lang) ? introCopy[lang] : introCopy.en;
+    const skipLabel = t.skip;
+    const soundLabel = t.sound;
+    const muteLabel = t.mute;
+    const label = t.label;
     const intro = document.createElement('div');
     intro.className = 'app-intro';
     intro.setAttribute('role', 'status');

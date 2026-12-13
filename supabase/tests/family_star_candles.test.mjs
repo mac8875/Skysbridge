@@ -1,5 +1,6 @@
 // Isolated RLS / authorisation tests for 20261213090000_family_star_candles.sql and
-// 20261213120000_family_star_candle_burn_progress.sql (coarse burn steps).
+// 20261213120000_family_star_candle_burn_progress.sql (coarse burn steps), run by default
+// with 20261213200000_family_star_candles_public_consent.sql applied (legacy clients).
 // Runs on an in-process PGlite (WASM Postgres) database with synthetic accounts only.
 // Never connects to Supabase or any production database.
 //
@@ -14,11 +15,15 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const stub = await readFile(path.join(here, "family_star_candles.stub.sql"), "utf8");
 const migration = await readFile(path.join(here, "../migrations/20261213090000_family_star_candles.sql"), "utf8");
 const burnMigration = await readFile(path.join(here, "../migrations/20261213120000_family_star_candle_burn_progress.sql"), "utf8");
+// The legacy API must behave identically once the v2 public-consent migration is applied
+// (set FSC_LEGACY_ONLY=1 to run against the first two migrations only).
+const publicMigration = process.env.FSC_LEGACY_ONLY ? "" : await readFile(path.join(here, "../migrations/20261213200000_family_star_candles_public_consent.sql"), "utf8");
 
 const db = new PGlite();
 await db.exec(stub);
 await db.exec(migration);
 await db.exec(burnMigration);
+if (publicMigration) await db.exec(publicMigration);
 
 // Synthetic accounts (fixed UUIDs, fictional e-mails).
 const U = {

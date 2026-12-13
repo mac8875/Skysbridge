@@ -10,6 +10,8 @@
     de: ["DE", "AT", "CH"],
     en: ["US", "GB", "AU", "NZ"],
     es: ["ES", "MX"],
+    fr: ["FR", "BE", "CH", "CA"],
+    pt: ["BR", "PT"],
   };
   const defaultCountries = defaultCountriesByLanguage[pageLanguage]
     || defaultCountriesByLanguage.en;
@@ -26,7 +28,64 @@
     GB: "help-uk",
     AU: "help-australia",
     NZ: "help-new-zealand",
+    FR: "help-france",
+    BE: "help-belgium",
+    CA: "help-canada-quebec",
+    BR: "help-brazil",
+    PT: "help-portugal",
   };
+  // Help depends on where someone lives, not on the page language. Countries whose verified
+  // listings exist only on another language's page are offered here with a direct link there.
+  const crossLanguageHelp = {
+    FR: { page: "professional-help-fr.html", lang: "fr" },
+    BE: { page: "professional-help-fr.html", lang: "fr" },
+    CA: { page: "professional-help-fr.html", lang: "fr" },
+    BR: { page: "professional-help-pt.html", lang: "pt" },
+    PT: { page: "professional-help-pt.html", lang: "pt" },
+  };
+  const pointerText = {
+    de: (country, language) => `Geprüfte Hilfsangebote für ${country} findest du auf unserer Seite in einer anderen Sprache (${language}).`,
+    en: (country, language) => `Verified support for ${country} is listed on our page in ${language}.`,
+    es: (country, language) => `La ayuda verificada para ${country} figura en nuestra página en ${language}.`,
+    fr: (country, language) => `L’aide vérifiée pour ce pays (${country}) figure sur notre page en ${language}.`,
+    pt: (country, language) => `A ajuda verificada para este país (${country}) está na nossa página em ${language}.`,
+  };
+  const pointerLink = { de: "Hilfsangebote öffnen", en: "Open support listings", es: "Abrir la ayuda", fr: "Ouvrir la liste d’aide", pt: "Abrir a lista de ajuda" };
+  const displayName = (code, type) => {
+    try {
+      return new Intl.DisplayNames([pageLanguage], { type }).of(code) || code;
+    } catch {
+      return code;
+    }
+  };
+  const hasSection = (id) => sections.some((item) => item.getAttribute("aria-labelledby") === id);
+  Object.keys(crossLanguageHelp).forEach((code) => {
+    if (hasSection(sectionByCountry[code]) || picker.querySelector(`option[value="${code}"]`)) return;
+    const option = document.createElement("option");
+    option.value = code;
+    option.textContent = displayName(code, "region");
+    option.dataset.otherLanguage = crossLanguageHelp[code].lang;
+    picker.appendChild(option);
+  });
+  let pointer = null;
+  function showCrossLanguagePointer(code) {
+    pointer?.remove();
+    pointer = null;
+    const target = crossLanguageHelp[code];
+    if (!target || hasSection(sectionByCountry[code])) return;
+    const words = pointerText[pageLanguage] || pointerText.en;
+    pointer = document.createElement("p");
+    pointer.className = "help-cross-language";
+    pointer.setAttribute("role", "status");
+    pointer.append(document.createTextNode(words(displayName(code, "region"), displayName(target.lang, "language")) + " "));
+    const link = document.createElement("a");
+    link.className = "text-link";
+    link.href = `${target.page}#${sectionByCountry[code]}`;
+    link.hreflang = target.lang;
+    link.textContent = (pointerLink[pageLanguage] || pointerLink.en) + " →";
+    pointer.appendChild(link);
+    picker.closest(".help-country-picker")?.appendChild(pointer) || picker.after(pointer);
+  }
   const spanishSpeakingCountries = new Set([
     "AR", "BO", "CL", "CO", "CR", "CU", "DO", "EC", "SV", "GQ",
     "GT", "HN", "NI", "PA", "PY", "PE", "PR", "UY", "VE",
@@ -34,8 +93,9 @@
 
   function sectionForCountry(countryCode) {
     if (countryCode === "ES-LATAM") return "help-mexico";
-    return sectionByCountry[countryCode]
-      || (spanishSpeakingCountries.has(countryCode) ? "help-mexico" : null);
+    const id = sectionByCountry[countryCode];
+    if (id && (hasSection(id) || crossLanguageHelp[countryCode])) return id;
+    return spanishSpeakingCountries.has(countryCode) ? "help-mexico" : null;
   }
 
   function initialCountry() {
@@ -81,6 +141,7 @@
 
   picker.value = initialCountry();
   prioritize(picker.value);
+  showCrossLanguagePointer(picker.value);
 
   picker.addEventListener("change", () => {
     try {
@@ -90,5 +151,6 @@
       // The selection still applies for this page view if storage is unavailable.
     }
     prioritize(picker.value);
+    showCrossLanguagePointer(picker.value);
   });
 })();

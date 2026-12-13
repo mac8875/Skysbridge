@@ -6,6 +6,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/index-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/" />
   </url>
   <url>
@@ -14,6 +16,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/index-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/" />
   </url>
   <url>
@@ -22,31 +26,29 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/index-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/" />
   </url>
   <url>
-    <loc>https://skysbridge.org/child-loss-memorial.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+    <loc>https://skysbridge.org/index-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/" />
   </url>
   <url>
-    <loc>https://skysbridge.org/sternenkind-kindsverlust.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
-  </url>
-  <url>
-    <loc>https://skysbridge.org/child-loss-memorial-es.html</loc>
-    <lastmod>2026-11-24</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+    <loc>https://skysbridge.org/index-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/index-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/index-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/" />
   </url>
   <url>
     <loc>https://skysbridge.org/how-it-works.html</loc>
@@ -54,6 +56,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/how-it-works.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/how-it-works-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/how-it-works-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/how-it-works-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/how-it-works-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/how-it-works.html" />
   </url>
   <url>
@@ -62,6 +66,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/how-it-works.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/how-it-works-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/how-it-works-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/how-it-works-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/how-it-works-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/how-it-works.html" />
   </url>
   <url>
@@ -70,6 +76,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/how-it-works.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/how-it-works-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/how-it-works-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/how-it-works-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/how-it-works-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/how-it-works.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/how-it-works-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/how-it-works.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/how-it-works-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/how-it-works-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/how-it-works-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/how-it-works-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/how-it-works.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/how-it-works-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/how-it-works.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/how-it-works-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/how-it-works-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/how-it-works-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/how-it-works-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/how-it-works.html" />
   </url>
   <url>
@@ -78,6 +106,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/skys-story.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/skys-story-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/skys-story-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/skys-story-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/skys-story-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/skys-story.html" />
   </url>
   <url>
@@ -86,6 +116,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/skys-story.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/skys-story-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/skys-story-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/skys-story-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/skys-story-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/skys-story.html" />
   </url>
   <url>
@@ -94,31 +126,79 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/skys-story.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/skys-story-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/skys-story-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/skys-story-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/skys-story-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/skys-story.html" />
   </url>
   <url>
-    <loc>https://skysbridge.org/professional-help.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+    <loc>https://skysbridge.org/skys-story-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/skys-story.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/skys-story-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/skys-story-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/skys-story-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/skys-story-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/skys-story.html" />
   </url>
   <url>
-    <loc>https://skysbridge.org/professional-help-de.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+    <loc>https://skysbridge.org/skys-story-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/skys-story.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/skys-story-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/skys-story-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/skys-story-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/skys-story-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/skys-story.html" />
   </url>
   <url>
-    <loc>https://skysbridge.org/professional-help-es.html</loc>
+    <loc>https://skysbridge.org/child-loss-memorial.html</loc>
     <lastmod>2026-11-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/child-loss-memorial-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/child-loss-memorial-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/sternenkind-kindsverlust.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/child-loss-memorial-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/child-loss-memorial-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/child-loss-memorial-es.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/child-loss-memorial-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/child-loss-memorial-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/child-loss-memorial-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/child-loss-memorial-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/child-loss-memorial-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/child-loss-memorial-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/child-loss-memorial.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/sternenkind-kindsverlust.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/child-loss-memorial-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/child-loss-memorial-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/child-loss-memorial-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/child-loss-memorial.html" />
   </url>
   <url>
     <loc>https://skysbridge.org/community-guidelines.html</loc>
@@ -126,6 +206,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/community-guidelines.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/community-guidelines-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/community-guidelines-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/community-guidelines-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/community-guidelines-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/community-guidelines.html" />
   </url>
   <url>
@@ -134,6 +216,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/community-guidelines.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/community-guidelines-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/community-guidelines-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/community-guidelines-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/community-guidelines-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/community-guidelines.html" />
   </url>
   <url>
@@ -142,15 +226,29 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/community-guidelines.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/community-guidelines-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/community-guidelines-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/community-guidelines-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/community-guidelines-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/community-guidelines.html" />
   </url>
   <url>
-    <loc>https://skysbridge.org/privacy-es.html</loc>
-    <lastmod>2026-11-18</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
-    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
-    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
+    <loc>https://skysbridge.org/community-guidelines-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/community-guidelines.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/community-guidelines-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/community-guidelines-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/community-guidelines-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/community-guidelines-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/community-guidelines.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/community-guidelines-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/community-guidelines.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/community-guidelines-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/community-guidelines-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/community-guidelines-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/community-guidelines-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/community-guidelines.html" />
   </url>
   <url>
     <loc>https://skysbridge.org/privacy.html</loc>
@@ -158,6 +256,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/privacy-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/privacy-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
   </url>
   <url>
@@ -166,7 +266,89 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/privacy-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/privacy-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/privacy-es.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/privacy-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/privacy-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/privacy-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/privacy-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/privacy-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/privacy-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/privacy.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/privacy-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/privacy-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/privacy-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/privacy-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/privacy.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/professional-help.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/professional-help-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/professional-help-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/professional-help-de.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/professional-help-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/professional-help-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/professional-help-es.html</loc>
+    <lastmod>2026-11-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/professional-help-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/professional-help-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/professional-help-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/professional-help-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/professional-help-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/professional-help-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/professional-help.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/professional-help-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/professional-help-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/professional-help-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/professional-help-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/professional-help.html" />
   </url>
   <url>
     <loc>https://skysbridge.org/worldwide-candle-lighting.html</loc>
@@ -174,6 +356,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/worldwide-candle-lighting-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/worldwide-candle-lighting-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
   </url>
   <url>
@@ -182,6 +366,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/worldwide-candle-lighting-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/worldwide-candle-lighting-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
   </url>
   <url>
@@ -190,6 +376,28 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/worldwide-candle-lighting-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/worldwide-candle-lighting-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/worldwide-candle-lighting-fr.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/worldwide-candle-lighting-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/worldwide-candle-lighting-pt.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+  </url>
+  <url>
+    <loc>https://skysbridge.org/worldwide-candle-lighting-pt.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/worldwide-candle-lighting.html" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/worldwide-candle-lighting-de.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/worldwide-candle-lighting-es.html" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://skysbridge.org/worldwide-candle-lighting-fr.html" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://skysbridge.org/worldwide-candle-lighting-pt.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://skysbridge.org/worldwide-candle-lighting.html" />
   </url>
 </urlset>

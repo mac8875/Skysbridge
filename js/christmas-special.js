@@ -168,7 +168,9 @@
     const labels = {
       de: {enable:"Ton einschalten", active:"Ton an", disable:"Ton ausschalten"},
       en: {enable:"Enable sound", active:"Sound on", disable:"Mute sound"},
-      es: {enable:"Activar sonido", active:"Sonido activo", disable:"Silenciar"}
+      es: {enable:"Activar sonido", active:"Sonido activo", disable:"Silenciar"},
+      fr: {enable:"Activer le son", active:"Son activé", disable:"Couper le son"},
+      pt: {enable:"Ativar o som", active:"Som ativado", disable:"Desativar o som"}
     };
     const render = () => {
       const lang = (document.documentElement.lang || "en").slice(0,2);
@@ -336,9 +338,11 @@
   const words = ({
     de:{title:"Weihnachten im Sternenhimmel",sleigh:"Weihnachtsschlitten"},
     en:{title:"Christmas in the Stars",sleigh:"Santa’s sleigh"},
-    es:{title:"Navidad entre las estrellas",sleigh:"Trineo navideño"}
+    es:{title:"Navidad entre las estrellas",sleigh:"Trineo navideño"},
+    fr:{title:"Noël parmi les étoiles",sleigh:"Traîneau du père Noël"},
+    pt:{title:"Natal entre as estrelas",sleigh:"Trenó de Natal"}
   })[lang] || {title:"Christmas in the Stars",sleigh:"Santa’s sleigh"};
-  const url = "christmas.html?lang=" + (["de","en","es"].includes(lang) ? lang : "en");
+  const url = "christmas.html?lang=" + (["de","en","es","fr","pt"].includes(lang) ? lang : "en");
   const link = document.createElement("a");
   link.id = "christmas-special-link";
   link.className = "button button-gold";

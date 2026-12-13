@@ -35,6 +35,16 @@
         message: 'Nuevo: La app de Skysbridge ya está disponible en versión beta para Android.',
         action: 'Descargar beta para Android',
         dismiss: 'Cerrar aviso de la app'
+      },
+      fr: {
+        message: 'Nouveau : l’application Android Skysbridge est désormais disponible en version bêta.',
+        action: 'Obtenir la version bêta Android',
+        dismiss: 'Fermer l’annonce de l’application'
+      },
+      pt: {
+        message: 'Novo: o aplicativo Skysbridge para Android já está disponível em versão beta.',
+        action: 'Baixar a versão beta para Android',
+        dismiss: 'Fechar o aviso do aplicativo'
       }
     }[language] || {
       message: 'New: The Skysbridge Android app is now available in beta.',

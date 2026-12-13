@@ -41,6 +41,22 @@
       annual: "En este aniversario arde una vela de recuerdo",
       from: label => `Vela de ${label}`,
       ledge: "Repisa de piedra natural"
+    },
+    fr: {
+      candles: "Bougies",
+      candle: "Bougie",
+      yours: "Votre bougie",
+      annual: "Une bougie du souvenir brûle en ce jour anniversaire",
+      from: label => `Bougie de ${label}`,
+      ledge: "Rebord en pierre naturelle"
+    },
+    pt: {
+      candles: "Velas",
+      candle: "Vela",
+      yours: "A sua vela",
+      annual: "Neste aniversário, uma vela de memória está acesa",
+      from: label => `Vela de ${label}`,
+      ledge: "Parapeito de pedra natural"
     }
   };
 

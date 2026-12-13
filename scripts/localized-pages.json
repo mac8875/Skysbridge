@@ -1,0 +1,16 @@
+{
+  "base": "https://skysbridge.org/",
+  "languages": ["de", "en", "es", "fr", "pt"],
+  "names": {"de": "Deutsch", "en": "English", "es": "Español", "fr": "Français", "pt": "Português"},
+  "xDefault": "en",
+  "clusters": {
+    "home": {"en": "index.html", "de": "index-de.html", "es": "index-es.html", "fr": "index-fr.html", "pt": "index-pt.html"},
+    "how-it-works": {"en": "how-it-works.html", "de": "how-it-works-de.html", "es": "how-it-works-es.html", "fr": "how-it-works-fr.html", "pt": "how-it-works-pt.html"},
+    "skys-story": {"en": "skys-story.html", "de": "skys-story-de.html", "es": "skys-story-es.html", "fr": "skys-story-fr.html", "pt": "skys-story-pt.html"},
+    "child-loss": {"en": "child-loss-memorial.html", "de": "sternenkind-kindsverlust.html", "es": "child-loss-memorial-es.html", "fr": "child-loss-memorial-fr.html", "pt": "child-loss-memorial-pt.html"},
+    "community-guidelines": {"en": "community-guidelines.html", "de": "community-guidelines-de.html", "es": "community-guidelines-es.html", "fr": "community-guidelines-fr.html", "pt": "community-guidelines-pt.html"},
+    "privacy": {"en": "privacy.html", "de": "privacy-de.html", "es": "privacy-es.html", "fr": "privacy-fr.html", "pt": "privacy-pt.html"},
+    "professional-help": {"en": "professional-help.html", "de": "professional-help-de.html", "es": "professional-help-es.html", "fr": "professional-help-fr.html", "pt": "professional-help-pt.html"},
+    "worldwide-candle-lighting": {"en": "worldwide-candle-lighting.html", "de": "worldwide-candle-lighting-de.html", "es": "worldwide-candle-lighting-es.html", "fr": "worldwide-candle-lighting-fr.html", "pt": "worldwide-candle-lighting-pt.html"}
+  }
+}

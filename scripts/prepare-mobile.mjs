@@ -84,7 +84,7 @@ const introBootstrap = `
   </script>
   <link id="app-intro-stylesheet" rel="stylesheet" href="/css/app-intro.css?v=18">`;
 // Language redirects create a new document before the intro runs. Guard every landing page.
-for (const page of ['index.html', 'index-de.html', 'index-es.html']) {
+for (const page of ['index.html', 'index-de.html', 'index-es.html', 'index-fr.html', 'index-pt.html']) {
   const mobileIndexPath = path.join(output, page);
   let mobileIndex = await readFile(mobileIndexPath, 'utf8');
   if (!/<head[^>]*>/i.test(mobileIndex)) throw new Error('Mobile index is missing its head element: ' + page);
@@ -128,7 +128,7 @@ const candleScript = await readFile(path.join(output, 'js/worldwide-candle-light
 for (const asset of ['assets/wcl-natural-earth-land.json', 'assets/wcl-natural-earth-countries.json', 'css/worldwide-candle-lighting.css']) {
   if (!(await stat(path.join(output, asset))).size) throw new Error('Missing candle asset: ' + asset);
 }
-for (const language of ['en', 'de', 'es']) {
+for (const language of ['en', 'de', 'es', 'fr', 'pt']) {
   const page = language === 'en' ? 'worldwide-candle-lighting.html' : 'worldwide-candle-lighting-' + language + '.html';
   const html = await readFile(path.join(output, page), 'utf8');
   if (!html.includes('js/worldwide-candle-lighting.js') || !html.includes('id="wcl-mount"')) {
@@ -159,6 +159,6 @@ for (const language of ['en', 'de', 'es']) {
     }
   }
 }
-console.log('Native candle markup smoke tests passed (EN, DE, ES).');
+console.log('Native candle markup smoke tests passed (EN, DE, ES, FR, PT).');
 
 console.log(`Prepared ${output} with early native intro cover`);

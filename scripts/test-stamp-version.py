@@ -13,7 +13,7 @@ class VersionStampTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             rev = "0123456789abcdef" * 2
-            for lang in ("de", "en", "es"):
+            for lang in ("de", "en", "es", "fr", "pt"):
                 (root / f"index-{lang}.html").write_text(f'<html lang="{lang}"><body><footer><p class="site-version">App version 1.0.12</p></footer></body></html>', encoding="utf-8")
             (root / "privacy.html").write_text('<html lang="en"><body>Privacy</body></html>', encoding="utf-8")
             module.stamp(root, "web", rev, build_date=date(2026, 12, 9))
@@ -30,6 +30,19 @@ class VersionStampTests(unittest.TestCase):
                 self.assertNotIn(rev[:12], text.split('style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">')[-1])
                 self.assertEqual(text.count('class="site-version"'), 1)
                 self.assertIn(f'data-source-revision="{rev}"', text)
+
+    def test_french_and_portuguese_labels(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            rev = "0123456789abcdef" * 2
+            for lang in ("fr", "pt"):
+                (root / f"index-{lang}.html").write_text(f'<html lang="{lang}"><body><footer><p class="site-version">x</p></footer></body></html>', encoding="utf-8")
+            module.stamp(root, "web", rev, build_date=date(2026, 12, 9))
+            self.assertIn("Mise à jour\u00a0: 09/12/2026", (root / "index-fr.html").read_text())
+            self.assertIn("Atualização: 09/12/2026", (root / "index-pt.html").read_text())
+            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 9))
+            self.assertIn("Version de l’app 1.0.874", (root / "index-fr.html").read_text())
+            self.assertIn("Versão do app 1.0.874", (root / "index-pt.html").read_text())
 
 if __name__ == "__main__":
     unittest.main()

@@ -19,10 +19,13 @@ grant execute on function auth.jwt() to anon, authenticated;
 create table public.profiles (id uuid primary key references auth.users(id) on delete cascade,
   display_name text, is_admin boolean not null default false, private_greeting text);
 create table public.stars (id uuid primary key default gen_random_uuid(), slug text not null unique,
-  child_name text not null, created_by uuid references auth.users(id) on delete set null);
+  child_name text not null, created_by uuid references auth.users(id) on delete set null,
+  is_public boolean not null default false);
 create table public.memorials (id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade, child_name text not null,
-  archived boolean not null default false, rejection_reason text);
+  archived boolean not null default false, rejection_reason text,
+  approved boolean not null default false, public_requested boolean not null default false,
+  hidden_from_wall boolean not null default false);
 create table public.memorial_family_invites (id uuid primary key default gen_random_uuid(),
   owner_user_id uuid not null references auth.users(id) on delete cascade,
   owner_name text not null default 'Skysbridge member', invited_email text not null,

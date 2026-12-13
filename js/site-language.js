@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const key = 'skysbridge-language';
-  const supported = new Set(['en', 'de', 'es']);
+  const supported = new Set(['en', 'de', 'es', 'fr', 'pt']);
   const normalize = value => String(value || '').trim().toLowerCase().split(/[-_]/)[0];
   const valid = value => supported.has(normalize(value)) ? normalize(value) : null;
   function preferred() {

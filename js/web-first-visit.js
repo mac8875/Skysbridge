@@ -47,12 +47,18 @@
   const start = () => {
     if (!document.body || document.querySelector('.web-first-visit')) return;
     const lang = (document.documentElement.lang || 'en').slice(0, 2);
-    const skipLabel = lang === 'de' ? 'Überspringen' : lang === 'es' ? 'Saltar' : 'Skip';
-    const soundLabel = lang === 'de' ? 'Ton einschalten' : lang === 'es' ? 'Activar sonido' : 'Enable sound';
-    const muteLabel = lang === 'de' ? 'Ton ausschalten' : lang === 'es' ? 'Desactivar sonido' : 'Mute sound';
-    const introLabel = lang === 'de'
-      ? 'Skysbridge wird geöffnet'
-      : lang === 'es' ? 'Abriendo Skysbridge' : 'Opening Skysbridge';
+    const introCopy = {
+      en: { skip: 'Skip', sound: 'Enable sound', mute: 'Mute sound', label: 'Opening Skysbridge' },
+      de: { skip: 'Überspringen', sound: 'Ton einschalten', mute: 'Ton ausschalten', label: 'Skysbridge wird geöffnet' },
+      es: { skip: 'Saltar', sound: 'Activar sonido', mute: 'Desactivar sonido', label: 'Abriendo Skysbridge' },
+      fr: { skip: 'Passer', sound: 'Activer le son', mute: 'Couper le son', label: 'Ouverture de Skysbridge' },
+      pt: { skip: 'Pular', sound: 'Ativar o som', mute: 'Desativar o som', label: 'Abrindo Skysbridge' }
+    };
+    const t = Object.prototype.hasOwnProperty.call(introCopy, lang) ? introCopy[lang] : introCopy.en;
+    const skipLabel = t.skip;
+    const soundLabel = t.sound;
+    const muteLabel = t.mute;
+    const introLabel = t.label;
     const intro = document.createElement('div');
     intro.className = 'web-first-visit';
     intro.setAttribute('role', 'region');
@@ -199,7 +205,7 @@
     // Keep this transient document covered without counting the intro as seen.
     if (!force && ['/', '/index.html'].includes(window.location.pathname) &&
         !window.location.search && !window.location.hash &&
-        ['de', 'es'].includes(window.SkysbridgeLanguage?.preferred?.())) return;
+        ['de', 'es', 'fr', 'pt'].includes(window.SkysbridgeLanguage?.preferred?.())) return;
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', start, { once: true });
     } else {

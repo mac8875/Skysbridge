@@ -10,7 +10,7 @@ window.SKYSBRIDGE_CONFIG = {
   if (document.querySelector('script[data-admin-room-post-delete]')) return;
 
   const script = document.createElement('script');
-  script.src = 'js/admin-room-post-delete-v48.js?v=48';
+  script.src = 'js/admin-room-post-delete-v48.js?v=49';
   script.defer = true;
   script.dataset.adminRoomPostDelete = 'true';
   document.head.appendChild(script);

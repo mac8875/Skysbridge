@@ -1,13 +1,30 @@
 (() => {
   const header = document.querySelector('.site-header');
   const path = window.location.pathname.split('/').pop() || 'index.html';
-  const isHome = path === 'index.html' || path === 'index-de.html' || path === 'index-es.html';
+  const isHome = path === 'index.html' || path === 'index-de.html' || path === 'index-es.html' || path === 'index-fr.html' || path === 'index-pt.html';
 
   if (header && !isHome) {
-    const isGerman = String(document.documentElement.lang || '').toLowerCase().startsWith('de');
-    const isSpanish = document.documentElement.lang.startsWith('es');
-    const home = isSpanish ? 'index-es.html' : isGerman ? 'index-de.html' : 'index.html';
-    const items = isSpanish ? [["Un cielo lleno de estrellas", "index-es.html#stars"], ["La historia de Sky", "skys-story-es.html"], ["Cómo funciona", "how-it-works-es.html"], ["Recordar a un hijo", "child-loss-memorial-es.html"], ["Comunidad", "index-es.html#community"], ["Ayuda profesional", "professional-help-es.html"]] : isGerman ? [
+    const pageLang = String(document.documentElement.lang || '').toLowerCase().split('-')[0];
+    const isGerman = pageLang === 'de';
+    const isSpanish = pageLang === 'es';
+    const isFrench = pageLang === 'fr';
+    const isPortuguese = pageLang === 'pt';
+    const home = isSpanish ? 'index-es.html' : isGerman ? 'index-de.html' : isFrench ? 'index-fr.html' : isPortuguese ? 'index-pt.html' : 'index.html';
+    const items = isFrench ? [
+      ['Un ciel rempli d’étoiles', `${home}#stars`],
+      ['L’histoire de Sky', 'skys-story-fr.html'],
+      ['Comment ça fonctionne', 'how-it-works-fr.html'],
+      ['Se souvenir d’un enfant', 'child-loss-memorial-fr.html'],
+      ['Communauté', `${home}#community`],
+      ['Aide professionnelle', 'professional-help-fr.html']
+    ] : isPortuguese ? [
+      ['Um céu cheio de estrelas', `${home}#stars`],
+      ['A história de Sky', 'skys-story-pt.html'],
+      ['Como funciona', 'how-it-works-pt.html'],
+      ['Lembrar um filho', 'child-loss-memorial-pt.html'],
+      ['Comunidade', `${home}#community`],
+      ['Ajuda profissional', 'professional-help-pt.html']
+    ] : isSpanish ? [["Un cielo lleno de estrellas", "index-es.html#stars"], ["La historia de Sky", "skys-story-es.html"], ["Cómo funciona", "how-it-works-es.html"], ["Recordar a un hijo", "child-loss-memorial-es.html"], ["Comunidad", "index-es.html#community"], ["Ayuda profesional", "professional-help-es.html"]] : isGerman ? [
       ['Ein Himmel voller Sterne', `${home}#stars`],
       ['Skys Geschichte', 'skys-story-de.html'],
       ['So funktioniert es', 'how-it-works-de.html'],
@@ -35,7 +52,7 @@
       menuButton = document.createElement('button');
       menuButton.className = 'menu-button';
       menuButton.type = 'button';
-      menuButton.setAttribute('aria-label', isSpanish ? 'Abrir navegación' : isGerman ? 'Navigation öffnen' : 'Open navigation');
+      menuButton.setAttribute('aria-label', isSpanish ? 'Abrir navegación' : isGerman ? 'Navigation öffnen' : isFrench ? 'Ouvrir le menu de navigation' : isPortuguese ? 'Abrir o menu de navegação' : 'Open navigation');
       menuButton.setAttribute('aria-expanded', 'false');
       menuButton.textContent = '☰';
       tools.appendChild(menuButton);
@@ -44,7 +61,7 @@
     const existingNav = header.querySelector('.main-nav');
     const nav = existingNav || document.createElement('nav');
     nav.className = 'main-nav';
-    nav.setAttribute('aria-label', isSpanish ? 'Navegación principal' : isGerman ? 'Hauptnavigation' : 'Primary');
+    nav.setAttribute('aria-label', isSpanish ? 'Navegación principal' : isGerman ? 'Hauptnavigation' : isFrench ? 'Navigation principale' : isPortuguese ? 'Navegação principal' : 'Primary');
     nav.replaceChildren();
 
     items.forEach(([label, href]) => {
@@ -112,7 +129,7 @@
   document.querySelectorAll('[data-language-link]').forEach(link => {
     link.addEventListener('click', event => {
       const target = new URL(link.getAttribute('href'), window.location.href);
-      const isHomePair = /index(?:-(?:de|es))?\.html$/.test(target.pathname) || target.pathname.endsWith('/');
+      const isHomePair = /index(?:-(?:de|es|fr|pt))?\.html$/.test(target.pathname) || target.pathname.endsWith('/');
       if (isHomePair && window.location.hash) target.hash = window.location.hash;
       try { localStorage.setItem('skysbridge-language', link.dataset.languageLink || 'en'); } catch (_) {}
       event.preventDefault();
@@ -131,51 +148,11 @@
   const PHOTO_BUCKET = 'memory-photos';
   const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
   const ALLOWED_PHOTO_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
-  const isGerman = String(document.documentElement.lang || '').toLowerCase().startsWith('de');
+  const pageLang = String(document.documentElement.lang || '').toLowerCase().split('-')[0];
 
-  const isSpanish = document.documentElement.lang.startsWith("es");
   const eagerNativePhotos = document.documentElement.classList.contains('skysbridge-native');
-  const text = isSpanish ? {
-    photoLabel: 'Foto (opcional)',
-    chooseFile: 'Seleccionar archivo',
-    noFile: 'Ningún archivo seleccionado',
-    photoHelp: 'JPG, PNG o WebP, máximo 5 MB. Solo el propietario y sus familiares aceptados pueden ver la foto.',
-    invalidType: 'Elige una imagen JPG, PNG o WebP.',
-    tooLarge: 'La foto no puede superar los 5 MB.',
-    signIn: 'Inicia sesión antes de compartir un recuerdo.',
-    uploading: 'Subiendo la foto de forma segura…',
-    submitting: 'Guardando el recuerdo…',
-    success: 'Tu recuerdo se ha guardado de forma privada.',
-    memoriesHeading: 'Recuerdos',
-    noApprovedMemories: 'Aún no hay recuerdos.',
-    deleteMemory: 'Eliminar recuerdo',
-    deleting: 'Eliminando…',
-    confirmDelete: author => `¿Eliminar permanentemente este recuerdo de ${author || 'esta persona'}? Esta acción no se puede deshacer.`,
-    deleteFailed: message => `No se ha podido eliminar el recuerdo: ${message}`,
-    nothingDeleted: 'No se ha eliminado nada. Comprueba tus permisos.',
-    photoAlt: author => `Foto de recuerdo de ${author || 'una persona de la comunidad'}`,
-    reviewPhotoAlt: 'Foto enviada con este recuerdo'
-  } : isGerman ? {
-    photoLabel: 'Foto (optional)',
-    chooseFile: 'Datei auswählen',
-    noFile: 'Keine Datei ausgewählt',
-    photoHelp: 'JPG, PNG oder WebP, maximal 5 MB. Nur der Besitzer und bestätigte Familienmitglieder sehen das Foto.',
-    invalidType: 'Bitte wähle ein Foto im Format JPG, PNG oder WebP.',
-    tooLarge: 'Das Foto darf höchstens 5 MB groß sein.',
-    signIn: 'Bitte melde dich an, bevor du eine Erinnerung einreichst.',
-    uploading: 'Foto wird sicher hochgeladen …',
-    submitting: 'Erinnerung wird gespeichert …',
-    success: 'Deine Erinnerung wurde privat gespeichert.',
-    memoriesHeading: 'Erinnerungen',
-    noApprovedMemories: 'Es gibt noch keine Erinnerungen.',
-    deleteMemory: 'Erinnerung löschen',
-    deleting: 'Wird gelöscht …',
-    confirmDelete: author => `Diese Erinnerung von ${author || 'dieser Person'} dauerhaft löschen? Das kann nicht rückgängig gemacht werden.`,
-    deleteFailed: message => `Die Erinnerung konnte nicht gelöscht werden: ${message}`,
-    nothingDeleted: 'Es wurde nichts gelöscht. Prüfe bitte deine Berechtigung.',
-    photoAlt: author => `Foto zur Erinnerung von ${author || 'einer Person'}`,
-    reviewPhotoAlt: 'Foto zu dieser Erinnerung'
-  } : {
+  const TEXTS = {
+    en: {
     photoLabel: 'Photo (optional)',
     chooseFile: 'Choose file',
     noFile: 'No file selected',
@@ -195,7 +172,93 @@
     nothingDeleted: 'Nothing was deleted. Please check your permissions.',
     photoAlt: author => `Memory photo from ${author || 'a contributor'}`,
     reviewPhotoAlt: 'Photo submitted with this memory'
+  },
+    de: {
+    photoLabel: 'Foto (optional)',
+    chooseFile: 'Datei auswählen',
+    noFile: 'Keine Datei ausgewählt',
+    photoHelp: 'JPG, PNG oder WebP, maximal 5 MB. Nur der Besitzer und bestätigte Familienmitglieder sehen das Foto.',
+    invalidType: 'Bitte wähle ein Foto im Format JPG, PNG oder WebP.',
+    tooLarge: 'Das Foto darf höchstens 5 MB groß sein.',
+    signIn: 'Bitte melde dich an, bevor du eine Erinnerung einreichst.',
+    uploading: 'Foto wird sicher hochgeladen …',
+    submitting: 'Erinnerung wird gespeichert …',
+    success: 'Deine Erinnerung wurde privat gespeichert.',
+    memoriesHeading: 'Erinnerungen',
+    noApprovedMemories: 'Es gibt noch keine Erinnerungen.',
+    deleteMemory: 'Erinnerung löschen',
+    deleting: 'Wird gelöscht …',
+    confirmDelete: author => `Diese Erinnerung von ${author || 'dieser Person'} dauerhaft löschen? Das kann nicht rückgängig gemacht werden.`,
+    deleteFailed: message => `Die Erinnerung konnte nicht gelöscht werden: ${message}`,
+    nothingDeleted: 'Es wurde nichts gelöscht. Prüfe bitte deine Berechtigung.',
+    photoAlt: author => `Foto zur Erinnerung von ${author || 'einer Person'}`,
+    reviewPhotoAlt: 'Foto zu dieser Erinnerung'
+  },
+    es: {
+    photoLabel: 'Foto (opcional)',
+    chooseFile: 'Seleccionar archivo',
+    noFile: 'Ningún archivo seleccionado',
+    photoHelp: 'JPG, PNG o WebP, máximo 5 MB. Solo el propietario y sus familiares aceptados pueden ver la foto.',
+    invalidType: 'Elige una imagen JPG, PNG o WebP.',
+    tooLarge: 'La foto no puede superar los 5 MB.',
+    signIn: 'Inicia sesión antes de compartir un recuerdo.',
+    uploading: 'Subiendo la foto de forma segura…',
+    submitting: 'Guardando el recuerdo…',
+    success: 'Tu recuerdo se ha guardado de forma privada.',
+    memoriesHeading: 'Recuerdos',
+    noApprovedMemories: 'Aún no hay recuerdos.',
+    deleteMemory: 'Eliminar recuerdo',
+    deleting: 'Eliminando…',
+    confirmDelete: author => `¿Eliminar permanentemente este recuerdo de ${author || 'esta persona'}? Esta acción no se puede deshacer.`,
+    deleteFailed: message => `No se ha podido eliminar el recuerdo: ${message}`,
+    nothingDeleted: 'No se ha eliminado nada. Comprueba tus permisos.',
+    photoAlt: author => `Foto de recuerdo de ${author || 'una persona de la comunidad'}`,
+    reviewPhotoAlt: 'Foto enviada con este recuerdo'
+  },
+    fr: {
+    photoLabel: 'Photo (facultative)',
+    chooseFile: 'Choisir un fichier',
+    noFile: 'Aucun fichier sélectionné',
+    photoHelp: 'JPG, PNG ou WebP, 5 Mo maximum. Seuls la personne responsable de l’étoile et les membres de la famille acceptés peuvent voir la photo.',
+    invalidType: 'Veuillez choisir une image JPG, PNG ou WebP.',
+    tooLarge: 'La photo ne doit pas dépasser 5 Mo.',
+    signIn: 'Veuillez vous connecter avant de partager un souvenir.',
+    uploading: 'Envoi sécurisé de la photo…',
+    submitting: 'Enregistrement du souvenir…',
+    success: 'Votre souvenir a été enregistré en privé.',
+    memoriesHeading: 'Souvenirs',
+    noApprovedMemories: 'Il n’y a pas encore de souvenirs.',
+    deleteMemory: 'Supprimer le souvenir',
+    deleting: 'Suppression…',
+    confirmDelete: author => `Supprimer définitivement ce souvenir de ${author || 'cette personne'} ? Cette action est irréversible.`,
+    deleteFailed: message => `Le souvenir n’a pas pu être supprimé : ${message}`,
+    nothingDeleted: 'Rien n’a été supprimé. Veuillez vérifier vos autorisations.',
+    photoAlt: author => `Photo souvenir partagée par ${author || 'une personne de la communauté'}`,
+    reviewPhotoAlt: 'Photo envoyée avec ce souvenir'
+  },
+    pt: {
+    photoLabel: 'Foto (opcional)',
+    chooseFile: 'Escolher arquivo',
+    noFile: 'Nenhum arquivo selecionado',
+    photoHelp: 'JPG, PNG ou WebP, no máximo 5 MB. Só a pessoa responsável pela estrela e os familiares aceitos podem ver a foto.',
+    invalidType: 'Escolha uma imagem JPG, PNG ou WebP.',
+    tooLarge: 'A foto não pode ter mais de 5 MB.',
+    signIn: 'Entre na sua conta antes de compartilhar uma lembrança.',
+    uploading: 'Enviando a foto com segurança…',
+    submitting: 'Guardando a lembrança…',
+    success: 'A sua lembrança foi guardada de forma privada.',
+    memoriesHeading: 'Lembranças',
+    noApprovedMemories: 'Ainda não há lembranças.',
+    deleteMemory: 'Apagar lembrança',
+    deleting: 'Apagando…',
+    confirmDelete: author => `Apagar definitivamente esta lembrança de ${author || 'esta pessoa'}? Esta ação não pode ser desfeita.`,
+    deleteFailed: message => `Não foi possível apagar a lembrança: ${message}`,
+    nothingDeleted: 'Nada foi apagado. Verifique as suas permissões.',
+    photoAlt: author => `Foto de lembrança de ${author || 'uma pessoa da comunidade'}`,
+    reviewPhotoAlt: 'Foto enviada com esta lembrança'
+  }
   };
+  const text = TEXTS[pageLang] || TEXTS.en;
 
   let adminCache;
   let pendingPhotoTimer;
@@ -277,7 +340,7 @@
   function formatMemoryDate(value) {
     if (!value) return '';
     return new Intl.DateTimeFormat(
-      isSpanish ? 'es-ES' : isGerman ? 'de-DE' : 'en-GB',
+      ({ es: 'es-ES', de: 'de-DE', fr: 'fr', pt: 'pt-BR' })[pageLang] || 'en-GB',
       { day: 'numeric', month: 'long', year: 'numeric' }
     ).format(new Date(value));
   }
@@ -728,21 +791,21 @@
 (() => {
   const lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
   const path = location.pathname.split('/').pop().toLowerCase();
-  const isHome = path === '' || path === 'index.html' || path === 'index-de.html' || path === 'index-es.html';
+  const isHome = path === '' || path === 'index.html' || path === 'index-de.html' || path === 'index-es.html' || path === 'index-fr.html' || path === 'index-pt.html';
   const header = document.querySelector('.site-header');
 
   if (header && !isHome && !document.querySelector('.site-home-return')) {
     const homeLink = document.createElement('a');
     homeLink.className = 'site-home-return';
-    homeLink.href = lang === 'de' ? 'index-de.html' : lang === 'es' ? 'index-es.html' : 'index.html';
+    homeLink.href = lang === 'de' ? 'index-de.html' : lang === 'es' ? 'index-es.html' : lang === 'fr' ? 'index-fr.html' : lang === 'pt' ? 'index-pt.html' : 'index.html';
     const arrow = document.createElement('span');
     arrow.className = 'site-home-return__arrow';
     arrow.setAttribute('aria-hidden', 'true');
     arrow.textContent = '←';
     const label = document.createElement('span');
-    label.textContent = lang === 'de' ? 'Startseite' : lang === 'es' ? 'Inicio' : 'Home';
+    label.textContent = lang === 'de' ? 'Startseite' : lang === 'es' ? 'Inicio' : lang === 'fr' ? 'Accueil' : lang === 'pt' ? 'Início' : 'Home';
     homeLink.append(arrow, label);
-    homeLink.setAttribute('aria-label', lang === 'de' ? 'Zur Startseite' : lang === 'es' ? 'Volver al inicio' : 'Return to the home page');
+    homeLink.setAttribute('aria-label', lang === 'de' ? 'Zur Startseite' : lang === 'es' ? 'Volver al inicio' : lang === 'fr' ? 'Retour à l’accueil' : lang === 'pt' ? 'Voltar ao início' : 'Return to the home page');
     header.insertAdjacentElement('afterend', homeLink);
   }
 
