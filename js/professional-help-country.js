@@ -113,6 +113,18 @@
     } catch {
       // Private browsing may block local storage; language defaults still work.
     }
+    // Use the explicitly configured device/browser region, not an IP or GPS lookup.
+    // A saved manual selection above always wins.
+    for (const locale of [...(navigator.languages || []), navigator.language]) {
+      let region = "";
+      try {
+        region = new Intl.Locale(String(locale || "").replace(/_/g, "-")).region || "";
+      } catch {
+        continue;
+      }
+      if (region && sectionForCountry(region) &&
+          [...picker.options].some(option => option.value === region)) return region;
+    }
     return defaultCountries[0] || "";
   }
 
