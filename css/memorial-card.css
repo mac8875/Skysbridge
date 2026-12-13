@@ -267,6 +267,43 @@ html body .sb-memorial-card .sb-fc-button--quiet:hover{border-color:rgba(241,220
 html body .sb-memorial-card .sb-fc-panel :is(button,input,select):focus-visible{outline:2px solid var(--sb-mc-gold-soft);outline-offset:3px}
 html body .sb-memorial-card .sb-fc-panel button:disabled{opacity:.6;cursor:progress}
 html body .sb-memorial-card .sb-fc-status{min-height:1.4em;margin:0;color:var(--sb-mc-gold-soft);font:500 .82rem/1.4 Inter,Arial,sans-serif}
+/* Compact main view: warm line, one disclosure (light / manage) and a brief "how it works" */
+html body .sb-memorial-card .sb-fc-panel{display:grid;justify-items:center;gap:6px;padding-top:12px}
+html body .sb-memorial-card .sb-fc-warm{
+  margin:0 auto 2px;max-width:30rem;color:var(--sb-mc-gold-soft);
+  font:italic 500 clamp(1.1rem,3.6vw,1.3rem)/1.35 "Cormorant Garamond",Georgia,serif;letter-spacing:.02em;
+}
+html body .sb-memorial-card :is(.sb-fc-settings,.sb-fc-how){width:100%;margin:0;padding:0;border:0;text-align:center}
+html body .sb-memorial-card :is(.sb-fc-summary,.sb-fc-how__summary){list-style:none;cursor:pointer;margin:0 auto}
+html body .sb-memorial-card :is(.sb-fc-summary,.sb-fc-how__summary)::-webkit-details-marker{display:none}
+html body .sb-memorial-card :is(.sb-fc-summary,.sb-fc-how__summary)::after{
+  content:"";display:inline-block;width:.42em;height:.42em;margin-left:.55em;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-.12em) rotate(45deg);transition:transform .2s ease;opacity:.8;
+}
+html body .sb-memorial-card :is(.sb-fc-settings,.sb-fc-how)[open]>summary::after{transform:translateY(.08em) rotate(-135deg)}
+/* No own candle yet: one clear golden control */
+html body .sb-memorial-card .sb-fc-settings--start>.sb-fc-summary{
+  display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 24px;border-radius:999px;
+  border:1px solid #e8b556;background:linear-gradient(135deg,#f6dc9d,#e8b556 55%,#c98724);color:#071827;
+  font:600 .92rem/1.2 Inter,Arial,sans-serif;letter-spacing:.03em;box-shadow:0 10px 26px rgba(183,121,28,.2),inset 0 1px rgba(255,255,255,.45);
+}
+/* Own candle lit: a discreet text control */
+html body .sb-memorial-card :is(.sb-fc-settings--manage>.sb-fc-summary,.sb-fc-how__summary){
+  display:inline-flex;align-items:center;min-height:44px;padding:0 10px;
+  color:var(--sb-mc-gold-soft);font:500 .84rem/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;
+  text-decoration:underline;text-decoration-color:rgba(241,220,170,.4);text-underline-offset:.3em;
+}
+html body .sb-memorial-card .sb-fc-how__summary{min-height:40px;color:#c9d1db;font-size:.8rem}
+html body .sb-memorial-card :is(.sb-fc-summary,.sb-fc-how__summary):focus-visible{outline:2px solid var(--sb-mc-gold-soft);outline-offset:3px;border-radius:999px}
+html body .sb-memorial-card .sb-fc-settings[open]>.sb-fc-form{
+  margin:10px auto 2px;padding:14px clamp(12px,4vw,20px);max-width:30rem;box-sizing:border-box;
+  border:1px solid rgba(241,220,170,.22);border-radius:18px;background:rgba(3,10,20,.55);
+}
+html body .sb-memorial-card .sb-fc-settings .sb-fc-note--state{margin:0}
+html body .sb-memorial-card .sb-fc-how__text{margin:4px auto 6px;max-width:30rem;color:#c9d1db;font:400 .82rem/1.55 Inter,Arial,sans-serif;text-align:center}
+html body .sb-memorial-card .sb-fc-status:empty{min-height:0}
+@media (prefers-reduced-motion:reduce){html body .sb-memorial-card :is(.sb-fc-summary,.sb-fc-how__summary)::after{transition:none}}
+@media (forced-colors:active){html body .sb-memorial-card .sb-fc-settings--start>.sb-fc-summary{border:1px solid ButtonText;background:ButtonFace;color:ButtonText}}
 
 /* ---------- Story, footprints and photos (below the first screen) ---------- */
 html body .sb-memorial-card .sb-mc-story{
