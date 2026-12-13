@@ -2,17 +2,21 @@
  * Sky's Bridge — personal family candles on a star card (website and native apps).
  *
  * Every signed-in owner or accepted family member can keep one candle burning on a
- * star for 24 hours. All reads and writes go through Supabase RPC functions
- * (supabase/migrations/20261213090000_family_star_candles.sql) that verify the
- * caller on the server; this file never sends a user id or a label for anyone but
- * the caller's own, confirmed choice, and it never stores candle data locally.
+ * star for 24 hours. All reads and writes go through the versioned (v2) Supabase RPC
+ * functions (supabase/migrations/20261213200000_family_star_candles_public_consent.sql)
+ * that verify the caller on the server; this file never sends a user id or a label for
+ * anyone but the caller's own, confirmed choice, and it never stores candle data locally.
  *
- *  - Unshared candles are visible only to the person who lit them.
- *  - Sharing with the family is an explicit, unticked-by-default choice.
+ *  - A candle lit here is always visible to the authorised family.
+ *  - Showing it publicly too is a separate, explicit, unticked-by-default choice that
+ *    can be withdrawn at any time without changing the candle's 24 hours.
+ *  - A candle lit privately with an older version stays private until it is relit here.
  *  - A family member's title is the one the star owner gave them on their invite;
  *    the owner may confirm a title for themselves.
+ *  - Visitors who are not family see only anonymous public lights (server count, no
+ *    names, roles, times or burn steps). Family never sees a candle twice.
  *  - No times, counts, history or notifications are shown or sent. Burn-down is a
- *    coarse server step (0…7, about 3 hours each) for visible candles only.
+ *    coarse server step (0…7, about 3 hours each) for family-visible candles only.
  */
 (() => {
   "use strict";
@@ -24,8 +28,9 @@
       start: "Light a candle",
       manage: "Manage my candle",
       how: "How it works",
-      howText: "Your candle slowly burns down and goes out after 24 hours. If you wish, your family can see your light too.",
-      share: "Let my family see my light.",
+      howText: "Your candle slowly burns down and goes out after 24 hours. Your family can see your light. If you wish, you can also share it publicly.",
+      share: "Show my candle publicly too.",
+      privateNote: "Only you can see this candle. Relight it to let your family see your light.",
       ownerTitle: "My title (optional)",
       noTitle: "No title",
       ownTitle: "My own title…",
@@ -47,8 +52,9 @@
       start: "Kerze anzünden",
       manage: "Meine Kerze verwalten",
       how: "So funktioniert es",
-      howText: "Deine Kerze brennt langsam herunter und erlischt nach 24 Stunden. Wenn du möchtest, kann auch deine Familie dein Licht sehen.",
-      share: "Meine Familie darf mein Licht sehen.",
+      howText: "Deine Kerze brennt langsam herunter und erlischt nach 24 Stunden. Deine Familie kann dein Licht sehen. Wenn du möchtest, kannst du es auch öffentlich zeigen.",
+      share: "Meine Kerze auch öffentlich zeigen.",
+      privateNote: "Nur du siehst diese Kerze. Zünde sie neu an, damit deine Familie dein Licht sehen kann.",
       ownerTitle: "Meine Anrede (freiwillig)",
       noTitle: "Ohne Namen",
       ownTitle: "Eigener Name …",
@@ -70,8 +76,9 @@
       start: "Encender una vela",
       manage: "Gestionar mi vela",
       how: "Cómo funciona",
-      howText: "Tu vela se consume lentamente y se apaga al cabo de 24 horas. Si lo deseas, tu familia también puede ver tu luz.",
-      share: "Permitir que mi familia vea mi luz.",
+      howText: "Tu vela se consume lentamente y se apaga al cabo de 24 horas. Tu familia puede ver tu luz. Si lo deseas, también puedes compartirla públicamente.",
+      share: "Mostrar también mi vela públicamente.",
+      privateNote: "Solo tú ves esta vela. Vuelve a encenderla para que tu familia pueda ver tu luz.",
       ownerTitle: "Mi nombre afectivo (opcional)",
       noTitle: "Sin nombre",
       ownTitle: "Mi propio nombre…",
@@ -88,6 +95,16 @@
       titleMissing: "Escribe tu nombre o elige «Sin nombre»."
     }
   };
+
+  // Versioned server API. Legacy RPCs keep their old meaning for installed older apps.
+  const RPC = Object.freeze({
+    read: "family_star_candles_v2",
+    light: "light_family_star_candle_v2",
+    setPublic: "set_family_star_candle_public_v2",
+    out: "extinguish_family_star_candle_v2",
+    publicLights: "public_star_candle_lights_v2"
+  });
+  const MAX_PUBLIC_LIGHTS = 8;
 
   let generation = 0;
   let refreshTimer = 0;
@@ -132,11 +149,21 @@
     window.SkysbridgeMemorialCard?.setCandles?.(card, candles, "family");
   }
 
+  /** Anonymous public lights for visitors without family access: no labels, no burn steps. */
+  function renderPublic(card, data, annual) {
+    const n = Number.isInteger(data?.lights) ? Math.max(0, Math.min(MAX_PUBLIC_LIGHTS, data.lights)) : 0;
+    const candles = annual ? [{ kind: "annual" }] : [];
+    for (let i = 0; i < n; i++) candles.push({ kind: "public" });
+    window.SkysbridgeMemorialCard?.setCandles?.(card, candles, "public");
+  }
+
   function buildPanel(card, state, ctx) {
     const t = T[lang()];
     const uid = ++idSeq;
     const name = card.querySelector("#modalTitle")?.textContent?.trim() || "";
     const mine = state.mine || null;
+    // Lit privately with an older version: stays private until relit here.
+    const legacyPrivate = Boolean(mine) && mine.shared !== true;
     const panel = el("section", "sb-fc-panel");
     panel.setAttribute("aria-labelledby", `sbFcHeading${uid}`);
     const heading = el("h3", "sb-fc-heading sb-visually-hidden", t.heading);
@@ -157,6 +184,7 @@
     // Main view: one short warm line (own lit candle only) and a single disclosure.
     // Keep the settings short; sharing remains an explicit choice.
     if (mine) panel.append(el("p", "sb-fc-warm", t.warm(name)));
+    if (legacyPrivate) panel.append(el("p", "sb-fc-note", t.privateNote));
     const settings = el("details", mine ? "sb-fc-settings sb-fc-settings--manage" : "sb-fc-settings sb-fc-settings--start");
     settings.open = Boolean(ctx.open);
     const summary = el("summary", "sb-fc-summary", mine ? t.manage : t.start);
@@ -170,13 +198,15 @@
     const share = el("input");
     share.type = "checkbox";
     share.name = "share";
-    share.checked = Boolean(mine?.shared); // never pre-ticked for a new candle
+    // Public visibility only: never pre-ticked for a new candle, and only shown ticked
+    // when the server reports this person's own explicit public consent.
+    share.checked = Boolean(mine) && !legacyPrivate && mine.public === true;
     shareLabel.append(share, el("span", "", t.share));
     form.append(shareLabel);
 
     let select = null; let custom = null; let customWrap = null; let titleWrap = null;
     // Ask only if no existing title is available: when lighting a new candle,
-    // or when a previously private, untitled candle is first shared.
+    // or when a previously private, untitled candle is relit for the family.
     if (state.is_owner && !fixedTitle && (!mine || !mine.shared)) {
       titleWrap = el("label", "sb-fc-field");
       titleWrap.append(el("span", "", t.ownerTitle));
@@ -196,10 +226,9 @@
     }
     const sync = () => {
       if (select) {
-        const show = !mine || share.checked;
-        titleWrap.hidden = !show;
-        select.disabled = !show;
-        customWrap.hidden = !show || select.value !== "__custom";
+        titleWrap.hidden = false;
+        select.disabled = false;
+        customWrap.hidden = select.value !== "__custom";
         custom.disabled = customWrap.hidden;
       }
     };
@@ -218,7 +247,9 @@
       b.dataset.action = action;
       return b;
     };
-    if (mine) {
+    if (legacyPrivate) {
+      actions.append(button(t.relight, "light", true), button(t.putOut, "out", false));
+    } else if (mine) {
       actions.append(button(t.saveShare, "share", true), button(t.relight, "light", false), button(t.putOut, "out", false));
     } else {
       actions.append(button(t.light, "light", true));
@@ -245,17 +276,18 @@
       const picked = choice();
       if (action !== "out" && !picked.ok) { status.textContent = t.titleMissing; custom?.focus(); return; }
       form.querySelectorAll("button,input,select").forEach(node => { node.disabled = true; });
-      const fn = action === "out" ? "extinguish_family_star_candle"
-        : action === "share" ? "set_family_star_candle_sharing" : "light_family_star_candle";
+      const fn = action === "out" ? RPC.out : action === "share" ? RPC.setPublic : RPC.light;
       const args = { p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id };
-      if (action !== "out") Object.assign(args, { p_share_with_family: share.checked,
-        p_title_key: share.checked ? picked.key : null, p_title: share.checked ? picked.title : null });
+      // Public consent is sent only as an explicit boolean from the unticked-by-default box.
+      if (action === "share") args.p_share_publicly = share.checked === true;
+      if (action === "light") Object.assign(args, { p_share_publicly: share.checked === true,
+        p_title_key: picked.key, p_title: picked.title });
       const message = action === "out" ? t.out : action === "share" ? t.saved : mine ? t.relit : t.lit;
       // Saving or relighting keeps the settings as they were; lighting or putting out collapses them.
       const keepOpen = Boolean(mine) && action !== "out";
       try {
         const { data, error } = await ctx.db.rpc(fn, args);
-        if (error || !data || data.access !== true) throw new Error("candle request failed");
+        if (error || !data || data.access !== true || data.api !== 2) throw new Error("candle request failed");
         if (!isCurrent(ctx)) return;
         if (action !== "out" && state.is_owner && !preferred && (picked.key || picked.title)) {
           window.SkysbridgeFamilyWelcome?.rememberCandleTitle?.(ctx.userId, picked);
@@ -290,12 +322,13 @@
   async function refresh(ctx) {
     if (!isCurrent(ctx)) return;
     if (document.visibilityState === "hidden") { ctx.stale = true; return; }
+    if (ctx.mode === "public") return refreshPublic(ctx);
     try {
-      const { data, error } = await ctx.db.rpc("family_star_candles", {
+      const { data, error } = await ctx.db.rpc(RPC.read, {
         p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id
       });
       if (!isCurrent(ctx)) return;
-      if (error || !data || data.access !== true) {
+      if (error || !data || data.access !== true || data.api !== 2) {
         // Access ended (e.g. membership removed): remove everything extra, fail closed.
         ctx.card.querySelector(".sb-fc-panel")?.remove();
         window.SkysbridgeMemorialCard?.setCandles?.(ctx.card, ctx.annual ? [{ kind: "annual" }] : [], "family");
@@ -308,6 +341,25 @@
     } catch {
       if (isCurrent(ctx)) scheduleRefresh(ctx, ctx.state);
     }
+  }
+
+  async function loadPublic(ctx) {
+    const { data, error } = await ctx.db.rpc(RPC.publicLights, {
+      p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id
+    });
+    return error || !data || typeof data !== "object" ? { lights: 0 } : data;
+  }
+
+  async function refreshPublic(ctx) {
+    try {
+      const data = await loadPublic(ctx);
+      if (!isCurrent(ctx)) return;
+      renderPublic(ctx.card, data, ctx.annual);
+    } catch {
+      if (!isCurrent(ctx)) return;
+      renderPublic(ctx.card, { lights: 0 }, ctx.annual); // fail closed
+    }
+    scheduleRefresh(ctx, null);
   }
 
   document.addEventListener("visibilitychange", () => {
@@ -352,12 +404,21 @@
         ctx.userId = session?.data?.session?.user?.id || null;
       } catch { ctx.userId = null; }
       if (!isCurrent(ctx)) return;
-      const { data, error } = await ctx.db.rpc("family_star_candles", {
+      const { data, error } = await ctx.db.rpc(RPC.read, {
         p_star_slug: ctx.target.p_star_slug, p_memorial_id: ctx.target.p_memorial_id
       });
-      // Fail closed: anything but a verified grant shows nothing extra.
-      if (error || !data || data.access !== true || !isCurrent(ctx)) return;
-      apply(card, data, ctx, "");
+      if (!isCurrent(ctx)) return;
+      if (!error && data && data.access === true && data.api === 2) {
+        ctx.mode = "family";
+        // Family view: every family-visible candle once, public ones included.
+        apply(card, data, ctx, "");
+        return;
+      }
+      // Fail closed: an error shows nothing extra. A verified "no family access"
+      // shows only the anonymous public lights the server allows for this visitor.
+      if (error || !data || data.access !== false) return;
+      ctx.mode = "public";
+      await refreshPublic(ctx);
     } catch {
       /* fail closed, no details */
     }
