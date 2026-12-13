@@ -319,8 +319,10 @@
     scheduleRefresh(ctx, state);
     card.querySelector(".sb-fc-panel")?.remove();
     const { panel, status } = buildPanel(card, state, ctx);
+    // Keep the memorial greetings directly below the candle ledge, before settings.
     const hero = card.querySelector(".sb-mc-hero");
-    hero?.after(panel);
+    const actions = hero?.nextElementSibling;
+    (actions?.classList.contains("sb-mc-actions") ? actions : hero)?.after(panel);
     if (message) {
       status.textContent = message;
       panel.querySelector("button[type=submit]")?.focus({ preventScroll: true });
