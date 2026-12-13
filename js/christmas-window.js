@@ -30,16 +30,16 @@ ctx.drawImage(wax,0,0,325,70,0,top,W,140);ctx.restore();
 function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.65*p)-1)+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
 wax.onload=render;button.disabled=true;button.addEventListener("click",()=>{if(!ready||!storageKey)return;started=Date.now();save(storageKey,started);render()});
 function reset(){ready=false;button.disabled=true;nameEl.textContent="Sky";choice.hidden=true;select.replaceChildren();children=[];started=0;storageKey="";root.classList.remove("is-lit");draw(0,false);fit()}
-async function resolve(db){const token=++generation;reset();account="guest";let list=[];
-try{const {data,error}=await db.auth.getUser();if(error&&error.name!=="AuthSessionMissingError")throw error;const user=data?.user;if(user&&!user.is_anonymous){account=user.id;
+async function resolve(db){const token=++generation;reset();let nextAccount="guest",list=[];
+try{const {data,error}=await db.auth.getUser();if(error&&error.name!=="AuthSessionMissingError")throw error;const user=data?.user;if(user&&!user.is_anonymous){nextAccount=user.id;
 const own=[user.id];const m=await db.from("memorial_family_members").select("invite_id,owner_user_id").eq("member_user_id",user.id).not("accepted_at","is",null);if(m.error)throw m.error;
 const memberships=new Map((m.data||[]).map(x=>[x.invite_id,x.owner_user_id]));let owners=own;if(memberships.size){const inv=await db.from("memorial_family_invites").select("id,owner_user_id").in("id",[...memberships.keys()]);if(inv.error)throw inv.error;owners=[...new Set([...own,...(inv.data||[]).filter(x=>memberships.get(x.id)===x.owner_user_id).map(x=>x.owner_user_id)])]}
 const [mem,legacy]=await Promise.all([db.from("memorials").select("id,user_id,child_name").in("user_id",owners).eq("archived",false).is("rejection_reason",null),db.from("stars").select("slug,created_by,child_name,name").in("created_by",owners)]);if(mem.error||legacy.error)throw Error("Memorial access could not be verified");
 list=[...(mem.data||[]).map(x=>({id:"mem:"+x.id,owner:x.user_id,name:x.child_name})),...(legacy.data||[]).map(x=>({id:"star:"+x.slug,owner:x.created_by,name:x.child_name||x.name}))].filter(x=>x.name&&owners.includes(x.owner));
 const owned=list.filter(x=>x.owner===user.id);if(owned.length)list=owned;
 list.sort((a,b)=>a.id.localeCompare(b.id));const verify=await db.auth.getUser();if(verify.error||verify.data?.user?.id!==user.id)throw Error("Session changed");
-}}catch{if(token!==generation)return;account="guest";list=[]}
-if(token!==generation)return;ready=true;choices(list);render()}
+}}catch{if(token!==generation)return;nextAccount="guest";list=[]}
+if(token!==generation)return;account=nextAccount;ready=true;choices(list);render()}
 const snow=root.querySelector(".cw-snow");for(let i=0;i<27;i++){const f=document.createElement("i");f.style.left=((i*37.3)%100)+"%";f.style.top=((-i*13)%100)+"%";f.style.width=f.style.height=(1+i%3)+"px";f.style.setProperty("--duration",(13+i%11)+"s");f.style.setProperty("--delay",(-i*.73)+"s");snow.append(f)}
 if(window.ResizeObserver)new ResizeObserver(fit).observe(root);else window.addEventListener("resize",fit);
 document.fonts?.ready.then(fit);const cfg=window.SKYSBRIDGE_CONFIG;if(window.supabase?.createClient&&cfg?.SUPABASE_URL&&cfg?.SUPABASE_ANON_KEY){const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:false}});db.auth.onAuthStateChange(()=>{reset();generation++;setTimeout(()=>resolve(db),0)});resolve(db);document.addEventListener("visibilitychange",()=>{if(!document.hidden)resolve(db)})}else{account="guest";ready=true;choices([])}
