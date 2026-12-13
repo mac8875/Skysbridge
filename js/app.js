@@ -806,7 +806,7 @@
       <article class="star-remembrance ${slug === "sky" ? `is-sky is-${window.SkyRemembrance.state()}` : ""}">
         <header class="star-remembrance-header">
           <p class="eyebrow">A light remembered</p>
-          <span class="star-remembrance-symbol${canSendLove ? " memorial-love-target" : ""}" aria-hidden="true">${slug === "sky" ? window.SkyRemembrance.symbol(true) : '<img src="assets/memorial-star.svg?v=55" alt="">'}${canSendLove ? '<span class="memorial-greeting-effects" aria-hidden="true"><span class="memorial-love-orbit"><i>♡</i><i>♡</i><i>♡</i></span><span class="memorial-wing-orbit"><img src="assets/memorial-angel-wings.svg" alt=""></span></span>' : ""}</span>
+          <span class="star-remembrance-symbol${canSendLove ? " memorial-love-target" : ""}" aria-hidden="true">${slug === "sky" ? window.SkyRemembrance.symbol(true, undefined, Boolean(window.SkysbridgeMemorialCard?.isEnabled?.())) : '<img src="assets/memorial-star.svg?v=55" alt="">'}${canSendLove ? '<span class="memorial-greeting-effects" aria-hidden="true"><span class="memorial-love-orbit"><i>♡</i><i>♡</i><i>♡</i></span><span class="memorial-wing-orbit"><img src="assets/memorial-angel-wings.svg" alt=""></span></span>' : ""}</span>
           <h2 id="modalTitle">${starName}</h2>
           <p class="star-remembrance-subtitle">His life was short. His light remains.</p>
           ${slug === "sky" ? '<p class="memorial-detail-meta">Born on <time datetime="2019-02-09">9 February 2019</time></p>' : ""}
@@ -848,6 +848,21 @@
         </section>
       </article>
     `, "star-modal-card");
+    {
+      const skyState = slug === "sky" ? window.SkyRemembrance.state() : "standard";
+      window.SkysbridgeMemorialCard?.enhance(modalCard, {
+        kind: "sky",
+        state: skyState,
+        audience: canSendLove ? "owner" : "member",
+        // Only the existing annual remembrance candle is shown; no participation is inferred.
+        candles: skyState === "anniversary" ? [{ kind: "annual" }] : []
+      });
+      // Personal family candles: authorised and resolved on the server (owner / accepted family only).
+      window.SkysbridgeFamilyCandles?.attach(modalCard, {
+        db, starSlug: slug, annual: skyState === "anniversary",
+        signedIn: Boolean(currentUser && !currentUser.is_anonymous)
+      });
+    }
 
     const loveButtons = modalContent.querySelectorAll(".memorial-love-choice");
     const loveTarget = modalContent.querySelector(".memorial-love-target");
@@ -1222,7 +1237,7 @@
       <article class="memorial-detail-card is-${state}">
         <p class="eyebrow">${dayLabel}</p>
         <div class="memorial-detail-symbol${canSendLove ? " memorial-love-target" : ""}">
-          ${memorialSymbolMarkup(state, true, item.star_style)}
+          ${memorialSymbolMarkup(state === "anniversary" && window.SkysbridgeMemorialCard?.isEnabled?.() ? "standard" : state, true, item.star_style)}
           ${canSendLove ? '<span class="memorial-greeting-effects" aria-hidden="true"><span class="memorial-love-orbit"><i>♡</i><i>♡</i><i>♡</i></span><span class="memorial-wing-orbit"><img src="assets/memorial-angel-wings.svg" alt=""></span><span class="memorial-snowfall"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></span></span>' : ""}
         </div>
         <h2 id="modalTitle">${escapeHtml(item.child_name || "Forever loved")}</h2>
@@ -1257,6 +1272,17 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
         </section>
       </article>
     `, "star-modal-card");
+    window.SkysbridgeMemorialCard?.enhance(modalCard, {
+      kind: "memorial",
+      state,
+      audience: item.is_star_owner ? "owner" : item.is_family ? "family" : "member",
+      // Only the existing annual remembrance candle is shown; no participation is inferred.
+      candles: state === "anniversary" ? [{ kind: "annual" }] : []
+    });
+    window.SkysbridgeFamilyCandles?.attach(modalCard, {
+      db, memorialId: item.id, annual: state === "anniversary",
+      signedIn: Boolean(currentUser && !currentUser.is_anonymous)
+    });
     window.dispatchEvent(new CustomEvent("skysbridge:open-memorial", { detail: { memorialId: item.id } }));
 
     const loveButtons = modalContent.querySelectorAll(".memorial-love-choice");
@@ -1374,6 +1400,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
       <p>The remembrance behind this star is private and can only be viewed by the child’s family.</p>
       ${canRequest ? `<button class="button button-gold family-access-request-button" type="button">${currentUser && !currentUser.is_anonymous ? "Request family access" : "Sign in to request family access"}</button>` : ""}
     `, "star-access-card");
+    window.SkysbridgeMemorialCard?.enhance(modalCard, { kind: "notice" });
     if (!canRequest) return;
     modalContent?.querySelector(".family-access-request-button")?.addEventListener("click", async event => {
       const button = event.currentTarget;

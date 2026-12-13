@@ -7,8 +7,10 @@
     if (month === 8 && day === 18) return "birthday";
     return "standard";
   }
-  function symbol(detailed = false, today = new Date()) {
-    if (state(today) === "anniversary") {
+  // keepStar: the redesigned website card keeps Sky's star at the top and shows the
+  // anniversary candle on its stone ledge instead of replacing the star.
+  function symbol(detailed = false, today = new Date(), keepStar = false) {
+    if (!keepStar && state(today) === "anniversary") {
       return '<img class="memorial-candle-image" src="assets/memorial-candle.svg" alt="">';
     }
     return detailed
@@ -42,7 +44,9 @@
       }
     }
     const openStory = document.querySelector("#modalContent .star-remembrance");
-    if (openStory && openStory.querySelector("#modalTitle")?.textContent === "Sky") {
+    if (openStory && openStory.closest(".sb-memorial-card")) {
+      applyState(openStory, today);
+    } else if (openStory && openStory.querySelector("#modalTitle")?.textContent === "Sky") {
       applyState(openStory, today);
       const target = openStory.querySelector(".star-remembrance-symbol");
       const loveOrbit = target.querySelector(".memorial-love-orbit");

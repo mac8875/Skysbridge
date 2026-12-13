@@ -1,0 +1,351 @@
+/*
+ * Sky's Bridge — redesigned memorial detail card (website only).
+ * Applies to Sky's card and every memorial star card through
+ * .modal-card.sb-memorial-card (added by js/memorial-card.js).
+ *
+ * First screen (hero): photographic night sky + natural slate ledge
+ * (assets/memorial-card/night-ledge-*.webp), the existing individually chosen
+ * star, name, date(s) and the photographic clear-glass candle(s)
+ * (assets/memorial-card/candle-{glass,wax,flame}-a-*.webp, true alpha, layered from one studio photo,
+ * assets/memorial-card/glass-candle-*.webp) standing on the stone.
+ * Actions, story, footprints/photos and private memories follow below.
+ */
+:root{
+  /* Midnight navy matched to the site's Golden Light sky (#071827 body, #0b2338 panels, #03101e veils) */
+  --sb-mc-base:#0d2136;
+  --sb-mc-panel:#071827;
+  /* the same two tones pre-compensated for the plate's brightness(.76) filter, used only inside .sb-mc-plate */
+  --sb-mc-base-plate:#112c48;
+  --sb-mc-panel-plate:#092034;
+  --sb-mc-veil:30,72,115; /* light navy veil at low alpha: lifts the black sky to midnight navy, stars stay bright */
+  --sb-mc-gold:#e7c27a;
+  --sb-mc-gold-soft:#f1dcaa;
+  --sb-mc-ivory:#f7efdf;
+  --sb-mc-line:rgba(231,194,122,.58);
+}
+
+/* ---------- Card frame: always anchored to the top of the screen ---------- */
+.modal:has(>.modal-card.sb-memorial-card){padding:8px;background:radial-gradient(ellipse 90% 60% at 50% 0%,#0a2036 0%,rgba(10,32,54,0) 70%),linear-gradient(180deg,#061524 0%,#04101c 100%)}
+html body .modal-card.sb-memorial-card{
+  align-self:start;justify-self:center;
+  width:min(700px,100%);
+  max-height:calc(100vh - 16px);
+  max-height:calc(100dvh - 16px);
+  margin:0 auto;
+  padding:0;
+  overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  border:1px solid var(--sb-mc-line);
+  border-radius:24px;
+  background:linear-gradient(180deg,var(--sb-mc-panel) 0%,#061525 100%);
+  box-shadow:0 0 0 1px rgba(2,9,18,.55),0 0 36px rgba(231,194,122,.08),0 40px 120px rgba(0,0,0,.72);
+  scrollbar-color:rgba(231,194,122,.32) transparent;
+  scrollbar-width:thin;
+  color:var(--sb-mc-ivory);
+}
+@media (min-height:760px) and (min-width:760px){
+  .modal:has(>.modal-card.sb-memorial-card){padding:20px}
+  html body .modal-card.sb-memorial-card{max-height:calc(100vh - 40px);max-height:calc(100dvh - 40px)}
+}
+html body .modal-card.sb-memorial-card.star-access-card{width:min(460px,100%)}
+html body .modal-card.sb-memorial-card #modalContent{position:relative}
+html body .modal-card.sb-memorial-card .modal-close{
+  z-index:6;right:12px;top:12px;width:42px;height:42px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid rgba(241,220,170,.24);
+  background:rgba(2,8,18,.5);color:var(--sb-mc-ivory);font-size:26px;line-height:1;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+html body .modal-card.sb-memorial-card .modal-close:hover{background:rgba(231,194,122,.16);color:var(--sb-mc-gold-soft)}
+html body .modal-card.sb-memorial-card .modal-close:focus-visible{outline:2px solid var(--sb-mc-gold-soft);outline-offset:3px}
+html body .modal-card.sb-memorial-card :is(.memorial-detail-card,.star-remembrance).sb-mc-article{width:100%;max-width:none;margin:0;padding:0;text-align:center}
+
+/* ---------- Hero ---------- */
+.sb-mc-hero{
+  --w:min(calc(100vw - 18px),698px);
+  position:relative;isolation:isolate;overflow:hidden;
+  container-type:inline-size;
+  border-radius:23px 23px 0 0;
+  background:var(--sb-mc-base);
+}
+@supports (width:1cqw){ .sb-mc-hero>*{--w:100cqw} }
+/* Photographic plate (1752×2336): night sky, faint warm horizon, slate ledge. Anchored to the
+   bottom so the stone always sits under the candles; the sky continues upward into the base tone. */
+.sb-mc-plate{
+  position:absolute;z-index:-2;left:0;right:0;bottom:0;
+  aspect-ratio:1752/2336;
+  background:url("../assets/memorial-card/night-ledge-876.webp") center bottom/100% auto no-repeat;
+  filter:brightness(.76) saturate(.9);
+}
+@media (min-resolution:1.5dppx),(min-width:600px){
+  .sb-mc-plate{background-image:url("../assets/memorial-card/night-ledge-1752.webp")}
+}
+.sb-mc-plate::before{ /* blend the top edge into the card tone and keep text readable */
+  content:"";position:absolute;inset:0;
+  background:
+    linear-gradient(to bottom,var(--sb-mc-base-plate) 0%,rgba(17,44,72,0) 9%),
+    linear-gradient(to top,var(--sb-mc-panel-plate) 0%,rgba(9,32,52,.6) 3%,rgba(9,32,52,0) 9%),
+    /* sky only (0–72%): a deep midnight-navy veil with a subtle blue gradient instead of near-black;
+       normal alpha compositing (no blend modes). The granite (72%–100%) keeps its photo; only its
+       dark front edge is cooled slightly into the navy panel. */
+    linear-gradient(to bottom,rgba(var(--sb-mc-veil),.4) 0%,rgba(28,68,108,.36) 22%,rgba(26,62,100,.31) 40%,rgba(24,56,90,.17) 58%,rgba(22,50,80,.06) 66%,rgba(4,9,18,0) 72%,rgba(6,20,34,.18) 86%,rgba(9,32,52,.62) 100%); /* front edge of the stone melts into the navy panel */
+}
+.sb-mc-hero::after{ /* soft vignette at the card edges */
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 120% 90% at 50% 40%,transparent 60%,rgba(3,13,26,.42) 100%);
+}
+.sb-mc-hero__body{position:relative;padding:46px 20px 0}
+@media (min-width:600px){ .sb-mc-hero__body{padding:60px 48px 0} }
+
+/* Eyebrow */
+html body .sb-memorial-card .sb-mc-hero .eyebrow{
+  margin:0 0 10px;color:var(--sb-mc-gold);opacity:.9;
+  font:600 .7rem/1.4 Inter,Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;
+  text-shadow:0 1px 6px rgba(0,0,0,.7);
+}
+
+/* Existing, individually chosen star — unchanged shape, gentle static lighting only. */
+html body .sb-memorial-card .sb-mc-hero :is(.memorial-detail-symbol,.star-remembrance-symbol){
+  position:relative;isolation:isolate;display:grid;place-items:center;margin:0 auto 8px;
+}
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol{min-height:124px}
+html body .sb-memorial-card .sb-mc-hero .star-remembrance-symbol{width:100px;height:116px;filter:drop-shadow(0 0 16px rgba(244,215,146,.5))}
+html body .sb-memorial-card .sb-mc-hero :is(.memorial-detail-symbol,.star-remembrance-symbol)::before{
+  content:"";position:absolute;z-index:-1;left:50%;top:50%;width:220px;height:220px;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,236,190,.14) 0%,rgba(232,181,86,.06) 34%,transparent 66%);
+}
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol .memorial-star-shape,
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol .memorial-star-volume{width:108px;height:120px}
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol .memorial-candle-image{width:56px;height:118px}
+@media (min-width:600px){
+  html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol{min-height:156px}
+  html body .sb-memorial-card .sb-mc-hero .star-remembrance-symbol{width:124px;height:142px}
+  html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol .memorial-star-shape,
+  html body .sb-memorial-card .sb-mc-hero .memorial-detail-symbol .memorial-star-volume{width:136px;height:150px}
+}
+
+/* Name in the existing Cormorant Garamond */
+html body .sb-memorial-card .sb-mc-hero h2#modalTitle{
+  margin:0;padding:0 .2em;color:var(--sb-mc-ivory);
+  font:600 clamp(2.9rem,12vw,4.6rem)/1 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;
+  text-shadow:0 2px 24px rgba(0,0,0,.6),0 0 1px rgba(0,0,0,.6);
+}
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-meta{
+  margin:10px 0 0;color:var(--sb-mc-gold-soft);
+  font:500 .9rem/1.5 Inter,Arial,sans-serif;letter-spacing:.08em;
+  text-shadow:0 1px 8px rgba(0,0,0,.75);
+}
+html body .sb-memorial-card .sb-mc-hero .memorial-detail-meta+.memorial-detail-meta{margin-top:2px;opacity:.85}
+
+/* ---------- Ledge & photographic glass candles ---------- */
+/* Geometry in units of the hero width (--w): the slate surface spans ~11%–37% of the width
+   above the hero bottom; candle bases stand at 17%. */
+.sb-mc-ledge{position:relative;height:calc(var(--w) * .46)} /* no candles: date stays in the sky, the empty stone stays quiet */
+.sb-mc-ledge.has-candles{
+  --n:var(--sb-candle-n-ledge,1);
+  --gap:clamp(14px,calc(var(--w) * .06),40px);--pad:40px;
+  --cw:min(calc(var(--w) * .25),112px,calc((var(--w) - var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n)));
+  --ch:calc(var(--cw) * 1.3333);
+  --label:0px;
+  /* never shorter than the no-candle ledge, so the date always stays in the sky */
+  height:max(calc(var(--w) * .46),calc(var(--w) * .17 + var(--ch) + 12px));
+}
+.sb-mc-ledge.has-labels{--label:26px}
+.sb-mc-ledge.is-dense{--gap:clamp(8px,calc(var(--w) * .03),28px);--pad:24px}
+@media (min-width:600px){
+  .sb-mc-ledge.has-candles{--pad:80px;--cw:min(calc(var(--w) * .2),124px,calc((var(--w) - var(--pad) - (var(--n) - 1) * var(--gap)) / var(--n)))}
+}
+.sb-candle-row{
+  /* no z-index here: the candles must blend with the photographic stone behind them */
+  position:absolute;left:0;right:0;
+  bottom:calc(var(--w) * .17 - var(--label));
+  display:flex;justify-content:center;align-items:flex-end;
+  gap:var(--gap);margin:0;padding:0;list-style:none;
+}
+.sb-candle-item{display:flex;flex-direction:column;align-items:center;min-width:0;width:var(--cw);flex:0 0 auto}
+.sb-candle{position:relative;display:block;width:var(--cw);height:var(--ch)}
+/* Layered photographic candle (js/memorial-card.js). The glass never moves or scales;
+   only the wax surface and the flame sink inside it as the candle burns down.
+   --sb-wax: remaining wax, 1 = full … 0.06 = tiny remnant (coarse server steps). */
+.sb-candle{--sb-wax:1;--sb-sink:calc((1 - var(--sb-wax)) * 42.7%) /* 42.7% = visible wax height (front surface edge to glass bottom) */}
+.sb-candle__vessel{
+  /* The layers are true-alpha images (transparent outside the glass and through it), composited
+     normally: no blend modes, so no black photo backdrop can appear in any GPU layer, fade or transition. */
+  position:absolute;inset:0;display:block;
+}
+.sb-candle__vessel img{
+  position:absolute;left:0;top:0;display:block;width:100%;height:100%;
+  -webkit-user-drag:none;user-select:none;pointer-events:none;
+}
+.sb-candle__inner{ /* the inside of the glass: the sinking wax is cut off at the glass bottom */
+  position:absolute;inset:0;display:block;
+  -webkit-mask:url("../assets/memorial-card/candle-clip.png") 0 0/100% 100% no-repeat;
+  mask:url("../assets/memorial-card/candle-clip.png") 0 0/100% 100% no-repeat;
+}
+.sb-candle__burn{
+  position:absolute;inset:0;display:block;
+  transform:translate3d(0,var(--sb-sink),0);
+  transition:transform 2.4s cubic-bezier(.45,.05,.25,1);
+}
+.sb-candle__flame{transform-origin:50% 37%;transition:opacity 1.1s ease,transform 1.1s ease}
+.sb-candle__pool{ /* warm light falling on the stone around the glass */
+  position:absolute;left:50%;bottom:-6%;width:220%;height:44%;
+  transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,184,96,.34) 0%,rgba(255,160,72,.12) 40%,transparent 70%);
+}
+.sb-candle::before{ /* contact shadow */
+  content:"";position:absolute;left:12%;right:12%;bottom:-2px;height:8px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(0,0,0,.6),transparent 70%);
+}
+.sb-candle__glow{ /* halo around the flame, following it down */
+  position:absolute;left:50%;top:calc(22% + var(--sb-sink));
+  transition:top 2.4s cubic-bezier(.45,.05,.25,1),opacity 1.1s ease;width:190%;aspect-ratio:1;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(255,214,140,.30) 0%,rgba(255,178,90,.12) 26%,rgba(255,160,70,.04) 46%,transparent 64%);
+  animation:sbCandleGlow 4.2s ease-in-out infinite;
+  animation-delay:calc(var(--sb-candle-i,0) * -1.3s);
+}
+.sb-candle__label{
+  display:block;max-width:calc(var(--cw) + var(--gap) - 6px);margin-top:9px;
+  color:var(--sb-mc-gold-soft);
+  font:700 .86rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.16em;text-transform:uppercase;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.7);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.sb-candle__label--spacer{visibility:hidden}
+/* Many candles: titles may use two short lines instead of being cut off. */
+html body .sb-mc-ledge.is-dense .sb-candle__label{
+  width:max-content;max-width:calc(var(--cw) + var(--gap));
+  white-space:normal;overflow-wrap:normal;word-break:normal;
+  text-transform:none;letter-spacing:.02em;font-size:.74rem;line-height:1.15;
+  height:2.3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;text-align:center;
+}
+.sb-mc-ledge.is-dense.has-labels{--label:32px}
+/* Gentle extinction: the flame and its light fade out, then the glass fades away. */
+.sb-candle__pool{transition:opacity 1.1s ease}
+.sb-candle.is-out .sb-candle__flame{opacity:0;transform:scale(.6,.35)}
+.sb-candle.is-out :is(.sb-candle__glow,.sb-candle__pool){opacity:0;animation:none}
+.sb-candle-item{transition:opacity .8s ease}
+.sb-candle-item.is-leaving,.sb-candle-item.is-gone{opacity:0;transition:opacity 1.3s ease 1.2s}
+/* a burned-out candle then gives its place back, so the remaining candles re-centre */
+.sb-candle-item.is-gone{width:0;margin-inline:calc(var(--gap) * -.5);overflow:hidden;
+  transition:opacity 1.3s ease 1.2s,width .9s ease 2.5s,margin .9s ease 2.5s}
+@keyframes sbCandleGlow{0%,100%{opacity:1}35%{opacity:.86}62%{opacity:.96}80%{opacity:.9}}
+.sb-visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Personal family candle (js/family-candles.js; owner & accepted family only) ---------- */
+html body .sb-memorial-card .sb-fc-panel{
+  position:relative;z-index:2;margin:0 auto;padding:18px clamp(18px,6vw,44px) 6px;max-width:34rem;text-align:center;
+}
+html body .sb-memorial-card .sb-fc-heading{
+  margin:0 0 6px;color:var(--sb-mc-gold-soft);
+  font:600 1.35rem/1.2 "Cormorant Garamond",Georgia,serif;letter-spacing:.04em;
+}
+html body .sb-memorial-card .sb-fc-note{margin:0 auto 6px;max-width:30rem;color:#d7dde5;font:400 .88rem/1.55 Inter,Arial,sans-serif}
+html body .sb-memorial-card .sb-fc-note--state{color:var(--sb-mc-gold-soft)}
+html body .sb-memorial-card .sb-fc-form{display:grid;justify-items:center;gap:10px;margin:12px 0 0}
+html body .sb-memorial-card .sb-fc-check{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;
+  color:var(--sb-mc-ivory);font:500 .9rem/1.35 Inter,Arial,sans-serif;text-align:left;
+}
+html body .sb-memorial-card .sb-fc-check input{width:20px;height:20px;margin:0;flex:0 0 auto;accent-color:var(--sb-mc-gold)}
+html body .sb-memorial-card .sb-fc-field{display:grid;gap:4px;width:min(100%,18rem);color:#aeb8c4;font:500 .78rem/1.3 Inter,Arial,sans-serif;letter-spacing:.04em;text-align:left}
+html body .sb-memorial-card .sb-fc-field[hidden]{display:none}
+html body .sb-memorial-card .sb-fc-field :is(select,input){
+  min-height:44px;width:100%;box-sizing:border-box;padding:8px 12px;border:1px solid rgba(241,220,170,.3);border-radius:12px;
+  background:rgba(3,10,20,.8);color:var(--sb-mc-ivory);font:400 .95rem/1.3 Inter,Arial,sans-serif;
+}
+html body .sb-memorial-card .sb-fc-field select:disabled{opacity:.5}
+html body .sb-memorial-card .sb-fc-hint{margin:0;max-width:30rem;color:#aeb8c4;font:400 .8rem/1.5 Inter,Arial,sans-serif}
+html body .sb-memorial-card .sb-fc-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:2px}
+html body .sb-memorial-card .sb-fc-button{min-height:44px;margin:0}
+html body .sb-memorial-card .sb-fc-button--quiet{
+  padding:8px 16px;border:1px solid rgba(241,220,170,.3);border-radius:999px;cursor:pointer;
+  background:rgba(255,255,255,.02);color:var(--sb-mc-gold-soft);font:500 .82rem/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;
+}
+html body .sb-memorial-card .sb-fc-button--quiet:hover{border-color:rgba(241,220,170,.56);background:rgba(231,194,122,.09)}
+html body .sb-memorial-card .sb-fc-panel :is(button,input,select):focus-visible{outline:2px solid var(--sb-mc-gold-soft);outline-offset:3px}
+html body .sb-memorial-card .sb-fc-panel button:disabled{opacity:.6;cursor:progress}
+html body .sb-memorial-card .sb-fc-status{min-height:1.4em;margin:0;color:var(--sb-mc-gold-soft);font:500 .82rem/1.4 Inter,Arial,sans-serif}
+
+/* ---------- Story, footprints and photos (below the first screen) ---------- */
+html body .sb-memorial-card .sb-mc-story{
+  padding:clamp(14px,4vw,28px) clamp(20px,6vw,56px) clamp(10px,3vw,20px);
+}
+html body .sb-memorial-card .sb-mc-story .star-remembrance-subtitle{
+  margin:0 auto 18px;max-width:30rem;color:var(--sb-mc-gold-soft);
+  font:italic 500 clamp(1.25rem,4vw,1.5rem)/1.4 "Cormorant Garamond",Georgia,serif;
+}
+html body .sb-memorial-card .sb-mc-story :is(.memorial-detail-story,.star-story-copy){
+  width:min(34rem,100%);margin:0 auto;color:#e2e7ee;text-align:left;
+  font:400 1rem/1.75 Inter,Arial,sans-serif;
+}
+html body .sb-memorial-card .sb-mc-story :is(.memorial-detail-story,.star-story-copy) p{margin:0 0 1rem}
+html body .sb-memorial-card .sb-mc-story :is(.memorial-detail-story,.star-story-copy) p:last-child{margin-bottom:0}
+html body .sb-memorial-card .sb-mc-story .sky-footprints{margin:28px auto 8px}
+html body .sb-memorial-card .sb-mc-story .memorial-detail-photo{
+  display:block;width:min(260px,72%);height:auto;margin:22px auto 0;border-radius:16px;
+  border:1px solid rgba(231,194,122,.42);box-shadow:0 18px 40px rgba(0,0,0,.45);
+}
+html body .sb-memorial-card .sb-mc-story .memorial-detail-photo-slot:empty{display:none}
+
+/* ---------- Understated actions ---------- */
+html body .sb-memorial-card .sb-mc-actions{
+  position:relative;z-index:2;display:grid;justify-items:center;gap:8px;
+  margin:0 auto;padding:16px clamp(16px,5vw,40px) 4px;max-width:36rem;
+}
+html body .sb-memorial-card .sb-mc-actions .memorial-greeting-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0}
+html body .sb-memorial-card .sb-mc-actions .memorial-greeting-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+html body .sb-memorial-card .sb-mc-actions .memorial-love-button{
+  min-height:44px;margin:0;padding:8px 16px;border:1px solid rgba(241,220,170,.3);border-radius:999px;
+  background:rgba(255,255,255,.02);color:var(--sb-mc-gold-soft);
+  font:500 .82rem/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;box-shadow:none;
+}
+html body .sb-memorial-card .sb-mc-actions .memorial-love-button:hover{border-color:rgba(241,220,170,.56);background:rgba(231,194,122,.09)}
+html body .sb-memorial-card .sb-mc-actions .memorial-love-button.is-active,
+html body .sb-memorial-card .sb-mc-actions .memorial-love-button[aria-pressed="true"]{border-color:rgba(241,220,170,.7);background:rgba(231,194,122,.14)}
+html body .sb-memorial-card .sb-mc-actions :is(.memorial-love-button,.memorial-greeting-sound-toggle,summary):focus-visible{outline:2px solid var(--sb-mc-gold-soft);outline-offset:3px}
+html body .sb-memorial-card .sb-mc-actions .memorial-love-button>span{font-size:15px;opacity:.9}
+html body .sb-memorial-card .sb-mc-actions .memorial-love-status{height:auto;min-height:1.4em;margin:0;color:#aeb8c4;font-size:.8rem}
+html body .sb-memorial-card .sb-mc-actions .memorial-star-style-settings{width:100%;margin:4px auto 0;padding:0;border-top:0;text-align:center}
+html body .sb-memorial-card .sb-mc-actions .memorial-star-style-settings>summary{margin:0 auto}
+html body .sb-memorial-card .sb-mc-actions .memorial-star-style-settings>summary{
+  display:inline-flex;align-items:center;min-height:44px;padding:0 10px;cursor:pointer;
+  color:var(--sb-mc-gold-soft);font:500 .84rem/1.2 Inter,Arial,sans-serif;letter-spacing:.04em;
+  text-decoration:underline;text-decoration-color:rgba(241,220,170,.4);text-underline-offset:.3em;
+}
+html body .sb-memorial-card .sb-mc-actions .memorial-star-style-settings[open]>form{margin-top:12px;text-align:left}
+
+/* ---------- Private memories / family area below the card ---------- */
+html body .sb-memorial-card .sb-mc-article>.memory-section{
+  margin:clamp(18px,4vw,28px) clamp(12px,4vw,36px) clamp(18px,4vw,36px);
+  border-color:rgba(231,194,122,.24);background:rgba(3,10,20,.6);
+}
+
+/* ---------- Name-only private star notice (guests/non-family) ---------- */
+.sb-mc-hero--compact{border-radius:23px}
+.sb-mc-hero--compact .sb-mc-hero__body{padding:clamp(30px,7vw,42px) clamp(20px,6vw,34px) clamp(26px,6vw,34px)}
+html body .sb-memorial-card .sb-mc-hero--compact h2#modalTitle{padding:0;font-size:clamp(2.4rem,9vw,3.2rem)}
+html body .sb-memorial-card .sb-mc-hero--compact p:not(.eyebrow){color:#e2e7ee;text-shadow:0 1px 8px rgba(0,0,0,.75)}
+
+/* ---------- Small screens ---------- */
+@media (max-width:420px){
+  html body .modal-card.sb-memorial-card{border-radius:20px}
+  .sb-mc-hero{border-radius:19px 19px 0 0}
+  .sb-mc-hero--compact{border-radius:19px}
+  .sb-candle__label{font-size:.8rem;letter-spacing:.13em}
+  .sb-mc-ledge.is-snug .sb-candle__label{font-size:.72rem;letter-spacing:.08em}
+  .sb-mc-ledge.is-dense .sb-candle__label{font-size:.6rem;letter-spacing:.05em}
+}
+
+/* ---------- Motion & contrast preferences ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sb-candle__glow{animation:none}
+  .sb-candle-item,.sb-candle__vessel,.sb-candle__burn,.sb-candle__glow,.sb-candle__flame,.sb-candle__pool{transition:none!important}
+  html body .sb-memorial-card .memorial-star-shape,
+  html body .sb-memorial-card .memorial-star-image{animation:none!important}
+}
+@media (forced-colors:active){
+  html body .modal-card.sb-memorial-card{border:1px solid CanvasText}
+  .sb-mc-plate,.sb-candle__glow,.sb-candle__pool{display:none}
+}

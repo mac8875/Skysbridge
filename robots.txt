@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /memorial-card-preview.html
+Disallow: /sky-card-preview
 
 Sitemap: https://skysbridge.org/sitemap.xml
