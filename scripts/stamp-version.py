@@ -48,6 +48,20 @@ def stamp(root, platform, revision, build=None, build_date=None):
             continue
         if html.count('class="site-version"') != 1 or "1.0.12</p>" in html:
             raise RuntimeError(f"Invalid version stamp: {page}")
+        # Web language switches must not reopen HTML cached before a deployment.
+        # Keep canonical/hreflang URLs and native navigation unchanged.
+        if platform == "web":
+            def fresh_language_link(match):
+                tag = match.group(0)
+                if not re.search(r'\bdata-language-link=["\'][a-z]{2}["\']', tag, re.I):
+                    return tag
+                return re.sub(
+                    r'\bhref=(["\'])([a-z0-9-]+\.html)(?:\?sbv=[0-9a-f]+)?(\#[^"\']*)?\1',
+                    lambda m: f'{m.group(0).split("=")[0]}={m.group(1)}{m.group(2)}?sbv={revision[:12]}{m.group(3) or ""}{m.group(1)}',
+                    tag, count=1, flags=re.I)
+            html = re.sub(r'<a\b[^>]*>', fresh_language_link, html, flags=re.I)
+            # Use a revision-specific URL for the country selector as well.
+            html = re.sub(r'(js/professional-help-country\.js\?v=)[^"\']+', lambda m: m.group(1) + revision[:12], html)
         page.write_text(html, encoding="utf-8")
         count += 1
     if count == 0:
