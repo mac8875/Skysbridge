@@ -21,7 +21,7 @@ def stamp(root, platform, revision, build=None, build_date=None):
     version_re = re.compile(r'<p\b[^>]*class=["\'][^"\']*\bsite-version\b[^"\']*["\'][^>]*>.*?</p>', re.I | re.S)
     count = 0
     for page in sorted(root.glob("*.html")):
-        if page.name in {"candle-preview.html", "starfield-demo.html"}:
+        if page.name in {"candle-preview.html", "starfield-demo.html", "memorial-card-preview.html", "sky-card-preview.html"}:
             continue
         html = page.read_text(encoding="utf-8")
         match = re.search(r'<html\b[^>]*\blang=["\']([a-z]{2})', html, re.I)
