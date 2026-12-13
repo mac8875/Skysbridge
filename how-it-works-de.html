@@ -36,6 +36,13 @@
     @keyframes specialDayStarPulse{0%,100%{opacity:.9;transform:scale(.96);filter:drop-shadow(0 0 11px rgba(255,198,69,.58))}50%{opacity:1;transform:scale(1.04);filter:drop-shadow(0 0 23px rgba(255,211,105,.92))}}
     @media(max-width:600px){.special-day-preview-grid{grid-template-columns:1fr}.special-day-preview{padding:20px}.special-day-preview-visual{height:100px}}
     @media(prefers-reduced-motion:reduce){.special-day-preview--birthday .special-day-preview-visual img{animation:none}}
+    .shared-light{max-width:1100px;margin:48px auto 0;box-sizing:border-box;display:grid;grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr);gap:clamp(18px,4vw,40px);align-items:center;text-align:left}
+    .shared-light .shared-light-copy p{margin:0 0 12px}
+    .shared-light .shared-light-copy p:last-child{margin-bottom:0;color:#f4d792}
+    .shared-light-visual{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;gap:12px;min-height:180px;padding:28px 12px 32px;box-sizing:border-box;border:1px solid rgba(232,181,86,.25);border-radius:18px;background:radial-gradient(ellipse at 50% 65%,rgba(230,173,84,.15),transparent 60%),linear-gradient(180deg,#071827,#0b2338 78%,#273441)}
+    .shared-light-candle{position:relative;display:block;width:clamp(64px,22%,112px);aspect-ratio:237/316}
+    .shared-light-candle img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+    @media(max-width:700px){.shared-light{grid-template-columns:1fr;text-align:center}.shared-light-visual{min-height:145px}}
   </style>
   <link rel="stylesheet" href="css/typography.css?v=94">
 
@@ -157,6 +164,17 @@
             <h3>Am Todestag</h3>
             <p>Eine Kerze leuchtet in liebevoller Erinnerung.</p>
           </article>
+        </div>
+      </section>
+
+      <section class="how-note shared-light" id="shared-family-light" aria-labelledby="sharedLightHeading">
+        <div class="shared-light-visual" aria-hidden="true"><span class="shared-light-candle"><img src="assets/memorial-card/candle-glass-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"><img src="assets/memorial-card/candle-wax-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"><img src="assets/memorial-card/candle-flame-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"></span><span class="shared-light-candle"><img src="assets/memorial-card/candle-glass-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"><img src="assets/memorial-card/candle-wax-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"><img src="assets/memorial-card/candle-flame-a-474.webp" alt="" width="237" height="316" loading="lazy" decoding="async"></span></div>
+        <div class="shared-light-copy">
+          <h3 id="sharedLightHeading">Unser gemeinsames Licht</h3>
+          <p>Auch wenn uns viele Kilometer voneinander trennen, können wir gemeinsam an unser Kind denken.</p>
+          <p>Du und deine bestätigten Familienmitglieder könnt jederzeit eine persönliche Kerze am Stern deines Kindes entzünden. Sie brennt 24 Stunden lang, wird langsam kleiner und erlischt schließlich ganz sanft.</p>
+          <p>Auf Wunsch kannst du deine Kerze mit deiner Familie teilen. So entsteht ein ganz persönlicher Ort der Erinnerung – unabhängig davon, wo auf der Welt ihr euch gerade befindet.</p>
+          <p><strong>Viele Lichter. Ein Stern. Eine gemeinsame Liebe.</strong></p>
         </div>
       </section>
 
