@@ -255,3 +255,12 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
 @media(max-width:349px){
   #stars .wall-controls:not(:has(#memorialSort[hidden],label[hidden])) {grid-template-columns:minmax(0,1fr)!important}
 }
+
+html body:has(main > #home.hero) main #stars.stars-section > .wall-first-intro > .wall-controls {
+  background:transparent!important;border:0!important;box-shadow:none!important;
+  padding:0 10px!important;margin:16px auto 0!important;width:100%;max-width:36rem;
+}
+html body main #stars > .wall-first-intro .wall-controls label {color:#e8cc91}
+@container (max-width:325px) {
+  html body main #stars > .wall-first-intro .wall-controls {grid-template-columns:minmax(0,1fr)!important}
+}

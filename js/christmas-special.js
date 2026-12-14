@@ -358,9 +358,7 @@
   arrow.textContent = "→";
   link.append(snowflake, title, arrow, snowflake.cloneNode(true));
   const controls = document.querySelector(".wall-controls") || settings;
-  const skyIntro = document.querySelector("#stars > .wall-first-intro");
-  if (skyIntro) skyIntro.append(link);
-  else controls.insertAdjacentElement("beforebegin", link);
+  controls.insertAdjacentElement("beforebegin", link);
   const label = document.createElement("label");
   label.className = "sky-layer-toggle";
   const toggle = document.createElement("input");
