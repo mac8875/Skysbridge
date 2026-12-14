@@ -43,7 +43,7 @@ class VersionStampTests(unittest.TestCase):
             module.stamp(root, "web", rev, build_date=date(2026, 12, 9))
             self.assertIn("Mise à jour\u00a0: 09/12/2026", (root / "index-fr.html").read_text())
             self.assertIn("Atualização: 09/12/2026", (root / "index-pt.html").read_text())
-            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 9))
+            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 14))
             self.assertIn("Mise à jour\u00a0: 14/12/2026", (root / "index-fr.html").read_text())
             self.assertIn("Atualização: 14/12/2026", (root / "index-pt.html").read_text())
 
