@@ -139,21 +139,30 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
   z-index: -1;
   left: 50%;
   transform: translateX(-50%);
-  top: calc(0px - min(2.5vw, 22.5px) - min(48.4vw, 376.2px));
+  --star-y: calc(min(2.5vw, 22.5px) + min(48.4vw, 376.2px));
+  --fade-start: calc(var(--star-y) - var(--sky-blend) - var(--sky-gap));
+  top: calc(0px - var(--star-y));
   width: min(100vw, 900px);
   height: min(110vw, 855px);
   background: url("../assets/sky-crescent-right.webp") center 44% / 100% auto no-repeat;
-  mask-image: linear-gradient(transparent, rgba(0,0,0,.32) 33%, black 45%, black 84%, transparent);
+  mask-image: linear-gradient(transparent var(--fade-start), rgba(0,0,0,.12) calc(var(--fade-start) + 4%), black var(--star-y), black 84%, transparent);
 }
 @media (min-width: 900px) {
   #stars > .wall-first-intro::before {
-    mask-image: linear-gradient(transparent, rgba(0,0,0,.32) 33%, black 45%, black 84%, transparent),
+    mask-image: linear-gradient(transparent var(--fade-start), rgba(0,0,0,.12) calc(var(--fade-start) + 4%), black var(--star-y), black 84%, transparent),
                 linear-gradient(90deg, transparent, black 14% 86%, transparent);
     mask-composite: intersect;
   }
 }
 
-#stars.stars-section { padding-top: clamp(18px, 4vw, 30px) !important; }
+/* Fade the sky behind the lower values without shifting their tap targets. */
+#home + .trust-interactive { position:relative; z-index:2; }
+#stars.stars-section {
+  --sky-gap:clamp(18px, 4vw, 30px);
+  --sky-blend:min(17vw, 100px);
+  margin-top:calc(0px - var(--sky-blend)) !important;
+  padding-top:calc(var(--sky-gap) + var(--sky-blend)) !important;
+}
 #stars .wall-first-intro .eyebrow {
   display:flex; align-items:center; justify-content:center; gap:.5rem;
   margin:0 auto .45rem; line-height:1.35; text-wrap:balance;
