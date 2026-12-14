@@ -434,3 +434,24 @@ html body .sb-memorial-card .memory-section #memoryForm .memory-photo-field .but
 .memory-section #memoryForm .memory-photo-field:focus-within .memory-photo-picker {
   outline:2px solid #f1cf85;outline-offset:2px;
 }
+
+/* Keep localized button text in the accessibility tree and retain confirmation. */
+html body .memory-section .approved-memory-card .approved-memory-actions {
+  display:flex;justify-content:center;margin:6px auto 0;width:100%;
+}
+html body .memory-section .approved-memory-card .approved-memory-actions button.button.button-danger {
+  display:inline-grid;place-items:center;box-sizing:border-box;flex:0 0 44px;
+  width:44px!important;min-width:44px!important;height:44px;min-height:44px;
+  margin:0!important;padding:0!important;border:0!important;border-radius:50%;
+  font-size:0!important;line-height:0;letter-spacing:0;gap:0;
+  background:transparent!important;box-shadow:none!important;
+}
+html body .memory-section .approved-memory-card .approved-memory-actions button.button.button-danger::before {
+  content:"";display:block;width:18px;height:18px;margin:0;grid-area:1/1;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efbabc' stroke-width='1.65' stroke-linecap='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E");
+
+}
+html body .memory-section .approved-memory-card .approved-memory-actions button.button-danger:focus-visible {
+  outline:2px solid #e8cc91;outline-offset:1px;
+}
+html body .memory-section .approved-memory-card .approved-memory-actions button.button-danger:disabled {opacity:.5}
