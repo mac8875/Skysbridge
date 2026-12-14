@@ -23,10 +23,13 @@ class VersionStampTests(unittest.TestCase):
                 self.assertNotIn(rev[:12], text.split('style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">')[-1])
                 self.assertTrue(any(d in text for d in ("09.12.2026", "09/12/2026", "Dec 9, 2026")))
                 self.assertNotIn("1.0.12", text)
-            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 9))
+            module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 14))
             for page in root.glob("*.html"):
                 text = page.read_text()
-                self.assertIn("1.0.874", text)
+                self.assertIn('data-app-version="1.0.874"', text)
+                self.assertIn('data-build-date="2026-12-14"', text)
+                self.assertTrue(any(d in text for d in ("14.12.2026", "14/12/2026", "Dec 14, 2026")))
+                self.assertNotIn("1.0.874", text.split('text-align:center">')[-1])
                 self.assertNotIn(rev[:12], text.split('style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">')[-1])
                 self.assertEqual(text.count('class="site-version"'), 1)
                 self.assertIn(f'data-source-revision="{rev}"', text)
@@ -41,8 +44,8 @@ class VersionStampTests(unittest.TestCase):
             self.assertIn("Mise à jour\u00a0: 09/12/2026", (root / "index-fr.html").read_text())
             self.assertIn("Atualização: 09/12/2026", (root / "index-pt.html").read_text())
             module.stamp(root, "android", rev, "874", build_date=date(2026, 12, 9))
-            self.assertIn("Version de l’app 1.0.874", (root / "index-fr.html").read_text())
-            self.assertIn("Versão do app 1.0.874", (root / "index-pt.html").read_text())
+            self.assertIn("Mise à jour\u00a0: 14/12/2026", (root / "index-fr.html").read_text())
+            self.assertIn("Atualização: 14/12/2026", (root / "index-pt.html").read_text())
 
 if __name__ == "__main__":
     unittest.main()
