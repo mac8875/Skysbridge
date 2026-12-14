@@ -91,3 +91,9 @@ html body:has(main > #home.hero) main > #home.hero .welcome-landscape {
   #home + .trust-interactive .trust-item summary::before{visibility:hidden}
   #home + .trust-interactive summary .trust-icon{display:block;grid-area:1/1;color:ButtonText}
 }
+/* Align the first pair of arrows if the longer German label wraps. */
+@media(max-width:380px){
+  html:lang(de) #home + .trust-interactive .trust-item:nth-child(-n+2) summary{
+    grid-template-rows:var(--orb) minmax(2.4em,auto) 10px;
+  }
+}
