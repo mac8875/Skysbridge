@@ -2204,10 +2204,13 @@ html body footer nav a {
     box-shadow:0 -6px currentColor,0 6px currentColor;
   }
   html body .site-header button.menu-button[aria-expanded="true"]::before {
-    width:26px; transform:translate(-50%,-50%) rotate(45deg); box-shadow:none;
+    box-sizing:border-box; width:30px; height:30px; border-radius:50%;
+    background:#071827; border:1px solid #e8bf7199; box-shadow:none;
   }
   html body .site-header button.menu-button[aria-expanded="true"]::after {
-    width:26px; transform:translate(-50%,-50%) rotate(-45deg);
+    width:24px; height:24px; background:var(--sb-ui-gold-soft,#f4d792);
+    -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
   }
   html body .site-header button.menu-button:focus-visible {
     outline:2px solid currentColor; outline-offset:-4px; border-radius:10px;
