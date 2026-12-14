@@ -1,7 +1,8 @@
 html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
   padding-bottom:204px;
 }
-html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape::before {
+/* Only the web hero spans the text. The native image has its own proportional fade. */
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape::before {
   mask-image:linear-gradient(to bottom,#000 calc(100% - 350px),#000b calc(100% - 210px),#0005 calc(100% - 110px),transparent 100%);
 }
 html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {
