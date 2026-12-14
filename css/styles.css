@@ -1632,11 +1632,8 @@ html:not(.native-app)::after{
   opacity:.026;
   mix-blend-mode:screen;
 }
-html:not(.native-app) main>section:not(.hero){
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0,#000 30px,#000 calc(100% - 30px),transparent 100%);
-}
-html:not(.native-app) main>.hero{
+
+html:not(.native-app) main>#home.hero{
   -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent 100%);
   mask-image:linear-gradient(to bottom,#000 calc(100% - 34px),transparent 100%);
 }
@@ -1670,11 +1667,8 @@ html:not(.native-app) .room-card{
     background-size:min(76vw,20rem);
     opacity:.02;
   }
-  html:not(.native-app) main>section:not(.hero){
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
-    mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);
-  }
-  html:not(.native-app) main>.hero{
+  
+  html:not(.native-app) main>#home.hero{
     -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent 100%);
     mask-image:linear-gradient(to bottom,#000 calc(100% - 24px),transparent 100%);
   }
@@ -2215,4 +2209,41 @@ html body footer nav a {
   html body .site-header button.menu-button:focus-visible {
     outline:2px solid currentColor; outline-offset:-4px; border-radius:10px;
   }
+}
+
+/* Keep fades on artwork, never on the frames of reading cards. */
+html:not(.native-app) body.sb-subpage main > section,
+html:not(.native-app) main > :is(#story,#contact,#support,#community,#stars) {
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+html:not(.native-app) body.sb-subpage main > :is(.help-hero,.seo-hero,.how-hero,.sky-story-page),
+html:not(.native-app) body.sb-subpage main :is(.how-note,.help-card,.guideline-card,.special-day-preview,.seo-callout,.help-disclaimer) {
+  border-color:#f1cf857a!important;
+}
+/* Home palette. Keep illustrations, memorials and state indicators independent. */
+html:not(.native-app) body:has(main > #home.hero) {
+  --home-gold:#f1cf85;
+  --home-ink:#071827;
+  --home-panel:#081b2e;
+  --home-line:#f1cf857a;
+  background-color:var(--home-ink);
+}
+html:not(.native-app) body:has(main > #home.hero) main > :is(#home,#story,#support,#contact,#stars,#community) :is(h1,h2,h3,.eyebrow,.text-link):not(.memorial-card *,#adminPanel *,#roomView *,#memorialGrid *) {
+  color:var(--home-gold)!important;
+}
+html:not(.native-app) body:has(main > #home.hero) :is(#story,#contact,#support .support-card,#stars .wall-controls,#memberPanel,#familySharingSection,#myMemorialSection) {
+  border-color:var(--home-line)!important;
+  background-color:var(--home-panel)!important;
+}
+html:not(.native-app) body:has(main > #home.hero) main :is(#home,#stars,#story,#support,#contact) :is(.button-outline,#story .story-text > .text-link):not(:hover,:focus-visible,:active,.memorial-card *) {
+  color:var(--home-gold)!important;
+  background:var(--home-panel)!important;
+  border-color:var(--home-line)!important;
+}
+html:not(.native-app) body:has(main > #home.hero) main :is(#home,#stars,#support) .button-gold:not(:hover,:focus-visible,:active,.memorial-card *) {
+  background:linear-gradient(120deg,#f6dda3,#e6bb69)!important;
+  color:var(--home-ink)!important;
+  border-color:var(--home-gold)!important;
+  box-shadow:0 3px 14px #07182733!important;
 }
