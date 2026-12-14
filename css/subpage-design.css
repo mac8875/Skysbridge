@@ -110,46 +110,47 @@ html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
   color:#071827;background:#f1cf85;border-color:#f1cf85;
 }
 
-/* Golden Light: original illustrated hero backgrounds, shared by all five languages. */
-html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path.avif")}
-html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge.avif")}
-html body.sb-subpage main > :is(.help-hero,.how-hero){
-  box-sizing:border-box;
-  width:min(calc(100% - 32px),1180px);
-  max-width:1180px;
-  margin:clamp(16px,3vw,38px) auto clamp(28px,4vw,48px);
-  min-height:0;
-  padding:clamp(28px,4.7vw,60px) clamp(18px,4.6vw,58px) clamp(165px,31vw,365px);
-  text-align:center;
-  border:1px solid #e8bf7155;
-  border-radius:clamp(20px,3vw,30px);
+/* Golden Light: full-width art and centered copy on the two informational pages. */
+html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path.avif");--sb-art-position:72% bottom}
+html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge.avif");--sb-art-position:46% bottom}
+html body.sb-subpage main > :is(.help-hero,.how-hero),
+html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  box-sizing:border-box;width:min(calc(100% - 32px),1180px);max-width:1180px;
+  min-height:clamp(440px,47vw,625px);
+  margin:clamp(16px,3vw,32px) auto clamp(24px,3vw,42px);
+  padding:clamp(36px,4.5vw,58px) clamp(20px,5vw,64px) clamp(100px,13vw,165px);
+  text-align:center;border:1px solid #e8bf7155;border-radius:clamp(20px,3vw,30px);
   background-color:#071827;
-  background-image:linear-gradient(180deg,#071827 0%,#071827ed 23%,#071827b0 44%,#07182700 76%,#07182708 91%,#071827d9 100%),var(--sb-hero-art);
-  background-position:center,bottom center;
-  background-size:100% 100%,100% auto;
-  background-repeat:no-repeat;
-  box-shadow:0 16px 56px #020b1330;
-  overflow:hidden;
+  background-image:linear-gradient(180deg,rgba(7,24,39,.50) 0%,rgba(7,24,39,.58) 34%,rgba(7,24,39,.30) 66%,rgba(7,24,39,.03) 85%,rgba(7,24,39,.18) 100%),var(--sb-hero-art);
+  background-position:center,var(--sb-art-position,center bottom);
+  background-size:100% 100%,cover;background-repeat:no-repeat;
+  box-shadow:0 16px 56px #020b1330;overflow:hidden;
 }
-html:not(.skysbridge-native) body.sb-subpage .help-page .help-hero{max-width:1180px}
-html body.sb-subpage main > :is(.help-hero,.how-hero) h1{
-  font-size:clamp(2.25rem,4.6vw,4rem);
-  line-height:1.06;
-  max-width:48rem;
-  text-wrap:balance;
-  color:var(--subpage-gold);
-  text-shadow:0 2px 20px #020b13;
+html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
+html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{
+  width:100%;max-width:47rem;margin:.35rem auto .8rem;
+  font:600 clamp(2.15rem,4vw,3.5rem)/1.08 "Cormorant Garamond",Georgia,serif;
+  text-align:center;text-wrap:balance;color:var(--subpage-gold);text-shadow:0 2px 18px #020b13;
 }
-html body.sb-subpage .how-hero .hero-copy{max-width:48rem;text-align:center}
+html body.sb-subpage .how-hero .hero-copy{width:100%;max-width:47rem;margin-inline:auto;text-align:center}
 html body.sb-subpage .how-hero :is(.stars,.hero-glow){display:none}
-html body.sb-subpage main > :is(.help-hero,.how-hero) :is(p, .hero-intro){text-shadow:0 1px 10px #020b13}
-html body.sb-subpage .help-hero .help-review-notice{background:#071827e6}
+html body.sb-subpage main > :is(.help-hero,.how-hero) p,
+html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero > p:not(.eyebrow){
+  width:100%;max-width:43rem;margin:.6rem auto;text-align:center;
+  font-size:clamp(1.06rem,1.45vw,1.22rem);line-height:1.48;
+  text-wrap:pretty;text-shadow:0 1px 8px #020b13,0 2px 16px #020b13;
+}
+html body.sb-subpage main > :is(.help-hero,.how-hero) .eyebrow{font-size:clamp(.76rem,1vw,.9rem);color:var(--subpage-gold);text-align:center;letter-spacing:.10em}
+html body.sb-subpage .help-hero .help-memorial-action{margin:1rem auto 0}
+html body.sb-subpage .help-hero .help-review-notice{background:#071827bd;max-width:43rem;margin:1rem auto 0}
 @media(max-width:600px){
- html body.sb-subpage main > :is(.help-hero,.how-hero){
-   width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;
-   padding:26px 16px max(150px,47vw);
-   background-image:linear-gradient(180deg,#071827 0%,#071827 50%,#071827de 65%,#07182700 83%,#07182700 93%,#071827a6 100%),var(--sb-hero-art);
+ html body.sb-subpage main > :is(.help-hero,.how-hero),
+ html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
+   width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;min-height:0;
+   padding:30px 18px clamp(105px,32vw,175px);
+   background-image:linear-gradient(180deg,rgba(7,24,39,.60),rgba(7,24,39,.65) 45%,rgba(7,24,39,.35) 72%,rgba(7,24,39,.08) 92%),var(--sb-hero-art);
  }
- html body.sb-subpage main > :is(.help-hero,.how-hero) h1{font-size:clamp(1.95rem,8.4vw,2.55rem)}
- html body.sb-subpage .help-hero > p:not(.eyebrow){margin-top:.85rem}
+ html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
+ html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{font-size:clamp(1.95rem,7.5vw,2.55rem);margin:.35rem auto .65rem}
 }
