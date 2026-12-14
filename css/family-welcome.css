@@ -160,7 +160,15 @@ html body .modal:has(.sb-family-welcome-card) {
 }
 html body .modal-card.sb-family-welcome-card:has(#modalContent .sb-welcome-content) {
   --gold-soft:#e8cc91;--ivory:#f5f0e6;
-  background:rgba(9,26,44,.91)!important;
+  background-color:#081d30!important;
+  background-image:linear-gradient(180deg,#020b171c 0%,transparent 62%,#020b1733 100%),
+    url("../assets/family-welcome-lake.webp")!important;
+  background-image:linear-gradient(180deg,#020b171c 0%,transparent 62%,#020b1733 100%),
+    image-set(url("../assets/family-welcome-lake.webp") 1x,
+              url("../assets/family-welcome-lake-4k.webp") 2x)!important;
+  background-size:cover!important;
+  background-position:center 58%!important;
+  background-repeat:no-repeat!important;
   border:1px solid rgb(232 204 145 / 35%)!important;
   box-shadow:0 14px 46px #02091466!important;
   color:var(--ivory);border-radius:22px;
@@ -176,4 +184,22 @@ html body .sb-family-welcome-card #modalContent .sb-welcome-content .button.sb-w
 }
 html body .sb-family-welcome-card #modalContent .sb-welcome-preferences :is(select,input[type=text]) {
   background-color:#0d2033;color:#f5f0e6;border:1px solid #e8cc9159;border-radius:14px;
+}
+
+/* Leave room for the lake between the message and the existing controls. */
+html body .modal-card.sb-family-welcome-card #modalContent > article.sb-welcome-content{
+  min-height:clamp(410px,67svh,545px);
+  grid-template-rows:auto auto auto minmax(min-content,1fr) auto;
+}
+html body .modal-card.sb-family-welcome-card #modalContent .sb-welcome-content .sb-welcome-continue{
+  align-self:end;
+}
+html body .sb-family-welcome-card .sb-welcome-content :is(#modalTitle,.sb-welcome-kicker,.sb-welcome-child strong,.sb-welcome-preferences summary){
+  text-shadow:0 1px 3px #020913,0 0 12px #020913;
+}
+@media (max-height:620px){
+  html body .modal-card.sb-family-welcome-card #modalContent > article.sb-welcome-content{
+    min-height:0;
+    grid-template-rows:none;
+  }
 }

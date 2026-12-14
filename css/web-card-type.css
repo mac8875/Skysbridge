@@ -68,3 +68,17 @@ html:not(.native-app):not(.skysbridge-native) body :is(.language-switch a.is-act
   background:var(--card-gold,#e8cc91)!important;color:#071522!important;
   border-color:var(--card-gold,#e8cc91)!important;box-shadow:none!important;
 }
+
+/* Keep form text secondary to card headings without shrinking touch targets. */
+html:not(.native-app):not(.skysbridge-native) body #stars .wall-controls :is(#memorialSearch,#memorialSort),
+html:not(.native-app):not(.skysbridge-native) body #roomView #postBody,
+html:not(.native-app):not(.skysbridge-native) body #modalContent :is(input:not([type]),input[type=text],input[type=email],input[type=search],input[type=password],textarea,select) {
+  font-size:1rem;
+  font-weight:400;
+  line-height:1.4;
+}
+html:not(.native-app):not(.skysbridge-native) body #roomView .post-form-footer small {
+  font-size:.875rem;
+  font-weight:400;
+  line-height:1.45;
+}
