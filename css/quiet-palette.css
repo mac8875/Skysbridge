@@ -1,0 +1,86 @@
+/* Shared web palette. The page carries the stars, reading panels use flat translucent fills. */
+html:not(.native-app):not(.skysbridge-native) body {
+  --night:#071522; --night-2:#091a2c; --panel:#091a2c; --panel-deep:#091a2c; --line:var(--fine-line); --panel-quiet:rgb(9 26 44 / 84%); --field:#0d2033;
+  --gold:#e8cc91; --gold-soft:#e8cc91; --ivory:#f5f0e6; --muted:#b8c3ce;
+  --fine-line:rgb(232 204 145 / 35%);
+  --home-gold:var(--gold); --home-ink:var(--night); --home-panel:#091a2c; --home-line:var(--fine-line);
+  --subpage-gold:var(--gold); --subpage-ivory:var(--ivory); --subpage-panel:#091a2c; --subpage-border:var(--fine-line);
+  background:var(--night) url("../assets/continuous-night-sky.svg") center top / max(1100px,100vw) auto repeat-y!important;
+  color:var(--ivory);
+}
+@supports selector(:has(*)) {
+  html:not(.native-app):not(.skysbridge-native) body:is(:has(#home),:has(#stars),.sb-subpage,.sb-wcl-page,:has(.cw-card)) {
+    --home-gold:#e8cc91; --home-ink:#071522; --home-panel:#091a2c; --home-line:var(--fine-line);
+  }
+}
+html:not(.native-app):not(.skysbridge-native) body .site-header {background:#071522fa!important}
+html:not(.native-app):not(.skysbridge-native) body .site-header nav.main-nav.open {background:#091a2cfa!important}
+html:not(.native-app):not(.skysbridge-native) body :is(main,footer,#community,#stars,#home,.modal) :is(
+  #memberPanel,#familySharingSection,#myMemorialSection,#adminPanel .admin-card,#roomView,
+  .support-card,.help-card,.guideline-card,.how-note,.special-day-preview,.help-disclaimer,
+  .how-steps .room-card,.seo-content,.seo-callout,.sky-story-article,.dashboard-card,.post-card,
+  .sky-settings-panel,.wall-controls,.auth-modal-card,.sb-family-welcome-card
+) {
+  background:var(--panel-quiet)!important;
+  border-color:var(--fine-line)!important;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body.sb-story-page .sky-story-article::before {content:none!important}
+html:not(.native-app):not(.skysbridge-native) body footer nav a,
+html:not(.native-app):not(.skysbridge-native) body .cw-card > .cw-star-field {
+  background:var(--panel-quiet)!important;border-color:var(--fine-line)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .cw-card {background:transparent!important;border-color:var(--fine-line)!important}
+html:not(.native-app):not(.skysbridge-native) body .cw-card .unit {background:var(--field);box-shadow:none;border-color:var(--fine-line)}
+/* Keep the original candle artwork inside the memorial. */
+html:not(.native-app):not(.skysbridge-native) body .modal:has(>.sb-memorial-card),
+html:not(.native-app):not(.skysbridge-native) body .modal-card.sb-memorial-card {
+  background:var(--night) url("../assets/continuous-night-sky.svg") center top / 1100px auto repeat-y!important;
+  border-color:var(--fine-line);
+}
+html:not(.native-app):not(.skysbridge-native) body .sb-memorial-card .sb-mc-article > .memory-section {
+  --memory-gold:var(--gold);
+  background:var(--panel-quiet);border:none;box-shadow:none;
+}
+html:not(.native-app):not(.skysbridge-native) body .memory-section :is(.approved-memory-card,#memoryForm label.memory-photo-field,.memory-photo-preview) {
+  background:transparent;border:0;box-shadow:none;
+}
+html:not(.native-app):not(.skysbridge-native) body .memory-section .approved-memory-card + .approved-memory-card {
+  border-top:1px solid var(--fine-line);
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#stars,#community,main,.modal,.help-page) :is(
+  input:not([type]),input[type=text],input[type=email],input[type=password],input[type=date],input[type=search],input[type=tel],input[type=url],input[type=number],textarea,select
+):not(:disabled,[aria-invalid=true],:focus) {
+  background-color:var(--field)!important;color:var(--ivory)!important;border-color:var(--fine-line)!important;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .memory-section #memoryForm :is(input[name=author_name],textarea) {
+  background:var(--field)!important;color:var(--ivory);border-color:var(--fine-line);
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#stars,#community,main,.modal) :is(textarea,input):not([type=checkbox],[type=radio],[type=file],[type=range],[type=submit],[type=button]) {
+  background-image:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#stars,#community,main,.modal) :is(input,textarea,select):focus-visible {
+  outline:2px solid var(--gold);outline-offset:2px;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#community,#home,#stars,main,.modal,.cw-card):is(main,#home,#stars,#community,#memoryForm,.modal,.cw-card) :is(
+  .button.button-gold,.cw-card #light,.scene .primary
+):not(.memory-photo-picker,.button-danger,:disabled,:hover,:active,:focus-visible,.tabs *) {
+  background:var(--gold)!important;color:var(--night)!important;border-color:var(--gold)!important;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#community,#home,#stars,main,.modal) :is(
+  .button.button-outline,.memory-photo-picker,#story .story-text > .text-link
+):not(:hover,:active,:focus-visible,:disabled,.tabs *) {
+  background:#091a2c!important;color:var(--gold)!important;border-color:var(--fine-line)!important;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .button.button-danger {
+  background:#091a2c!important;color:#efbabc!important;border:1px solid #efbabc70!important;
+  gap:.5rem;align-items:center;justify-content:center;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .button.button-danger[hidden] {display:none}
+html:not(.native-app):not(.skysbridge-native) body .button.button-danger:is(:hover,:focus-visible) {border-color:#efbabc!important}
+html:not(.native-app):not(.skysbridge-native) body .approved-memory-card .button-danger::before {
+  content:"";display:inline-block;vertical-align:middle;margin-inline-end:.3em;width:1em;height:1em;flex:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efbabc' stroke-width='1.65' stroke-linecap='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E");
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#community,main,.modal) :is(.memory-photo-help,.memory-photo-filename,.memory-intro,.notice:not(.error,.success),.memory-notice:not(.error,.success),.wall-status,.form-hint) {color:var(--muted)!important}
+html:not(.native-app):not(.skysbridge-native) body :is(#home,#community,#support,#story,#contact,#stars,.sb-subpage main,.memory-section,.cw-card) :is(h1,h2,h3,.eyebrow):not(#memorialGrid *,.sb-mc-hero *,#adminPanel *) {color:var(--gold)!important}
+html:not(.native-app):not(.skysbridge-native) body :is(main,#community,#support,#story,#contact,.memory-section) :is(.support-card,.help-card,.how-note,.story-text,.seo-content,.guideline-card,.sky-story-article,.approved-memory-card) p:not(.eyebrow,.notice,.error,.success) {color:var(--ivory)!important}
