@@ -115,14 +115,18 @@ html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
 html body.sb-subpage main > .help-hero{
   --sb-hero-art:url("../assets/help-golden-path-1672.webp");
 }
+html body.sb-subpage main > .seo-hero{
+  --sb-hero-art:url("../assets/remembrance-boat-1672.webp");
+}
 html body.sb-subpage main > .how-hero{
   --sb-hero-art:url("../assets/how-golden-bridge-1672.webp");
 }
 @media (min-width:2000px), (min-width:840px) and (min-resolution:1.25dppx), (min-width:580px) and (min-resolution:2.5dppx){
   html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path-4k.webp")}
+  html body.sb-subpage main > .seo-hero{--sb-hero-art:url("../assets/remembrance-boat-3840.webp")}
   html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge-4k.webp")}
 }
-html body.sb-subpage main > :is(.help-hero,.how-hero),
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero),
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
   position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
   box-sizing:border-box;width:calc(100% - 32px);max-width:clamp(1180px,72vw,1440px);
@@ -132,8 +136,8 @@ html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
   text-align:center;border:1px solid #e8bf7155;border-radius:clamp(20px,3vw,30px);
   background:#041728;box-shadow:0 16px 56px #020b1330;overflow:hidden;
 }
-/* A fixed aspect ratio keeps both the candle and the bridge in view. */
-html body.sb-subpage main > :is(.help-hero,.how-hero)::before{
+/* Anchor each scene to the bottom edge independently of the text height. */
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before{
   content:"";pointer-events:none;position:absolute;z-index:-2;
   inset:auto 0 0;width:100%;height:auto;aspect-ratio:16/9;
   background:radial-gradient(ellipse 47% 56% at 50% 32%,#021123a6 0%,#02112372 56%,transparent 100%),
@@ -142,35 +146,54 @@ html body.sb-subpage main > :is(.help-hero,.how-hero)::before{
   mask-image:linear-gradient(transparent,#000 20%);
 }
 /* Vector stars stay sharp at the screen's pixel density, even above a tall translation. */
-html body.sb-subpage main > :is(.help-hero,.how-hero)::after{
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::after{
   content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;
   background:url("../assets/continuous-night-sky.svg") center top / 1200px auto repeat;
   -webkit-mask-image:linear-gradient(#000 0%,#0009 32%,transparent 60%);
   mask-image:linear-gradient(#000 0%,#0009 32%,transparent 60%);
 }
-html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) h1,
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{
   width:100%;max-width:47rem;margin:.35rem auto .8rem;
   font:600 clamp(2.15rem,4vw,3.5rem)/1.08 "Cormorant Garamond",Georgia,serif;
   text-align:center;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;color:var(--subpage-gold);text-shadow:0 2px 18px #020b13;
 }
-html body.sb-subpage .how-hero .hero-copy{width:100%;max-width:47rem;margin-inline:auto;text-align:center}
-html body.sb-subpage .how-hero :is(.stars,.hero-glow){display:none}
-html body.sb-subpage main > :is(.help-hero,.how-hero) p,
+html body.sb-subpage :is(.how-hero,.seo-hero) .hero-copy{width:100%;max-width:47rem;margin-inline:auto;text-align:center}
+html body.sb-subpage :is(.how-hero,.seo-hero) :is(.stars,.hero-glow){display:none}
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) p,
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero > p:not(.eyebrow){
   width:100%;max-width:43rem;margin:.6rem auto;text-align:center;
   font-size:clamp(1.06rem,1.45vw,1.22rem);line-height:1.48;
   text-wrap:pretty;text-shadow:0 1px 8px #020b13,0 2px 16px #020b13;
 }
-html body.sb-subpage main > :is(.help-hero,.how-hero) .eyebrow{font-size:clamp(.76rem,1vw,.9rem);color:var(--subpage-gold);text-align:center;letter-spacing:.10em}
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) .eyebrow{font-size:clamp(.76rem,1vw,.9rem);color:var(--subpage-gold);text-align:center;letter-spacing:.10em}
 html body.sb-subpage .help-hero .help-memorial-action{margin:1rem auto 0}
 html body.sb-subpage .help-hero .help-review-notice{background:#071827bd;max-width:43rem;margin:1rem auto 0}
 @media(max-width:600px){
- html body.sb-subpage main > :is(.help-hero,.how-hero),
+ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero),
  html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
    width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;min-height:0;
    padding:30px 18px clamp(96px,30vw,165px);
  }
- html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
+ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) h1,
  html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{font-size:clamp(1.95rem,7.5vw,2.55rem);margin:.35rem auto .65rem}
+}
+
+/* Keep the star and reflection below the actions. The phone composition
+   has more sky above the pier to accommodate wrapped text and buttons. */
+html body.sb-subpage main > .seo-hero{
+  background-color:#041324;
+  padding-bottom:max(142px,min(29vw,clamp(343px,20.88vw,418px)));
+}
+html body.sb-subpage main > .seo-hero::before{
+  background:var(--sb-hero-art) center bottom / 100% 100% no-repeat;
+}
+html body.sb-subpage main > .seo-hero::after{opacity:.38}
+html body.sb-subpage main > .seo-hero .seo-actions{justify-content:center;margin-top:1.35rem}
+@media(max-width:600px){
+  html body.sb-subpage main > .seo-hero{
+    --sb-hero-art:url("../assets/remembrance-boat-mobile.webp");
+    padding-bottom:43vw;
+  }
+  html body.sb-subpage main > .seo-hero::before{aspect-ratio:1}
 }
