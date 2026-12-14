@@ -2097,13 +2097,14 @@ html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
 @media(max-width:600px){.modal-card:not(.star-modal-card){padding-top:44px}.modal-card #modalContent>.eyebrow:first-child{padding-right:0}.modal-card .modal-close,.auth-modal-card .modal-close{top:3px;right:6px;font-size:22px;width:44px;height:44px}}
 
 /* Star field on reading surfaces only. Leave memorials and original scene artwork intact. */
+html body .site-header nav.main-nav.open,
 html body .support-grid > .support-card,
 html body :is(#memberPanel,#familySharingSection,#adminPanel .admin-card,#roomView,.post-card,
   .modal-card.auth-modal-card,.modal-card.sb-family-welcome-card,.member-stars:not(.memorial-card)),
-html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.seo-callout,.help-disclaimer) {
+html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.special-day-preview,.seo-callout,.help-disclaimer) {
   background-color:#081b2e!important;
   background-image:linear-gradient(90deg,#081b2e69,#081b2ebd 25% 75%,#081b2e69),
-    linear-gradient(180deg,transparent 0,#081b2e min(100vw,640px)),url("../assets/sky-first-light.webp")!important;
+    linear-gradient(180deg,transparent 0,#081b2e min(96%,100vw,640px)),url("../assets/sky-first-light.webp")!important;
   background-size:100% 100%,100% 100%,100% auto!important;
   background-position:top center!important;
   background-repeat:no-repeat!important;
@@ -2161,3 +2162,22 @@ html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.s
 #myMemorialSection #myMemorials .review-actions {justify-content:center;flex-wrap:wrap;max-width:100%}
 #myMemorialSection #myMemorials .review-actions :is(label,select,button) {max-width:100%;min-width:0}
 #myMemorialSection:has(.personal-sky:only-child) > .muted {display:none}
+
+html body .site-header nav.main-nav.open {
+  border-bottom:1px solid #efcc8659;
+  box-shadow:0 14px 24px #01091445;
+  gap:.15rem;
+  padding-block:.55rem;
+}
+html body .site-header nav.main-nav.open > a {
+  display:flex; align-items:center; min-height:44px;
+  font:600 1.15rem/1.25 "Cormorant Garamond",Georgia,serif;
+  color:#f9efd9;
+}
+html body .site-header nav.main-nav.open > a:is(:hover,:focus-visible,.is-current) {
+  color:#f6d58c;
+}
+html body footer nav a {
+  background:linear-gradient(110deg,#07192acc,#0c253cb3),url("../assets/sky-first-light.webp") center 22% / cover no-repeat!important;
+  font-family:"Cormorant Garamond",Georgia,serif;
+}
