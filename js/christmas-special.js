@@ -289,13 +289,13 @@
   style.textContent = `
     #christmas-special-link{display:flex!important;width:fit-content!important;max-width:100%;min-height:44px;margin:0 auto 1.25rem!important;justify-self:center;align-self:center;padding:.65rem .9rem;gap:.55rem;border:1px solid #f6dfa7;text-align:center;font-size:1rem;line-height:1.25;touch-action:manipulation}
     #christmas-special-link [aria-hidden]{flex:none;font-size:1.1em;pointer-events:none}
-    #christmas-special-link .christmas-link-flake{color:#5c3619;opacity:.8}
+    #christmas-special-link .christmas-link-flake{color:#f6d58c;opacity:.8}
     @media(prefers-reduced-motion:no-preference){
-      #christmas-special-link.is-twinkling .christmas-link-flake{animation:christmas-flake-glow 1.9s ease-in-out 2}
-      #christmas-special-link.is-twinkling .christmas-link-flake:last-child{animation-delay:.6s}
+      #christmas-special-link .christmas-link-flake{animation:christmas-flake-glow 1.9s ease-in-out infinite}
+      #christmas-special-link .christmas-link-flake:last-child{animation-delay:.6s}
     }
     @keyframes christmas-flake-glow{
-      0%,100%{opacity:.8;transform:scale(1)}
+      0%,100%{opacity:.55;transform:scale(1)}
       45%{opacity:1;color:#fff9ec;transform:scale(1.17);text-shadow:0 0 7px #fff3c7}
     }
     #christmas-special-link:hover{filter:brightness(1.08)}
@@ -359,12 +359,6 @@
   link.append(snowflake, title, arrow, snowflake.cloneNode(true));
   const controls = document.querySelector(".wall-controls") || settings;
   controls.insertAdjacentElement("beforebegin", link);
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
-    link.classList.add("is-twinkling");
-    observer.disconnect();
-  }, { threshold: .5 });
-  observer.observe(link);
   const label = document.createElement("label");
   label.className = "sky-layer-toggle";
   const toggle = document.createElement("input");
