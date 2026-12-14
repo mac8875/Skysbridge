@@ -1930,15 +1930,24 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
 
     outgoingList.innerHTML = outgoing.length
       ? outgoing.map(invite => `
-          <div class="review-item">
-            <strong>${escapeHtml(invite.invited_email)}</strong>
+          <details class="family-person">
+            <summary>
+              <strong>${escapeHtml(invite.invited_email)}</strong>
+              <span class="family-overview">
+                ${Object.prototype.hasOwnProperty.call(familyRelationshipLabels, invite.family_relationship) ? '<span>' + escapeHtml(familyRelationshipLabels[invite.family_relationship]) + '</span>' : ''}
+                <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Accès actif" : "En attente"}</span>
+              </span>
+            </summary>
+            <div class="review-item">
+            
             <label>Qui est cette personne pour votre enfant ? (facultatif)<select class="family-relationship-select">${familyRelationshipOptions(invite.family_relationship)}</select></label>
             <label class="family-custom-greeting-label">Nom affectueux personnalisé (facultatif)<input class="family-custom-greeting" name="family_custom_greeting" type="text" maxlength="40" autocomplete="off" placeholder="p. ex. Mamou ou Tatie" value="${escapeHtml(invite.family_custom_greeting || '')}"></label>
             <button class="button button-outline family-save-relationship" type="button" data-invite-id="${escapeHtml(invite.id)}">Enregistrer la salutation</button>
-            <span class="family-access-status ${acceptedByOwner.has(invite.id) ? "is-accepted" : "is-pending"}">${acceptedByOwner.has(invite.id) ? "Accès actif" : "En attente"}</span>
+            
             <p>${acceptedByOwner.has(invite.id) ? "Peut voir les étoiles de votre famille et ajouter des souvenirs et des photos" : "Invitation en attente d’acceptation"}</p>
             <button class="button button-outline family-remove-access" type="button" data-invite-id="${escapeHtml(invite.id)}">Retirer l’accès</button>
           </div>
+          </details>
         `).join("")
       : `<p class="muted">Vous n’avez encore invité personne.</p>`;
 
