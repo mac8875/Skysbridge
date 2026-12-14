@@ -60,3 +60,5 @@ html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .bu
 html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .button.button-outline:not(:disabled,:hover,:active,.button-danger) {
   background:#091a2c!important;border-color:rgb(232 204 145 / 35%)!important;color:#e8cc91!important;
 }
+
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main #support .support-card p:not(.eyebrow,.notice,.error,.success) {color:#f5f0e6!important}
