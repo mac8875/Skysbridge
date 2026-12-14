@@ -475,3 +475,16 @@ html body .sb-memorial-card .memory-section .approved-memory-photo > img {
   display:block;width:100%;max-width:100%;height:auto;max-height:none;
   margin:0;object-fit:contain;background:transparent;border-radius:12px;
 }
+
+/* Separate adjacent memories without splitting a photo from its caption. */
+html body .sb-memorial-card .memory-section .approved-memories > .approved-memory-card + .approved-memory-card {
+  border-top:0!important;padding-top:0;
+}
+html body .sb-memorial-card .memory-section .approved-memories > .approved-memory-card + .approved-memory-card::before {
+  content:"";display:block;pointer-events:none;
+  width:min(100%,14rem);height:16px;margin:0 auto 20px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23e8cc91' d='M8 0Q9 7 16 8Q9 9 8 16Q7 9 0 8Q7 7 8 0Z'/%3E%3C/svg%3E") center / 14px 14px no-repeat,
+    linear-gradient(to right,transparent,#e8cc91bf) left center / calc(50% - 16px) 1px no-repeat,
+    linear-gradient(to left,transparent,#e8cc91bf) right center / calc(50% - 16px) 1px no-repeat;
+}
