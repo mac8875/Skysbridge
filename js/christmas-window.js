@@ -26,23 +26,31 @@ ctx.save();ctx.clip(body);
 const waxColor=ctx.createLinearGradient(0,0,W,0);
 for(const [at,color] of [[0,"#a99a80"],[.09,"#d8cbb3"],[.28,"#f4ead7"],[.53,"#eee3ce"],[.77,"#dfd2b9"],[1,"#a99a82"]])waxColor.addColorStop(at,color);
 ctx.fillStyle=waxColor;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
-if(wax.complete&&wax.naturalWidth){ctx.save();ctx.globalAlpha=.13;ctx.globalCompositeOperation="multiply";ctx.filter="grayscale(1) contrast(.65) brightness(1.35)";ctx.drawImage(wax,4,270,317,100,0,bodyTop,W,base-bodyTop+20);ctx.restore();}
+if(wax.complete&&wax.naturalWidth){ctx.save();ctx.globalAlpha=.82;ctx.globalCompositeOperation="source-over";ctx.filter="grayscale(1) sepia(.22) brightness(1.16) contrast(.82)";ctx.drawImage(wax,4,263,317,137,0,bodyTop,W,base-bodyTop+20);ctx.restore();}
 const glow=ctx.createRadialGradient(W*.48,bodyTop,4,W*.48,bodyTop,Math.max(220,base-bodyTop));
 glow.addColorStop(0,lit?"#ffcf8b70":"#f5ead815");glow.addColorStop(.5,lit?"#ffda9c25":"#ffffff00");glow.addColorStop(1,"#ffffff00");ctx.fillStyle=glow;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 const lower=ctx.createLinearGradient(0,bodyTop,0,base);lower.addColorStop(0,"#fff9ed0a");lower.addColorStop(.83,"#67543a00");lower.addColorStop(1,"#67543a35");ctx.fillStyle=lower;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 // A few subdued wax trails follow the receding rim; never scale the engraving.
-ctx.lineCap="round";for(const [x,len] of [[92,68],[514,102],[568,46]]){ctx.beginPath();ctx.moveTo(x,bodyTop-8);ctx.bezierCurveTo(x+5,bodyTop+20,x-6,bodyTop+len*(.55+.45*p),x+2,bodyTop+len*(.55+.45*p));ctx.lineWidth=18;ctx.strokeStyle="#fff6e530";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#9d8a6d28";ctx.stroke();}
+ctx.lineCap="round";for(const [x,len] of [[92,68],[514,102],[568,46]]){ctx.beginPath();ctx.moveTo(x,bodyTop-8);ctx.bezierCurveTo(x+5,bodyTop+20,x-6,bodyTop+len*(.55+.45*p),x+2,bodyTop+len*(.55+.45*p));ctx.lineWidth=18;ctx.strokeStyle="#fff6e558";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#9d8a6d42";ctx.stroke();}
 const heart=new Path2D("M325 805 C280 770 246 745 258 710 C271 676 309 684 325 707 C341 684 379 676 392 710 C404 745 370 770 325 805 Z");
-ctx.save();ctx.lineWidth=5;ctx.strokeStyle="#786b584a";ctx.stroke(heart);ctx.translate(0,2);ctx.lineWidth=3;ctx.strokeStyle="#fff7e980";ctx.stroke(heart);ctx.restore();ctx.restore();
+ctx.save();ctx.lineWidth=7;ctx.strokeStyle="#65513f91";ctx.stroke(heart);ctx.translate(0,2);ctx.lineWidth=4;ctx.strokeStyle="#fff4dbb8";ctx.stroke(heart);ctx.restore();ctx.restore();
+// Use the photographed wax rim, melted pool and wick instead of a flat drawn ellipse.
+if(wax.complete&&wax.naturalWidth){
+ctx.save();ctx.filter="grayscale(1) sepia(.26) brightness(1.13) contrast(.91)";
+ctx.drawImage(wax,0,0,325,71,0,top,W,142);
+ctx.restore();
+}else{
 // A softly irregular rim and recessed pool of melted ivory wax.
 ctx.beginPath();ctx.moveTo(12,bodyTop);ctx.bezierCurveTo(3,top+56,95,top+43,198,top+41);ctx.bezierCurveTo(300,top+35,385,top+43,467,top+40);ctx.bezierCurveTo(565,top+45,643,top+59,638,bodyTop);ctx.bezierCurveTo(615,top+144,43,top+142,12,bodyTop);ctx.closePath();
 const rim=ctx.createLinearGradient(0,top+35,0,top+144);rim.addColorStop(0,"#e4d8c2");rim.addColorStop(.46,lit?"#fff1d5":"#f2e9d8");rim.addColorStop(1,"#c8b99f");ctx.fillStyle=rim;ctx.fill();
 ctx.save();ctx.translate(W/2,top+89);ctx.scale(1,.20);const pool=ctx.createRadialGradient(0,0,4,0,0,255);pool.addColorStop(0,lit?"#fff3d6":"#e0d4bd");pool.addColorStop(.48,lit?"#f1d7a8":"#d8cbb4");pool.addColorStop(.83,"#b5a385");pool.addColorStop(1,"#ebdfcb");ctx.fillStyle=pool;ctx.beginPath();ctx.ellipse(0,0,255,180,0,0,Math.PI*2);ctx.fill();ctx.restore();
 ctx.beginPath();ctx.moveTo(W/2,top+90);ctx.quadraticCurveTo(W/2+3,top+60,W/2-2,top+35);ctx.lineWidth=8;ctx.lineCap="round";ctx.strokeStyle="#46372d";ctx.stroke();if(lit){ctx.beginPath();ctx.moveTo(W/2-2,top+38);ctx.lineTo(W/2-2,top+48);ctx.lineWidth=5;ctx.strokeStyle="#dd7135";ctx.stroke();}
+
+}
 if(!lit){ctx.globalCompositeOperation="source-atop";ctx.fillStyle="#17283c20";ctx.fillRect(0,top,W,H-top);}
 ctx.restore();
 }
-function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.50*p-35/858))+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
+function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.50*p)-.3)+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
 wax.onload=render;button.disabled=true;button.addEventListener("click",()=>{if(!ready||!storageKey)return;started=Date.now();save(storageKey,started);render()});
 function reset(){ready=false;button.disabled=true;nameEl.textContent="Sky";choice.hidden=true;select.replaceChildren();children=[];started=0;storageKey="";root.classList.remove("is-lit");draw(0,false);fit()}
 async function resolve(db){const token=++generation;reset();let nextAccount="guest",list=[];
