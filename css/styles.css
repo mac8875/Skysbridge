@@ -2089,3 +2089,9 @@ html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
 @keyframes approvedWingsOpen{0%{opacity:0;transform:translate(-50%,-50%) scale(.75)}20%,100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media(max-width:520px){.star-modal-card .memorial-wing-orbit{height:125px}}
 @media(prefers-reduced-motion:reduce){.star-modal-card .memorial-love-target.is-sending-wings .memorial-wing-orbit{animation:none!important;opacity:1;transform:translate(-50%,-50%)}}
+
+/* Shared dialog close: restrained gold, separate from the heading and eyebrow. */
+.modal-card .modal-close{color:var(--gold-soft,#e6c78d);font-size:22px;font-weight:400;line-height:1;top:5px;right:7px;width:44px;height:44px;padding:0;background:transparent;border:0;box-shadow:none}
+.modal-card .modal-close:hover{color:#f6dfa9;background:#e6c78d12;border-radius:50%}
+.modal-card #modalContent>.eyebrow:first-child{padding-right:34px;overflow-wrap:normal;white-space:normal}
+@media(max-width:600px){.modal-card:not(.star-modal-card){padding-top:44px}.modal-card #modalContent>.eyebrow:first-child{padding-right:0}.modal-card .modal-close,.auth-modal-card .modal-close{top:3px;right:6px;font-size:22px;width:44px;height:44px}}
