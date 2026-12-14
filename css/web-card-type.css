@@ -50,3 +50,13 @@ html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-clos
  background:#071522 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23e8cc91' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;
 }
 html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-close:focus-visible {outline:2px solid var(--card-gold);outline-offset:-3px}
+
+html:not(.native-app):not(.skysbridge-native) body :is(main,#community,#support,#story,#contact,#modalContent) :is(.support-card,.help-card,.how-note,.story-text,.seo-content,.guideline-card,.sky-story-article,.approved-memory-card,.room-card,.dashboard-card,.post-card) p:not(.eyebrow,.notice,.error,.success,.approved-memory-author,.room-status,.post-meta,.memory-intro,.help-review-notice) {
+  color:#f5f0e6!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .button.button-gold:not(:disabled,:hover,:active,.memory-photo-picker,.button-danger) {
+  background:#e8cc91!important;border-color:#e8cc91!important;color:#071522!important;box-shadow:none!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .button.button-outline:not(:disabled,:hover,:active,.button-danger) {
+  background:#091a2c!important;border-color:rgb(232 204 145 / 35%)!important;color:#e8cc91!important;
+}
