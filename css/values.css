@@ -1,0 +1,93 @@
+html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape {
+  padding-bottom:204px;
+}
+html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero > .hero-grid > .welcome-landscape::before {
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 350px),#000b calc(100% - 210px),#0005 calc(100% - 110px),transparent 100%);
+}
+html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {
+  --orb:78px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  margin:-128px auto 0;padding:0;isolation:isolate;align-items:start;
+  border:0;border-radius:0;max-width:1080px;
+  background:none;box-shadow:none;color:#fff3d9;
+}
+#home + .trust-interactive .trust-item {
+  border:0;position:relative;padding:0;min-width:0;
+}
+#home + .trust-interactive .trust-item::before {
+  content:"";position:absolute;inset:calc(var(--orb) / 2 - 14px) 0 auto;
+  height:28px;pointer-events:none;z-index:-1;
+  background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 270 28" preserveAspectRatio="none"%3E%3Cpath d="M0 14C45 -2 90 30 135 14S225 -2 270 14" fill="none" stroke="%23f4cc80" stroke-opacity=".68" stroke-width=".9"/%3E%3Cpath d="M0 14C45 30 90 -2 135 14S225 30 270 14" fill="none" stroke="%23ebc475" stroke-opacity=".28" stroke-width=".85"/%3E%3C/svg%3E') center/100% 100%;
+}
+#home + .trust-interactive .trust-item:first-child::before{mask-image:linear-gradient(90deg,transparent,black 37%)}
+#home + .trust-interactive .trust-item:last-child::before{mask-image:linear-gradient(270deg,transparent,black 37%)}
+#home + .trust-interactive .trust-item+.trust-item::after {
+  content:"";position:absolute;left:-13px;top:calc(var(--orb)/2 - 13px);width:26px;height:26px;pointer-events:none;
+  background:url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 26"%3E%3Cpath d="M13 2Q14 12 22 13Q14 14 13 24Q12 14 4 13Q12 12 13 2" fill="%23ffe4a1"/%3E%3C/svg%3E') center/contain no-repeat;
+  filter:drop-shadow(0 0 4px #ffb344) drop-shadow(0 0 10px #ffab4c);
+}
+#home + .trust-interactive .trust-item summary {
+  display:grid;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;grid-template-rows:var(--orb) auto 10px;
+  justify-items:center;align-items:center;padding:0 6px 8px;gap:12px;
+  font:600 clamp(19px,1.85vw,24px)/1.2 "Cormorant Garamond",Georgia,serif;
+  letter-spacing:.006em;white-space:normal;text-wrap:balance;
+  color:#fff2d7;transition:color .18s;text-shadow:0 1px 6px #010915;
+}
+#home + .trust-interactive summary::before {
+  content:"";grid-area:1/1;width:var(--orb);height:var(--orb);box-sizing:border-box;border-radius:50%;
+}
+#home + .trust-interactive summary::after {
+  content:"";width:7px;height:7px;border-right:1.35px solid #efc77d;border-bottom:1.35px solid #efc77d;
+  transform:rotate(45deg);margin-bottom:5px;
+}
+#home + .trust-interactive [open] summary::after {transform:rotate(225deg)}
+#home + .trust-interactive :is([open] summary,summary:hover,summary:focus-visible){color:#ffdc95}
+#home + .trust-interactive :is([open] summary,summary:hover,summary:focus-visible)::before{filter:brightness(1.28)}
+@media(max-width:900px){
+  html:is(:not(.native-app):not(.skysbridge-native),.native-app,.skysbridge-native) body:has(main > #home.hero) main > #home.hero + .trust-strip.trust-interactive {--orb:62px;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:17px;margin-top:-146px}
+  #home + .trust-interactive .trust-item:nth-child(odd)::before{mask-image:linear-gradient(90deg,transparent,black 38%)}
+  #home + .trust-interactive .trust-item:nth-child(even)::before{mask-image:linear-gradient(270deg,transparent,black 38%)}
+  #home + .trust-interactive .trust-item:nth-child(odd)::after {display:none}
+  #home + .trust-interactive .trust-item summary{font-size:clamp(16px,4.45vw,20px);padding:0 3px 6px;gap:9px}
+}
+html body:has(main > #home.hero) main > #home.hero .welcome-landscape {
+  background:none!important;
+}
+/* One shared four-motif enamel sprite, each roundel centered on its own quarter. */
+#home + .trust-interactive .trust-item:nth-child(1) {--emblem-pos: .70%}
+#home + .trust-interactive .trust-item:nth-child(2) {--emblem-pos: 33.57%}
+#home + .trust-interactive .trust-item:nth-child(3) {--emblem-pos: 66.43%}
+#home + .trust-interactive .trust-item:nth-child(4) {--emblem-pos: 99.30%}
+#home + .trust-interactive .trust-item summary::before {
+  background:#051628 url("../assets/values-enamel.webp") var(--emblem-pos) 44.5% / 417.7% auto no-repeat;
+  border:none;
+  box-shadow:0 3px 12px #0007,0 0 24px #eab05724;
+}
+#home + .trust-interactive summary .trust-icon{display:none}
+
+/* Expand the native disclosure across its row, with room for longer translations. */
+#home + .trust-interactive .trust-item {--center:200%}
+#home + .trust-interactive .trust-item:nth-child(2) {--center:100%}
+#home + .trust-interactive .trust-item:nth-child(3) {--center:0%}
+#home + .trust-interactive .trust-item:nth-child(4) {--center:-100%}
+#home + .trust-interactive .trust-item p {
+  position:relative;left:var(--center);transform:translateX(-50%);
+  width:min(400%,43rem);max-width:none;box-sizing:border-box;
+  padding:18px clamp(14px,3vw,28px);margin:10px 0 8px;
+  border:1px solid #eac47950;border-radius:16px;background:#0a2032;
+  text-align:center;text-wrap:pretty;color:#fff7e5;
+  font:500 clamp(18px,1.5vw,20px)/1.45 "Cormorant Garamond",Georgia,serif;
+}
+#home + .trust-interactive .trust-item p a {
+  color:#f1cf85;display:block;margin-top:.65em;
+  text-decoration:underline;text-underline-offset:.18em;
+}
+@media(max-width:900px) {
+  #home + .trust-interactive .trust-item:nth-child(odd) {--center:100%}
+  #home + .trust-interactive .trust-item:nth-child(even) {--center:0%}
+  #home + .trust-interactive .trust-item p {width:min(200%,38rem)}
+}
+@media(forced-colors:active){
+  #home + .trust-interactive .trust-item summary::before{visibility:hidden}
+  #home + .trust-interactive summary .trust-icon{display:block;grid-area:1/1;color:ButtonText}
+}
