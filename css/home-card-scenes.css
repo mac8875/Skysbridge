@@ -164,15 +164,18 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
   padding-top:calc(var(--sky-gap) + var(--sky-blend)) !important;
 }
 #stars .wall-first-intro .eyebrow {
-  display:flex; align-items:center; justify-content:center; gap:.5rem;
-  margin:0 auto .45rem; line-height:1.35; text-wrap:balance;
+  --intro-rule-min:clamp(24px, 8vw, 32px);
+  display:grid; align-items:center; gap:.5rem;
+  grid-template-columns:minmax(var(--intro-rule-min), 1fr) minmax(0, max-content) minmax(var(--intro-rule-min), 1fr);
+  margin:0 auto .45rem; line-height:1.35; text-align:center; text-wrap:balance;
 }
 #stars .wall-first-intro .eyebrow::before,
 #stars .wall-first-intro .eyebrow::after {
-  content:""; flex:1 0 12px; max-width:64px; height:1px;
+  content:""; width:100%; max-width:64px; height:1px;
+  justify-self:end;
   background:linear-gradient(90deg,transparent,#edc778);
 }
-#stars .wall-first-intro .eyebrow::after { transform:rotate(180deg); }
+#stars .wall-first-intro .eyebrow::after { justify-self:start; transform:rotate(180deg); }
 #stars .wall-first-intro h2 {margin-bottom:0!important;text-shadow:0 2px 6px #03121f,0 0 24px #ffcf7044}
 #stars #christmas-special-link {
   margin:0 auto .7rem!important;
