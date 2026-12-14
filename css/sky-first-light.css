@@ -1,0 +1,8 @@
+/* Sky's first light: blend the star field into the original reading surface. */
+html body.sb-story-page main.sky-story-page .sky-story-article {
+  background:
+    radial-gradient(ellipse 48% 220px at 50% 0%, #23445d50, transparent),
+    linear-gradient(180deg, #0b23384d, #0b233844 48%, #081b2e) top center / 100% min(125vw, 70rem) no-repeat,
+    url("../assets/sky-first-light.webp") top center / 100% auto no-repeat,
+    #081b2e;
+}
