@@ -22,3 +22,7 @@
 .sky-map-controls .sky-map-galaxy svg{display:block;width:27px;height:27px;pointer-events:none}
 .celestial-wall.sky-interactive .wall-fullscreen-toggle{width:38px;height:38px;border-radius:8px}
 .celestial-wall.sky-interactive .wall-fullscreen-icons,.celestial-wall.sky-interactive .wall-fullscreen-icons svg{width:19px;height:19px}
+
+/* The page already provides a search above the embedded sky. */
+.celestial-wall:not(.is-fullscreen) .sky-map-find { display: none; }
+.celestial-wall:not(.is-fullscreen) .sky-map-footer { justify-content: center; }
