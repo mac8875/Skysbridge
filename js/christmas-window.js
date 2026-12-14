@@ -1,7 +1,7 @@
 /* Christmas window: local candle only, authenticated names read via existing RLS. */
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=$("cw-window"),nameEl=$("cw-name"),button=$("light"),choice=$("cw-choice"),select=$("cw-children"),cv=$("cw-wax");if(!root||!cv||!button)return;
-const ctx=cv.getContext("2d"),wax=new Image();wax.src="assets/christmas-window/wax.webp";
+const ctx=cv.getContext("2d"),wax=new Image(),rimLayer=document.createElement("canvas");rimLayer.width=cv.width;rimLayer.height=240;const rimCtx=rimLayer.getContext("2d");const waxFilter="saturate(.80) brightness(1.04) contrast(.91)";wax.src="assets/christmas-window/wax.webp";
 const WORDS={
 de:["Weihnachtskerze anzünden","Deine Kerze leuchtet","Für 24 Stunden leuchtet dein Licht.","Deine Kerze ist erloschen. Für immer geliebt.","Kind auswählen"],
 en:["Light a Christmas candle","Your candle is shining","Your light shines for 24 hours.","Your candle has gone out. Loved forever.","Choose a child"],
@@ -16,7 +16,7 @@ function choices(list){children=list;choice.hidden=list.length<2;select.replaceC
 select.addEventListener("change",()=>setChild(children.find(c=>c.id===select.value)||null));
 function draw(p,lit){
 if(!ctx)return;
-const W=cv.width,H=cv.height,top=H*.50*p,base=H-15,bodyTop=top+99;
+const W=cv.width,H=cv.height,top=H*.50*p,base=H-15,bodyTop=top+80;
 ctx.clearRect(0,0,W,H);ctx.save();
 const body=new Path2D();
 body.moveTo(12,bodyTop);body.bezierCurveTo(10,bodyTop+60,13,base-80,12,base-32);
@@ -24,9 +24,9 @@ body.bezierCurveTo(20,base+8,W-20,base+8,W-12,base-32);
 body.lineTo(W-12,bodyTop);body.quadraticCurveTo(W/2,bodyTop+38,12,bodyTop);body.closePath();
 ctx.save();ctx.clip(body);
 const waxColor=ctx.createLinearGradient(0,0,W,0);
-for(const [at,color] of [[0,"#a99a80"],[.09,"#d8cbb3"],[.28,"#f4ead7"],[.53,"#eee3ce"],[.77,"#dfd2b9"],[1,"#a99a82"]])waxColor.addColorStop(at,color);
+for(const [at,color] of [[0,"#96703b"],[.09,"#c18c43"],[.28,"#edc578"],[.53,"#e4b86a"],[.77,"#c99a52"],[1,"#876037"]])waxColor.addColorStop(at,color);
 ctx.fillStyle=waxColor;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
-if(wax.complete&&wax.naturalWidth){ctx.save();ctx.globalAlpha=.82;ctx.globalCompositeOperation="source-over";ctx.filter="grayscale(1) sepia(.22) brightness(1.16) contrast(.82)";ctx.drawImage(wax,4,263,317,137,0,bodyTop,W,base-bodyTop+20);ctx.restore();}
+if(wax.complete&&wax.naturalWidth){ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.filter=waxFilter;ctx.drawImage(wax,0,263,325,137,0,bodyTop,W,base-bodyTop+20);ctx.restore();}
 const glow=ctx.createRadialGradient(W*.48,bodyTop,4,W*.48,bodyTop,Math.max(220,base-bodyTop));
 glow.addColorStop(0,lit?"#ffcf8b70":"#f5ead815");glow.addColorStop(.5,lit?"#ffda9c25":"#ffffff00");glow.addColorStop(1,"#ffffff00");ctx.fillStyle=glow;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 const lower=ctx.createLinearGradient(0,bodyTop,0,base);lower.addColorStop(0,"#fff9ed0a");lower.addColorStop(.83,"#67543a00");lower.addColorStop(1,"#67543a35");ctx.fillStyle=lower;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
@@ -36,9 +36,15 @@ const heart=new Path2D("M325 805 C280 770 246 745 258 710 C271 676 309 684 325 7
 ctx.save();ctx.lineWidth=7;ctx.strokeStyle="#65513f91";ctx.stroke(heart);ctx.translate(0,2);ctx.lineWidth=4;ctx.strokeStyle="#fff4dbb8";ctx.stroke(heart);ctx.restore();ctx.restore();
 // Use the photographed wax rim, melted pool and wick instead of a flat drawn ellipse.
 if(wax.complete&&wax.naturalWidth){
-ctx.save();ctx.filter="grayscale(1) sepia(.26) brightness(1.13) contrast(.91)";
-ctx.drawImage(wax,0,0,325,71,0,top,W,142);
-ctx.restore();
+// Blend the photographed rim into the matching gold wax body over a broad overlap.
+if(rimCtx){
+rimCtx.clearRect(0,0,W,240);rimCtx.save();rimCtx.filter=waxFilter;
+rimCtx.drawImage(wax,0,0,325,120,0,0,W,240);
+rimCtx.filter="none";rimCtx.globalCompositeOperation="destination-in";
+const fade=rimCtx.createLinearGradient(0,0,0,240);fade.addColorStop(0,"#fff");fade.addColorStop(.48,"#fff");fade.addColorStop(1,"#ffffff00");
+rimCtx.fillStyle=fade;rimCtx.fillRect(0,0,W,240);rimCtx.restore();
+ctx.drawImage(rimLayer,0,top);
+}else{ctx.save();ctx.filter=waxFilter;ctx.drawImage(wax,0,0,325,71,0,top,W,142);ctx.restore();}
 }else{
 // A softly irregular rim and recessed pool of melted ivory wax.
 ctx.beginPath();ctx.moveTo(12,bodyTop);ctx.bezierCurveTo(3,top+56,95,top+43,198,top+41);ctx.bezierCurveTo(300,top+35,385,top+43,467,top+40);ctx.bezierCurveTo(565,top+45,643,top+59,638,bodyTop);ctx.bezierCurveTo(615,top+144,43,top+142,12,bodyTop);ctx.closePath();
