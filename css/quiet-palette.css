@@ -10,7 +10,7 @@ html:not(.native-app):not(.skysbridge-native) body {
 }
 @supports selector(:has(*)) {
   html:not(.native-app):not(.skysbridge-native) body:is(:has(#home),:has(#stars),.sb-subpage,.sb-wcl-page,:has(.cw-card)) {
-    --home-gold:#e8cc91; --home-ink:#071522; --home-panel:#091a2c; --home-line:var(--fine-line);
+    --home-gold:#e8cc91; --home-ink:#071522; --home-panel:var(--panel-quiet); --home-line:var(--fine-line);
   }
 }
 html:not(.native-app):not(.skysbridge-native) body .site-header {background:#071522fa!important}
