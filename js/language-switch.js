@@ -15,28 +15,28 @@
       ['L’histoire de Sky', 'skys-story-fr.html'],
       ['Comment ça fonctionne', 'how-it-works-fr.html'],
       ['Se souvenir d’un enfant', 'child-loss-memorial-fr.html'],
-      ['Communauté', `${home}#community`],
+      ['Communauté', `${home}#guestCommunity`],
       ['Aide professionnelle', 'professional-help-fr.html']
     ] : isPortuguese ? [
       ['Um céu cheio de estrelas', `${home}#stars`],
       ['A história de Sky', 'skys-story-pt.html'],
       ['Como funciona', 'how-it-works-pt.html'],
       ['Lembrar um filho', 'child-loss-memorial-pt.html'],
-      ['Comunidade', `${home}#community`],
+      ['Comunidade', `${home}#guestCommunity`],
       ['Ajuda profissional', 'professional-help-pt.html']
-    ] : isSpanish ? [["Un cielo lleno de estrellas", "index-es.html#stars"], ["La historia de Sky", "skys-story-es.html"], ["Cómo funciona", "how-it-works-es.html"], ["Recordar a un hijo", "child-loss-memorial-es.html"], ["Comunidad", "index-es.html#community"], ["Ayuda profesional", "professional-help-es.html"]] : isGerman ? [
+    ] : isSpanish ? [["Un cielo lleno de estrellas", "index-es.html#stars"], ["La historia de Sky", "skys-story-es.html"], ["Cómo funciona", "how-it-works-es.html"], ["Recordar a un hijo", "child-loss-memorial-es.html"], ["Comunidad", "index-es.html#guestCommunity"], ["Ayuda profesional", "professional-help-es.html"]] : isGerman ? [
       ['Ein Himmel voller Sterne', `${home}#stars`],
       ['Skys Geschichte', 'skys-story-de.html'],
       ['So funktioniert es', 'how-it-works-de.html'],
       ['Sternenkind & Kindsverlust', 'sternenkind-kindsverlust.html'],
-      ['Gemeinschaft', `${home}#community`],
+      ['Gemeinschaft', `${home}#guestCommunity`],
       ['Professionelle Hilfe', 'professional-help-de.html']
     ] : [
       ['A Sky Full of Stars', `${home}#stars`],
       ["Sky's Story", 'skys-story.html'],
       ['How It Works', 'how-it-works.html'],
       ['Child Loss Memorial', 'child-loss-memorial.html'],
-      ['Community', `${home}#community`],
+      ['Community', `${home}#guestCommunity`],
       ['Professional Help', 'professional-help.html']
     ];
 
@@ -87,6 +87,7 @@
   const navigation = header?.querySelector('.main-nav');
   const navigationLinks = Array.from(navigation?.querySelectorAll('a:not(.button)') || []);
 
+  const roomSections = new Set(['#community', '#communityRoomsIntro', '#guestCommunity', '#roomArea']);
   function setCurrentNavigation(hash = window.location.hash) {
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
 
@@ -94,7 +95,8 @@
       const target = new URL(link.getAttribute('href'), window.location.href);
       const targetPath = target.pathname.split('/').pop() || 'index.html';
       const samePage = targetPath === currentPath;
-      const isSection = samePage && target.hash && target.hash === hash;
+      const isSection = samePage && target.hash && (target.hash === hash ||
+        (roomSections.has(target.hash) && roomSections.has(hash)));
       const isStandalonePage = samePage && !target.hash;
       const current = isSection || isStandalonePage;
 
@@ -107,7 +109,7 @@
   setCurrentNavigation();
 
   if (isHome && navigationLinks.length) {
-    const sections = ['stars', 'community']
+    const sections = ['stars', 'guestCommunity', 'roomArea', 'roomView']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
@@ -115,7 +117,7 @@
       const visible = entries
         .filter(entry => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setCurrentNavigation(`#${visible.target.id}`);
+      if (visible) setCurrentNavigation(visible.target.id === 'roomView' ? '#roomArea' : `#${visible.target.id}`);
     }, { rootMargin: '-18% 0px -58% 0px', threshold: [0.08, 0.3, 0.6] });
 
     sections.forEach(section => observer.observe(section));

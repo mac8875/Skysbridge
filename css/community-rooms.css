@@ -1,0 +1,75 @@
+/* One continuous lakeshore for the guest preview and the member directory.
+   Scope the artwork to room cards only, never to posts or account settings. */
+#community :is(#guestCommunity,#roomArea) {
+  container-type:inline-size;
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid:has(> article) {
+  --lake:url("../assets/community-lake-2172.webp");
+  --lake-space:clamp(125px,19vw,275px);
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0;
+  border:1px solid #e7c17c85;
+  border-radius:22px;
+  background:#031322 url("../assets/continuous-night-sky.svg") center top / 1300px auto;
+  box-shadow:0 14px 40px #01091238;
+}
+@media (min-width:2000px), (min-width:840px) and (min-resolution:1.5dppx) {
+  #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article) {
+    --lake:url("../assets/community-lake-3840.webp");
+  }
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid:has(> article)::before {
+  content:"";position:absolute;pointer-events:none;z-index:-1;
+  left:50%;bottom:0;transform:translateX(-50%);
+  width:max(100%,min(670px,190vw));aspect-ratio:3/1;
+  background:var(--lake) center bottom / 100% auto no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 20%);
+  mask-image:linear-gradient(transparent,#000 20%);
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid > article {
+  display:flex;flex-direction:column;align-items:center;
+  position:relative;min-width:0;text-align:center;
+  border:none;border-radius:0;box-shadow:none;background:transparent;
+  padding:clamp(24px,3vw,42px) clamp(18px,2vw,32px);
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid > article :is(.room-status,span) {
+  color:#efd39b;font-size:.77rem;letter-spacing:.095em;line-height:1.5;
+  margin:0;text-transform:uppercase;
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid > article h3 {
+  margin:.45em 0 .3em;line-height:1.12;text-wrap:balance;overflow-wrap:anywhere;
+}
+#community :is(#guestCommunity,#roomArea) > .room-grid > article p:not(.room-status) {
+  max-width:32ch;margin:0;line-height:1.48;color:#f5f1e8;text-wrap:pretty;
+  overflow-wrap:anywhere;text-shadow:0 1px 5px #010b15;
+}
+#community #roomList > article p:not(.room-status) {padding-bottom:1.3rem}
+#community #roomList > article .button {margin-top:auto;white-space:normal;max-width:100%}
+#community :is(#guestCommunity,#roomArea) > .room-grid > article:not(:nth-child(3n+1))::before {
+  content:"";position:absolute;left:0;top:1.8rem;bottom:1.8rem;width:1px;
+  background:linear-gradient(transparent,#e7c17c70 20%,#e7c17c70 62%,transparent);
+}
+/* Reserve the lower half of the panorama in the final row, even with
+   dynamically added rooms or longer translations. */
+#community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(3n+1):nth-last-child(-n+3),
+#community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(3n+1):nth-last-child(-n+3) ~ article {
+  padding-bottom:var(--lake-space);
+  padding-bottom:max(130px,19cqw);
+}
+@container (max-width:880px) {
+  #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  #community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(n):not(:last-child) {
+    padding-bottom:24px;
+  }
+  #community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(n)::before {content:none}
+  #community :is(#guestCommunity,#roomArea) > .room-grid > article + article::after {
+    content:"";position:absolute;top:0;left:10%;width:80%;height:1px;
+    background:linear-gradient(90deg,transparent,#e7c17c85,transparent);
+  }
+}

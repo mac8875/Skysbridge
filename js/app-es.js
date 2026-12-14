@@ -313,7 +313,7 @@
         return;
       }
 
-      showAuth();
+      showAuth(false, "login", Boolean(button.closest("#guestCommunity")));
     });
   });
 
@@ -382,7 +382,7 @@
     });
   }
 
-  function showAuth(forMemorial = false, initialMode = "login") {
+  function showAuth(forMemorial = false, initialMode = "login", returnToRooms = false) {
     openModal(`
       <h2 id="modalTitle">${forMemorial ? "Inicia sesión para honrar a un hijo" : "Únete a Skysbridge"}</h2>
       ${forMemorial ? "<p>Para proteger la historia de cada hijo, inicia sesión o crea una cuenta antes de crear un recuerdo.</p>" : ""}
@@ -537,6 +537,8 @@
         await refreshSession({ welcomeLogin: !forMemorial });
         if (forMemorial && currentUser && !currentUser.is_anonymous) {
           showMemorial();
+        } else if (returnToRooms) {
+          window.dispatchEvent(new Event("skysbridge:open-rooms"));
         } else {
           openMemberArea();
         }
