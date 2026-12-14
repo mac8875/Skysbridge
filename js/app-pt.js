@@ -1774,6 +1774,7 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
       return;
     }
 
+    const starAccount = currentUser.id;
     setHidden(section, false);
     target.innerHTML = `<p class="muted">Carregando as suas estrelas…</p>`;
     const { data, error } = await db
@@ -1798,19 +1799,23 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
       (memorials || []).forEach(memorial => memorialNames.set(memorial.id, memorial.child_name));
     }
 
-    if (!data?.length) {
-      target.innerHTML = `
-        <div class="review-item">
+    // Sky predates memorials. Only the recorded creator sees him as their own.
+    const ownerId = starAccount;
+    const skyResult = await db.from("stars").select("slug,created_by")
+      .eq("slug", "sky").eq("created_by", ownerId).maybeSingle();
+    if (currentUser?.id !== ownerId) return;
+    const skyCard = skyResult.data?.created_by === ownerId && skyResult.data?.slug === "sky"
+      ? `<div class="review-item personal-sky">
+          <span class="owned-star-label">A sua estrela</span>
           <strong>Sky</strong>
           <p>Sky é a primeira estrela da Skysbridge e permanece sempre visível no céu.</p>
-          ${currentProfile?.is_admin ? "" : '<a class="button button-outline" href="#stars">Ver Sky no céu</a>'}
-        </div>
-        <p class="muted">As estrelas de memória que criar com “Criar uma estrela de memória” vão aparecer aqui, para que possa administrá-las.</p>
-      `;
+        </div>` : "";
+    if (!data?.length) {
+      target.innerHTML = skyCard || `<p class="muted">As estrelas de memória que criar com “Criar uma estrela de memória” vão aparecer aqui, para que possa administrá-las.</p>`;
       return;
     }
 
-    target.innerHTML = data.map(item => {
+    target.innerHTML = skyCard + data.map(item => {
       const visibility = item.hidden_from_wall ? "Totalmente privada — visível apenas para você e para os familiares convidados." : item.public_requested ? (item.approved ? "Pública — aprovada; os detalhes são visíveis para membros com sessão iniciada." : "Pedido de exibição pública — aguardando moderação.") : "Só o nome — a estrela e o nome aparecem no céu de estrelas; os detalhes continuam privados.";
       const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `

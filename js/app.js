@@ -1770,6 +1770,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
       return;
     }
 
+    const starAccount = currentUser.id;
     setHidden(section, false);
     target.innerHTML = `<p class="muted">Loading your stars…</p>`;
     const { data, error } = await db
@@ -1794,19 +1795,23 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
       (memorials || []).forEach(memorial => memorialNames.set(memorial.id, memorial.child_name));
     }
 
-    if (!data?.length) {
-      target.innerHTML = `
-        <div class="review-item">
+    // Sky predates memorials. Only the recorded creator sees him as their own.
+    const ownerId = starAccount;
+    const skyResult = await db.from("stars").select("slug,created_by")
+      .eq("slug", "sky").eq("created_by", ownerId).maybeSingle();
+    if (currentUser?.id !== ownerId) return;
+    const skyCard = skyResult.data?.created_by === ownerId && skyResult.data?.slug === "sky"
+      ? `<div class="review-item personal-sky">
+          <span class="owned-star-label">Your star</span>
           <strong>Sky</strong>
           <p>Sky is Skysbridge’s first star and remains permanently visible in the sky.</p>
-          ${currentProfile?.is_admin ? "" : '<a class="button button-outline" href="#stars">See Sky in the sky</a>'}
-        </div>
-        <p class="muted">Personal memorial stars you create with “Honor a child” will appear here for management.</p>
-      `;
+        </div>` : "";
+    if (!data?.length) {
+      target.innerHTML = skyCard || `<p class="muted">Personal memorial stars you create with “Honor a child” will appear here for management.</p>`;
       return;
     }
 
-    target.innerHTML = data.map(item => {
+    target.innerHTML = skyCard + data.map(item => {
       const visibility = item.hidden_from_wall ? "Fully private — visible only to you and invited family." : item.public_requested ? (item.approved ? "Public — approved; details visible to signed-in members." : "Public request — awaiting moderation.") : "Name only — the star and name appear on the wall; details stay private.";
       const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `

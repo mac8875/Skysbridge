@@ -1706,6 +1706,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Los recuerdos y las fotos 
       return;
     }
 
+    const starAccount = currentUser.id;
     setHidden(section, false);
     target.innerHTML = `<p class="muted">Cargando tus estrellas…</p>`;
     const { data, error } = await db
@@ -1730,19 +1731,23 @@ ${canWriteMemory ? `          <p class="memory-intro">Los recuerdos y las fotos 
       (memorials || []).forEach(memorial => memorialNames.set(memorial.id, memorial.child_name));
     }
 
-    if (!data?.length) {
-      target.innerHTML = `
-        <div class="review-item">
+    // Sky predates memorials. Only the recorded creator sees him as their own.
+    const ownerId = starAccount;
+    const skyResult = await db.from("stars").select("slug,created_by")
+      .eq("slug", "sky").eq("created_by", ownerId).maybeSingle();
+    if (currentUser?.id !== ownerId) return;
+    const skyCard = skyResult.data?.created_by === ownerId && skyResult.data?.slug === "sky"
+      ? `<div class="review-item personal-sky">
+          <span class="owned-star-label">Tu estrella</span>
           <strong>Sky</strong>
           <p>Sky es la primera estrella de Skysbridge y permanecerá siempre visible en el cielo.</p>
-          <a class="button button-outline" href="#stars">Ver a Sky en el cielo</a>
-        </div>
-        <p class="muted">Las estrellas conmemorativas personales que crees con «Honrar a un niño» aparecerán aquí para que puedas gestionarlas.</p>
-      `;
+        </div>` : "";
+    if (!data?.length) {
+      target.innerHTML = skyCard || `<p class="muted">Las estrellas conmemorativas personales que crees con «Honrar a un niño» aparecerán aquí para que puedas gestionarlas.</p>`;
       return;
     }
 
-    target.innerHTML = data.map(item => {
+    target.innerHTML = skyCard + data.map(item => {
       const visibility = item.hidden_from_wall ? "Totalmente privada: solo tú y familiares invitados." : item.public_requested ? (item.approved ? "Pública: aprobada; datos visibles para miembros con sesión iniciada." : "Publicación solicitada: pendiente de aprobación.") : "Solo el nombre: los datos siguen siendo privados.";
       const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `

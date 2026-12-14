@@ -2097,6 +2097,7 @@ html:not(.native-app) body:has(main > #home.hero) main > .contact-section {
 @media(max-width:600px){.modal-card:not(.star-modal-card){padding-top:44px}.modal-card #modalContent>.eyebrow:first-child{padding-right:0}.modal-card .modal-close,.auth-modal-card .modal-close{top:3px;right:6px;font-size:22px;width:44px;height:44px}}
 
 /* Star field on reading surfaces only. Leave memorials and original scene artwork intact. */
+html body .support-grid > .support-card,
 html body :is(#memberPanel,#familySharingSection,#adminPanel .admin-card,#roomView,.post-card,
   .modal-card.auth-modal-card,.modal-card.sb-family-welcome-card,.member-stars:not(.memorial-card)),
 html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.seo-callout,.help-disclaimer) {
@@ -2131,3 +2132,32 @@ html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.s
 #familySharingSection #familyShares .family-person .review-item > :is(label,p,.button) {
   margin-inline:0;max-width:100%;min-width:0;
 }
+
+/* Personal stars in account settings only. */
+#myMemorialSection > .muted,
+#myMemorialSection #myMemorials {
+  text-align:center; font:500 1.12rem/1.45 "Cormorant Garamond",Georgia,serif;
+}
+#myMemorialSection #myMemorials > .review-item {
+  position:relative; margin:1rem auto 0; padding:1rem clamp(.65rem,3vw,1.3rem);
+  text-align:center; border:1px solid #edcb8080; border-radius:1rem;
+  background:radial-gradient(ellipse at 50% 0%,#21416280,transparent 65%),#03132475;
+  box-shadow:inset 0 0 16px #eec57e08;
+}
+#myMemorialSection #myMemorials > .review-item::before {
+  content:""; display:block; margin:0 auto .35rem;
+  width:3rem; height:3.35rem;
+  background:url("../assets/memorial-star.svg?v=55") center/contain no-repeat;
+  filter:drop-shadow(0 0 9px #efc67577);
+}
+#myMemorialSection .owned-star-label {
+  display:block; color:#faf0db; font-size:.88rem; letter-spacing:.14em; text-transform:uppercase;
+}
+#myMemorialSection #myMemorials .review-item > strong {
+  display:block; color:#f4d590; font:600 2rem/1.15 "Cormorant Garamond",Georgia,serif;
+  margin:.25rem auto .5rem; overflow-wrap:anywhere;
+}
+#myMemorialSection #myMemorials .review-item p {text-align:center; font:inherit; color:#e4ebf1}
+#myMemorialSection #myMemorials .review-actions {justify-content:center;flex-wrap:wrap;max-width:100%}
+#myMemorialSection #myMemorials .review-actions :is(label,select,button) {max-width:100%;min-width:0}
+#myMemorialSection:has(.personal-sky:only-child) > .muted {display:none}

@@ -1747,6 +1747,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Erinnerungen und Fotos ble
       return;
     }
 
+    const starAccount = currentUser.id;
     setHidden(section, false);
     target.innerHTML = `<p class="muted">Deine Sterne werden geladen …</p>`;
     const { data, error } = await db
@@ -1771,19 +1772,23 @@ ${canWriteMemory ? `          <p class="memory-intro">Erinnerungen und Fotos ble
       (memorials || []).forEach(memorial => memorialNames.set(memorial.id, memorial.child_name));
     }
 
-    if (!data?.length) {
-      target.innerHTML = `
-        <div class="review-item">
+    // Sky predates memorials. Only the recorded creator sees him as their own.
+    const ownerId = starAccount;
+    const skyResult = await db.from("stars").select("slug,created_by")
+      .eq("slug", "sky").eq("created_by", ownerId).maybeSingle();
+    if (currentUser?.id !== ownerId) return;
+    const skyCard = skyResult.data?.created_by === ownerId && skyResult.data?.slug === "sky"
+      ? `<div class="review-item personal-sky">
+          <span class="owned-star-label">Dein Stern</span>
           <strong>Sky</strong>
           <p>Sky ist der erste Stern von Skysbridge und bleibt dauerhaft am Sternenhimmel sichtbar.</p>
-          <a class="button button-outline" href="#stars">Sky am Sternenhimmel ansehen</a>
-        </div>
-        <p class="muted">Persönliche Gedenksterne, die du über „Ein Kind ehren“ anlegst, erscheinen hier zur Verwaltung.</p>
-      `;
+        </div>` : "";
+    if (!data?.length) {
+      target.innerHTML = skyCard || `<p class="muted">Persönliche Gedenksterne, die du über „Ein Kind ehren“ anlegst, erscheinen hier zur Verwaltung.</p>`;
       return;
     }
 
-    target.innerHTML = data.map(item => {
+    target.innerHTML = skyCard + data.map(item => {
       const visibility = item.hidden_from_wall ? "Vollständig privat – nur du und eingeladene Familienmitglieder." : item.public_requested ? (item.approved ? "Öffentlich – freigegeben; Angaben für angemeldete Mitglieder sichtbar." : "Öffentlich beantragt – wartet auf Freigabe.") : "Nur Name sichtbar – persönliche Angaben bleiben privat.";
       const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `

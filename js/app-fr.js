@@ -1774,6 +1774,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
       return;
     }
 
+    const starAccount = currentUser.id;
     setHidden(section, false);
     target.innerHTML = `<p class="muted">Chargement de vos étoiles…</p>`;
     const { data, error } = await db
@@ -1798,19 +1799,23 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
       (memorials || []).forEach(memorial => memorialNames.set(memorial.id, memorial.child_name));
     }
 
-    if (!data?.length) {
-      target.innerHTML = `
-        <div class="review-item">
+    // Sky predates memorials. Only the recorded creator sees him as their own.
+    const ownerId = starAccount;
+    const skyResult = await db.from("stars").select("slug,created_by")
+      .eq("slug", "sky").eq("created_by", ownerId).maybeSingle();
+    if (currentUser?.id !== ownerId) return;
+    const skyCard = skyResult.data?.created_by === ownerId && skyResult.data?.slug === "sky"
+      ? `<div class="review-item personal-sky">
+          <span class="owned-star-label">Votre étoile</span>
           <strong>Sky</strong>
           <p>Sky est la première étoile de Skysbridge et reste visible en permanence dans le ciel.</p>
-          ${currentProfile?.is_admin ? "" : '<a class="button button-outline" href="#stars">Voir Sky dans le ciel</a>'}
-        </div>
-        <p class="muted">Les étoiles du souvenir que vous créez avec « Honorer un enfant » apparaîtront ici pour que vous puissiez les gérer.</p>
-      `;
+        </div>` : "";
+    if (!data?.length) {
+      target.innerHTML = skyCard || `<p class="muted">Les étoiles du souvenir que vous créez avec « Honorer un enfant » apparaîtront ici pour que vous puissiez les gérer.</p>`;
       return;
     }
 
-    target.innerHTML = data.map(item => {
+    target.innerHTML = skyCard + data.map(item => {
       const visibility = item.hidden_from_wall ? "Entièrement privée — visible uniquement par vous et les membres de la famille invités." : item.public_requested ? (item.approved ? "Publique — approuvée ; informations visibles par les membres connectés." : "Demande de publication — en attente de modération.") : "Nom uniquement — l’étoile et le nom apparaissent dans le ciel ; les informations restent privées.";
       const currentMode = item.hidden_from_wall ? "hidden" : item.public_requested ? "public" : "name";
       return `
