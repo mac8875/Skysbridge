@@ -1,8 +1,27 @@
-/* Sky's first light: blend the star field into the original reading surface. */
+/* A continuous star field inside Sky's original frame, including the full story. */
 html body.sb-story-page main.sky-story-page .sky-story-article {
+  background:linear-gradient(#0b2338,#081b2e);
+  container-type:inline-size;
+}
+html body.sb-story-page main.sky-story-page .sky-story-article::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  z-index:-1;
   background:
     radial-gradient(ellipse 48% 220px at 50% 0%, #23445d50, transparent),
-    linear-gradient(180deg, #0b23384d, #0b233844 48%, #081b2e) top center / 100% min(125vw, 70rem) no-repeat,
-    url("../assets/sky-first-light.webp") top center / 100% auto no-repeat,
-    #081b2e;
+    linear-gradient(90deg, #0b233833, #081b2e99 18% 82%, #0b233833),
+    url("../assets/sky-first-light.webp") center top / 100% var(--field-height) repeat-y;
+  --field-height: calc(150cqw + 3 * clamp(18px,6vw,88px));
+  mask-image:linear-gradient(black, black 65%, transparent 100%),
+    linear-gradient(transparent, #000b 15%, #000b 68%, transparent);
+  mask-size:100% var(--field-height);
+  mask-repeat:no-repeat,repeat-y;
+}
+@media(max-width:600px){
+  html body.sb-story-page main.sky-story-page .sky-story-article::before {
+    --field-height:calc(150cqw + 54px);
+  }
 }
