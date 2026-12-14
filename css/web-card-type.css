@@ -88,3 +88,37 @@ html:not(.native-app):not(.skysbridge-native) body #roomView .post-form-footer s
     font-size:.875rem;
   }
 }
+
+/* Memorial creation: keep the title, explanatory copy and labels in one type family. */
+.modal-card #modalContent:has(> #memorialForm) {
+  --memorial-form-serif:"Cormorant Garamond",Georgia,serif;
+  --memorial-form-gold:#e8cc91;
+}
+.modal-card #modalContent:has(> #memorialForm) > h2#modalTitle {
+  font:600 clamp(1.9rem,5.7vw,2.45rem)/1.12 var(--memorial-form-serif);
+  color:var(--memorial-form-gold);
+  text-align:center;
+  text-wrap:balance;
+  margin:0 auto .5rem;
+  padding-inline:0;
+}
+.modal-card #modalContent:has(> #memorialForm) > p {
+  max-width:36ch;
+  margin:0 auto 1.15rem;
+  font:500 clamp(1.1rem,2.5vw,1.25rem)/1.38 var(--memorial-form-serif);
+  color:#f5f0e6;
+  text-align:center;
+  text-wrap:pretty;
+}
+.modal-card #modalContent :is(#memorialForm > label, #memorialForm .date-grid > label, #memorialForm .star-picker > legend, #memorialForm .public-request-option__copy) {
+  font:600 1.0625rem/1.28 var(--memorial-form-serif);
+  color:#eadbc4;
+  text-transform:none;
+  letter-spacing:normal;
+}
+.modal-card #modalContent #memorialForm :is(input:not([type]),input[type=text],input[type=date],textarea,select) {
+  font:400 1rem/1.4 Inter,Arial,sans-serif;
+}
+.modal-card #modalContent #memorialForm > .muted {
+  font:400 .875rem/1.45 Inter,Arial,sans-serif;
+}
