@@ -110,28 +110,49 @@ html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
   color:#071827;background:#f1cf85;border-color:#f1cf85;
 }
 
-/* Golden Light: full-width art and centered copy on the two informational pages. */
-html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path.avif");--sb-art-position:72% bottom}
-html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge.avif");--sb-art-position:46% bottom}
+/* Keep the landscape anchored to the width of the frame. Longer translations
+   extend the night sky above it without enlarging or cropping the artwork. */
+html body.sb-subpage main > .help-hero{
+  --sb-hero-art:url("../assets/help-golden-path-1672.webp");
+}
+html body.sb-subpage main > .how-hero{
+  --sb-hero-art:url("../assets/how-golden-bridge-1672.webp");
+}
+@media (min-width:2000px), (min-width:840px) and (min-resolution:1.25dppx), (min-width:580px) and (min-resolution:2.5dppx){
+  html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path-4k.webp")}
+  html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge-4k.webp")}
+}
 html body.sb-subpage main > :is(.help-hero,.how-hero),
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
   position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-sizing:border-box;width:min(calc(100% - 32px),1180px);max-width:1180px;
-  min-height:clamp(440px,47vw,625px);
+  box-sizing:border-box;width:calc(100% - 32px);max-width:clamp(1180px,72vw,1440px);
+  min-height:clamp(440px,min(54vw,max(664px,40.5vw)),810px);
   margin:clamp(16px,3vw,32px) auto clamp(24px,3vw,42px);
-  padding:clamp(36px,4.5vw,58px) clamp(20px,5vw,64px) clamp(100px,13vw,165px);
+  padding:clamp(36px,4.5vw,58px) clamp(20px,5vw,64px) clamp(125px,16vw,224px);
   text-align:center;border:1px solid #e8bf7155;border-radius:clamp(20px,3vw,30px);
-  background-color:#071827;
-  background-image:linear-gradient(180deg,rgba(7,24,39,.50) 0%,rgba(7,24,39,.58) 34%,rgba(7,24,39,.30) 66%,rgba(7,24,39,.03) 85%,rgba(7,24,39,.18) 100%),var(--sb-hero-art);
-  background-position:center,var(--sb-art-position,center bottom);
-  background-size:100% 100%,cover;background-repeat:no-repeat;
-  box-shadow:0 16px 56px #020b1330;overflow:hidden;
+  background:#041728;box-shadow:0 16px 56px #020b1330;overflow:hidden;
+}
+/* A fixed aspect ratio keeps both the candle and the bridge in view. */
+html body.sb-subpage main > :is(.help-hero,.how-hero)::before{
+  content:"";pointer-events:none;position:absolute;z-index:-2;
+  inset:auto 0 0;width:100%;height:auto;aspect-ratio:16/9;
+  background:radial-gradient(ellipse 47% 56% at 50% 32%,#021123a6 0%,#02112372 56%,transparent 100%),
+             var(--sb-hero-art) center bottom / 100% 100% no-repeat;
+  -webkit-mask-image:linear-gradient(transparent,#000 20%);
+  mask-image:linear-gradient(transparent,#000 20%);
+}
+/* Vector stars stay sharp at the screen's pixel density, even above a tall translation. */
+html body.sb-subpage main > :is(.help-hero,.how-hero)::after{
+  content:"";pointer-events:none;position:absolute;z-index:-1;inset:0;
+  background:url("../assets/continuous-night-sky.svg") center top / 1200px auto repeat;
+  -webkit-mask-image:linear-gradient(#000 0%,#0009 32%,transparent 60%);
+  mask-image:linear-gradient(#000 0%,#0009 32%,transparent 60%);
 }
 html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{
   width:100%;max-width:47rem;margin:.35rem auto .8rem;
   font:600 clamp(2.15rem,4vw,3.5rem)/1.08 "Cormorant Garamond",Georgia,serif;
-  text-align:center;text-wrap:balance;color:var(--subpage-gold);text-shadow:0 2px 18px #020b13;
+  text-align:center;text-wrap:balance;overflow-wrap:anywhere;hyphens:auto;color:var(--subpage-gold);text-shadow:0 2px 18px #020b13;
 }
 html body.sb-subpage .how-hero .hero-copy{width:100%;max-width:47rem;margin-inline:auto;text-align:center}
 html body.sb-subpage .how-hero :is(.stars,.hero-glow){display:none}
@@ -148,8 +169,7 @@ html body.sb-subpage .help-hero .help-review-notice{background:#071827bd;max-wid
  html body.sb-subpage main > :is(.help-hero,.how-hero),
  html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
    width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;min-height:0;
-   padding:30px 18px clamp(105px,32vw,175px);
-   background-image:linear-gradient(180deg,rgba(7,24,39,.60),rgba(7,24,39,.65) 45%,rgba(7,24,39,.35) 72%,rgba(7,24,39,.08) 92%),var(--sb-hero-art);
+   padding:30px 18px clamp(96px,30vw,165px);
  }
  html body.sb-subpage main > :is(.help-hero,.how-hero) h1,
  html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero h1{font-size:clamp(1.95rem,7.5vw,2.55rem);margin:.35rem auto .65rem}
