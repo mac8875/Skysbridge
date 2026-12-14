@@ -9,7 +9,7 @@ html:not(.native-app):not(.skysbridge-native) body {
   color:var(--ivory);
 }
 @supports selector(:has(*)) {
-  html:not(.native-app):not(.skysbridge-native) body:is(:has(#home),:has(#stars),.sb-subpage,.sb-wcl-page,:has(.cw-card)) {
+  html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) {
     --home-gold:#e8cc91; --home-ink:#071522; --home-panel:var(--panel-quiet); --home-line:var(--fine-line);
   }
 }
