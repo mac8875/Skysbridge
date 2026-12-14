@@ -25,15 +25,22 @@ body.bezierCurveTo(20,base+8,W-20,base+8,W-12,base-32);
 body.lineTo(W-12,bodyTop);body.quadraticCurveTo(W/2,bodyTop+38,12,bodyTop);body.closePath();
 ctx.save();ctx.clip(body);
 const waxColor=ctx.createLinearGradient(0,0,W,0);
-for(const [at,color] of [[0,"#ad8b60"],[.09,"#d1b17d"],[.28,"#f2d9a5"],[.53,"#efd3a0"],[.77,"#d4b483"],[1,"#a17e55"]])waxColor.addColorStop(at,color);
+for(const [at,color] of [[0,"#a98c64"],[.09,"#c8aa79"],[.28,"#e2c28b"],[.53,"#efd5a1"],[.77,"#d9b982"],[1,"#b08c5e"]])waxColor.addColorStop(at,color);
 ctx.fillStyle=waxColor;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 // A reflection-free, matte wax grain; stable as the candle burns.
-ctx.save();ctx.globalAlpha=.13;ctx.globalCompositeOperation="soft-light";ctx.fillStyle=ctx.createPattern(waxGrain,"repeat");ctx.fillRect(0,bodyTop,W,base-bodyTop+20);ctx.restore();
+ctx.save();ctx.globalAlpha=.24;ctx.globalCompositeOperation="soft-light";ctx.fillStyle=ctx.createPattern(waxGrain,"repeat");ctx.fillRect(0,bodyTop,W,base-bodyTop+20);ctx.restore();
 const glow=ctx.createRadialGradient(W*.48,bodyTop,4,W*.48,bodyTop,Math.max(220,base-bodyTop));
 glow.addColorStop(0,lit?"#ffcf8b70":"#f5ead815");glow.addColorStop(.5,lit?"#ffda9c25":"#ffffff00");glow.addColorStop(1,"#ffffff00");ctx.fillStyle=glow;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 const lower=ctx.createLinearGradient(0,bodyTop,0,base);lower.addColorStop(0,"#fff9ed0a");lower.addColorStop(.83,"#67543a00");lower.addColorStop(1,"#67543a35");ctx.fillStyle=lower;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 // A few subdued wax trails follow the receding rim.
-ctx.lineCap="round";for(const [x,len] of [[92,68],[514,102],[568,46]]){ctx.beginPath();ctx.moveTo(x,bodyTop-8);ctx.bezierCurveTo(x+5,bodyTop+20,x-6,bodyTop+len*(.55+.45*p),x+2,bodyTop+len*(.55+.45*p));ctx.lineWidth=12;ctx.strokeStyle="#fff6e52b";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#9d8a6d42";ctx.stroke();}
+ctx.lineCap="round";
+for(const [x,len,width] of [[42,100,14],[113,220,17],[496,155,20],[582,78,11]]){
+const end=bodyTop+len;const trail=new Path2D();trail.moveTo(x,bodyTop-10);trail.bezierCurveTo(x-7,bodyTop+35,x+9,end-45,x+2,end);
+ctx.save();ctx.translate(2,2);ctx.lineWidth=width+3;ctx.strokeStyle="#8d602b38";ctx.stroke(trail);ctx.restore();
+ctx.lineWidth=width;ctx.strokeStyle="#f5d49b75";ctx.stroke(trail);
+ctx.save();ctx.translate(-width*.24,0);ctx.lineWidth=2.8;ctx.strokeStyle="#fff4d795";ctx.stroke(trail);ctx.restore();
+ctx.beginPath();ctx.ellipse(x+2,end,width*.55,width*.8,0,0,Math.PI*2);const drop=ctx.createRadialGradient(x-1,end-4,1,x+2,end,width);drop.addColorStop(0,"#fff0c7bb");drop.addColorStop(.65,"#d9ae7088");drop.addColorStop(1,"#966e3a33");ctx.fillStyle=drop;ctx.fill();
+}
 ctx.restore();
 // Use the photographed wax rim, melted pool and wick instead of a flat drawn ellipse.
 if(wax.complete&&wax.naturalWidth){
@@ -57,7 +64,7 @@ ctx.beginPath();ctx.moveTo(W/2,top+90);ctx.quadraticCurveTo(W/2+3,top+60,W/2-2,t
 if(!lit){ctx.globalCompositeOperation="source-atop";ctx.fillStyle="#17283c20";ctx.fillRect(0,top,W,H-top);}
 ctx.restore();
 }
-function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.50*p)-.3)+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
+function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.50*p)-.85)+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
 wax.onload=render;button.disabled=true;button.addEventListener("click",()=>{if(!ready||!storageKey)return;started=Date.now();save(storageKey,started);render()});
 function reset(){ready=false;button.disabled=true;nameEl.textContent="Sky";choice.hidden=true;select.replaceChildren();children=[];started=0;storageKey="";root.classList.remove("is-lit");draw(0,false);fit()}
 async function resolve(db){const token=++generation;reset();let nextAccount="guest",list=[];
