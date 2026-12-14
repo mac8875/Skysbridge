@@ -1,0 +1,125 @@
+/* Homepage artwork. Keep all captions and links as live, localized text. */
+:root {
+  --scene-contact:url("../assets/contact-bottle-wide.webp");
+  --scene-family:url("../assets/family-jetty-wide.webp");
+  --scene-story:url("../assets/sky-dawn-wide.webp");
+}
+@media (max-width:540px) and (max-resolution:2.5dppx), (max-width:380px) {
+  :root {
+    --scene-contact:url("../assets/contact-bottle-mobile.webp");
+    --scene-family:url("../assets/family-jetty-mobile.webp");
+    --scene-story:url("../assets/sky-dawn-mobile.webp");
+  }
+}
+@media (min-width:2000px), (min-width:840px) and (min-resolution:1.5dppx),
+       (min-width:680px) and (min-resolution:2.5dppx) {
+  :root {
+    --scene-contact:url("../assets/contact-bottle-3840.webp");
+    --scene-family:url("../assets/family-jetty-3840.webp");
+    --scene-story:url("../assets/sky-dawn-3840.webp");
+  }
+}
+
+/* Extend the sky above the landscape as the text grows. */
+body:has(main > #home.hero) main > #story.story-section,
+body:has(main > #home.hero) main > #contact.contact-section,
+#community #familySharingSection > .family-heading {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#021222 url("../assets/continuous-night-sky.svg") center top / 1100px auto;
+  scroll-margin-top:100px;
+}
+body:has(main > #home.hero) main > #story.story-section {
+  --scene:var(--scene-story);
+  --ratio:1586/992;
+  padding-bottom:clamp(84px,17.5vw,204px);
+}
+body:has(main > #home.hero) main > #contact.contact-section {
+  --scene:var(--scene-contact);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:min(31.4vw,372px);
+  padding:30px 16px 42px;
+  text-align:center;
+}
+body:has(main > #home.hero) main > #contact.contact-section > * {
+  margin:0;
+  text-shadow:0 1px 5px #010915;
+}
+#contact.contact-section h2 a {
+  text-shadow:0 1px 6px #010915;
+  white-space:normal;
+  overflow-wrap:anywhere;
+}
+body:has(main > #home.hero) main > #contact.contact-section h2 {
+  margin:8px 0 12px;
+  font-size:clamp(24px,3.9vw,42px);
+}
+#contact.contact-section > p:last-child {
+  max-width:48%;
+  text-wrap:balance;
+  color:#f8f3e9;
+  font:500 clamp(17px,1.8vw,21px)/1.4 "Cormorant Garamond",Georgia,serif;
+}
+
+/* Keep the panorama in the heading, independent of invitation and member counts. */
+#community #familySharingSection:not([hidden]) {
+  --family-inset:clamp(18px,3.6vw,34px);
+  padding:0 var(--family-inset) var(--family-inset);
+}
+#community #familySharingSection > .family-heading {
+  --scene:var(--scene-family);
+  margin:0 calc(-1 * var(--family-inset)) 24px;
+  padding:28px 26%;
+  min-height:min(31.4vw,372px);
+  text-align:center;
+  text-wrap:balance;
+}
+#community #familySharingSection > .family-heading > div {min-width:0}
+#community #familySharingSection > .family-heading :is(h3,p) {
+  text-shadow:0 1px 6px #010915;
+  overflow-wrap:anywhere;
+}
+
+body:has(main > #home.hero) main > #story.story-section::after,
+body:has(main > #home.hero) main > #contact.contact-section::before,
+#community #familySharingSection > .family-heading::before {
+  content:"";
+  display:block;
+  position:absolute;
+  inset:auto 0 0;
+  z-index:-1;
+  pointer-events:none;
+  width:100%;
+  height:auto;
+  aspect-ratio:var(--ratio,3/1);
+  transform:none;
+  opacity:1;
+  background:var(--scene) center bottom / 100% 100% no-repeat;
+  -webkit-mask:linear-gradient(transparent,#000 16%);
+  mask:linear-gradient(transparent,#000 16%);
+}
+body:has(main > #home.hero) main > #contact.contact-section::after {display:none}
+@media (max-width:760px) {
+  body:has(main > #home.hero) main > #contact.contact-section,
+  #community #familySharingSection > .family-heading {
+    padding:26px 14px clamp(88px,25vw,188px);
+  }
+  body:has(main > #home.hero) main > #contact.contact-section h2 {
+    font-size:clamp(18px,5.6vw,32px);
+    max-width:100%;
+  }
+  #contact.contact-section > p:last-child {max-width:34ch}
+  #community #familySharingSection > .family-heading {
+    flex-direction:column;
+    gap:6px;
+    margin-bottom:18px;
+  }
+}
+/* Lift the letters where longer lines pass in front of the Milky Way. */
+body:has(main > #home.hero) main > #story.story-section .story-text > p {
+  text-shadow:0 1px 3px #010c19,0 0 9px #010c19;
+}
