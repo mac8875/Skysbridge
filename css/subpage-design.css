@@ -109,3 +109,47 @@ html body.sb-subpage .help-hero .help-memorial-action .button:hover,
 html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
   color:#071827;background:#f1cf85;border-color:#f1cf85;
 }
+
+/* Golden Light: original illustrated hero backgrounds, shared by all five languages. */
+html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path.avif")}
+html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge.avif")}
+html body.sb-subpage main > :is(.help-hero,.how-hero){
+  box-sizing:border-box;
+  width:min(calc(100% - 32px),1180px);
+  max-width:1180px;
+  margin:clamp(16px,3vw,38px) auto clamp(28px,4vw,48px);
+  min-height:0;
+  padding:clamp(28px,4.7vw,60px) clamp(18px,4.6vw,58px) clamp(165px,31vw,365px);
+  text-align:center;
+  border:1px solid #e8bf7155;
+  border-radius:clamp(20px,3vw,30px);
+  background-color:#071827;
+  background-image:linear-gradient(180deg,#071827 0%,#071827ed 23%,#071827b0 44%,#07182700 76%,#07182708 91%,#071827d9 100%),var(--sb-hero-art);
+  background-position:center,bottom center;
+  background-size:100% 100%,100% auto;
+  background-repeat:no-repeat;
+  box-shadow:0 16px 56px #020b1330;
+  overflow:hidden;
+}
+html:not(.skysbridge-native) body.sb-subpage .help-page .help-hero{max-width:1180px}
+html body.sb-subpage main > :is(.help-hero,.how-hero) h1{
+  font-size:clamp(2.25rem,4.6vw,4rem);
+  line-height:1.06;
+  max-width:48rem;
+  text-wrap:balance;
+  color:var(--subpage-gold);
+  text-shadow:0 2px 20px #020b13;
+}
+html body.sb-subpage .how-hero .hero-copy{max-width:48rem;text-align:center}
+html body.sb-subpage .how-hero :is(.stars,.hero-glow){display:none}
+html body.sb-subpage main > :is(.help-hero,.how-hero) :is(p, .hero-intro){text-shadow:0 1px 10px #020b13}
+html body.sb-subpage .help-hero .help-review-notice{background:#071827e6}
+@media(max-width:600px){
+ html body.sb-subpage main > :is(.help-hero,.how-hero){
+   width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;
+   padding:26px 16px max(150px,47vw);
+   background-image:linear-gradient(180deg,#071827 0%,#071827 50%,#071827de 65%,#07182700 83%,#07182700 93%,#071827a6 100%),var(--sb-hero-art);
+ }
+ html body.sb-subpage main > :is(.help-hero,.how-hero) h1{font-size:clamp(1.95rem,8.4vw,2.55rem)}
+ html body.sb-subpage .help-hero > p:not(.eyebrow){margin-top:.85rem}
+}
