@@ -84,3 +84,31 @@ html:not(.native-app):not(.skysbridge-native) body .approved-memory-card .button
 html:not(.native-app):not(.skysbridge-native) body :is(#memoryForm,#community,main,.modal) :is(.memory-photo-help,.memory-photo-filename,.memory-intro,.notice:not(.error,.success),.memory-notice:not(.error,.success),.wall-status,.form-hint) {color:var(--muted)!important}
 html:not(.native-app):not(.skysbridge-native) body :is(#home,#community,#support,#story,#contact,#stars,.sb-subpage main,.memory-section,.cw-card) :is(h1,h2,h3,.eyebrow):not(#memorialGrid *,.sb-mc-hero *,#adminPanel *) {color:var(--gold)!important}
 html:not(.native-app):not(.skysbridge-native) body :is(main,#community,#support,#story,#contact,.memory-section) :is(.support-card,.help-card,.how-note,.story-text,.seo-content,.guideline-card,.sky-story-article,.approved-memory-card) p:not(.eyebrow,.notice,.error,.success) {color:var(--ivory)!important}
+
+/* Keep the 44px tap target independent of the visible ring and glyph. */
+@media(max-width:1600px) {
+  html:not(.native-app):not(.skysbridge-native) body .site-header button.menu-button[aria-expanded="true"]::before {
+    width:26px;height:26px;border-color:var(--fine-line);background:var(--night);
+  }
+  html:not(.native-app):not(.skysbridge-native) body .site-header button.menu-button[aria-expanded="true"]::after {
+    width:16px;height:16px;background-color:var(--gold);
+  }
+}
+/* Show the entire 3:1 shoreline, including both ends on narrow cards. */
+html:not(.native-app):not(.skysbridge-native) #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article)::before {
+  width:100%;left:0;transform:none;aspect-ratio:3/1;background-size:contain;
+}
+@container (max-width:670px) {
+  html:not(.native-app):not(.skysbridge-native) #community :is(#guestCommunity,#roomArea) > .room-grid > article:last-child {
+    padding-bottom:calc(26cqw + 18px);
+  }
+}
+/* Feather only the empty sky above the artwork. */
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > #story.story-section::after,
+html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main > #contact.contact-section::before,
+html:not(.native-app):not(.skysbridge-native) #community #familySharingSection > .family-heading::before,
+html:not(.native-app):not(.skysbridge-native) #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article)::before,
+html:not(.native-app):not(.skysbridge-native) body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
+  -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 7%,rgba(0,0,0,.84) 23%,black 31%);
+  mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 7%,rgba(0,0,0,.84) 23%,black 31%);
+}
