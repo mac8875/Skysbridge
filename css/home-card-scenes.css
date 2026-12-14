@@ -264,3 +264,21 @@ html body main #stars > .wall-first-intro .wall-controls label {color:#e8cc91}
 @container (max-width:325px) {
   html body main #stars > .wall-first-intro .wall-controls {grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* The sky and its controls share one outline in embedded mode. */
+html body main #stars > #memorialGrid.celestial-wall:not(.is-fullscreen):has(+ .sky-settings-panel) {
+  width:min(100%,1120px)!important;max-width:1120px!important;margin:0 auto!important;
+  border:1px solid #e8cc9166!important;border-bottom:0!important;
+  border-radius:20px 20px 0 0!important;
+}
+html body main #stars > #memorialGrid + .sky-settings-panel {
+  width:min(100%,1120px)!important;max-width:1120px!important;margin:0 auto!important;
+  border:1px solid #e8cc9166!important;border-top-color:#e8cc914d!important;
+  border-radius:0 0 20px 20px!important;padding:14px 12px 16px;
+  background:#071522!important;box-shadow:none!important;
+}
+#stars > #memorialGrid + .sky-settings-panel .sky-layer-settings {
+  max-width:30rem;margin-inline:auto;
+}
+#stars > .sky-settings-panel .sky-layer-settings legend {color:#e8cc91;padding-bottom:10px;font-size:1.15rem}
+#stars > .sky-settings-panel + .wall-primary-actions {margin-top:20px}
