@@ -386,3 +386,51 @@ html body .sb-memorial-card .sb-mc-hero--compact p:not(.eyebrow){color:#e2e7ee;t
   html body .modal-card.sb-memorial-card{border:1px solid CanvasText}
   .sb-mc-plate,.sb-candle__glow,.sb-candle__pool{display:none}
 }
+
+/* Private memories only. Leave the candle scene and photo content untouched. */
+html body .sb-memorial-card .sb-mc-article > .memory-section {
+  background:linear-gradient(90deg,#07182730,#081b2ea6 30% 70%,#07182730),
+    url("../assets/sky-first-light.webp") center top / 100% auto repeat-y,#081b2e;
+  border:1px solid #f1cf857a;
+  padding:clamp(14px,4vw,28px);
+  --memory-gold:#f1cf85;
+}
+.sb-memorial-card .memory-section .approved-memory-card {
+  background:#061627b8;border-color:#f1cf854d;
+}
+.sb-memorial-card .memory-section #memoryForm {
+  gap:16px; grid-template-columns:minmax(0,1fr);
+}
+.sb-memorial-card .memory-section #memoryForm label {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
+  font:600 1.16rem/1.25 "Cormorant Garamond",Georgia,serif;
+  color:var(--memory-gold);text-align:center;letter-spacing:normal;text-transform:none;
+}
+.sb-memorial-card .memory-section #memoryForm :is(input[name="author_name"],textarea) {
+  width:100%;min-width:0;box-sizing:border-box;margin:0;
+  background:linear-gradient(150deg,#112d45e8,#071a2cf5);
+  border:1px solid #f1cf8580;border-radius:14px;padding:12px 14px;
+  color:#f8f3e9;font:400 1rem/1.5 Inter,sans-serif;text-align:start;
+}
+.sb-memorial-card .memory-section #memoryForm textarea {min-height:124px;resize:vertical}
+.sb-memorial-card .memory-section #memoryForm label.memory-photo-field {
+  padding:14px 10px;background:#091e32cc;border:1px solid #f1cf8559;border-radius:16px;
+}
+html body .sb-memorial-card .memory-section #memoryForm .memory-photo-field .button.memory-photo-picker {
+  background:#081b2e!important;color:#f1cf85!important;
+  border:1px solid #f1cf8599!important;margin:2px auto!important;
+  width:auto!important;max-width:100%;min-height:44px!important;
+  padding:9px 18px!important;white-space:normal;justify-content:center;
+  gap:10px;font:600 1.05rem/1.25 "Cormorant Garamond",Georgia,serif!important;
+}
+.memory-section #memoryForm .memory-photo-picker::before {
+  content:"";width:18px;height:18px;flex:none;
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f1cf85' stroke-width='1.5'%3E%3Crect x='2' y='3' width='20' height='18' rx='3'/%3E%3Ccircle cx='8' cy='9' r='2'/%3E%3Cpath d='m3 18 5-4 3 2 5-6 6 7'/%3E%3C/svg%3E");
+}
+.memory-section #memoryForm :is(.memory-photo-filename,.memory-photo-help) {
+  color:#cedae5;overflow-wrap:anywhere;font:400 .84rem/1.5 Inter,sans-serif;
+}
+.memory-section #memoryForm :is(input[name="author_name"],textarea):focus,
+.memory-section #memoryForm .memory-photo-field:focus-within .memory-photo-picker {
+  outline:2px solid #f1cf85;outline-offset:2px;
+}
