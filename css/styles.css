@@ -2181,3 +2181,35 @@ html body footer nav a {
   background:linear-gradient(110deg,#07192acc,#0c253cb3),url("../assets/sky-first-light.webp") center 22% / cover no-repeat!important;
   font-family:"Cormorant Garamond",Georgia,serif;
 }
+
+/* Same button geometry for both navigation states, independent of font metrics. */
+@media (max-width:1600px) {
+  html body .site-header .header-tools button.menu-button {
+    box-sizing:border-box;
+    position:relative;
+    width:44px; min-width:44px; max-width:44px; flex:0 0 44px;
+    height:44px; padding:0; margin:0 -8px 0 -5px;
+    font-size:0!important; line-height:0; border:0;
+    background:transparent; color:#e8bf71;
+    cursor:pointer;
+  }
+  html body .site-header button.menu-button::before,
+  html body .site-header button.menu-button::after {
+    content:""; position:absolute; top:50%; left:50%;
+    width:20px; height:2px; border-radius:2px;
+    transform:translate(-50%,-50%); background:currentColor;
+    pointer-events:none;
+  }
+  html body .site-header button.menu-button::before {
+    box-shadow:0 -6px currentColor,0 6px currentColor;
+  }
+  html body .site-header button.menu-button[aria-expanded="true"]::before {
+    width:26px; transform:translate(-50%,-50%) rotate(45deg); box-shadow:none;
+  }
+  html body .site-header button.menu-button[aria-expanded="true"]::after {
+    width:26px; transform:translate(-50%,-50%) rotate(-45deg);
+  }
+  html body .site-header button.menu-button:focus-visible {
+    outline:2px solid currentColor; outline-offset:-4px; border-radius:10px;
+  }
+}
