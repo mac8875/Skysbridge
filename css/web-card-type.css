@@ -1,0 +1,52 @@
+/* Web cards only. Preserve imagery, controls with icons, and status colours. */
+html:not(.native-app):not(.skysbridge-native) body {
+ --card-serif:"Cormorant Garamond",Georgia,serif;
+ --card-ui:Inter,Arial,sans-serif;
+ --card-gold:#e8cc91; --card-copy:#f5f0e6; --card-note:#b8c3ce;
+ --card-line:rgb(232 204 145 / 35%);
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.modal-card,.sb-memorial-card,.sb-family-welcome-card,.memory-section,.cw-card,.scene) {
+ --gold:var(--card-gold);--gold-soft:var(--card-gold);--ivory:var(--card-copy);
+ --sb-mc-gold:var(--card-gold);--sb-mc-gold-soft:var(--card-gold);
+ --sb-mc-ivory:var(--card-copy);--sb-mc-line:var(--card-line);--memory-gold:var(--card-gold);
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#modalContent,#community,#support,#stars,#home,main,.modal-card,.scene,.cw-card) :is(h1,h2,h3,h4,.approved-memories-heading,.sb-fc-title,.sb-welcome-child strong):not(#memorialGrid *, .error,.success),
+html:not(.native-app):not(.skysbridge-native) body .sb-memorial-card .sb-mc-hero h2#modalTitle {
+ font-family:var(--card-serif)!important;color:var(--card-gold)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#modalContent,#roomView,.sb-memorial-card,.memory-section,.post-card,.sb-family-welcome-card) :is(.approved-memory-message,.memorial-detail-story,.star-story-copy,.star-remembrance-subtitle,.sb-welcome-sentence,.post-card > p),
+html:not(.native-app):not(.skysbridge-native) body :is(#story,.sky-story-article,.story-text,.support-card,.help-card,.room-card,.dashboard-card,.how-note,.guideline-card,.special-day-preview,.seo-content,.seo-callout,.privacy-section,.cw-card,.scene,.memorial-detail-story,.star-story-copy) > p:not(.eyebrow,.room-status,.notice,.note,.feedback,.error,.success,.date-note,.help-review-notice,.help-disclaimer,.memory-intro) {
+ font-family:var(--card-serif)!important;color:var(--card-copy)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(#modalContent,.memory-section,#roomView) :is(.approved-memory-message,.post-card > p,.star-story-copy,.memorial-detail-story) {
+ font-size:clamp(1.15rem,2vw,1.32rem);font-weight:500;line-height:1.52;overflow-wrap:anywhere;
+}
+html:not(.native-app):not(.skysbridge-native) body #modalContent .memory-section .approved-memories .approved-memory-card p.approved-memory-author,
+html:not(.native-app):not(.skysbridge-native) body :is(#modalContent,#roomView,.sb-memorial-card) :is(.post-meta,.memorial-detail-meta,.post-meta strong,.post-meta span) {
+ font-family:var(--card-ui)!important;color:var(--card-gold)!important;font-size:.875rem;line-height:1.5;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.modal-card,#modalContent,#memoryForm,#community,main,.scene) :is(.sb-fc-note:not(.sb-fc-note--state),.sb-fc-hint,.sb-fc-how__text,.memory-intro,.memory-photo-help,.memory-photo-filename,.memory-notice,.form-hint,.post-form-footer small,.wall-status,.foot .note,.help-review-notice):not(.success,.error,[role=alert]) {
+ font-family:var(--card-ui)!important;color:var(--card-note)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(main,#modalContent,#community,#stars,#memoryForm,.modal-card,.scene,.cw-card) :is(input:not([type]),input[type=text],input[type=email],input[type=search],input[type=password],input[type=date],textarea,select) {
+ font-family:var(--card-ui)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(main,#modalContent,#community,#stars,#memoryForm,.modal-card,.scene,.cw-card) :is(.button,.sb-fc-summary,.sb-fc-how__summary,.sb-fc-panel button,.memorial-love-button,.primary,.secondary,.memory-photo-picker):not(.button-danger,.modal-close,.menu-button,.memorial-greeting-sound-toggle,.cw-close) {
+ font-family:var(--card-serif)!important;font-weight:600;
+}
+html:not(.native-app):not(.skysbridge-native) body .sb-memorial-card .sb-fc-settings--start > .sb-fc-summary {
+ background:var(--card-gold);color:#071522;border-color:var(--card-gold);box-shadow:none;font-size:1.1rem;
+}
+html:not(.native-app):not(.skysbridge-native) body :is(.modal-card,#roomView,#memberPanel,#familySharingSection,.admin-card,.post-card,.memory-section,.help-card,.room-card,.support-card,.guideline-card,.sky-story-article,.cw-card,.how-note,.special-day-preview,.seo-callout) {
+ border-color:var(--card-line)!important;
+}
+html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-close {
+ box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;padding:0;
+ border:0;background:transparent;box-shadow:none;font-size:0!important;line-height:0;gap:0;
+}
+html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-close::before {
+ content:"";width:26px;height:26px;box-sizing:border-box;border-radius:50%;
+ border:1px solid var(--card-line);
+ background:#071522 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 3l10 10M13 3L3 13' stroke='%23e8cc91' stroke-width='1.4' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat;
+}
+html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-close:focus-visible {outline:2px solid var(--card-gold);outline-offset:-3px}
