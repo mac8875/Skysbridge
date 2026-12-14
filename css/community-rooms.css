@@ -55,8 +55,8 @@
 }
 /* Reserve the lower half of the panorama in the final row, even with
    dynamically added rooms or longer translations. */
-#community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(3n+1):nth-last-child(-n+3),
-#community :is(#guestCommunity,#roomArea) > .room-grid > article:nth-child(3n+1):nth-last-child(-n+3) ~ article {
+#community :is(#guestCommunity,#roomArea) > .room-grid > article:where(:nth-child(3n+1):nth-last-child(-n+3)),
+#community :is(#guestCommunity,#roomArea) > .room-grid > article:where(:nth-child(3n+1):nth-last-child(-n+3)) ~ article {
   padding-bottom:var(--lake-space);
   padding-bottom:max(130px,19cqw);
 }
