@@ -116,9 +116,8 @@ html body :is(.language-switch a,.top .language button):hover{color:var(--sb-ui-
 html body :is(.language-switch a.is-active,.top .language button[aria-pressed="true"]):hover{color:#17202a}
 html body :is(.language-switch a,.top .language button):focus-visible{outline:2px solid var(--sb-ui-gold-soft);outline-offset:2px}
 @media(max-width:900px){html body :is(.language-switch a,.top .language button){min-width:36px;height:32px;padding:0 8px}}
-@media(max-width:600px){html body :is(.language-switch a,.top .language button){min-width:32px;height:30px;padding:0 7px;font-size:11px}}
-@media(max-width:420px){html body :is(.language-switch a,.top .language button){min-width:27px;height:30px;padding:0 4px;font-size:10px}}
-@media(max-width:380px){html body :is(.language-switch,.top .language){padding:2px}html body :is(.language-switch a,.top .language button){min-width:22px;height:26px;padding:0 2px;font-size:9px}}
+@media(max-width:600px){html body :is(.language-switch a,.top .language button){min-width:27px;height:30px;padding:0 4px;font-size:10px}}
+@media(max-width:420px){html body :is(.language-switch,.top .language){padding:2px}html body :is(.language-switch a,.top .language button){min-width:22px;height:26px;padding:0 2px;font-size:9px}}
 /* Identical thin X with a generous hit target; never on top of a text heading. */
 html body :is(.modal-card .modal-close,.sky-native-close,.dialog-close,.cw-close,.sb-wcl .wcl-top .wcl-close,.android-beta-banner__close){
   box-sizing:border-box;display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;
@@ -128,6 +127,8 @@ html body :is(.modal-card .modal-close,.sky-native-close,.dialog-close,.cw-close
 }
 html body :is(.modal-card .modal-close,.sky-native-close,.dialog-close,.cw-close,.sb-wcl .wcl-top .wcl-close,.android-beta-banner__close)::before{
   content:"";display:block;width:19px;height:19px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
   mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;
   pointer-events:none
 }
