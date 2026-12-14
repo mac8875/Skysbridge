@@ -181,7 +181,41 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
 }
 #stars .wall-controls {margin:0 auto .5rem!important; padding:.5rem!important; gap:.5rem!important}
 #stars .wall-status {margin:.55rem auto!important}
-#stars #memorialGrid + .sky-layer-settings {margin:1rem auto}
+/* Frame the legend and controls together, including seasonal additions. */
+#stars > .sky-settings-panel {
+  box-sizing:border-box; width:100%; max-width:32rem;
+  margin:1.5rem auto 0; padding:1rem clamp(.65rem,3vw,1.25rem);
+  border:1px solid #e8bf7166; border-radius:1.1rem;
+  background:linear-gradient(180deg,#071a2d77,#081b2e 96%),
+    url("../assets/sky-first-light.webp") center top/cover no-repeat;
+}
+#stars .sky-settings-panel .sky-layer-settings {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+  width:100%; min-inline-size:0; box-sizing:border-box;
+  gap:8px; margin:0; padding:0; align-items:stretch;
+}
+#stars .sky-layer-settings legend {
+  float:none; width:100%; padding:0 0 14px; margin:0;
+  color:#f4d792; text-align:center;
+  font:600 1.32rem/1.2 "Cormorant Garamond",Georgia,serif; letter-spacing:.025em;
+}
+#stars .sky-layer-toggle {
+  box-sizing:border-box; min-width:0; min-height:44px;
+  justify-content:center; padding:.4rem .45rem; gap:.45rem;
+  font:600 1.08rem/1.15 "Cormorant Garamond",Georgia,serif;
+  background:#051627b8; border-color:#efd28e50; text-align:center;
+}
+#stars .sky-layer-toggle input {flex:none}
+#stars .sky-layer-toggle span {overflow-wrap:anywhere}
+#stars .sky-layer-settings:has(#christmas-sound-control) {
+  grid-template-columns:calc(50% - 4px) minmax(0,1fr) 44px;
+}
+#stars .sky-layer-settings:has(#christmas-sound-control) > label:nth-of-type(2) {grid-column:2 / -1}
+#stars .sky-layer-settings > label:nth-of-type(3) {grid-column:1 / -1}
+#stars .sky-layer-settings:has(#christmas-sound-control) > label:nth-of-type(3) {grid-column:1 / 3}
+#stars .sky-layer-settings #christmas-sound-control {
+  width:44px; min-width:44px; max-width:44px; height:44px; align-self:center;
+}
 @media(max-width:700px){
   #stars .wall-controls:not(:has(#memorialSort[hidden],label[hidden])) {
     display:grid;grid-template-columns:repeat(2,minmax(0,1fr))!important;
