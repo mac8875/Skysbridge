@@ -455,3 +455,23 @@ html body .memory-section .approved-memory-card .approved-memory-actions button.
   outline:2px solid #e8cc91;outline-offset:1px;
 }
 html body .memory-section .approved-memory-card .approved-memory-actions button.button-danger:disabled {opacity:.5}
+
+/* Display the original image ratio, using the modal width without letterboxing. */
+html body .sb-memorial-card .sb-mc-article > .memory-section {
+  --memory-gutter:clamp(14px,4vw,28px);
+  --memory-inset:clamp(12px,4vw,36px);
+  padding-inline:var(--memory-gutter);
+  margin-inline:var(--memory-inset);
+}
+html body .sb-memorial-card .memory-section .approved-memory-card:has(> .approved-memory-photo) {
+  padding-inline:0;
+  overflow:visible;
+}
+html body .sb-memorial-card .memory-section .approved-memory-card > .approved-memory-photo {
+  width:auto;max-width:none;padding:0;
+  margin:0 calc(8px - var(--memory-gutter) - var(--memory-inset)) 16px;
+}
+html body .sb-memorial-card .memory-section .approved-memory-photo > img {
+  display:block;width:100%;max-width:100%;height:auto;max-height:none;
+  margin:0;object-fit:contain;background:transparent;border-radius:12px;
+}
