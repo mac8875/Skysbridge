@@ -18,7 +18,7 @@ html:not(.native-app):not(.skysbridge-native) body .site-header nav.main-nav.ope
 html:not(.native-app):not(.skysbridge-native) body :is(main,footer,#community,#stars,#home,.modal) :is(
   #memberPanel,#familySharingSection,#myMemorialSection,#adminPanel .admin-card,#roomView,
   .support-card,.help-card,.guideline-card,.how-note,.special-day-preview,.help-disclaimer,
-  .how-steps .room-card,.seo-content,.seo-callout,.sky-story-article,.dashboard-card,.post-card,
+  .how-steps .room-card,.seo-content,.seo-callout,.sky-story-article,.dashboard-card:not(.room-grid > article),.post-card,
   .sky-settings-panel,.wall-controls,.auth-modal-card,.sb-family-welcome-card
 ) {
   background:var(--panel-quiet)!important;
