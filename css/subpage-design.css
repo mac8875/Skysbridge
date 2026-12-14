@@ -113,18 +113,26 @@ html body.sb-subpage .help-hero .help-memorial-action .button:focus-visible{
 /* Keep the landscape anchored to the width of the frame. Longer translations
    extend the night sky above it without enlarging or cropping the artwork. */
 html body.sb-subpage main > .help-hero{
-  --sb-hero-art:url("../assets/help-golden-path-1672.webp");
+  --sb-hero-art:url("../assets/help-lighthouse-1672.webp");
+  /* Feather only the Milky Way above the lantern. */
+  --sb-sky-shade:radial-gradient(ellipse 24% 30% at 90% 21%,#03162c70 0%,#03162c59 65%,transparent 100%);
 }
 html body.sb-subpage main > .seo-hero{
   --sb-hero-art:url("../assets/remembrance-boat-1672.webp");
 }
 html body.sb-subpage main > .how-hero{
-  --sb-hero-art:url("../assets/how-golden-bridge-1672.webp");
+  --sb-hero-art:url("../assets/how-wooden-bridge-1672.webp");
+  /* The arch of stars is on the opposite side of the bridge scene. */
+  --sb-sky-shade:radial-gradient(ellipse 28% 38% at 11% 28%,#03162c75 0%,#03162c61 66%,transparent 100%);
+}
+@media (max-width:540px) and (max-resolution:2.5dppx), (max-width:360px) {
+  html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-lighthouse-1080.webp")}
+  html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-wooden-bridge-1080.webp")}
 }
 @media (min-width:2000px), (min-width:840px) and (min-resolution:1.25dppx), (min-width:580px) and (min-resolution:2.5dppx){
-  html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-golden-path-4k.webp")}
+  html body.sb-subpage main > .help-hero{--sb-hero-art:url("../assets/help-lighthouse-3840.webp")}
   html body.sb-subpage main > .seo-hero{--sb-hero-art:url("../assets/remembrance-boat-3840.webp")}
-  html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-golden-bridge-4k.webp")}
+  html body.sb-subpage main > .how-hero{--sb-hero-art:url("../assets/how-wooden-bridge-3840.webp")}
 }
 html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero),
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
@@ -140,7 +148,8 @@ html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
 html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before{
   content:"";pointer-events:none;position:absolute;z-index:-2;
   inset:auto 0 0;width:100%;height:auto;aspect-ratio:16/9;
-  background:radial-gradient(ellipse 47% 56% at 50% 32%,#021123a6 0%,#02112372 56%,transparent 100%),
+  background:var(--sb-sky-shade,linear-gradient(transparent,transparent)),
+             radial-gradient(ellipse 47% 56% at 50% 32%,#021123a6 0%,#02112372 56%,transparent 100%),
              var(--sb-hero-art) center bottom / 100% 100% no-repeat;
   -webkit-mask-image:linear-gradient(transparent,#000 20%);
   mask-image:linear-gradient(transparent,#000 20%);
@@ -196,4 +205,13 @@ html body.sb-subpage main > .seo-hero .seo-actions{justify-content:center;margin
     padding-bottom:43vw;
   }
   html body.sb-subpage main > .seo-hero::before{aspect-ratio:1}
+}
+
+/* Reserve the lighthouse and bridge below page actions on narrow screens. */
+html body.sb-subpage main > .help-hero,
+html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero {
+  padding-bottom:clamp(118px,calc(30vw + 24px),332px);
+}
+html body.sb-subpage main > .how-hero {
+  padding-bottom:clamp(112px,calc(24vw + 16px),288px);
 }
