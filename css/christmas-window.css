@@ -56,5 +56,5 @@ body .cw-card .sky-objects #sleigh{top:7px;width:150px;height:60px}
   background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;
 }
 .cw-frost-defs{position:absolute;width:0;height:0;pointer-events:none}
-.cw-window::after{content:"";position:absolute;bottom:17.6%;left:38%;width:27%;height:2.1%;background:radial-gradient(ellipse,#1b110b80,transparent 72%);z-index:3;pointer-events:none}
+.cw-window::after{content:"";position:absolute;bottom:17.8%;left:33.5%;width:36%;height:3.2%;border-radius:50%;background:radial-gradient(ellipse at 50% 43%,#49331c 0%,#77532c 43%,#b08a50 62%,#d4af70 76%,#866035 89%,#51351d 100%);box-shadow:inset 0 1px 2px #f0d4a180,inset 0 -2px 2px #402b1bbb,0 2px 3px #211308a0,0 5px 9px #180e0860;z-index:3;pointer-events:none}
 .cw-flame svg{display:block;overflow:visible}

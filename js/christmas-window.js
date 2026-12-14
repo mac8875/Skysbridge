@@ -2,6 +2,7 @@
 (()=>{"use strict";
 const $=id=>document.getElementById(id),root=$("cw-window"),nameEl=$("cw-name"),button=$("light"),choice=$("cw-choice"),select=$("cw-children"),cv=$("cw-wax");if(!root||!cv||!button)return;
 const ctx=cv.getContext("2d"),wax=new Image(),rimLayer=document.createElement("canvas");rimLayer.width=cv.width;rimLayer.height=240;const rimCtx=rimLayer.getContext("2d");const waxFilter="saturate(.80) brightness(1.04) contrast(.91)";wax.src="assets/christmas-window/wax.webp";
+const waxGrain=document.createElement("canvas");waxGrain.width=waxGrain.height=128;const grainCtx=waxGrain.getContext("2d");const grain=grainCtx.createImageData(128,128);let seed=173;for(let i=0;i<grain.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const v=75+(seed>>>24)*.42;grain.data[i]=grain.data[i+1]=grain.data[i+2]=v;grain.data[i+3]=255;}grainCtx.putImageData(grain,0,0);
 const WORDS={
 de:["Weihnachtskerze anzünden","Deine Kerze leuchtet","Für 24 Stunden leuchtet dein Licht.","Deine Kerze ist erloschen. Für immer geliebt.","Kind auswählen"],
 en:["Light a Christmas candle","Your candle is shining","Your light shines for 24 hours.","Your candle has gone out. Loved forever.","Choose a child"],
@@ -24,16 +25,16 @@ body.bezierCurveTo(20,base+8,W-20,base+8,W-12,base-32);
 body.lineTo(W-12,bodyTop);body.quadraticCurveTo(W/2,bodyTop+38,12,bodyTop);body.closePath();
 ctx.save();ctx.clip(body);
 const waxColor=ctx.createLinearGradient(0,0,W,0);
-for(const [at,color] of [[0,"#96703b"],[.09,"#c18c43"],[.28,"#edc578"],[.53,"#e4b86a"],[.77,"#c99a52"],[1,"#876037"]])waxColor.addColorStop(at,color);
+for(const [at,color] of [[0,"#ad8b60"],[.09,"#d1b17d"],[.28,"#f2d9a5"],[.53,"#efd3a0"],[.77,"#d4b483"],[1,"#a17e55"]])waxColor.addColorStop(at,color);
 ctx.fillStyle=waxColor;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
-if(wax.complete&&wax.naturalWidth){ctx.save();ctx.globalAlpha=1;ctx.globalCompositeOperation="source-over";ctx.filter=waxFilter;ctx.drawImage(wax,0,263,325,137,0,bodyTop,W,base-bodyTop+20);ctx.restore();}
+// A reflection-free, matte wax grain; stable as the candle burns.
+ctx.save();ctx.globalAlpha=.13;ctx.globalCompositeOperation="soft-light";ctx.fillStyle=ctx.createPattern(waxGrain,"repeat");ctx.fillRect(0,bodyTop,W,base-bodyTop+20);ctx.restore();
 const glow=ctx.createRadialGradient(W*.48,bodyTop,4,W*.48,bodyTop,Math.max(220,base-bodyTop));
 glow.addColorStop(0,lit?"#ffcf8b70":"#f5ead815");glow.addColorStop(.5,lit?"#ffda9c25":"#ffffff00");glow.addColorStop(1,"#ffffff00");ctx.fillStyle=glow;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
 const lower=ctx.createLinearGradient(0,bodyTop,0,base);lower.addColorStop(0,"#fff9ed0a");lower.addColorStop(.83,"#67543a00");lower.addColorStop(1,"#67543a35");ctx.fillStyle=lower;ctx.fillRect(0,bodyTop,W,base-bodyTop+20);
-// A few subdued wax trails follow the receding rim; never scale the engraving.
-ctx.lineCap="round";for(const [x,len] of [[92,68],[514,102],[568,46]]){ctx.beginPath();ctx.moveTo(x,bodyTop-8);ctx.bezierCurveTo(x+5,bodyTop+20,x-6,bodyTop+len*(.55+.45*p),x+2,bodyTop+len*(.55+.45*p));ctx.lineWidth=18;ctx.strokeStyle="#fff6e558";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#9d8a6d42";ctx.stroke();}
-const heart=new Path2D("M325 805 C280 770 246 745 258 710 C271 676 309 684 325 707 C341 684 379 676 392 710 C404 745 370 770 325 805 Z");
-ctx.save();ctx.lineWidth=7;ctx.strokeStyle="#65513f91";ctx.stroke(heart);ctx.translate(0,2);ctx.lineWidth=4;ctx.strokeStyle="#fff4dbb8";ctx.stroke(heart);ctx.restore();ctx.restore();
+// A few subdued wax trails follow the receding rim.
+ctx.lineCap="round";for(const [x,len] of [[92,68],[514,102],[568,46]]){ctx.beginPath();ctx.moveTo(x,bodyTop-8);ctx.bezierCurveTo(x+5,bodyTop+20,x-6,bodyTop+len*(.55+.45*p),x+2,bodyTop+len*(.55+.45*p));ctx.lineWidth=12;ctx.strokeStyle="#fff6e52b";ctx.stroke();ctx.lineWidth=3;ctx.strokeStyle="#9d8a6d42";ctx.stroke();}
+ctx.restore();
 // Use the photographed wax rim, melted pool and wick instead of a flat drawn ellipse.
 if(wax.complete&&wax.naturalWidth){
 // Blend the photographed rim into the matching gold wax body over a broad overlap.
