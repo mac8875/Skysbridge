@@ -113,31 +113,13 @@ html:not(.native-app):not(.skysbridge-native) body.sb-subpage main > :is(.help-h
   mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 7%,rgba(0,0,0,.84) 23%,black 31%);
 }
 
-/* A continuous sky behind live text. Only sample the upper sky in the
-   backdrop. The foreground below retains the full native scene width. */
+/* Crisp vector sky behind each original landscape. */
 html body:has(main > #home.hero) main > #contact.contact-section,
 html body:has(main > #home.hero) main > #story.story-section,
 html body #community #familySharingSection > .family-heading,
 html body #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article),
 html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) {
-  --sky-source:var(--scene,var(--lake,var(--sb-hero-art)));
-  background-image:url("../assets/continuous-night-sky.svg"),
-    linear-gradient(#07152266,#071522ab 68%,#071522),
-    var(--sky-source)!important;
-  background-size:1100px auto,100% 100%,auto min(260%,2200px)!important;
-  background-position:center top,center,var(--sky-x,50%) top!important;
-  background-repeat:repeat-y,no-repeat,no-repeat!important;
-  background-color:#071522!important;
-}
-html body:has(main > #home.hero) main > #contact.contact-section {
-  --sky-x:22%;
-  background-size:1100px auto,100% 100%,auto 176%!important;
-}
-html body #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article) {
-  --sky-source:var(--lake);
-}
-html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) {
-  --sky-source:var(--sb-hero-art);
+  background:#071522 url("../assets/continuous-night-sky.svg") center top / 1100px auto repeat-y!important;
 }
 html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::after {content:none}
 html body:has(main > #home.hero) main > #story.story-section::after,
@@ -148,3 +130,21 @@ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
   -webkit-mask-image:linear-gradient(transparent,#0001 6%,#0005 15%,#000b 26%,#000f 39%)!important;
   mask-image:linear-gradient(transparent,#0001 6%,#0005 15%,#000b 26%,#000f 39%)!important;
 }
+
+#stars.stars-section {margin-top:0!important;padding-top:14px!important}
+#stars > .wall-first-intro {
+  isolation:isolate;overflow:hidden;position:relative;box-sizing:border-box;
+  width:100%;max-width:50rem;container-type:inline-size;
+  margin:0 auto 14px;padding:0 0 18px;
+  border:1px solid rgb(232 204 145 / 46%);border-radius:20px;
+  background:#071522 url("../assets/continuous-night-sky.svg") center top/1100px auto;
+}
+#stars > .wall-first-intro::before {
+  top:0;left:0;width:100%;height:auto;aspect-ratio:1122/1402;
+  transform:translateY(-40%);background-position:center top;background-size:100% auto;
+  -webkit-mask-image:linear-gradient(black 86%,transparent);
+  mask-image:linear-gradient(black 86%,transparent);mask-composite:add;
+}
+#stars > .wall-first-intro .eyebrow {padding:26% 10px 0;font-size:clamp(.75rem,3.85vw,1rem)}
+#stars > .wall-first-intro h2 {padding-inline:6px;text-wrap:balance;font-size:clamp(1.6rem,8.4cqw,3.6rem)}
+#stars > .wall-first-intro #christmas-special-link {margin:14px auto 0!important;max-width:calc(100% - 18px);white-space:normal}
