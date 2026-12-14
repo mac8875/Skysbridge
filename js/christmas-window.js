@@ -10,10 +10,10 @@ es:["Encender una vela de Navidad","Tu vela está encendida","Tu luz brilla dura
 fr:["Allumer une bougie de Noël","Votre bougie brille","Votre lumière brille pendant 24 heures.","Votre bougie s’est éteinte. Aimé pour toujours.","Choisir un enfant"],
 pt:["Acender uma vela de Natal","A sua vela está acesa","A sua luz brilha durante 24 horas.","A sua vela apagou-se. Amor para sempre.","Escolher uma criança"]};
 const lang=()=>WORDS[document.documentElement.lang]||WORDS.en, DAY=86400000;let started=0,storageKey="",generation=0,children=[],account="",selected=null,ready=false;
-const read=k=>{try{return Number(localStorage.getItem(k))||0}catch{return 0}},save=(k,v)=>{try{localStorage.setItem(k,String(v))}catch{}};
+const read=k=>{try{return localStorage.getItem(k)||0}catch{return 0}},save=(k,v)=>{try{localStorage.setItem(k,String(v))}catch{}};
 function fit(){let size=root.clientWidth*.17;nameEl.style.fontSize=size+"px";while(size>3&&(nameEl.scrollHeight>nameEl.clientHeight+1||nameEl.scrollWidth>nameEl.clientWidth+1)){size-=.5;nameEl.style.fontSize=size+"px"}}
-function setChild(child){selected=child;nameEl.textContent=child?.name||"Sky";storageKey="sb-christmas-window-v2:"+account+":"+(child?.id||"sky");started=read(storageKey);fit();render()}
-function choices(list){children=list;choice.hidden=list.length<2;select.replaceChildren();for(const c of list){const option=document.createElement("option");option.value=c.id;option.textContent=c.name;select.append(option)}setChild(list[0]||null)}
+function setChild(child){selected=child;nameEl.textContent=child?.name||"Sky";storageKey="sb-christmas-window-v2:"+account+":"+(child?.id||"sky");started=Number(read(storageKey))||0;if(child){select.value=child.id;save("cw-selected:"+account,child.id)};fit();render()}
+function choices(list){children=list;choice.hidden=list.length<2;select.replaceChildren();for(const c of list){const option=document.createElement("option");option.value=c.id;option.textContent=c.name;select.append(option)}const last=read("cw-selected:"+account);setChild(list.find(c=>c.id===last)||list[0]||null)}
 select.addEventListener("change",()=>setChild(children.find(c=>c.id===select.value)||null));
 function draw(p,lit){
 if(!ctx)return;
@@ -67,18 +67,28 @@ ctx.restore();
 function render(){if(!ready)return;const elapsed=started?Math.max(0,Date.now()-started):0,p=started?Math.min(1,elapsed/DAY):0,lit=Boolean(started&&p<1);root.classList.toggle("is-lit",lit);root.style.setProperty("--cw-flame-bottom",(18.5+32*(1-.50*p)-.85)+"%");draw(p,lit);button.disabled=lit;button.textContent=lang()[lit?1:0];$("feedback").textContent=started&&p>=1?lang()[3]:lang()[2];$("cw-choose-text").textContent=lang()[4]}
 wax.onload=render;button.disabled=true;button.addEventListener("click",()=>{if(!ready||!storageKey)return;started=Date.now();save(storageKey,started);render()});
 function reset(){ready=false;button.disabled=true;nameEl.textContent="Sky";choice.hidden=true;select.replaceChildren();children=[];started=0;storageKey="";root.classList.remove("is-lit");draw(0,false);fit()}
-async function resolve(db){const token=++generation;reset();let nextAccount="guest",list=[];
-try{const {data,error}=await db.auth.getUser();if(error&&error.name!=="AuthSessionMissingError")throw error;const user=data?.user;if(user&&!user.is_anonymous){nextAccount=user.id;
+let retry;
+async function resolve(db){
+clearTimeout(retry);
+const token=++generation;
+if(!ready)reset();let nextAccount="guest",list=[];
+try{const {data,error}=await db.auth.getUser();if(error&&error.name!=="AuthSessionMissingError")throw error;if(token!==generation)return;const user=data?.user;if(user&&!user.is_anonymous){nextAccount=user.id;if(account!==nextAccount)reset();
 const own=[user.id];const m=await db.from("memorial_family_members").select("invite_id,owner_user_id").eq("member_user_id",user.id).not("accepted_at","is",null);if(m.error)throw m.error;
 const memberships=new Map((m.data||[]).map(x=>[x.invite_id,x.owner_user_id]));let owners=own;if(memberships.size){const inv=await db.from("memorial_family_invites").select("id,owner_user_id").in("id",[...memberships.keys()]);if(inv.error)throw inv.error;owners=[...new Set([...own,...(inv.data||[]).filter(x=>memberships.get(x.id)===x.owner_user_id).map(x=>x.owner_user_id)])]}
 const [mem,legacy]=await Promise.all([db.from("memorials").select("id,user_id,child_name").in("user_id",owners).eq("archived",false).is("rejection_reason",null),db.from("stars").select("slug,created_by,child_name,name").in("created_by",owners)]);if(mem.error||legacy.error)throw Error("Memorial access could not be verified");
 list=[...(mem.data||[]).map(x=>({id:"mem:"+x.id,owner:x.user_id,name:x.child_name})),...(legacy.data||[]).map(x=>({id:"star:"+x.slug,owner:x.created_by,name:x.child_name||x.name}))].filter(x=>x.name&&owners.includes(x.owner));
 const owned=list.filter(x=>x.owner===user.id);if(owned.length)list=owned;
 list.sort((a,b)=>a.id.localeCompare(b.id));const verify=await db.auth.getUser();if(verify.error||verify.data?.user?.id!==user.id)throw Error("Session changed");
-}}catch{if(token!==generation)return;nextAccount="guest";list=[]}
+}}catch{
+if(token!==generation)return;
+// A temporary network failure is not a sign-out.
+if(!ready)$("feedback").textContent=({de:"Verbindung wird wiederhergestellt …",es:"Reconectando…",fr:"Reconnexion…",pt:"A reconectar…"})[document.documentElement.lang]||"Reconnecting…";
+retry=setTimeout(()=>resolve(db),5000);
+return;
+}
 if(token!==generation)return;account=nextAccount;ready=true;choices(list);render()}
 const snow=root.querySelector(".cw-snow");for(let i=0;i<27;i++){const f=document.createElement("i");f.style.left=((i*37.3)%100)+"%";f.style.top=((-i*13)%100)+"%";f.style.width=f.style.height=(1+i%3)+"px";f.style.setProperty("--duration",(13+i%11)+"s");f.style.setProperty("--delay",(-i*.73)+"s");snow.append(f)}
 if(window.ResizeObserver)new ResizeObserver(fit).observe(root);else window.addEventListener("resize",fit);
-document.fonts?.ready.then(fit);const cfg=window.SKYSBRIDGE_CONFIG;if(window.supabase?.createClient&&cfg?.SUPABASE_URL&&cfg?.SUPABASE_ANON_KEY){const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:false}});db.auth.onAuthStateChange(()=>{reset();generation++;setTimeout(()=>resolve(db),0)});resolve(db);document.addEventListener("visibilitychange",()=>{if(!document.hidden)resolve(db)})}else{account="guest";ready=true;choices([])}
+document.fonts?.ready.then(fit);const cfg=window.SKYSBRIDGE_CONFIG;if(window.supabase?.createClient&&cfg?.SUPABASE_URL&&cfg?.SUPABASE_ANON_KEY){const db=window.supabase.createClient(cfg.SUPABASE_URL,cfg.SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:false}});db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_OUT"||account!==(session?.user?.id||"guest"))reset();generation++;setTimeout(()=>resolve(db),0)});resolve(db);document.addEventListener("visibilitychange",()=>{if(!document.hidden){render();resolve(db)}})}else{account="guest";ready=true;choices([])}
 setInterval(render,1000);window.SkysbridgeChristmasWindow={refreshLanguage:render};
 })();
