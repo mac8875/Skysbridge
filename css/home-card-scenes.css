@@ -128,7 +128,8 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
 #stars > .wall-first-intro {
   position: relative;
   isolation: isolate;
-  padding-bottom: min(65vw, 515px);
+  --sky-overlap: min(36vw, 280px);
+  padding-bottom: calc(min(65vw, 515px) - var(--sky-overlap));
   margin-bottom: 16px;
 }
 #stars > .wall-first-intro::before {
@@ -138,7 +139,7 @@ body:has(main > #home.hero) main > #story.story-section .story-text > p {
   z-index: -1;
   left: 50%;
   transform: translateX(-50%);
-  bottom: 0;
+  bottom: calc(-1 * var(--sky-overlap));
   width: min(100vw, 900px);
   height: min(110vw, 855px);
   background: url("../assets/sky-crescent-right.webp") center 44% / 100% auto no-repeat;
