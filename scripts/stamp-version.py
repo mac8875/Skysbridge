@@ -36,8 +36,9 @@ def stamp(root, platform, revision, build=None, build_date=None):
         else:
             date_text = f"{build_date.strftime('%b')} {build_date.day}, {build_date.year}"
         colon = "\u00a0: " if lang == "fr" else ": "
-        label = f"{date_label}{colon}{date_text}" if platform == "web" else f"{app_label} 1.0.{build} · {date_text}"
-        markup = f'<p class="site-version" data-source-revision="{revision}" style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">{label}</p>'
+        label = f"{date_label}{colon}{date_text}"
+        build_meta = f' data-app-version="1.0.{build}"' if platform != "web" else ""
+        markup = f'<p class="site-version" data-source-revision="{revision}"{build_meta} data-build-date="{build_date.isoformat()}" style="font-size:0.75rem;line-height:1.5;margin:0.5rem auto;text-align:center">{label}</p>'
         if version_re.search(html):
             html = version_re.sub(lambda _: markup, html)
         elif re.search(r"</footer>", html, re.I):
