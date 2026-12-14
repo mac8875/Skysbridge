@@ -62,3 +62,9 @@ html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .bu
 }
 
 html:not(.native-app):not(.skysbridge-native) body:has(main > #home.hero) main #support .support-card p:not(.eyebrow,.notice,.error,.success) {color:#f5f0e6!important}
+
+/* Match the active locale to the main champagne action, including seasonal pages. */
+html:not(.native-app):not(.skysbridge-native) body :is(.language-switch a.is-active,.top .language button[aria-pressed="true"]) {
+  background:var(--card-gold,#e8cc91)!important;color:#071522!important;
+  border-color:var(--card-gold,#e8cc91)!important;box-shadow:none!important;
+}
