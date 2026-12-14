@@ -2103,8 +2103,8 @@ html body :is(#memberPanel,#familySharingSection,#adminPanel .admin-card,#roomVi
 html body.sb-subpage main :is(.room-card,.help-card,.guideline-card,.how-note,.seo-callout,.help-disclaimer) {
   background-color:#081b2e!important;
   background-image:linear-gradient(90deg,#081b2e69,#081b2ebd 25% 75%,#081b2e69),
-    linear-gradient(180deg,transparent,#081b2e 100%),url("../assets/sky-first-light.webp")!important;
-  background-size:100% 100%,100% min(100vw,640px),100% auto!important;
+    linear-gradient(180deg,transparent 0,#081b2e min(100vw,640px)),url("../assets/sky-first-light.webp")!important;
+  background-size:100% 100%,100% 100%,100% auto!important;
   background-position:top center!important;
   background-repeat:no-repeat!important;
 }

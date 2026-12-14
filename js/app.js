@@ -801,7 +801,7 @@
     }
 
     const starName = escapeHtml(slug === "sky" ? "Sky" : (star.name || "A child remembered"));
-    const storyHtml = renderStoryParagraphs(star.story);
+    const storyHtml = slug === "sky" ? "" : renderStoryParagraphs(star.story);
     const canSendLove = await canCurrentUserSendLoveToStar(slug);
 
     openModal(`
@@ -820,13 +820,7 @@
           <figcaption>Sky’s footprints</figcaption>
         </figure>` : ""}
 
-        <div class="star-story-copy">
-          ${storyHtml}
-        </div>
-
-        <div class="star-story-divider" aria-hidden="true">
-          <span>✦</span>
-        </div>
+        ${slug === "sky" ? "" : `<div class="star-story-copy">${storyHtml}</div>\n        <div class="star-story-divider" aria-hidden="true"><span>✦</span></div>`}
 
         <section class="memory-section" aria-labelledby="memoryHeading">
           <p class="eyebrow">Words of remembrance</p>
@@ -977,7 +971,7 @@
       setStatus(status, "Your memory was saved privately.", "success");
     };
     const starModalGeneration = modalRequestGeneration;
-    if (db) {
+    if (db && slug !== "sky") {
       db.from("stars")
         .select("name,story")
         .eq("slug", slug)

@@ -794,7 +794,7 @@
     }
 
     const starName = escapeHtml(slug === "sky" ? "Sky" : (star.name || "Un hijo recordado"));
-    const storyHtml = renderStoryParagraphs(star.story);
+    const storyHtml = slug === "sky" ? "" : renderStoryParagraphs(star.story);
     const canSendLove = await canCurrentUserSendLoveToStar(slug);
 
     openModal(`
@@ -813,13 +813,7 @@
           <figcaption>Las huellas de Sky</figcaption>
         </figure>` : ""}
 
-        <div class="star-story-copy">
-          ${storyHtml}
-        </div>
-
-        <div class="star-story-divider" aria-hidden="true">
-          <span>✦</span>
-        </div>
+        ${slug === "sky" ? "" : `<div class="star-story-copy">${storyHtml}</div>\n        <div class="star-story-divider" aria-hidden="true"><span>✦</span></div>`}
 
         <section class="memory-section" aria-labelledby="memoryHeading">
           <p class="eyebrow">Palabras para recordar</p>
