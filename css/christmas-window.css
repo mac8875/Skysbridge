@@ -77,3 +77,15 @@ body .cw-card .sky-objects #sleigh{top:7px;width:150px;height:60px}
 .cw-wax{filter:drop-shadow(0 2px 1px #3c271c45)}
 
 .cw-flame svg{display:block;overflow:visible}
+
+/* Keep the star field confined to the greeting, countdown and sleigh. */
+body .cw-card > .cw-star-field {
+  display:flow-root;
+  background:
+    linear-gradient(90deg,#0718271c,#081b2e77 30% 70%,#0718271c),
+    url("../assets/sky-first-light.webp") center top / cover no-repeat,
+    #081b2e;
+}
+.cw-star-field :is(h1,.intro,.eyebrow,.count-label,.date-note) {
+  text-shadow:0 1px 5px #020b18,0 0 12px #020b18;
+}
