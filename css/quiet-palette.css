@@ -19,7 +19,7 @@ html:not(.native-app):not(.skysbridge-native) body :is(main,footer,#community,#s
   #memberPanel,#familySharingSection,#myMemorialSection,#adminPanel .admin-card,#roomView,
   .support-card,.help-card,.guideline-card,.how-note,.special-day-preview,.help-disclaimer,
   .how-steps .room-card,.seo-content,.seo-callout,.sky-story-article,.dashboard-card:not(.room-grid > article),.post-card,
-  .sky-settings-panel,.wall-controls,.auth-modal-card,.sb-family-welcome-card
+  .sky-settings-panel,.wall-controls,.auth-modal-card
 ) {
   background:var(--panel-quiet)!important;
   border-color:var(--fine-line)!important;box-shadow:none!important;
@@ -111,4 +111,40 @@ html:not(.native-app):not(.skysbridge-native) #community :is(#guestCommunity,#ro
 html:not(.native-app):not(.skysbridge-native) body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
   -webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 7%,rgba(0,0,0,.84) 23%,black 31%);
   mask-image:linear-gradient(transparent,rgba(0,0,0,.12) 7%,rgba(0,0,0,.84) 23%,black 31%);
+}
+
+/* A continuous sky behind live text. Only sample the upper sky in the
+   backdrop. The foreground below retains the full native scene width. */
+html body:has(main > #home.hero) main > #contact.contact-section,
+html body:has(main > #home.hero) main > #story.story-section,
+html body #community #familySharingSection > .family-heading,
+html body #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article),
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) {
+  --sky-source:var(--scene,var(--lake,var(--sb-hero-art)));
+  background-image:url("../assets/continuous-night-sky.svg"),
+    linear-gradient(#07152266,#071522ab 68%,#071522),
+    var(--sky-source)!important;
+  background-size:1100px auto,100% 100%,auto min(260%,2200px)!important;
+  background-position:center top,center,var(--sky-x,50%) top!important;
+  background-repeat:repeat-y,no-repeat,no-repeat!important;
+  background-color:#071522!important;
+}
+html body:has(main > #home.hero) main > #contact.contact-section {
+  --sky-x:22%;
+  background-size:1100px auto,100% 100%,auto 176%!important;
+}
+html body #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article) {
+  --sky-source:var(--lake);
+}
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) {
+  --sky-source:var(--sb-hero-art);
+}
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::after {content:none}
+html body:has(main > #home.hero) main > #story.story-section::after,
+html body:has(main > #home.hero) main > #contact.contact-section::before,
+html body #community #familySharingSection > .family-heading::before,
+html body #community :is(#guestCommunity,#roomArea) > .room-grid:has(> article)::before,
+html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
+  -webkit-mask-image:linear-gradient(transparent,#0001 6%,#0005 15%,#000b 26%,#000f 39%)!important;
+  mask-image:linear-gradient(transparent,#0001 6%,#0005 15%,#000b 26%,#000f 39%)!important;
 }

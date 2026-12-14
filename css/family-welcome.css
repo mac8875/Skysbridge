@@ -153,3 +153,27 @@ html body #memberPanel .sb-welcome-settings .sb-welcome-custom-label{
 }
 html body #memberPanel .sb-welcome-settings select{justify-self:center;margin-inline:auto}
 html body #memberPanel .sb-welcome-settings > .button{display:flex;width:fit-content;max-width:100%;margin:12px auto 0}
+
+/* Shared personal greeting in the website and Capacitor bundle. */
+html body .modal:has(.sb-family-welcome-card) {
+  background:rgba(3,12,22,.86) url("../assets/continuous-night-sky.svg") center top / 1100px auto;
+}
+html body .modal-card.sb-family-welcome-card:has(#modalContent .sb-welcome-content) {
+  --gold-soft:#e8cc91;--ivory:#f5f0e6;
+  background:rgba(9,26,44,.91)!important;
+  border:1px solid rgb(232 204 145 / 35%)!important;
+  box-shadow:0 14px 46px #02091466!important;
+  color:var(--ivory);border-radius:22px;
+}
+html body .sb-family-welcome-card #modalContent .sb-welcome-content :is(.sb-welcome-kicker,.sb-welcome-salutation,summary) {
+  color:#e8cc91;
+}
+html body .sb-family-welcome-card #modalContent .sb-welcome-content :is(.sb-welcome-sentence,.sb-welcome-child strong) {
+  color:#f5f0e6;overflow-wrap:anywhere;
+}
+html body .sb-family-welcome-card #modalContent .sb-welcome-content .button.sb-welcome-continue:not(:hover,:focus-visible) {
+  color:#071522!important;background:#e8cc91!important;border:1px solid #e8cc91!important;box-shadow:none!important;
+}
+html body .sb-family-welcome-card #modalContent .sb-welcome-preferences :is(select,input[type=text]) {
+  background-color:#0d2033;color:#f5f0e6;border:1px solid #e8cc9159;border-radius:14px;
+}
