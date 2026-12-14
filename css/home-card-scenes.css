@@ -123,3 +123,31 @@ body:has(main > #home.hero) main > #contact.contact-section::after {display:none
 body:has(main > #home.hero) main > #story.story-section .story-text > p {
   text-shadow:0 1px 3px #010c19,0 0 9px #010c19;
 }
+
+/* Keep the crescent below localized copy, above the seasonal link and search. */
+#stars > .wall-first-intro {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: min(65vw, 515px);
+  margin-bottom: 16px;
+}
+#stars > .wall-first-intro::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: min(100vw, 900px);
+  height: min(110vw, 855px);
+  background: url("../assets/sky-crescent-right.webp") center 44% / 100% auto no-repeat;
+  mask-image: linear-gradient(transparent, rgba(0,0,0,.32) 33%, black 45%, black 84%, transparent);
+}
+@media (min-width: 900px) {
+  #stars > .wall-first-intro::before {
+    mask-image: linear-gradient(transparent, rgba(0,0,0,.32) 33%, black 45%, black 84%, transparent),
+                linear-gradient(90deg, transparent, black 14% 86%, transparent);
+    mask-composite: intersect;
+  }
+}
