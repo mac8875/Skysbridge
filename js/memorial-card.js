@@ -112,6 +112,32 @@
     });
   }
 
+  const CANDLE_MASK = "assets/memorial-card/candle-clip.png";
+  const retryImageURL = path => path + "?retry=" + Math.floor(Date.now() / 1000);
+  let candleMaskReady;
+
+  function loadCandleLayer(img) {
+    return img.decode().catch(() => {
+      // Retry with the smaller copy and a new URL so a cached error does not block it.
+      const fallback = img.getAttribute("src");
+      img.removeAttribute("srcset");
+      img.src = retryImageURL(fallback);
+      return img.decode();
+    });
+  }
+
+  function loadCandleMask() {
+    if (!candleMaskReady) {
+      const mask = new Image();
+      mask.src = CANDLE_MASK;
+      candleMaskReady = loadCandleLayer(mask).then(() => mask.src).catch(error => {
+        candleMaskReady = null;
+        throw error;
+      });
+    }
+    return candleMaskReady;
+  }
+
   function buildCandle(candle, index, strings, audience) {
     const showLabel = Boolean(
       LABEL_AUDIENCES.has(audience) &&
@@ -123,17 +149,29 @@
     item.style.setProperty("--sb-candle-i", String(index));
     if (candle?.key) item.dataset.candleKey = String(candle.key);
     const candleNode = el("span", "sb-candle", { "aria-hidden": "true" });
+    candleNode.style.opacity = "0";
     candleNode.style.setProperty("--sb-wax", String(candle?.kind === "annual" ? 1 : waxLevel(candle?.burn)));
     if (candle?.out === true) candleNode.classList.add("is-out");
     const vessel = el("span", "sb-candle__vessel");
     const inner = el("span", "sb-candle__inner");
     const waxBurn = el("span", "sb-candle__burn");
-    waxBurn.append(layer("wax", "sb-candle__wax"));
+    const wax = layer("wax", "sb-candle__wax");
+    waxBurn.append(wax);
     inner.append(waxBurn);
     // The flame is outside the masked group so its light adds onto the glass and wax.
     const flameBurn = el("span", "sb-candle__burn sb-candle__burn--flame");
-    flameBurn.append(layer("flame", "sb-candle__flame"));
-    vessel.append(layer("glass", "sb-candle__glass"), inner, flameBurn);
+    const flame = layer("flame", "sb-candle__flame");
+    const glass = layer("glass", "sb-candle__glass");
+    flameBurn.append(flame);
+    vessel.append(glass, inner, flameBurn);
+    // Show the whole candle at its current burn step, never a bare flame or broken image.
+    Promise.all([loadCandleMask(), ...[wax, flame, glass].map(loadCandleLayer)])
+      .then(([maskURL]) => {
+        if (maskURL.includes("?retry=")) {
+          inner.style.webkitMaskImage = inner.style.maskImage = 'url("' + maskURL + '")';
+        }
+        candleNode.style.removeProperty("opacity");
+      }).catch(() => { /* Leave the visual hidden if a layer still cannot be loaded. */ });
     candleNode.append(el("span", "sb-candle__pool"), vessel, el("span", "sb-candle__glow"));
     item.append(candleNode);
     const srText = el("span", "sb-visually-hidden");
