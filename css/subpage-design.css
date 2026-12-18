@@ -137,7 +137,7 @@ html body.sb-subpage main > .how-hero{
 html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero),
 html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
   position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  box-sizing:border-box;width:calc(100% - 32px);max-width:clamp(1180px,72vw,1440px);
+  box-sizing:border-box;width:var(--sb-card-width);max-width:var(--sb-card-max);
   min-height:clamp(440px,min(54vw,max(664px,40.5vw)),810px);
   margin:clamp(16px,3vw,32px) auto clamp(24px,3vw,42px);
   padding:clamp(36px,4.5vw,58px) clamp(20px,5vw,64px) clamp(125px,16vw,224px);
@@ -181,7 +181,7 @@ html body.sb-subpage .help-hero .help-review-notice{background:#071827bd;max-wid
 @media(max-width:600px){
  html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero),
  html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero{
-   width:calc(100% - 24px);margin-top:14px;margin-bottom:26px;min-height:0;
+   width:var(--sb-card-width);margin-top:14px;margin-bottom:26px;min-height:0;
    padding:30px 18px clamp(96px,30vw,165px);
  }
  html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero) h1,
@@ -218,7 +218,7 @@ html body.sb-subpage main > .how-hero {
 
 /* Shared outer dimensions for informational hero and article cards. */
 html body.sb-subpage main > .seo-hero ~ .story-section:has(> .seo-content){
-  box-sizing:border-box;width:calc(100% - 32px)!important;max-width:clamp(1180px,72vw,1440px)!important;
+  box-sizing:border-box;width:var(--sb-card-width)!important;max-width:var(--sb-card-max)!important;
   margin:0 auto 42px!important;padding:0!important;
 }
 html body.sb-subpage main > .seo-hero ~ .story-section > .seo-content{
@@ -226,5 +226,13 @@ html body.sb-subpage main > .seo-hero ~ .story-section > .seo-content{
   border-radius:clamp(20px,3vw,30px)!important;
 }
 @media(max-width:600px){
-  html body.sb-subpage main > .seo-hero ~ .story-section:has(> .seo-content){width:calc(100% - 24px)!important}
+  html body.sb-subpage main > .seo-hero ~ .story-section:has(> .seo-content){width:var(--sb-card-width)!important}
 }
+
+/* Canonical card geometry for all informational pages. */
+html body.sb-subpage{--sb-card-width:calc(100% - 32px);--sb-card-max:clamp(1180px,72vw,1440px);--sb-card-radius:clamp(20px,3vw,30px)}
+@media(max-width:600px){html body.sb-subpage{--sb-card-width:calc(100% - 24px)}}
+html body.sb-subpage main > :is(.seo-hero,.help-hero,.how-hero),html body.sb-subpage main > .story-section:has(> .seo-content){box-sizing:border-box;width:var(--sb-card-width)!important;max-width:var(--sb-card-max)!important;margin-inline:auto!important;border-radius:var(--sb-card-radius)!important}
+html body.sb-subpage main > .story-section:has(> .seo-content){padding-inline:0!important}
+html body.sb-subpage main > .story-section > .seo-content{box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:0!important;border-radius:var(--sb-card-radius)!important}
+html body.sb-subpage .seo-content > :is(p,h2,h3,ul,ol){max-width:48rem;margin-inline:auto}
