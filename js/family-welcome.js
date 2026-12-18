@@ -121,6 +121,15 @@
     el=document.createElement("details");el.id="sbWelcomeSettings";el.className="sb-welcome-settings";el.dataset.account=c.id;
     const w=lang(),s=read(c.id);
     el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>'+customField(s.customGreeting);
+    const hint=document.createElement('small');
+    hint.textContent=({
+      de:'Wähle, ob und wie du beim Wiederkommen begrüßt wirst.',
+      en:'Choose whether to see a welcome message when you return and how it greets you.',
+      es:'Elige si quieres ver un mensaje de bienvenida al volver y cómo quieres que te salude.',
+      fr:'Choisis si tu souhaites un message à ton retour et comment il s’adresse à toi.',
+      pt:'Escolhe se queres uma mensagem de boas-vindas ao voltar e como queres ser tratado.'
+    })[document.documentElement.lang.slice(0,2)] || 'Choose whether and how you are greeted when you return.';
+    el.querySelector('summary').appendChild(hint);
     const preview=document.createElement("button");preview.type="button";preview.className="button button-outline";preview.textContent=({de:"Begrüßung anzeigen",en:"Show welcome",es:"Mostrar bienvenida",fr:"Afficher l’accueil",pt:"Mostrar as boas-vindas"})[document.documentElement.lang?.slice(0,2)]||"Show welcome";
     preview.addEventListener("click",()=>{if(context?.id!==c.id)return;update(c.id,{enabled:true});el.querySelector("[data-welcome-enabled]").checked=true;explicitPending=true;nextCheck=0;consider();});el.appendChild(preview);
     el.querySelector("[data-welcome-enabled]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{enabled:e.target.checked});if(e.target.checked){nextCheck=0;onReturn(true);}else{returnPending=false;explicitPending=false;}});
