@@ -67,6 +67,16 @@
   <link rel="stylesheet" href="css/quiet-palette.css?v=6">
   <link rel="stylesheet" href="css/web-card-type.css?v=8">
   <link rel="stylesheet" href="css/contact-envelope.css?v=1">
+<style id="sb-psych-ribbon-style">
+#support .sb-psych-card{position:relative;overflow:hidden;padding-bottom:clamp(110px,18vw,150px)}
+#support .sb-psych-card .sb-psych-ribbon{position:absolute;z-index:5;right:-76px;bottom:43px;width:300px;min-height:50px;box-sizing:border-box;transform:rotate(-36deg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:5px 40px;color:#071522;background:linear-gradient(180deg,#f4dda4,#d6b46d 55%,#e8cc91);border-block:1px solid #f9e6b7;box-shadow:0 3px 9px #0007;text-decoration:none;font:600 15px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:0}
+#support .sb-psych-ribbon b{font:600 16px/1.1 "Cormorant Garamond",Georgia,serif;color:inherit}
+#support .sb-psych-ribbon:focus-visible{outline:3px solid white;outline-offset:-4px}
+#sb-psych-dialog{padding:0;width:min(92vw,720px);height:min(85dvh,800px);max-height:85dvh;border:1px solid #e8cc91;border-radius:16px;background:#071522;color:#e8cc91;overflow:hidden}
+#sb-psych-dialog::backdrop{background:#020b15bd}
+#sb-psych-dialog iframe{width:100%;height:100%;border:0;display:block}
+#sb-psych-dialog button{position:absolute;top:8px;right:8px;width:36px;height:36px;border:1px solid #e8cc9170;border-radius:50%;background:#071522;color:#e8cc91;font:24px/1 "Cormorant Garamond",Georgia,serif;cursor:pointer;z-index:2}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -234,7 +244,8 @@
         <p>Remember quietly, meet others or find support. You choose what feels right.</p>
       </div>
       <div class="support-grid">
-        <article class="support-card">
+        <article class="support-card sb-psych-card">
+          <a class="sb-psych-ribbon" href="sousan-en.html"><b>Coming soon</b>Psychological support with Sousan</a>
           <p class="eyebrow">A quiet community</p>
           <h3>A protected place where nothing has to be explained</h3>
           <p>Approved members can enter private rooms, listen quietly and share when they are ready. Nothing has to be explained.</p>
@@ -306,13 +317,13 @@
           <article class="room-card"><span>🔒 Approval required</span><h3>Fathers' Space</h3><p>A protected place for fathers whose grief is too often left unspoken.</p></article>
           <article class="room-card"><span>🔒 Approval required</span><h3>Remembering Together</h3><p>A place for names, anniversaries, memories and the rituals that keep love close.</p></article>
         </div>
-        <div class="sb-soon"><a href="sousan-en.html"><b>✦ Coming soon</b>Psychological support with Sousan →</a></div>
+
         <div class="center community-login"><button class="button button-gold" data-open-auth>Sign in to request access</button></div>
       </div>
       <section id="roomArea" tabindex="-1" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">Your community</p><h2>Protected rooms</h2></div><p>Request access to a room. An administrator reviews every request.</p></div>
         <div class="room-grid" id="roomList"></div>
-        <div class="sb-soon"><a href="sousan-en.html"><b>✦ Coming soon</b>Psychological support with Sousan →</a></div>
+
       </section>
       <section class="room-view" id="roomView" hidden data-nosnippet>
         <div class="room-view-header"><button class="button button-outline" id="closeRoom">← Back to rooms</button><div><p class="eyebrow">Protected room</p><h2 id="activeRoomName"></h2></div></div>
@@ -376,5 +387,7 @@
   <script src="js/christmas-special.js?v=24" defer></script>
   <script src="js/community-rooms-nav.js?v=3" defer></script>
   <script src="js/web-published-date.js?v=1" defer></script>
+<dialog id="sb-psych-dialog" aria-label="Sousan"><button type="button" aria-label="Close">×</button><iframe title="Sousan"></iframe></dialog>
+<script>(function(){const a=document.querySelector('.sb-psych-ribbon'),d=document.getElementById('sb-psych-dialog');if(!a||!d||!d.showModal)return;a.addEventListener('click',function(e){if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();d.querySelector('iframe').src=a.href;d.showModal()});d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelector('iframe').removeAttribute('src');a.focus()})})();</script>
 </body>
 </html>
