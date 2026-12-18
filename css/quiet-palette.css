@@ -16,7 +16,7 @@ html:not(.native-app):not(.skysbridge-native) body {
 html:not(.native-app):not(.skysbridge-native) body .site-header {background:#071522fa!important}
 html:not(.native-app):not(.skysbridge-native) body .site-header nav.main-nav.open {background:#091a2cfa!important}
 html:not(.native-app):not(.skysbridge-native) body :is(main,footer,#community,#stars,#home,.modal) :is(
-  #memberPanel,#familySharingSection,#myMemorialSection,#adminPanel .admin-card,#roomView,
+  #familySharingSection,#myMemorialSection,#adminPanel .admin-card,#roomView,
   .support-card,.help-card,.guideline-card,.how-note,.special-day-preview,.help-disclaimer,
   .how-steps .room-card,.seo-content,.seo-callout,.sky-story-article,.dashboard-card:not(.room-grid > article),.post-card,
   .sky-settings-panel,.wall-controls,.auth-modal-card
@@ -148,3 +148,6 @@ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
 #stars > .wall-first-intro .eyebrow {padding:26% 10px 0;font-size:clamp(.75rem,3.85vw,1rem)}
 #stars > .wall-first-intro h2 {padding-inline:6px;text-wrap:balance;font-size:clamp(1.6rem,8.4cqw,3.6rem)}
 #stars > .wall-first-intro #christmas-special-link {margin:14px auto 0!important;max-width:calc(100% - 18px);white-space:normal}
+
+html body #memberPanel #sbWelcomeSettings.sb-welcome-settings summary{width:100%!important;box-sizing:border-box}
+html body #memberPanel #sbWelcomeSettings.sb-welcome-settings summary small{width:100%;max-width:21rem!important;box-sizing:border-box}
