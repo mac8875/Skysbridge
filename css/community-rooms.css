@@ -133,3 +133,19 @@
 #roomView .post-form-footer button {
   align-self:center; max-width:100%; font-family:var(--room-serif);
 }
+
+#community .room-grid:not(:has(> article)) + .sb-soon{display:none}
+#community .room-grid:has(> article){margin-bottom:0}
+#community .sb-soon{position:relative;height:0;z-index:1}
+#community .sb-soon a{
+ position:absolute;right:16px;bottom:16px;box-sizing:border-box;width:min(26cqw,270px);
+ padding:10px 12px;text-align:center;border-radius:13px;border:1px solid #ebcd8ca6;
+ background:#051528ed;color:#fff4de;text-decoration:none;
+ font:normal clamp(15px,1.7cqw,19px)/1.24 Georgia,serif;text-wrap:balance;
+}
+#community .sb-soon a:is(:hover,:focus-visible){background:#122b40;border-color:#ffdc94}
+#community .sb-soon b{display:block;font:600 11px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#efd198;margin-bottom:3px}
+@container (max-width:760px){
+ #community .sb-soon{height:auto;margin:10px auto}
+ #community .sb-soon a{display:block;position:static;width:min(100%,340px);margin:auto;font-size:17px}
+}
