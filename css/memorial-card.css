@@ -448,7 +448,7 @@ html body .memory-section .approved-memory-card .approved-memory-actions button.
 }
 html body .memory-section .approved-memory-card .approved-memory-actions button.button.button-danger::before {
   content:"";display:block;width:18px;height:18px;margin:0;grid-area:1/1;
-  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23efbabc' stroke-width='1.65' stroke-linecap='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E");
+  background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23e8cc91' stroke-width='1.65' stroke-linecap='round'%3E%3Cpath d='M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7'/%3E%3C/svg%3E");
 
 }
 html body .memory-section .approved-memory-card .approved-memory-actions button.button-danger:focus-visible {
@@ -488,3 +488,23 @@ html body .sb-memorial-card .memory-section .approved-memories > .approved-memor
     linear-gradient(to right,transparent,#e8cc91bf) left center / calc(50% - 16px) 1px no-repeat,
     linear-gradient(to left,transparent,#e8cc91bf) right center / calc(50% - 16px) 1px no-repeat;
 }
+
+/* Unified remembrance album: one outer frame, matching text and photo edges. */
+html body .sb-memorial-card .sb-mc-article > .memory-section {
+  box-sizing:border-box;width:calc(100% - 16px);max-width:none;
+  margin-inline:8px;padding:clamp(16px,4vw,28px) 0;
+  border:0!important;box-shadow:none!important;background:transparent!important;
+}
+html body .sb-memorial-card .memory-section .approved-memories,
+html body .sb-memorial-card .memory-section .approved-memory-card {
+  box-sizing:border-box;width:100%;max-width:none;margin-inline:0;padding-inline:0;
+  border:0!important;background:transparent!important;box-shadow:none!important;
+}
+html body .sb-memorial-card .memory-section .approved-memory-card > .approved-memory-photo {
+  width:100%;max-width:100%;margin:0 0 16px;
+}
+html body .sb-memorial-card .memory-section :is(.approved-memory-message,.approved-memory-author,.memory-intro,.eyebrow,#memoryForm,.approved-memories-heading) {
+  box-sizing:border-box;max-width:100%;padding-inline:clamp(16px,5vw,40px);
+  font-family:"Cormorant Garamond",Georgia,serif!important;
+}
+html body .sb-memorial-card .memory-section .approved-memory-author {font-weight:600;color:#e8cc91}
