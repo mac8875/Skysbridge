@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#04121f">
   <title>Étoiles du souvenir pour les enfants partis trop tôt | Sky’s Bridge</title>
-  <meta name="description" content="Un lieu de souvenir après la perte d’un enfant. Créez une étoile du souvenir et trouvez des ressources indépendantes de soutien au deuil par pays.">
+  <meta name="description" content="Créez une étoile en mémoire de votre enfant et découvrez les ressources de soutien au deuil et le futur accompagnement psychologique dans nos espaces protégés.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -321,13 +321,13 @@
           <article class="room-card"><span>🔒 Approbation requise</span><h3>Se souvenir ensemble</h3><p>Un lieu pour les prénoms, les anniversaires, les souvenirs et les rituels qui gardent l’amour tout proche.</p></article>
         </div>
 
-        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="sousan-fr.html?v=2"><b>Prochainement</b>Accompagnement psychologique avec Sousan</a></div>
+        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-fr.html"><b>Prochainement</b>Accompagnement psychologique avec Sousan</a></div>
         <div class="center community-login"><button class="button button-gold" data-open-auth>Se connecter pour demander l’accès</button></div>
       </div>
       <section id="roomArea" tabindex="-1" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">Votre communauté</p><h2>Espaces protégés</h2></div><p>Demandez l’accès à un espace. Chaque demande est examinée par l’administration.</p></div>
         <div class="room-grid" id="roomList"></div>
-        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="sousan-fr.html?v=2"><b>Prochainement</b>Accompagnement psychologique avec Sousan</a></div>
+        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-fr.html"><b>Prochainement</b>Accompagnement psychologique avec Sousan</a></div>
 
       </section>
       <section class="room-view" id="roomView" hidden data-nosnippet>
@@ -392,7 +392,7 @@
   <script src="js/christmas-special.js?v=24" defer></script>
   <script src="js/community-rooms-nav.js?v=3" defer></script>
   <script src="js/web-published-date.js?v=1" defer></script>
-<dialog id="sb-psych-dialog" aria-label="Sousan"><button type="button" aria-label="Fermer">×</button><iframe title="Sousan"></iframe></dialog>
-<script>(function(){const links=document.querySelectorAll('.sb-psych-ribbon');let a;const d=document.getElementById('sb-psych-dialog');if(!links.length||!d||!d.showModal)return;links.forEach(link=>link.addEventListener('click',function(e){a=link;if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();d.querySelector('iframe').src=a.href;d.showModal()}));d.querySelector('iframe').addEventListener('load',()=>{try{const f=d.querySelector('iframe');f.contentDocument.querySelector('a.save')?.addEventListener('click',e=>{const lang=new URL(e.currentTarget.href).searchParams.get('mailLanguage');if(window.SBMailLanguage?.open(lang)){e.preventDefault();}})}catch{}});d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelector('iframe').removeAttribute('src');a?.focus({preventScroll:true})})})();</script>
+<dialog id="sb-psych-dialog" aria-label="Sousan"><button type="button" aria-label="Fermer">×</button><iframe title="Soutien psychologique après la perte d’un enfant"></iframe></dialog>
+<script>(function(){const links=document.querySelectorAll('.sb-psych-ribbon');let a;const d=document.getElementById('sb-psych-dialog');if(!links.length||!d||!d.showModal)return;links.forEach(link=>link.addEventListener('click',function(e){a=link;if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const frame=d.querySelector('iframe');d.showModal();fetch('psychological-support-fr.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{if(!d.open)return;const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('main'))throw Error();doc.head.insertAdjacentHTML('afterbegin','<base target="_top">');frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML}).catch(()=>{if(d.open)location.assign('psychological-support-fr.html')})}));d.querySelector('iframe').addEventListener('load',()=>{try{const f=d.querySelector('iframe');f.contentDocument.querySelector('a.save')?.addEventListener('click',e=>{const lang=new URL(e.currentTarget.href).searchParams.get('mailLanguage');if(lang&&window.SBMailLanguage?.open(lang)){e.preventDefault();}})}catch{}});d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelector('iframe').removeAttribute('srcdoc');a?.focus({preventScroll:true})})})();</script>
 </body>
 </html>
