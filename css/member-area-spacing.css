@@ -100,3 +100,27 @@ html body #memberPanel:not([hidden]){display:flex!important;flex-direction:colum
  .header-tools button.header-auth-button[data-header-auth]{gap:2px}
  .header-tools .header-auth-button[data-header-auth]::before{width:12px;height:12px}
 }
+
+/* Lake at night. Keep the bright shoreline outside the settings. */
+html body main #memberPanel.member-panel:not([hidden]){
+  --member-lake:url("../assets/member-lake.webp");
+  background:linear-gradient(90deg,transparent 12%,rgba(3,13,31,.56) 38%,rgba(3,13,31,.56) 62%,transparent 88%),
+    var(--member-lake) center 48% / cover no-repeat #061327!important;
+  border:1px solid rgba(235,208,153,.34)!important;
+  border-radius:24px;
+  padding:clamp(28px,4vw,56px) clamp(16px,4vw,52px)!important;
+  min-height:min(42vw,620px);
+  justify-content:center!important;
+  box-sizing:border-box;
+  text-shadow:0 1px 5px #020914;
+}
+@media(max-width:900px){
+  html body main #memberPanel.member-panel:not([hidden]){
+    background:
+      linear-gradient(to bottom,transparent 9vw,#061327 25vw, #061327 calc(100% - 34vw),transparent calc(100% - 19vw)),
+      var(--member-lake) left top / 100% auto no-repeat,
+      var(--member-lake) right bottom / 100% auto no-repeat #061327!important;
+    min-height:93vw;
+    padding:clamp(52px,13vw,110px) 16px clamp(88px,26vw,215px)!important;
+  }
+}
