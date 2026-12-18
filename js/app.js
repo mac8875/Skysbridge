@@ -3016,8 +3016,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
 
     if (memorialRequested) {
       user && !user.is_anonymous ? showMemorial() : showAuth(true, authMode === "login" ? "login" : "signup");
-    } else if (user) {
-      openMemberArea();
+    } else if (user && !user.is_anonymous) {
+      if (!params.has('mailLanguage')) openMemberArea();
     } else {
       showAuth(false, authMode);
     }
