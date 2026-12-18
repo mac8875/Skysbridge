@@ -134,7 +134,7 @@ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
 #stars.stars-section {margin-top:0!important;padding-top:14px!important}
 #stars > .wall-first-intro {
   isolation:isolate;overflow:hidden;position:relative;box-sizing:border-box;
-  width:100%;max-width:50rem;container-type:inline-size;
+  width:100%;max-width:none;container-type:inline-size;
   margin:0 auto 14px;padding:0 0 18px;
   border:1px solid rgb(232 204 145 / 46%);border-radius:20px;
   background:#071522 url("../assets/continuous-night-sky.svg") center top/1100px auto;
