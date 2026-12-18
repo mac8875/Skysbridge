@@ -62,3 +62,24 @@ html body #memberPanel:not([hidden]){display:flex!important;flex-direction:colum
 #memberPanel #emailLanguage button{padding:8px 15px;font-size:16px}
 #memberPanel #emailLanguage button[hidden],#memberPanel #emailLanguage span:empty{display:none!important}
 #memberPanel #emailLanguage span,#memberPanel #sbWelcomeSettings summary small{flex-basis:100%;display:block;text-align:center;font:normal 14px/1.5 system-ui;color:#d6deea;max-width:38ch;margin:5px auto 0}
+
+#memberPanel .sb-profile-actions{
+ display:inline-flex;align-items:stretch;max-width:100%;margin:12px auto 4px;
+ border:1px solid rgba(239,211,152,.48);border-radius:14px;background:rgba(4,17,34,.24)
+}
+#memberPanel .sb-profile-actions :is(#changeMemberName,#signOut):not([hidden]){
+ display:inline-flex!important;align-items:center;justify-content:center;gap:7px;
+ min-width:0!important;flex:1 1 auto!important;padding:9px clamp(8px,2vw,18px)!important;
+ border-radius:13px!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.25!important
+}
+#memberPanel .sb-profile-actions #changeMemberName[hidden]{display:none!important}
+#memberPanel .sb-profile-actions #changeMemberName:not([hidden]) + #signOut{position:relative}
+#memberPanel .sb-profile-actions #changeMemberName:not([hidden]) + #signOut::after{
+ content:"";position:absolute;left:0;top:23%;height:54%;width:1px;background:#efd39855
+}
+#memberPanel .sb-profile-actions button::before{
+ content:"";display:block;width:16px;height:16px;flex:none;background:center/contain no-repeat
+}
+#memberPanel .sb-profile-actions #changeMemberName::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016%2016%204a2.83%202.83%200%200%201%204%204L8%2020l-5%201z%20M14%206l4%204%22%2F%3E%3C%2Fsvg%3E")}
+#memberPanel .sb-profile-actions #signOut::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6%20M9%2012h12m-5-5%205%205-5%205%22%2F%3E%3C%2Fsvg%3E")}
+#memberPanel .sb-profile-actions :is(#changeMemberName,#signOut):is(:hover,:focus-visible){background:#efd39816!important}
