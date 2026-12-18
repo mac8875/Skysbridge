@@ -215,3 +215,16 @@ html:not(.skysbridge-native) body.sb-subpage main.help-page > .help-hero {
 html body.sb-subpage main > .how-hero {
   padding-bottom:clamp(112px,calc(24vw + 16px),288px);
 }
+
+/* Shared outer dimensions for informational hero and article cards. */
+html body.sb-subpage main > .seo-hero ~ .story-section:has(> .seo-content){
+  box-sizing:border-box;width:calc(100% - 32px)!important;max-width:clamp(1180px,72vw,1440px)!important;
+  margin:0 auto 42px!important;padding:0!important;
+}
+html body.sb-subpage main > .seo-hero ~ .story-section > .seo-content{
+  box-sizing:border-box;width:100%!important;max-width:none!important;margin:0!important;
+  border-radius:clamp(20px,3vw,30px)!important;
+}
+@media(max-width:600px){
+  html body.sb-subpage main > .seo-hero ~ .story-section:has(> .seo-content){width:calc(100% - 24px)!important}
+}
