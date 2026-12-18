@@ -19,7 +19,19 @@
     return select;
   }
   let visited=false;
+  let activeForm=null, activeSelect=null, activeRefresh=null;
+  function showLanguageDialog(form,select){
+    if(form.closest('dialog'))return;
+        const dialog=document.createElement('dialog');
+        dialog.style.cssText='width:min(90vw,420px);box-sizing:border-box;padding:24px;border:1px solid #e8cc91;border-radius:16px;background:#071522;color:#e8cc91;font:600 20px Cormorant Garamond,Georgia,serif';
+        const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.style.cssText='display:block;margin:0 0 12px auto;background:none;color:#e8cc91;border:1px solid #e8cc91;border-radius:50%;width:36px;height:36px;cursor:pointer';
+        const placeholder=document.createComment('email language settings');form.before(placeholder);dialog.append(close,form);document.body.append(dialog);
+        close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{placeholder.replaceWith(form);dialog.remove()},{once:true});
+        dialog.showModal();select.focus({preventScroll:true});
+
+  }
   window.SBMailLanguage={
+    open(requested){if(!activeForm?.isConnected)return false; if(Object.hasOwn(names,requested)){activeSelect.value=requested;activeRefresh()} showLanguageDialog(activeForm,activeSelect);return true},
     signup(field){
       const label=document.createElement('label');
       label.textContent=copy[0];
@@ -35,7 +47,7 @@
       const parent=document.querySelector('#memberPanel');
       if(!parent) return;
       const old=parent.querySelector('#emailLanguage');
-      if(!user || user.is_anonymous){old?.remove();visited=false;return}
+      if(!user || user.is_anonymous){old?.remove();activeForm=null;visited=false;return}
       if(old?.dataset.account===user.id) return;
       old?.remove();
       const form=document.createElement('form');
@@ -64,7 +76,7 @@
       refresh();
       if(!fromLink && !Object.hasOwn(names,saved)) save.hidden=true;
       form.append(label,select,save,status);
-      parent.firstElementChild.after(form);
+      parent.firstElementChild.after(form);activeForm=form;activeSelect=select;activeRefresh=refresh;
       form.onsubmit=async e=>{
         e.preventDefault();
         if(save.disabled || !Object.hasOwn(names,select.value))return;
@@ -84,12 +96,7 @@
       };
       if(fromLink && !visited){
         visited=true;
-        const dialog=document.createElement('dialog');
-        dialog.style.cssText='width:min(90vw,420px);box-sizing:border-box;padding:24px;border:1px solid #e8cc91;border-radius:16px;background:#071522;color:#e8cc91;font:600 20px Cormorant Garamond,Georgia,serif';
-        const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Close');close.style.cssText='display:block;margin:0 0 12px auto;background:none;color:#e8cc91;border:1px solid #e8cc91;border-radius:50%;width:36px;height:36px;cursor:pointer';
-        const placeholder=document.createComment('email language settings');form.before(placeholder);dialog.append(close,form);document.body.append(dialog);
-        close.onclick=()=>dialog.close();dialog.addEventListener('close',()=>{placeholder.replaceWith(form);dialog.remove()},{once:true});
-        dialog.showModal();select.focus({preventScroll:true});
+        showLanguageDialog(form,select);
       }
     }
   };
