@@ -1,0 +1,23 @@
+/* The top 80% shows the envelope and reflection. Keep the localized link as real text. */
+footer .footer-contact a.sky-letter {
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  color:#f3dfb9;
+  font:500 1.15rem/1.25 "Cormorant Garamond",Garamond,Georgia,serif;
+  text-decoration:none;
+  border-radius:10px;
+}
+footer .footer-contact a.sky-letter::before {
+  content:"";
+  display:block;
+  width:clamp(120px,16vw,138px);
+  aspect-ratio:15/8;
+  background:url("../images/contact-envelope.webp") center top/100% auto no-repeat;
+  -webkit-mask-image:radial-gradient(ellipse 49% 50% at center,#000 62%,transparent 100%);
+  mask-image:radial-gradient(ellipse 49% 50% at center,#000 62%,transparent 100%);
+}
+footer .footer-contact a.sky-letter:hover {color:#fff2d8}
+footer .footer-contact a.sky-letter:focus-visible {outline:1px solid #efcf95;outline-offset:4px}
