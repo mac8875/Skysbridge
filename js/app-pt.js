@@ -427,6 +427,7 @@
     const status = document.querySelector("#authStatus");
     const forgotLink = document.querySelector("#forgotPassword");
     const signupNameField = document.querySelector("#signupNameField");
+    const emailLanguage = window.SBMailLanguage?.signup(signupNameField);
     const signupNameInput = form.querySelector('input[name="display_name"]');
     const countryField = form.querySelector("#signupCountryField");
     const countryInput = form.querySelector('select[name="residence_country"]');
@@ -524,7 +525,7 @@
         : await db.auth.signUp({
             email,
             password,
-            options: { data: { display_name: displayName, ...(residenceCountry ? { residence_country: residenceCountry } : {}) } }
+            options: { data: { display_name: displayName, email_language: emailLanguage?.value || document.documentElement.lang.slice(0,2), ...(residenceCountry ? { residence_country: residenceCountry } : {}) } }
           });
 
       if (result.error) {
@@ -2126,6 +2127,7 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
 
       setHidden(guest, false);
       setHidden(memberPanel, true);
+      window.SBMailLanguage?.render(db,null);
       setHidden(roomArea, true);
       setHidden(roomView, true);
       setHidden(adminPanel, true);
@@ -2157,6 +2159,7 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
 
     setHidden(guest, true);
     setHidden(memberPanel, false);
+    window.SBMailLanguage?.render(db,currentUser);
     setHidden(roomArea, false);
     setHidden(roomView, true);
 

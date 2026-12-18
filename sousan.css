@@ -1,0 +1,18 @@
+body{background:#071522 url("assets/continuous-night-sky.svg") center top/max(1100px,100vw) auto repeat-y;color:#f5f0e6;margin:0;font:clamp(17px,2.4vw,19px)/1.62 Georgia,serif}
+main{width:min(90%,680px);margin:32px auto 60px}
+header,footer{text-align:center}
+header img{max-width:92%;height:auto}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:18px auto}
+a,b,em,h2{color:#e8cc91}
+a{text-underline-offset:4px}
+nav a,.save{border:1px solid #e8cc9170;padding:9px 13px;border-radius:26px;font:15px/1.5 Georgia,serif;text-decoration:none}
+a[aria-current],.save,nav a:hover{color:#071522;background:#e8cc91}
+h1,h2{font-weight:400;line-height:1.24;text-wrap:balance}
+h1{font-size:clamp(28px,5vw,39px);margin:30px 0;border-bottom:1px solid #e8cc9170;padding-bottom:24px}
+h2{font-size:26px;margin-top:30px}
+aside{display:flex;align-items:center;gap:6%;padding:5%;border:1px solid #e8cc9190;border-radius:20px;background:#10284088;font-size:17px}
+aside img{width:30%;border-radius:50%;aspect-ratio:1;object-fit:cover;outline:1px solid #e8cc91;outline-offset:4px}
+aside strong{font:36px Georgia,serif}
+footer{border-top:1px solid #e8cc9170;margin-top:32px}
+.save{display:inline-block;margin:26px 0 16px;font-size:17px;padding:12px 24px}
+@media(max-width:540px){aside{display:block;text-align:center}aside img{width:110px;margin:8px}nav a{font-size:14px;padding:10px}}
