@@ -70,11 +70,11 @@
       function refresh(){
         clearTimeout(timer);
         status.textContent='';
-        save.hidden=select.value===saved;
+        save.hidden=false;
       }
       select.onchange=refresh;
       refresh();
-      if(!fromLink && !Object.hasOwn(names,saved)) save.hidden=true;
+      save.hidden=false;
       form.append(label,select,save,status);
       parent.firstElementChild.after(form);activeForm=form;activeSelect=select;activeRefresh=refresh;
       form.onsubmit=async e=>{
