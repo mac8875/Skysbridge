@@ -151,6 +151,26 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
+      - name: Build Classic release bundle for offline Play signing
+        if: github.event_name != 'pull_request' && matrix.edition == 'classic'
+        working-directory: android
+        run: |
+          ./gradlew --no-daemon :app:bundleRelease
+          bundle=app/build/outputs/bundle/release/app-release.aab
+          unzip -tq "$bundle"
+          unzip -Z1 "$bundle" > "$RUNNER_TEMP/bundle-files"
+          grep -Fx 'base/manifest/AndroidManifest.xml' "$RUNNER_TEMP/bundle-files"
+          grep -Fx 'base/assets/public/images/contact-envelope.webp' "$RUNNER_TEMP/bundle-files"
+          cp "$bundle" "$RUNNER_TEMP/skysbridge-classic-$GITHUB_RUN_NUMBER-unsigned.aab"
+      - name: Retain unsigned bundle separately from public APKs
+        if: github.event_name != 'pull_request' && matrix.edition == 'classic'
+        uses: actions/upload-artifact@v4
+        with:
+          name: skysbridge-play-unsigned-${{ github.run_number }}
+          path: ${{ runner.temp }}/skysbridge-classic-*-unsigned.aab
+          if-no-files-found: error
+          retention-days: 14
+
   ios-simulator:
     name: iOS Simulator app
     runs-on: macos-26
