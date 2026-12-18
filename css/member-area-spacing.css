@@ -44,3 +44,21 @@
     margin-right: 8px;
   }
 }
+
+/* Profile, then two quiet preference rows */
+html body #memberPanel:not([hidden]){display:flex!important;flex-direction:column;align-items:center!important;gap:0!important}
+#memberPanel>div:first-child,#memberPanel #emailLanguage,#memberPanel #sbWelcomeSettings{width:min(100%,32rem)!important;margin:0 auto!important;box-sizing:border-box}
+#memberPanel>div:first-child{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;text-align:center;gap:0 20px;padding-bottom:14px}
+#memberPanel .member-welcome-row{display:contents!important}
+#memberPanel .eyebrow,#memberPanel #memberGreeting,#memberPanel #memberEmail{width:100%;margin:4px 0!important;overflow-wrap:anywhere}
+#memberPanel #memberGreeting{font-size:clamp(28px,4vw,39px)!important}
+#memberPanel #memberEmail,#memberPanel #adminBadge{font:normal 15px/1.5 system-ui!important;color:#d6deea!important}
+#memberPanel #adminBadge:not([hidden]){width:100%!important;background:none!important;border:none!important;box-shadow:none!important;padding:0!important;margin:0!important;font-size:13px!important}
+#memberPanel #signOut{order:5}
+#memberPanel #signOut,#memberPanel #changeMemberName{background:none!important;border:0!important;box-shadow:none!important;width:auto!important;margin:0!important;padding:10px 4px!important;min-height:44px;font:16px Georgia,serif!important;color:#efd398!important}
+#memberPanel #emailLanguage,#memberPanel #sbWelcomeSettings{border-top:1px solid #dfc89242;padding:16px 0;justify-content:center;gap:8px 16px!important}
+#memberPanel #emailLanguage label,#memberPanel #sbWelcomeSettings summary{font:normal 18px/1.4 Georgia,serif!important;color:#eed397!important;cursor:pointer}
+#memberPanel #mailLanguageChoice{width:auto!important;max-width:100%;min-height:42px;background:#0b2035!important;border-color:#dfc89266!important;font:16px system-ui!important}
+#memberPanel #emailLanguage button{padding:8px 15px;font-size:16px}
+#memberPanel #emailLanguage button[hidden],#memberPanel #emailLanguage span:empty{display:none!important}
+#memberPanel #emailLanguage span,#memberPanel #sbWelcomeSettings summary small{flex-basis:100%;display:block;text-align:center;font:normal 14px/1.5 system-ui;color:#d6deea;max-width:38ch;margin:5px auto 0}
