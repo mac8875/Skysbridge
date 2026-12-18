@@ -1,4 +1,4 @@
-/* Private, device-local memorial welcome. No analytics, notifications or new database fields. */
+/* Local welcome timing. Invited members store their personal choice per star in their own account. */
 (() => {
   "use strict";
   const RETURN_INTERVAL=60*60*1000;
@@ -112,6 +112,103 @@
     const when=life?.pausedAt||((typeof at==="number"&&at>0)?at:Date.now());
     if(s.enabled!==false&&s.seen&&!s.awaySince)update(c.id,{awaySince:when});
   }
+  const inviteCopy={
+    de:['Vorauswahl der Familie','Eigene Anrede','Speichern','Gespeichert','Speichern fehlgeschlagen. Bitte erneut versuchen.','Nur für deine Begrüßung. Deine Familienrolle bleibt gleich.'],
+    en:['Family default','Custom greeting name','Save','Saved','Could not save. Please try again.','Only your greeting changes. Your family role stays the same.'],
+    es:['Opción de la familia','Nombre personalizado','Guardar','Guardado','No se pudo guardar. Inténtalo de nuevo.','Solo cambia tu saludo. Tu vínculo familiar sigue igual.'],
+    fr:['Choix de la famille','Nom personnalisé','Enregistrer','Enregistré','Échec de l’enregistrement. Réessaie.','Seul ton accueil change. Ton lien familial reste le même.'],
+    pt:['Escolha da família','Nome personalizado','Guardar','Guardado','Não foi possível guardar. Tenta novamente.','Só muda a tua saudação. A tua relação familiar mantém-se.']
+  };
+  const prefKey=star=>'sb_greeting_'+String(star.id);
+  function choice(user,star){
+    const v=user.user_metadata?.[prefKey(star)];
+    if(!v && user.id && user.id===context?.id && !star.own){
+      const previous=cleanCustom(read(user.id).customGreeting);
+      if(previous)return {mode:'custom',name:previous};
+    }
+    if(v?.mode==='custom' && cleanCustom(v.name))return {mode:'custom',name:cleanCustom(v.name)};
+    if(v?.mode==='role'&&valid(v.role))return {mode:'role',role:v.role};
+    if(v?.mode==='none')return {mode:'none'};
+    return {mode:'family'};
+  }
+  function guestName(user,star){
+    const v=choice(user,star);
+    if(v.mode==='none')return '';
+    if(v.mode==='custom')return v.name;
+    if(v.mode==='role')return lang().roles[v.role];
+    return star.custom||(valid(star.role)&&star.role!=='other'?lang().roles[star.role]:'');
+  }
+  function editors(host,c,stars,user,modal=false){
+    const guests=stars.filter(star=>!star.own);
+    if(!guests.length)return;
+    const w=lang(),t=inviteCopy[language()]||inviteCopy.en;
+    const box=document.createElement('div');
+    box.dataset.guestChoices='';
+    box.innerHTML='<small style="display:block;line-height:1.5;margin:10px auto">'+escape(t[5])+'</small>';
+    for(const star of guests){
+      const row=document.createElement('div');
+      const current=choice(user,star);
+      const preset=guestName({},star);
+      row.style.cssText='display:grid;gap:8px;justify-items:center;margin:12px auto;max-width:100%';
+      row.innerHTML='<label>'+escape(w.role)+(stars.length>1?' · '+escape(star.name):'')+
+        '<select><option value="family">'+escape(t[0]+(preset?' — '+preset:''))+'</option>'+
+        Object.entries(w.roles).filter(([k])=>k!=='other').map(([k,v])=>'<option value="'+escape(k)+'">'+escape(v)+'</option>').join('')+
+        '<option value="custom">'+escape(t[1])+'</option><option value="none">'+escape(w.none)+'</option></select></label>'+
+        '<input maxlength="40" autocomplete="off" type="text" aria-label="'+escape(t[1])+'" placeholder="'+escape(t[1])+'">'+
+        '<button type="button" class="button button-outline">'+escape(t[2])+'</button><small role="status"></small>';
+      const [select,input,save,status]=row.querySelectorAll('select,input,button,small');
+      select.value=current.role||current.mode;
+      input.value=current.name||'';
+      const sync=()=>{
+        input.hidden=select.value!=='custom';
+        input.style.display=input.hidden?'none':'block';
+        save.disabled=!input.hidden&&!cleanCustom(input.value);
+        status.textContent='';
+      };
+      select.onchange=input.oninput=sync;sync();
+      save.onclick=async()=>{
+        if(context?.id!==c.id||save.disabled)return;
+        const key=prefKey(star);
+        const value=select.value==='custom'?{mode:'custom',name:cleanCustom(input.value)}:
+          valid(select.value)?{mode:'role',role:select.value}:{mode:select.value};
+        save.disabled=select.disabled=input.disabled=true;
+        status.textContent='…';
+        try{
+          const session=await c.db.auth.getSession();
+          if(!row.isConnected||context?.id!==c.id||session.data.session?.user.id!==c.id)throw Error();
+          const {data,error}=await c.db.auth.updateUser({data:{[key]:value}});
+          if(error||data.user?.id!==c.id||context?.id!==c.id||JSON.stringify(choice(data.user,star))!==JSON.stringify(value))throw Error();
+          context.user=data.user;
+          status.textContent=t[3]+' ✓';
+          const panel=document.getElementById('sbWelcomeSettings');
+          if(modal&&panel?.dataset.account===c.id)editors(panel,c,stars,data.user);
+          if(modal)refreshGreeting(host,c,stars,data.user);
+        }catch{status.textContent=t[4]}
+        finally{save.disabled=select.disabled=input.disabled=false}
+      };
+      box.appendChild(row);
+    }
+    host.querySelector('[data-guest-choices]')?.remove();
+    const anchor=host.querySelector(modal?'[data-welcome-hide]':'button');
+    if(anchor)anchor.before(box);else host.appendChild(box);
+    if(!stars.some(star=>star.own)){
+      for(const field of host.querySelectorAll('[data-welcome-role],[data-welcome-custom]'))field.closest('label')?.remove();
+    }
+  }
+  function refreshGreeting(host,c,stars,user){
+    const root=host.closest('.sb-welcome-content');
+    if(!root)return;
+    const title=root.querySelector('[data-welcome-salutation]');
+    if(stars.length===1){
+      title.textContent=greeting({...c,user},stars,read(c.id));title.hidden=!title.textContent;
+    }else root.querySelectorAll('.sb-welcome-child').forEach((card,i)=>{
+      if(stars[i].own)return;
+      const name=guestName(user,stars[i]);
+      let line=card.querySelector('small');
+      if(!line){line=document.createElement('small');card.appendChild(line);}
+      line.textContent=name?lang().hello+' '+name:'';
+    });
+  }
   function settings(c){
     const panel=document.getElementById("memberPanel");
     if(!panel)return;
@@ -143,6 +240,16 @@
     el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
     el.querySelector("[data-welcome-custom]").addEventListener("input",e=>{if(context?.id!==c.id)return;update(c.id,{customGreeting:cleanCustom(e.target.value)});});
     panel.appendChild(el);
+    children(c).then(stars=>{
+      if(el.isConnected&&context?.id===c.id)editors(el,c,stars,context.user);
+    }).catch(()=>{if(el.isConnected)el.dataset.retryChoices='1';});
+    el.addEventListener('toggle',async()=>{
+      if(!el.open||!el.dataset.retryChoices)return;
+      try{
+        const stars=await children(c);
+        if(el.isConnected&&context?.id===c.id){editors(el,c,stars,context.user);delete el.dataset.retryChoices;}
+      }catch{}
+    });
   }
   async function children(c){
     const {data:members,error:memberError}=await c.db.from("memorial_family_members").select("invite_id,owner_user_id").eq("member_user_id",c.id).not("accepted_at","is",null);
@@ -169,6 +276,10 @@
     const w=lang();let role="";
     if(stars.length===1){
       const star=stars[0];
+      if(!star.own){
+        const name=guestName(c.user,star);
+        return name?w.hello+" "+name:"";
+      }
       const custom=cleanCustom(state.customGreeting)||star.custom;
       if(custom)return w.hello+" "+custom;
       if(star.own&&Object.prototype.hasOwnProperty.call(state,"ownRole"))role=valid(state.ownRole)?state.ownRole:"";
@@ -198,7 +309,7 @@
       const current=read(c.id);
       if(current.enabled===false||(!explicitPending&&!returnPending))return;
       if(!explicitPending&&!due(current,Date.now())){returnPending=false;touch();return;}
-      const w=lang(),hello=greeting(c,stars,current);
+      const w=lang(),hello=greeting({...c,user:verify.data.user},stars,current);
       const phrase=pickWelcomePhrase(current);
       const sentence=(stars.length===1?welcomePhrases:sharedWelcomePhrases)[language()][phrase.id];
       const salutationMarkup='<span class="sb-welcome-salutation" data-welcome-salutation'+(hello?'':' hidden')+'>'+escape(hello)+'</span>';
@@ -207,9 +318,14 @@
       const preferencesLabel=({de:"Einstellungen ändern",en:"Change settings",es:"Cambiar ajustes",fr:"Modifier les réglages",pt:"Alterar as configurações"})[language()];
       const effectiveRole=Object.prototype.hasOwnProperty.call(current,"ownRole")?current.ownRole:(own&&stars[0].sky&&c.profile?.is_admin?"father":"");
       const roleField=own?'<label class="sb-welcome-role">'+escape(w.role)+'<select data-welcome-role>'+options(effectiveRole)+'</select></label>':'';
-      const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+(stars.length===1?customField(current.customGreeting):'')+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
+      const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+ (own?customField(current.customGreeting):'')+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2><button class="button button-gold sb-welcome-continue" type="button" data-welcome-next>'+escape(w.next)+'</button>'+preferences+'</article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
+      const prefs=root.querySelector('.sb-welcome-preferences-body');
+      if(prefs){
+        editors(prefs,c,stars,verify.data.user,true);
+        if(stars.length>1)refreshGreeting(prefs,c,stars,verify.data.user);
+      }
       update(c.id,{seen:true,awaySince:null,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
