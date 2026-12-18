@@ -53,7 +53,16 @@
       save.type='submit';save.className='button button-outline';save.textContent=copy[1];
       const status=document.createElement('span');
       status.setAttribute('role','status');
-      select.onchange=()=>status.textContent='';
+      let saved=user.user_metadata?.email_language;
+      let timer;
+      function refresh(){
+        clearTimeout(timer);
+        status.textContent='';
+        save.hidden=select.value===saved;
+      }
+      select.onchange=refresh;
+      refresh();
+      if(!fromLink && !Object.hasOwn(names,saved)) save.hidden=true;
       form.append(label,select,save,status);
       parent.firstElementChild.after(form);
       form.onsubmit=async e=>{
@@ -66,7 +75,10 @@
           if(!form.isConnected || session.data.session?.user.id!==user.id) throw Error();
           const {data,error}=await db.auth.updateUser({data:{email_language:select.value}});
           if(error || data.user?.user_metadata?.email_language!==select.value) throw Error();
+          saved=select.value;
+          refresh();
           status.textContent=copy[2]+' ✓';
+          timer=setTimeout(()=>status.textContent='',2400);
         } catch {status.textContent=copy[3]}
         finally {save.disabled=select.disabled=false}
       };
