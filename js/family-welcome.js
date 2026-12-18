@@ -115,6 +115,13 @@
   function settings(c){
     const panel=document.getElementById("memberPanel");
     if(!panel)return;
+    const edit=panel.querySelector('#changeMemberName'),out=panel.querySelector('#signOut');
+    if(edit && out && !panel.querySelector('.sb-profile-actions')){
+      const actions=document.createElement('div');
+      actions.className='sb-profile-actions';
+      edit.after(actions);
+      actions.append(edit,out);
+    }
     let el=document.getElementById("sbWelcomeSettings");
     if(el?.dataset.account===c.id)return;
     el?.remove();
@@ -123,12 +130,12 @@
     el.innerHTML='<summary>'+escape(w.settings)+'</summary><label><input type="checkbox" data-welcome-enabled'+(s.enabled===false?'':' checked')+'> '+escape(w.enabled)+'</label><label>'+escape(w.role)+'<select data-welcome-role>'+options(s.ownRole)+'</select></label>'+customField(s.customGreeting);
     const hint=document.createElement('small');
     hint.textContent=({
-      de:'Wähle, ob und wie du beim Wiederkommen begrüßt wirst.',
-      en:'Choose whether to see a welcome message when you return and how it greets you.',
-      es:'Elige si quieres ver un mensaje de bienvenida al volver y cómo quieres que te salude.',
-      fr:'Choisis si tu souhaites un message à ton retour et comment il s’adresse à toi.',
-      pt:'Escolhe se queres uma mensagem de boas-vindas ao voltar e como queres ser tratado.'
-    })[document.documentElement.lang.slice(0,2)] || 'Choose whether and how you are greeted when you return.';
+      de:'Wähle deine Anrede. Bei jeder Anmeldung oder wenn du nach mindestens einer Stunde zurückkommst, begrüßt dich dein Stern mit neuen Worten.',
+      en:'Choose how your star addresses you. Your star greets you with new words each time you sign in or return after at least an hour away.',
+      es:'Elige cómo quieres que te llame tu estrella. Te saludará con palabras diferentes cada vez que inicies sesión o vuelvas tras una hora o más de ausencia.',
+      fr:'Choisis comment ton étoile s’adresse à toi. Elle te réserve de nouveaux mots à chaque connexion ou à ton retour après au moins une heure d’absence.',
+      pt:'Escolhe como a tua estrela te trata. Ela recebe-te com novas palavras sempre que inicias sessão ou voltas após uma hora ou mais de ausência.'
+    })[document.documentElement.lang.slice(0,2)] || 'Choose how you are greeted at sign-in or when you return after at least an hour away.';
     el.querySelector('summary').appendChild(hint);
     const preview=document.createElement("button");preview.type="button";preview.className="button button-outline";preview.textContent=({de:"Begrüßung anzeigen",en:"Show welcome",es:"Mostrar bienvenida",fr:"Afficher l’accueil",pt:"Mostrar as boas-vindas"})[document.documentElement.lang?.slice(0,2)]||"Show welcome";
     preview.addEventListener("click",()=>{if(context?.id!==c.id)return;update(c.id,{enabled:true});el.querySelector("[data-welcome-enabled]").checked=true;explicitPending=true;nextCheck=0;consider();});el.appendChild(preview);
