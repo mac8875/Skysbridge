@@ -1,21 +1,9 @@
-name: Skysbridge mobile builds
-
+name: Sky isolated Android
 on:
   push:
-    branches: [main, codex/skysbridge-capacitor-build]
-    paths-ignore:
-      - skysbridge-android.apk
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
-
+    branches: [sandbox/isolated-android]
 permissions:
   contents: read
-
-concurrency:
-  group: skysbridge-mobile-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   android:
     name: Android debug APK (${{ matrix.edition }})
@@ -23,7 +11,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        edition: [christmas, classic]
+        edition: [classic]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -63,7 +51,8 @@ jobs:
           Path('www/assets/christmas-sleigh-bells-rhythm.mp3').unlink(missing_ok=True)
           PY
       - name: Stamp actual Android build and source revision
-        run: python3 scripts/stamp-version.py --root www --platform android --build "$GITHUB_RUN_NUMBER" --revision "$GITHUB_SHA"
+        run: python3 scripts/stamp-version.py --root www --platform android --build "$((100+GITHUB_RUN_NUMBER))" --revision "$GITHUB_SHA"
+      - run: python3 .github/isolate.py
       - run: npx cap add android
       - run: node scripts/patch-android-intro-fullscreen.mjs
       - run: npx @capacitor/assets generate --android
@@ -83,7 +72,7 @@ jobs:
         run: |
           bundle=android/app/src/main/assets/public
           for page in index.html index-de.html index-es.html; do
-            grep -F "1.0.$GITHUB_RUN_NUMBER" "$bundle/$page"
+            grep -F "1.0.$((100+GITHUB_RUN_NUMBER))" "$bundle/$page"
             grep -F "data-source-revision=\"$GITHUB_SHA\"" "$bundle/$page"
             ! grep -F '1.0.12</p>' "$bundle/$page" || exit 1
           done
@@ -114,142 +103,25 @@ jobs:
             test ! -e "$bundle/christmas.html"
             test ! -e "$bundle/js/christmas-special.js"
           fi
-      - name: Isolate pull-request preview from the installed app
-        if: github.event_name == 'pull_request'
-        run: |
-          sed -i 's/applicationId "org.skysbridge.app"/applicationId "org.skysbridge.app.lovepreview"/' android/app/build.gradle
-          sed -i 's/<string name="app_name">Skysbridge<\/string>/<string name="app_name">Skysbridge Preview<\/string>/' android/app/src/main/res/values/strings.xml
       - name: Set monotonically increasing Android version
         env:
           BUILD_NUMBER: ${{ github.run_number }}
         run: |
-          test "$BUILD_NUMBER" -gt 119
+          BUILD_NUMBER=$((100+BUILD_NUMBER))
           sed -i -E "s/versionCode[[:space:]]+[0-9]+/versionCode $BUILD_NUMBER/" android/app/build.gradle
           sed -i -E "s/versionName[[:space:]]+\"[^\"]+\"/versionName \"1.0.$BUILD_NUMBER\"/" android/app/build.gradle
           grep -F "versionCode $BUILD_NUMBER" android/app/build.gradle
           grep -F "versionName \"1.0.$BUILD_NUMBER\"" android/app/build.gradle
-      - name: Cache Gradle dependencies
-        uses: actions/cache@v4
-        with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: ${{ runner.os }}-android-gradle-${{ hashFiles('package-lock.json', 'android/gradle/wrapper/gradle-wrapper.properties') }}
-          restore-keys: |
-            ${{ runner.os }}-android-gradle-
-      - name: Build APK with retries for transient dependency failures
+      - name: Separate APK and internal Play bundle
         working-directory: android
         run: |
-          for attempt in 1 2 3; do
-            if ./gradlew --no-daemon assembleDebug; then exit 0; fi
-            if [ "$attempt" -eq 3 ]; then exit 1; fi
-            sleep "$((attempt * 45))"
-          done
+          echo 'android.buildTypes.debug.applicationIdSuffix = ".sandbox"' >> app/build.gradle
+          ./gradlew --no-daemon assembleDebug bundleRelease
+          mkdir ../sandbox-output
+          cp app/build/outputs/apk/debug/app-debug.apk ../sandbox-output/Sky-Test.apk
+          cp app/build/outputs/bundle/release/app-release.aab ../sandbox-output/Sky-Test-unsigned.aab
       - uses: actions/upload-artifact@v4
         with:
-          name: skysbridge-android-${{ matrix.edition }}
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: sky-isolated
+          path: sandbox-output/
           if-no-files-found: error
-
-      - name: Build Classic release bundle for offline Play signing
-        if: github.event_name != 'pull_request' && matrix.edition == 'classic'
-        working-directory: android
-        run: |
-          ./gradlew --no-daemon :app:bundleRelease
-          bundle=app/build/outputs/bundle/release/app-release.aab
-          unzip -tq "$bundle"
-          unzip -Z1 "$bundle" > "$RUNNER_TEMP/bundle-files"
-          grep -Fx 'base/manifest/AndroidManifest.xml' "$RUNNER_TEMP/bundle-files"
-          grep -Fx 'base/assets/public/images/contact-envelope.webp' "$RUNNER_TEMP/bundle-files"
-          cp "$bundle" "$RUNNER_TEMP/skysbridge-classic-$GITHUB_RUN_NUMBER-unsigned.aab"
-      - name: Retain unsigned bundle separately from public APKs
-        if: github.event_name != 'pull_request' && matrix.edition == 'classic'
-        uses: actions/upload-artifact@v4
-        with:
-          name: skysbridge-play-unsigned-${{ github.run_number }}
-          path: ${{ runner.temp }}/skysbridge-classic-*-unsigned.aab
-          if-no-files-found: error
-          retention-days: 14
-
-  ios-simulator:
-    name: iOS Simulator app
-    runs-on: macos-26
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - name: Install FFmpeg
-        run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            if [ "$RUNNER_OS" = "macOS" ]; then
-              brew install ffmpeg
-            else
-              sudo apt-get update
-              sudo apt-get install -y ffmpeg
-            fi
-          fi
-      - run: npm ci
-      - run: npm run build:mobile
-      - name: Stamp actual iOS build and source revision
-        run: python3 scripts/stamp-version.py --root www --platform ios --build "$GITHUB_RUN_NUMBER" --revision "$GITHUB_SHA"
-      - run: npx cap add ios
-      - run: npx @capacitor/assets generate --ios
-      - run: npx cap sync ios
-      - name: Build for iOS Simulator
-        run: >-
-          xcodebuild -project ios/App/App.xcodeproj -scheme App
-          -configuration Debug -sdk iphonesimulator
-          -destination 'generic/platform=iOS Simulator'
-          -derivedDataPath "$RUNNER_TEMP/DerivedData"
-          CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" MARKETING_VERSION="1.0.$GITHUB_RUN_NUMBER"
-          CODE_SIGNING_ALLOWED=NO build
-      - name: Package simulator app
-        run: ditto -c -k --sequesterRsrc --keepParent "$RUNNER_TEMP/DerivedData/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/skysbridge-ios-simulator.zip"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: skysbridge-ios-simulator
-          path: ${{ runner.temp }}/skysbridge-ios-simulator.zip
-          if-no-files-found: error
-
-  publish-android:
-    name: Publish Android APK download
-    needs: android
-    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - uses: actions/download-artifact@v4
-        with:
-          name: skysbridge-android-christmas
-          path: christmas-apk
-      - uses: actions/download-artifact@v4
-        with:
-          name: skysbridge-android-classic
-          path: classic-apk
-      - name: Prepare public APK filenames
-        run: |
-          cp christmas-apk/app-debug.apk skysbridge-android.apk
-          cp christmas-apk/app-debug.apk skysbridge-android-christmas.apk
-          cp classic-apk/app-debug.apk skysbridge-android-classic.apk
-      - uses: softprops/action-gh-release@v3
-        with:
-          tag_name: android-v${{ github.run_number }}
-          target_commitish: ${{ github.sha }}
-          name: Skysbridge Android v1.0.${{ github.run_number }}
-          body: |
-            Android build ${{ github.run_number }} from website commit ${{ github.sha }}.
-            Christmas and Classic editions use the same app ID; choose one to install.
-            The standard download is the Christmas edition. These are debug-signed beta APKs.
-          files: |
-            skysbridge-android.apk
-            skysbridge-android-christmas.apk
-            skysbridge-android-classic.apk
-          make_latest: true
-          overwrite_files: true
-          fail_on_unmatched_files: true
