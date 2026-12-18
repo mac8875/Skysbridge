@@ -151,3 +151,17 @@ html body.sb-subpage main > :is(.help-hero,.how-hero,.seo-hero)::before {
 
 html body #memberPanel #sbWelcomeSettings.sb-welcome-settings summary{width:100%!important;box-sizing:border-box}
 html body #memberPanel #sbWelcomeSettings.sb-welcome-settings summary small{width:100%;max-width:21rem!important;box-sizing:border-box}
+
+html body :is(main,#community) #memberPanel.member-panel:not([hidden]):not([aria-hidden="true"]){
+  min-height:0;padding-block:24px!important;background-position:center,center 42%!important;
+}
+@media(max-width:900px){
+ html body :is(main,#community) #memberPanel.member-panel:not([hidden]):not([aria-hidden="true"]){
+   min-height:89vw;padding-block:11vw 20vw!important;background-position:center,left top,right bottom!important;
+ }
+}
+#stars > .wall-first-intro .eyebrow{padding-top:clamp(88px,12%,148px)}
+#stars > .wall-first-intro h2{font-size:clamp(1.6rem,8.4cqw,3rem)}
+@media(min-width:461px) and (max-width:1000px){
+ #stars > .wall-first-intro .eyebrow{padding-top:24%}
+}
