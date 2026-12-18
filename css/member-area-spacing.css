@@ -102,7 +102,7 @@ html body #memberPanel:not([hidden]){display:flex!important;flex-direction:colum
 }
 
 /* Lake at night. Keep the bright shoreline outside the settings. */
-html body main #memberPanel.member-panel:not([hidden]){
+html body :is(main,#community) #memberPanel.member-panel:not([hidden]):not([aria-hidden="true"]){
   --member-lake:url("../assets/member-lake.webp");
   background:linear-gradient(90deg,transparent 12%,rgba(3,13,31,.56) 38%,rgba(3,13,31,.56) 62%,transparent 88%),
     var(--member-lake) center 48% / cover no-repeat #061327!important;
@@ -115,7 +115,7 @@ html body main #memberPanel.member-panel:not([hidden]){
   text-shadow:0 1px 5px #020914;
 }
 @media(max-width:900px){
-  html body main #memberPanel.member-panel:not([hidden]){
+  html body :is(main,#community) #memberPanel.member-panel:not([hidden]):not([aria-hidden="true"]){
     background:
       linear-gradient(to bottom,transparent 9vw,#061327 25vw, #061327 calc(100% - 34vw),transparent calc(100% - 19vw)),
       var(--member-lake) left top / 100% auto no-repeat,
