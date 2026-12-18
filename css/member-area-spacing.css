@@ -83,3 +83,20 @@ html body #memberPanel:not([hidden]){display:flex!important;flex-direction:colum
 #memberPanel .sb-profile-actions #changeMemberName::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2016%2016%204a2.83%202.83%200%200%201%204%204L8%2020l-5%201z%20M14%206l4%204%22%2F%3E%3C%2Fsvg%3E")}
 #memberPanel .sb-profile-actions #signOut::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6%20M9%2012h12m-5-5%205%205-5%205%22%2F%3E%3C%2Fsvg%3E")}
 #memberPanel .sb-profile-actions :is(#changeMemberName,#signOut):is(:hover,:focus-visible){background:#efd39816!important}
+
+/* Match the member-area door, with the arrow pointing into or out of it. */
+.header-tools button.header-auth-button[data-header-auth]{
+ display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:normal;text-align:center;letter-spacing:normal;
+}
+.header-tools .header-auth-button[data-header-auth]::before{
+ content:"";display:block;flex:none;width:16px;height:16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M14%204h6v16h-6%20M3%2012h12m-5-5%205%205-5%205%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;
+}
+.header-tools .header-auth-button[data-header-auth][data-signed-in="true"]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23efd398%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6%20M9%2012h12m-5-5%205%205-5%205%22%2F%3E%3C%2Fsvg%3E")}
+@media(max-width:600px){
+ .header-tools button.header-auth-button[data-header-auth]{gap:3px}
+ .header-tools .header-auth-button[data-header-auth]::before{width:14px;height:14px}
+}
+@media(max-width:420px){
+ .header-tools button.header-auth-button[data-header-auth]{gap:2px}
+ .header-tools .header-auth-button[data-header-auth]::before{width:12px;height:12px}
+}
