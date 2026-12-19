@@ -2226,6 +2226,11 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
 
     roomList.innerHTML = (rooms || []).map(room => {
       const membership = membershipMap[room.id];
+      // Reuse the localized public card even when the database wording changes.
+      const copy = room.slug === "remembering-together"
+        ? document.querySelector('[data-room-copy="remembering-together"]') : null;
+      const localName = copy?.querySelector("h3")?.textContent.trim() || roomText(room.name);
+      const localDescription = copy?.querySelector("p")?.textContent.trim() || roomText(room.description);
 
       let action = `
         <button class="button button-gold request-room" data-room-id="${room.id}">
@@ -2242,7 +2247,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
         action = `
           <button class="button button-gold open-room"
             data-room-id="${room.id}"
-            data-room-name="${escapeHtml(roomText(room.name))}">
+            data-room-name="${escapeHtml(localName)}">
             Entrer dans l’espace
           </button>
         `;
@@ -2254,8 +2259,8 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
       return `
         <article class="dashboard-card">
           <p class="room-status">${escapeHtml(status)}</p>
-          <h3>${escapeHtml(roomText(room.name))}</h3>
-          <p>${escapeHtml(roomText(room.description))}</p>
+          <h3>${escapeHtml(localName)}</h3>
+          <p>${escapeHtml(localDescription)}</p>
           ${action}
         </article>
       `;
