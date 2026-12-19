@@ -14,7 +14,7 @@
   const language=()=>Object.prototype.hasOwnProperty.call(words,document.documentElement.lang?.slice(0,2))?document.documentElement.lang.slice(0,2):"en";
   const lang=()=>words[language()];
   // Language-independent phrase IDs: shuffle without repetition, including across language switches.
-  const welcomePhrases=Object.freeze({"de":["Schön, dass du bei mir bist.","Ich hab dich lieb.","Ich schicke dir ein kleines Herz.","Wie schön, dass du mich wieder besuchst.","Ich schicke dir eine liebevolle Umarmung.","Für dich leuchtet mein Stern.","Ich schenke dir heute ein kleines Licht.","Bei meinem Stern darfst du einfach du sein.","Wenn du an mich denkst, sind wir uns nah.","Schön, dass wir diesen Moment miteinander teilen.","Unsere Liebe braucht keine Worte.","Ich hab dich lieb. Für immer."],"en":["I'm so glad you're here with me.","I love you.","I'm sending you a little heart.","It's lovely to have you visit me again.","I'm sending you a loving hug.","My star shines for you.","I'm sending you a little light today.","By my star, you can simply be yourself.","When you think of me, we're close.","I'm glad we can share this moment.","Our love needs no words.","I love you. Always."],"es":["Qué alegría que estés aquí conmigo.","Te quiero.","Te mando un corazoncito.","Qué alegría que vuelvas a visitarme.","Te mando un abrazo con todo mi cariño.","Mi estrella brilla para ti.","Hoy te regalo una pequeña luz.","Junto a mi estrella puedes ser tú, sin más.","Cuando piensas en mí, estamos cerca.","Me alegra que compartamos este momento.","Nuestro amor no necesita palabras.","Te quiero. Para siempre."],"fr":["Quel bonheur que vous soyez là, près de moi.","Je vous aime.","Je vous envoie un petit cœur.","Quel bonheur que vous reveniez me voir.","Je vous envoie un câlin plein de tendresse.","Mon étoile brille pour vous.","Aujourd’hui, je vous offre une petite lumière.","Près de mon étoile, vous pouvez simplement être vous-même.","Quand vous pensez à moi, nous sommes proches.","Quel bonheur de partager ce moment ensemble.","Notre amour n’a pas besoin de mots.","Je vous aime. Pour toujours."],"pt":["Que bom ter você aqui comigo.","Amo você.","Mando um coraçãozinho para você.","Que bom que você voltou para me visitar.","Mando um abraço cheio de carinho para você.","A minha estrela brilha para você.","Hoje, ofereço a você uma pequena luz.","Junto da minha estrela, você pode simplesmente ser quem é.","Quando você pensa em mim, estamos perto.","Que bom compartilharmos este momento.","O nosso amor não precisa de palavras.","Amo você. Para sempre."]});
+  const welcomePhrases=Object.freeze({"de":["Schön, dass du bei mir bist.","Ich hab dich lieb.","Ich schicke dir ein kleines Herz.","Wie schön, dass du mich wieder besuchst.","Ich schicke dir eine liebevolle Umarmung.","Für dich leuchtet mein Stern.","Ich schenke dir heute ein kleines Licht.","Bei meinem Stern darfst du einfach du sein.","Wenn du an mich denkst, sind wir uns nah.","Schön, dass wir diesen Moment miteinander teilen.","Unsere Liebe braucht keine Worte.","Ich hab dich lieb. Für immer."],"en":["I'm so glad you're here with me.","I love you.","I'm sending you a little heart.","It's lovely to have you visit me again.","I'm sending you a loving hug.","My star shines for you.","I'm sending you a little light today.","Here with me, you can just be yourself.","When you think of me, we're close.","I'm glad we can share this moment.","Our love needs no words.","I love you. Always."],"es":["Qué alegría que estés aquí conmigo.","Te quiero.","Te mando un corazoncito.","Qué alegría que vuelvas a visitarme.","Te mando un abrazo con todo mi cariño.","Mi estrella brilla para ti.","Hoy te regalo una pequeña luz.","Junto a mi estrella puedes ser tú, sin más.","Cuando piensas en mí, estamos cerca.","Me alegra que compartamos este momento.","Nuestro amor no necesita palabras.","Te quiero. Para siempre."],"fr":["Quel bonheur que vous soyez là, près de moi.","Je vous aime.","Je vous envoie un petit cœur.","Quel bonheur que vous reveniez me voir.","Je vous envoie un câlin plein de tendresse.","Mon étoile brille pour vous.","Aujourd’hui, je vous offre une petite lumière.","Près de mon étoile, vous pouvez simplement être vous-même.","Quand vous pensez à moi, nous sommes proches.","Quel bonheur de partager ce moment ensemble.","Notre amour n’a pas besoin de mots.","Je vous aime. Pour toujours."],"pt":["Que bom ter você aqui comigo.","Amo você.","Mando um coraçãozinho para você.","Que bom que você voltou para me visitar.","Mando um abraço cheio de carinho para você.","A minha estrela brilha para você.","Hoje, ofereço a você uma pequena luz.","Junto da minha estrela, você pode simplesmente ser quem é.","Quando você pensa em mim, estamos perto.","Que bom compartilharmos este momento.","O nosso amor não precisa de palavras.","Amo você. Para sempre."]});
   const sharedWelcomePhrases=Object.freeze({"de":["Schön, dass du bei uns bist.","Wir haben dich lieb.","Wir schicken dir ein kleines Herz.","Wie schön, dass du uns wieder besuchst.","Wir schicken dir eine liebevolle Umarmung.","Für dich leuchten unsere Sterne.","Wir schenken dir heute ein kleines Licht.","Bei unseren Sternen darfst du einfach du sein.","Wenn du an uns denkst, sind wir uns nah.","Schön, dass wir diesen Moment miteinander teilen.","Unsere Liebe braucht keine Worte.","Wir haben dich lieb. Für immer."],"en":["We're so glad you're here with us.","We love you.","We're sending you a little heart.","It's lovely to have you visit us again.","We're sending you a loving hug.","Our stars shine for you.","We're sending you a little light today.","By our stars, you can simply be yourself.","When you think of us, we're close.","We're glad we can share this moment.","Our love needs no words.","We love you. Always."],"es":["Qué alegría que estés aquí con nosotros.","Te queremos.","Te mandamos un corazoncito.","Qué alegría que vuelvas a visitarnos.","Te mandamos un abrazo con todo nuestro cariño.","Nuestras estrellas brillan para ti.","Hoy te regalamos una pequeña luz.","Junto a nuestras estrellas puedes ser tú, sin más.","Cuando piensas en nosotros, estamos cerca.","Nos alegra que compartamos este momento.","Nuestro amor no necesita palabras.","Te queremos. Para siempre."],"fr":["Quel bonheur que vous soyez là, près de nous.","Nous vous aimons.","Nous vous envoyons un petit cœur.","Quel bonheur que vous reveniez nous voir.","Nous vous envoyons un câlin plein de tendresse.","Nos étoiles brillent pour vous.","Aujourd’hui, nous vous offrons une petite lumière.","Près de nos étoiles, vous pouvez simplement être vous-même.","Quand vous pensez à nous, nous sommes proches.","Quel bonheur de partager ce moment ensemble.","Notre amour n’a pas besoin de mots.","Nous vous aimons. Pour toujours."],"pt":["Que bom ter você aqui, perto de nós.","Amamos você.","Mandamos um coraçãozinho para você.","Que bom que você voltou para nos visitar.","Mandamos um abraço cheio de carinho para você.","As nossas estrelas brilham para você.","Hoje, oferecemos a você uma pequena luz.","Junto das nossas estrelas, você pode simplesmente ser quem é.","Quando você pensa em nós, estamos perto.","Que bom compartilharmos este momento.","O nosso amor não precisa de palavras.","Amamos você. Para sempre."]});
   const phraseIds=Object.freeze(welcomePhrases.en.map((_,i)=>i));
   function pickWelcomePhrase(state,random=Math.random){
@@ -217,7 +217,7 @@
       const name=guestName(user,stars[i]);
       let line=card.querySelector('small');
       if(!line){line=document.createElement('small');card.appendChild(line);}
-      line.textContent=name?lang().hello+' '+name:'';
+      line.textContent=salutationFor(name);
     });
   }
   function settings(c){
@@ -283,22 +283,27 @@
     return [...(mem.data||[]).map(m=>({id:m.id,owner:m.user_id,name:m.child_name,style:m.star_style,sky:false})),...(legacy.data||[]).map(m=>({id:m.slug,owner:m.created_by,name:m.child_name||m.name,style:"radiant",sky:m.slug==="sky"}))]
       .filter(m=>m.name&&ownerIds.includes(m.owner)).map(m=>({...m,role:roleByOwner.get(m.owner)||null,custom:customByOwner.get(m.owner)||"",own:m.owner===c.id}));
   }
+  function salutationFor(name){
+    if(!name)return "";
+    if(language()!=="en")return lang().hello+" "+name;
+    return "Hello, "+name+(/[.!?…]$/.test(name)?"":".");
+  }
   function greeting(c,stars,state){
     const w=lang();let role="";
     if(stars.length===1){
       const star=stars[0];
       if(!star.own){
         const name=guestName(c.user,star);
-        return name?w.hello+" "+name:"";
+        return salutationFor(name);
       }
       const custom=cleanCustom(state.customGreeting)||star.custom;
-      if(custom)return w.hello+" "+custom;
+      if(custom)return salutationFor(custom);
       if(star.own&&Object.prototype.hasOwnProperty.call(state,"ownRole"))role=valid(state.ownRole)?state.ownRole:"";
       else if(star.sky&&star.own&&c.profile?.is_admin)role="father";
       else if(valid(star.role))role=star.role;
       else if(star.sky&&c.profile?.private_greeting==="Hallo Mama")role="mother";
     }
-    return role&&role!=="other"?w.hello+" "+w.roles[role]:"";
+    return role&&role!=="other"?salutationFor(w.roles[role]):"";
   }
   async function consider(){
     const c=context;if(!c||running)return;
