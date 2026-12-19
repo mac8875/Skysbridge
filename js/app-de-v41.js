@@ -273,9 +273,9 @@
       "Fathers' Space": "Raum für Väter",
       "A protected room for fathers to speak without judgment.": "Ein geschützter Raum, in dem Väter ohne Bewertung sprechen können.",
       "A protected room for fathers to speak openly without judgment.": "Ein geschützter Raum, in dem Väter offen und ohne Bewertung sprechen können.",
-      "Remembering Together": "Gemeinsam erinnern",
-      "A place for anniversaries, memories and rituals of remembrance.": "Ein Ort für Jahrestage, Erinnerungen und Rituale des Gedenkens.",
-      "Share anniversaries, memories and rituals of remembrance.": "Teile Jahrestage, Erinnerungen und Rituale des Gedenkens."
+      "Grieving Together": "Gemeinsam trauern", "Remembering Together": "Gemeinsam trauern", "A space for parents and other family members to share their feelings, experiences and the challenges of living with grief.": "Für Eltern und Angehörige, die ihre Gefühle, Erfahrungen und Herausforderungen miteinander teilen möchten.",
+      "A place for anniversaries, memories and rituals of remembrance.": "Für Eltern und Angehörige, die ihre Gefühle, Erfahrungen und Herausforderungen miteinander teilen möchten.",
+      "Share anniversaries, memories and rituals of remembrance.": "Für Eltern und Angehörige, die ihre Gefühle, Erfahrungen und Herausforderungen miteinander teilen möchten."
     };
     return translations[String(value || "")] || value;
   }
@@ -2721,7 +2721,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Erinnerungen und Fotos ble
     target.innerHTML = requests.map(item => `
       <div class="review-item">
         <strong>${escapeHtml(profileMap[item.user_id] || item.user_id)}</strong>
-        <p>${escapeHtml(groupMap[item.group_id] || "Raum")}</p>
+        <p>${escapeHtml(translateRoomText(groupMap[item.group_id] || "Raum"))}</p>
         <div class="review-actions">
           <button class="button button-gold approve-member"
             data-group-id="${item.group_id}"

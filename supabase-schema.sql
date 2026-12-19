@@ -170,7 +170,7 @@ insert into public.support_groups (slug, name, description)
 values
   ('newly-bereaved', 'Newly Bereaved', 'A protected room for parents and families in the first stage of grief.'),
   ('fathers-space', 'Fathers’ Space', 'A protected room for fathers to speak openly and support one another.'),
-  ('remembering-together', 'Remembering Together', 'A protected room for sharing anniversaries, memories and rituals of remembrance.')
+  ('remembering-together', 'Grieving Together', 'A space for parents and other family members to share their feelings, experiences and the challenges of living with grief.')
 on conflict (slug) do nothing;
 
 -- ---------------------------------------------------------------------------

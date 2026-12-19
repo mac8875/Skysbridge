@@ -1,0 +1,1 @@
+update public.support_groups set name = 'Grieving Together', description = 'A space for parents and other family members to share their feelings, experiences and the challenges of living with grief.' where slug = 'remembering-together' and name = 'Remembering Together';
