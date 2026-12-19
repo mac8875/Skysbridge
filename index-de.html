@@ -101,7 +101,7 @@
 #postForm .sb-reply-preview input{appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:.22em 0 0;accent-color:#e8cc91}
 #postForm .sb-reply-preview p{font-size:.96rem;line-height:1.5;color:#ced6df;text-align:left;margin:.6rem 0 0}
 </style>
-<style>#postForm .sb-room-audience{font-size:.96rem;line-height:1.45;margin:.5rem auto;color:#ced6df}#postForm .post-form-footer{justify-content:center}#postForm #sb-reply-soon[hidden]{display:none}.sb-personal{border-top:1px solid #e8cc9152;padding-top:1rem;margin-top:1rem}.sb-personal strong{color:#e8cc91}.sb-personal small{display:block}#sb-inbox p,.sb-personal p{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
+<style>#postForm .sb-room-audience{font-size:.96rem;line-height:1.45;margin:.5rem auto;color:#ced6df}#postForm .post-form-footer{justify-content:center}#postForm #sb-reply-soon[hidden]{display:none}.sb-personal{border-top:1px solid #e8cc9152;padding-top:1rem;margin-top:1rem}.sb-personal strong{color:#e8cc91}.sb-personal small{display:block}#sb-inbox p,.sb-personal p{white-space:pre-wrap;overflow-wrap:anywhere}</style><link rel="stylesheet" href="css/support-launch.css?v=1"></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Skysbridge Startseite">
@@ -128,6 +128,12 @@
       <a class="android-app-link" data-web-download-link href="https://github.com/mac8875/Skysbridge/releases/latest/download/skysbridge-android.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.1 4.3 5.7 1.9a.6.6 0 0 1 1-.6l1.5 2.5a8.3 8.3 0 0 1 7.6 0l1.5-2.5a.6.6 0 0 1 1 .6l-1.4 2.4A7.8 7.8 0 0 1 21 11H3a7.8 7.8 0 0 1 4.1-6.7ZM8 7.8a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6Zm8 0a.8.8 0 1 0 0 1.6.8.8 0 0 0 0-1.6ZM3 12h18v6.5a1.5 1.5 0 0 1-1.5 1.5H18v2a1 1 0 0 1-2 0v-2H8v2a1 1 0 0 1-2 0v-2h-1.5A1.5 1.5 0 0 1 3 18.5V12Zm-2 1a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0v-4Zm20 0a1 1 0 0 1 2 0v4a1 1 0 0 1-2 0v-4Z"/></svg><span>Android-App <small>(Beta)</small></span></a>
     </nav>
   </header>
+  <aside id="sb-launch" aria-label="Jetzt verfügbar">
+    <a href="psychological-support-de.html" aria-haspopup="dialog"><span>Jetzt verfügbar</span><strong>Psychologische Begleitung in den geschützten Räumen <i aria-hidden="true">›</i></strong></a>
+    <button type="button" aria-label="Schließen">×</button>
+  </aside>
+  <script>(()=>{const bar=document.getElementById('sb-launch'),key='sb-support-launched';try{bar.hidden=sessionStorage.getItem(key)==='closed'}catch{}
+  bar.querySelector('button').onclick=()=>{bar.hidden=true;try{sessionStorage.setItem(key,'closed')}catch{}}})();</script>
   <main>
     <section class="hero" id="home">
       <div class="stars" aria-hidden="true"></div>
@@ -276,7 +282,7 @@
         <article class="support-card">
           <p class="eyebrow">Verlässliche Unterstützung</p>
           <h3>Unterstützung außerhalb von Skysbridge finden</h3>
-          <p>In unseren geschützten Gemeinschaftsräumen wird in Kürze auch professionelle psychologische Begleitung in begrenztem Umfang angeboten. Sie bietet Familien zusätzliche Orientierung und emotionale Unterstützung, ersetzt jedoch keine individuelle Therapie oder kontinuierliche psychologische Betreuung. Die Seite verweist auf etablierte Organisationen für Menschen, die professionelle Unterstützung suchen.</p>
+          <p>In unseren geschützten Gemeinschaftsräumen ist jetzt psychologische Begleitung in begrenztem Umfang verfügbar. Sie bietet Familien zusätzliche Orientierung und emotionale Unterstützung, ersetzt jedoch keine individuelle Therapie oder kontinuierliche psychologische Betreuung. Die Seite verweist auf etablierte Organisationen für Menschen, die professionelle Unterstützung suchen.</p>
           <a class="button button-gold" href="professional-help-de.html">Etablierte Unterstützung finden</a>
         </article>
       </div>
@@ -331,7 +337,7 @@
       <div class="section-heading community-room-intro" id="communityRoomsIntro" tabindex="-1">
         <p class="eyebrow">Optionale geschützte Gemeinschaft</p>
         <h2>Du darfst sprechen. Du darfst zuhören. Du darfst einfach da sein.</h2>
-        <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. In unseren geschützten Gemeinschaftsräumen wird in Kürze auch professionelle psychologische Begleitung in begrenztem Umfang angeboten. Sie bietet Familien zusätzliche Orientierung und emotionale Unterstützung, ersetzt jedoch keine individuelle Therapie oder kontinuierliche psychologische Betreuung.</p>
+        <p>Die geschützten Räume sind nur für freigeschaltete Mitglieder sichtbar. Du kannst still mitlesen oder etwas teilen, wenn es sich richtig anfühlt. In unseren geschützten Gemeinschaftsräumen ist jetzt psychologische Begleitung in begrenztem Umfang verfügbar. Sie bietet Familien zusätzliche Orientierung und emotionale Unterstützung, ersetzt jedoch keine individuelle Therapie oder kontinuierliche psychologische Betreuung.</p>
       </div>
       <div id="guestCommunity" tabindex="-1">
         <div class="room-grid">
@@ -340,14 +346,14 @@
           <article class="room-card" data-room-copy="remembering-together"><span>🔒 Geschützter Raum</span><h3>Gemeinsam trauern</h3><p>Für Eltern und Angehörige, die ihre Gefühle, Erfahrungen und Herausforderungen miteinander teilen möchten.</p></article>
         </div>
 
-        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-de.html"><b>Bald verfügbar</b>Psychologische Begleitung mit Sousan</a></div>
+        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-de.html"><b>Jetzt verfügbar</b>Psychologische Begleitung mit Sousan</a></div>
         <div class="center community-login"><button class="button button-gold" data-open-auth>Anmelden und Räume ansehen</button></div>
       </div>
       <section id="roomArea" tabindex="-1" hidden>
         <div class="subheading"><div><p class="eyebrow">Deine Gemeinschaft</p><h2>Geschützte Räume</h2></div><p>Mit deinem eigenen freigeschalteten Stern kannst du „Neu Trauernde“ und „Gemeinsam trauern“ direkt betreten. Bist du bei einem freigeschalteten Stern als Papa eingetragen, steht dir der „Raum für Väter“ offen. Für weitere Räume kannst du Zugang beantragen.</p></div>
         <div id="sb-inbox" data-reply="Persönliche Antwort von Sousan" data-title="Private Anfragen" data-private="Nur für dich und Sousan" data-pending="Antwort angefragt" data-send="Privat auf Englisch antworten" data-error="Senden fehlgeschlagen."></div>
         <div class="room-grid" id="roomList"></div>
-        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-de.html"><b>Bald verfügbar</b>Psychologische Begleitung mit Sousan</a></div>
+        <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-de.html"><b>Jetzt verfügbar</b>Psychologische Begleitung mit Sousan</a></div>
 
       </section>
       <section class="room-view" id="roomView" hidden>
@@ -471,6 +477,6 @@
   <script src="js/community-rooms-nav.js?v=3" defer></script>
   <script src="js/web-published-date.js?v=1" defer></script>
 <dialog id="sb-psych-dialog" aria-label="Sousan"><button type="button" aria-label="Schließen">×</button><iframe title="Psychologische Begleitung bei Kindesverlust"></iframe></dialog>
-<script>(function(){const links=document.querySelectorAll('.sb-psych-ribbon');let a;const d=document.getElementById('sb-psych-dialog');if(!links.length||!d||!d.showModal)return;links.forEach(link=>link.addEventListener('click',function(e){a=link;if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const frame=d.querySelector('iframe');d.showModal();fetch('psychological-support-de.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{if(!d.open)return;const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('main'))throw Error();doc.head.insertAdjacentHTML('afterbegin','<base target="_top">');frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML}).catch(()=>{if(d.open)location.assign('psychological-support-de.html')})}));d.querySelector('iframe').addEventListener('load',()=>{try{const f=d.querySelector('iframe');f.contentDocument.querySelector('a.save')?.addEventListener('click',e=>{const lang=new URL(e.currentTarget.href).searchParams.get('mailLanguage');if(lang&&window.SBMailLanguage?.open(lang)){e.preventDefault();}})}catch{}});d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelector('iframe').removeAttribute('srcdoc');a?.focus({preventScroll:true})})})();</script>
+<script>(function(){const links=document.querySelectorAll('.sb-psych-ribbon, #sb-launch a');let a;const d=document.getElementById('sb-psych-dialog');if(!links.length||!d||!d.showModal)return;links.forEach(link=>link.addEventListener('click',function(e){a=link;if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();const frame=d.querySelector('iframe');d.showModal();fetch('psychological-support-de.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{if(!d.open)return;const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('main'))throw Error();doc.head.insertAdjacentHTML('afterbegin','<base target="_top">');frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML}).catch(()=>{if(d.open)location.assign('psychological-support-de.html')})}));d.querySelector('iframe').addEventListener('load',()=>{try{const f=d.querySelector('iframe');f.contentDocument.querySelector('a.save')?.addEventListener('click',e=>{const lang=new URL(e.currentTarget.href).searchParams.get('mailLanguage');if(lang&&window.SBMailLanguage?.open(lang)){e.preventDefault();}})}catch{}});d.querySelector('button').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d)d.close()});d.addEventListener('close',()=>{d.querySelector('iframe').removeAttribute('srcdoc');a?.focus({preventScroll:true})})})();</script>
 </body>
 </html>
