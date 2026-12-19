@@ -87,7 +87,7 @@
 #postForm .sb-reply-preview input{appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:.22em 0 0;accent-color:#e8cc91}
 #postForm .sb-reply-preview p{font-size:.96rem;line-height:1.5;color:#ced6df;text-align:left;margin:.6rem 0 0}
 </style>
-</head>
+<style>#postForm .sb-room-audience{font-size:.96rem;line-height:1.45;margin:.5rem auto;color:#ced6df}#postForm .post-form-footer{justify-content:center}#postForm #sb-reply-soon[hidden]{display:none}.sb-personal{border-top:1px solid #e8cc9152;padding-top:1rem;margin-top:1rem}.sb-personal strong{color:#e8cc91}.sb-personal small{display:block}#sb-inbox p,.sb-personal p{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Skysbridge – Início">
@@ -333,6 +333,7 @@
       </div>
       <section id="roomArea" tabindex="-1" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">A sua comunidade</p><h2>Espaços protegidos</h2></div><p>Peça acesso a um espaço. Cada pedido é analisado pela administração.</p></div>
+        <div id="sb-inbox" data-reply="Resposta pessoal de Sousan" data-title="Pedidos privados" data-private="Apenas para si e para Sousan" data-pending="Resposta solicitada" data-send="Responder em privado em inglês" data-error="Não foi possível enviar."></div>
         <div class="room-grid" id="roomList"></div>
         <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-pt.html"><b>Em breve</b>Apoio psicológico com Sousan</a></div>
 
@@ -342,12 +343,13 @@
         <form class="post-form" id="postForm">
           <label for="postBody">Compartilhar algo com este espaço</label>
           <textarea id="postBody" maxlength="5000" required placeholder="Escreva apenas o que fizer sentido compartilhar..."></textarea>
+          <p class="sb-room-audience">Os membros autorizados deste espaço e Marco, pai de Sky e fundador da Sky’s Bridge, podem ler a sua publicação.</p>
           <aside class="sb-reply-preview" aria-labelledby="sb-reply-label">
             <small id="sb-reply-soon">Em breve</small>
-            <label id="sb-reply-label"><input type="checkbox" disabled autocomplete="off" aria-describedby="sb-reply-soon sb-reply-info"><span>Gostaria de receber uma resposta pessoal de Sousan, a psicóloga da Sky’s Bridge.</span></label>
-            <p id="sb-reply-info">Quando esta opção estiver disponível, poderá autorizar Sousan a ler esta publicação. Ela poderá responder em inglês. A resposta ficará visível apenas para si e para Sousan.</p>
+            <label id="sb-reply-label"><input id="sb-request" type="checkbox" disabled autocomplete="off" aria-describedby="sb-reply-soon sb-reply-info"><span>Gostaria de receber uma resposta pessoal de Sousan, a psicóloga da Sky’s Bridge.</span></label>
+            <p id="sb-reply-info">Ao marcar esta opção, autoriza Sousan a ler esta publicação e a responder em privado em inglês. Na Sky’s Bridge, só você e Sousan poderão ver a resposta.</p>
           </aside>
-          <div class="post-form-footer"><small>Os membros autorizados deste espaço e a equipa de administração podem ler a sua publicação.</small><button class="button button-gold" type="submit">Publicar no espaço</button></div>
+          <div class="post-form-footer"><button class="button button-gold" type="submit">Publicar no espaço</button></div>
           <div class="notice" id="postStatus" hidden></div>
         </form>
         <div class="post-list" id="postList"></div>
@@ -398,7 +400,8 @@
   <script src="js/greeting-sounds.js?v=2"></script>
   <script src="js/family-welcome.js?v=14"></script>
   <script src="js/email-language.js?v=5"></script>
-  <script src="js/app-pt.js?v=185"></script>
+  <script src="js/room-private-replies.js?v=1"></script>
+  <script src="js/app-pt.js?v=186"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=16" defer></script>
   <script src="js/christmas-special.js?v=24" defer></script>

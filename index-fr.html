@@ -87,7 +87,7 @@
 #postForm .sb-reply-preview input{appearance:auto;flex:0 0 18px;width:18px;height:18px;min-height:0;padding:0;margin:.22em 0 0;accent-color:#e8cc91}
 #postForm .sb-reply-preview p{font-size:.96rem;line-height:1.5;color:#ced6df;text-align:left;margin:.6rem 0 0}
 </style>
-</head>
+<style>#postForm .sb-room-audience{font-size:.96rem;line-height:1.45;margin:.5rem auto;color:#ced6df}#postForm .post-form-footer{justify-content:center}#postForm #sb-reply-soon[hidden]{display:none}.sb-personal{border-top:1px solid #e8cc9152;padding-top:1rem;margin-top:1rem}.sb-personal strong{color:#e8cc91}.sb-personal small{display:block}#sb-inbox p,.sb-personal p{white-space:pre-wrap;overflow-wrap:anywhere}</style></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Accueil de Skysbridge">
@@ -333,6 +333,7 @@
       </div>
       <section id="roomArea" tabindex="-1" hidden data-nosnippet>
         <div class="subheading"><div><p class="eyebrow">Votre communauté</p><h2>Espaces protégés</h2></div><p>Demandez l’accès à un espace. Chaque demande est examinée par l’administration.</p></div>
+        <div id="sb-inbox" data-reply="Réponse personnelle de Sousan" data-title="Demandes privées" data-private="Uniquement pour vous et Sousan" data-pending="Réponse demandée" data-send="Répondre en privé en anglais" data-error="Échec de l’envoi."></div>
         <div class="room-grid" id="roomList"></div>
         <div class="sb-psych-wrap"><a class="sb-psych-ribbon" href="psychological-support-fr.html"><b>Prochainement</b>Accompagnement psychologique avec Sousan</a></div>
 
@@ -342,12 +343,13 @@
         <form class="post-form" id="postForm">
           <label for="postBody">Partager quelque chose avec cet espace</label>
           <textarea id="postBody" maxlength="5000" required placeholder="Écrivez seulement ce que vous avez envie de partager..."></textarea>
+          <p class="sb-room-audience">Les membres autorisés de cet espace et Marco, le papa de Sky et fondateur de Sky’s Bridge, peuvent lire votre message.</p>
           <aside class="sb-reply-preview" aria-labelledby="sb-reply-label">
             <small id="sb-reply-soon">Bientôt disponible</small>
-            <label id="sb-reply-label"><input type="checkbox" disabled autocomplete="off" aria-describedby="sb-reply-soon sb-reply-info"><span>Je souhaite une réponse personnelle de Sousan, la psychologue de Sky’s Bridge.</span></label>
-            <p id="sb-reply-info">Lorsque cette option sera disponible, vous pourrez autoriser Sousan à lire ce message. Elle pourra vous répondre en anglais. Seules deux personnes auront accès à sa réponse, vous et Sousan.</p>
+            <label id="sb-reply-label"><input id="sb-request" type="checkbox" disabled autocomplete="off" aria-describedby="sb-reply-soon sb-reply-info"><span>Je souhaite une réponse personnelle de Sousan, la psychologue de Sky’s Bridge.</span></label>
+            <p id="sb-reply-info">En cochant cette case, vous autorisez Sousan à lire ce message et à vous répondre en privé en anglais. Sa réponse ne sera visible sur Sky’s Bridge que par vous et Sousan.</p>
           </aside>
-          <div class="post-form-footer"><small>Les membres autorisés de cet espace et l’équipe d’administration peuvent lire votre message.</small><button class="button button-gold" type="submit">Publier dans l’espace</button></div>
+          <div class="post-form-footer"><button class="button button-gold" type="submit">Publier dans l’espace</button></div>
           <div class="notice" id="postStatus" hidden></div>
         </form>
         <div class="post-list" id="postList"></div>
@@ -398,7 +400,8 @@
   <script src="js/greeting-sounds.js?v=2"></script>
   <script src="js/family-welcome.js?v=14"></script>
   <script src="js/email-language.js?v=5"></script>
-  <script src="js/app-fr.js?v=185"></script>
+  <script src="js/room-private-replies.js?v=1"></script>
+  <script src="js/app-fr.js?v=186"></script>
   <script src="js/sky-3d.js?v=9" defer></script>
   <script src="js/worldwide-candle-lighting.js?v=16" defer></script>
   <script src="js/christmas-special.js?v=24" defer></script>

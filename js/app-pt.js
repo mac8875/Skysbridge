@@ -2118,6 +2118,11 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
       window.SkysbridgeFamilyWelcome?.clear();
       if (modalPhotoUrl || (currentUser && modal && !modal.hidden)) closeModal();
       clearReviewPhotoUrls();
+      window.sbSupport?.reset();
+      document.querySelector('#postList')?.replaceChildren();
+      const oldDraft = document.querySelector('#postBody');
+      if (oldDraft) oldDraft.value = '';
+
       currentUser = null;
       familyRelationshipGreeting = "";
       currentProfile = null;
@@ -2181,6 +2186,7 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
 
     setHidden(adminBadge, !currentProfile.is_admin);
 
+    window.sbSupport?.setup(db);
     await loadRooms();
     await loadMyMemorials();
     await loadFamilySharing();
@@ -2298,6 +2304,9 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
   }
 
   async function openRoom(roomId, roomName) {
+    const option = document.querySelector('#sb-request');
+    if (option) option.checked = false;
+    setHidden(document.querySelector("#postStatus"), true);
     activeRoomId = roomId;
     setHidden(document.querySelector("#roomArea"), true);
     setHidden(document.querySelector("#roomView"), false);
@@ -2322,7 +2331,12 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
 
     setStatus(status, "Publicando…");
 
-    const { error } = await db.from("group_posts").insert({
+    const option = document.querySelector('#sb-request');
+    if (option?.checked && option.disabled) return;
+    const requested = Boolean(option?.checked);
+    const { error } = requested ? await db.rpc('sb_room_support', {
+      action_name: 'publish', room_key: activeRoomId, message_text: bodyInput.value.trim()
+    }) : await db.from("group_posts").insert({
       group_id: activeRoomId,
       user_id: currentUser.id,
       body: bodyInput.value.trim()
@@ -2334,7 +2348,8 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
     }
 
     bodyInput.value = "";
-    setStatus(status, "A sua publicação já está visível para os membros aprovados deste espaço.", "success");
+    if (option) option.checked = false;
+    setStatus(status, "Os membros autorizados deste espaço e Marco, pai de Sky e fundador da Sky’s Bridge, podem ler a sua publicação." + (requested ? " · Resposta solicitada" : ""), "success");
     await loadPosts();
   });
 
@@ -2386,6 +2401,7 @@ ${canWriteMemory ? `          <p class="memory-intro">As lembranças e as fotos 
         <p>${escapeHtml(post.body)}</p>
       </article>
     `).join("");
+    await window.sbSupport?.replies(db,activeRoomId,currentUser,posts,postList);
   }
 
   function ensurePublishedMemorialAdminSection() {

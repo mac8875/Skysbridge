@@ -656,6 +656,11 @@
     const memberEmail = document.querySelector("#memberEmail");
 
     if (!session) {
+      window.sbSupport?.reset();
+      document.querySelector('#postList')?.replaceChildren();
+      const oldDraft = document.querySelector('#postBody');
+      if (oldDraft) oldDraft.value = '';
+
       currentUser = null;
       currentProfile = null;
       activeRoomId = null;
@@ -705,6 +710,7 @@
 
     setHidden(adminBadge, !currentProfile.is_admin);
 
+    window.sbSupport?.setup(db);
     await loadRooms();
 
     setHidden(adminPanel, !currentProfile.is_admin);
@@ -814,6 +820,9 @@
   }
 
   async function openRoom(roomId, roomName) {
+    const option = document.querySelector('#sb-request');
+    if (option) option.checked = false;
+    setHidden(document.querySelector("#postStatus"), true);
     activeRoomId = roomId;
     setHidden(document.querySelector("#roomArea"), true);
     setHidden(document.querySelector("#roomView"), false);
@@ -838,7 +847,12 @@
 
     setStatus(status, "Wird veröffentlicht …");
 
-    const { error } = await db.from("group_posts").insert({
+    const option = document.querySelector('#sb-request');
+    if (option?.checked && option.disabled) return;
+    const requested = Boolean(option?.checked);
+    const { error } = requested ? await db.rpc('sb_room_support', {
+      action_name: 'publish', room_key: activeRoomId, message_text: bodyInput.value.trim()
+    }) : await db.from("group_posts").insert({
       group_id: activeRoomId,
       user_id: currentUser.id,
       body: bodyInput.value.trim()
@@ -850,7 +864,8 @@
     }
 
     bodyInput.value = "";
-    setStatus(status, "Dein Beitrag ist jetzt für freigeschaltete Mitglieder des Raums sichtbar.", "success");
+    if (option) option.checked = false;
+    setStatus(status, "Dein Beitrag ist für freigeschaltete Mitglieder dieses Raums und Marco, Skys Papa und Gründer von Sky’s Bridge, sichtbar." + (requested ? " · Antwort angefragt" : ""), "success");
     await loadPosts();
   });
 
@@ -902,6 +917,7 @@
         <p>${escapeHtml(post.body)}</p>
       </article>
     `).join("");
+    await window.sbSupport?.replies(db,activeRoomId,currentUser,posts,postList);
   }
 
   function ensurePublishedMemorialAdminSection() {
