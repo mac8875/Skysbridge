@@ -720,7 +720,12 @@
     }
   }
 
+  window.addEventListener("sb-role-changed",e=>{
+    if(currentUser?.id===e.detail)void loadRooms();
+  });
   async function loadRooms() {
+    const viewer=currentUser?.id;
+    if(!viewer)return;
     const roomList = document.querySelector("#roomList");
     if (!roomList) return;
 
@@ -750,6 +755,18 @@
     const membershipMap = Object.fromEntries(
       (memberships || []).map(item => [item.group_id, item])
     );
+
+    if(currentUser?.id!==viewer)return;
+    await window.SkysbridgeFamilyWelcome?.syncFather?.(db,viewer);
+    if(currentUser?.id!==viewer)return;
+    const {data:automatic,error:autoError}=await db.rpc("sb_auto_rooms");
+    if(currentUser?.id!==viewer)return;
+    for(const groupId of Array.isArray(automatic)?automatic:[]){
+      if(!["approved","blocked"].includes(membershipMap[groupId]?.status))
+        membershipMap[groupId]={group_id:groupId,status:"approved",role:"member"};
+    }
+    if(!autoError && activeRoomId && membershipMap[activeRoomId]?.status!=="approved")
+      document.querySelector("#closeRoom")?.click();
 
     roomList.innerHTML = (rooms || []).map(room => {
       const membership = membershipMap[room.id];

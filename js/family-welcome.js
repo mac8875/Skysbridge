@@ -43,7 +43,18 @@
     volatile.set(id,state);
     try{localStorage.setItem(key(id),JSON.stringify(state));}catch{}
   }
-  function update(id,patch){write(id,{...read(id),...patch});}
+  async function syncFather(db,id,initial=true){
+    const state=read(id);
+    if(!Object.prototype.hasOwnProperty.call(state,"ownRole"))return;
+    try {
+      const {error}=await db.rpc("sb_set_owner_father",{chosen:state.ownRole==="father",initial_only:initial});
+      if(!error&&!initial&&context?.id===id)window.dispatchEvent(new CustomEvent("sb-role-changed",{detail:id}));
+    } catch { /* Recheck access when the room list reloads. */ }
+  }
+  function update(id,patch){
+    write(id,{...read(id),...patch});
+    if(context?.id===id&&"ownRole" in patch)void syncFather(context.db,id,false);
+  }
   const due=(state,now)=>!state.seen||!(state.awaySince||state.lastActive)||now-(state.awaySince||state.lastActive)>=RETURN_INTERVAL;
   // Android's Activity is the authoritative lifecycle source when available.
   // Its timestamps survive process death and are not written by background JS.
@@ -409,5 +420,5 @@
       if(custom)custom.value=cleanCustom(s.customGreeting);
     }
   }
-  window.SkysbridgeFamilyWelcome={start,clear,candleTitle,rememberCandleTitle};
+  window.SkysbridgeFamilyWelcome={syncFather,start,clear,candleTitle,rememberCandleTitle};
 })();
