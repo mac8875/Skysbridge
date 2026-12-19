@@ -2351,13 +2351,21 @@ ${canWriteMemory ? `          <p class="memory-intro">Les souvenirs et les photo
     const option = document.querySelector('#sb-request');
     if (option?.checked && option.disabled) return;
     const requested = Boolean(option?.checked);
-    const { error } = requested ? await db.rpc('sb_room_support', {
-      action_name: 'publish', room_key: activeRoomId, message_text: bodyInput.value.trim()
+    const form = bodyInput.form;
+    if (form?.dataset.sending) return;
+    if (form) form.dataset.sending = '1';
+    let error;
+    try {
+      ({ error } = requested ? await db.rpc('sb_room_support', {
+      action_name: 'publish_email_v1', room_key: activeRoomId, message_text: bodyInput.value.trim()
     }) : await db.from("group_posts").insert({
       group_id: activeRoomId,
       user_id: currentUser.id,
       body: bodyInput.value.trim()
-    });
+    }));
+    } finally {
+      if (form) delete form.dataset.sending;
+    }
 
     if (error) {
       setStatus(status, error.message, "error");

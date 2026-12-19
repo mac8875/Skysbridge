@@ -21,8 +21,11 @@ window.sbSupport = (() => {
     reset();
     const current = epoch;
     if (!box() || !inbox()) return;
-    const {data} = await db.rpc('sb_room_support',{action_name:'state'});
-    if (current !== epoch || !data?.available) return;
+    const {data} = await db.rpc('sb_room_support',{action_name:'email_state_v1'});
+    if (current !== epoch) return;
+    const panel = box()?.closest('.sb-reply-preview');
+    if (panel) panel.hidden = !data?.available || !!data.inbox;
+    if (!data?.available) return;
     if (!data.inbox) {
       document.getElementById('sb-reply-soon').hidden = true;
       box().disabled = false;
