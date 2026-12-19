@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#ffe6af" stop-opacity=".35"/><stop offset="1" stop-color="#ffe6af" stop-opacity="0"/></radialGradient>
+ <g id="star"><circle r="13" fill="url(#halo)"/><path d="M0-6 1-1 5 0 1 1 0 6-1 1-5 0-1-1Z" fill="#ffe6af"/></g>
+</defs>
+<g opacity=".84"><use href="#star" x="7%" y="10%"/><use href="#star" x="94%" y="16%"/><use href="#star" x="90%" y="91%"/></g>
+<g fill="#fff4da">
+ <circle cx="3%" cy="29%" r="0.8" opacity="0.64"/>
+ <circle cx="12%" cy="14%" r="1.15" opacity="0.72"/>
+ <circle cx="17%" cy="6%" r="0.65" opacity="0.48"/>
+ <circle cx="26%" cy="10%" r="0.8" opacity="0.38"/>
+ <circle cx="35%" cy="5%" r="1.15" opacity="0.64"/>
+ <circle cx="53%" cy="6%" r="0.65" opacity="0.72"/>
+ <circle cx="68%" cy="4%" r="0.8" opacity="0.48"/>
+ <circle cx="79%" cy="8%" r="1.15" opacity="0.38"/>
+ <circle cx="87%" cy="5%" r="0.65" opacity="0.64"/>
+ <circle cx="97%" cy="31%" r="0.8" opacity="0.72"/>
+ <circle cx="95%" cy="46%" r="1.15" opacity="0.48"/>
+ <circle cx="98%" cy="67%" r="0.65" opacity="0.38"/>
+ <circle cx="94%" cy="80%" r="0.8" opacity="0.64"/>
+ <circle cx="97%" cy="95%" r="1.15" opacity="0.72"/>
+ <circle cx="76%" cy="96%" r="0.65" opacity="0.48"/>
+ <circle cx="63%" cy="93%" r="0.8" opacity="0.38"/>
+ <circle cx="45%" cy="96%" r="1.15" opacity="0.64"/>
+ <circle cx="30%" cy="92%" r="0.65" opacity="0.72"/>
+ <circle cx="22%" cy="97%" r="0.8" opacity="0.48"/>
+ <circle cx="10%" cy="87%" r="1.15" opacity="0.38"/>
+ <circle cx="5%" cy="94%" r="0.65" opacity="0.64"/>
+ <circle cx="3%" cy="72%" r="0.8" opacity="0.72"/>
+ <circle cx="2%" cy="47%" r="1.15" opacity="0.48"/>
+ <circle cx="84%" cy="14%" r="0.65" opacity="0.38"/>
+ <circle cx="14%" cy="92%" r="0.8" opacity="0.64"/>
+</g></svg>
