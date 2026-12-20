@@ -14,18 +14,574 @@
   const language=()=>Object.prototype.hasOwnProperty.call(words,document.documentElement.lang?.slice(0,2))?document.documentElement.lang.slice(0,2):"en";
   const lang=()=>words[language()];
   // Language-independent phrase IDs: shuffle without repetition, including across language switches.
-  const welcomePhrases=Object.freeze({"de":["Wie schön, dass du bei mir bist.","Ich hab dich lieb.","Ich schicke dir ein kleines Herz.","Ich freu mich, dass du mich wieder besuchst.","Ich drück dich ganz fest.","Heute leuchte ich für dich.","Ich schicke dir ein bisschen von meinem Licht.","Hier bei mir darfst du einfach du sein.","Wenn du an mich denkst, sind wir uns ganz nah.","Ich mag es, wenn du ein bisschen bei mir bleibst.","Du musst gar nichts sagen. Ich bin gern bei dir.","Ich hab dich lieb. Für immer."],"en":["I'm so glad you're here with me.","I love you.","I'm sending you a little heart.","I'm so happy you came back to see me.","I'm sending you a big hug.","I'm shining for you today.","I'm sending you a little of my light.","Here with me, you can just be yourself.","When you think of me, we're close.","I love it when you stay with me for a while.","You don't have to say a word. I just like being with you.","I love you. Always."],"es":["Qué alegría tenerte aquí conmigo.","Te quiero.","Te mando un corazoncito.","Qué alegría que hayas vuelto a verme.","Te abrazo muy fuerte.","Hoy brillo para ti.","Te mando un poquito de mi luz.","Aquí conmigo puedes ser tú.","Cuando piensas en mí, estamos muy cerquita.","Me encanta que te quedes un ratito conmigo.","No hace falta que digas nada. Me gusta estar contigo.","Te quiero. Para siempre."],"fr":["Ça me fait tellement plaisir que tu sois là.","Je t’aime.","Je t’envoie un petit cœur.","Ça me fait plaisir que tu reviennes me voir.","Je te serre très fort dans mes bras.","Aujourd’hui, je brille pour toi.","Je t’envoie un peu de ma lumière.","Ici, avec moi, tu peux être toi-même.","Quand tu penses à moi, je suis tout près de toi.","J’aime quand tu restes un peu avec moi.","Pas besoin de parler. J’aime être avec toi.","Je t’aime. Pour toujours."],"pt":["Que bom ter você aqui comigo.","Eu te amo.","Te mando um coraçãozinho.","Que bom que você voltou para me ver.","Te mando um abraço bem apertado.","Hoje eu brilho para você.","Te mando um pouquinho da minha luz.","Aqui comigo, você pode ser quem é.","Quando você pensa em mim, a gente fica bem pertinho.","Adoro quando você fica mais um pouquinho comigo.","Você não precisa dizer nada. Gosto de estar com você.","Eu te amo. Para sempre."]});
-  const sharedWelcomePhrases=Object.freeze({"de":["Wie schön, dass du bei uns bist.","Wir haben dich lieb.","Ein kleines Herz für dich von uns.","Wir freuen uns, dass du uns wieder besuchst.","Wir drücken dich ganz fest.","Heute leuchten wir für dich.","Wir schicken dir ein bisschen von unserem Licht.","Hier bei uns darfst du einfach du sein.","Wenn du an uns denkst, sind wir uns ganz nah.","Wir mögen es, wenn du ein bisschen bei uns bleibst.","Du musst gar nichts sagen. Wir sind gern bei dir.","Wir haben dich lieb. Für immer."],"en":["We're so glad you're here with us.","We love you.","Here's a little heart from us to you.","We're so happy you came back to see us.","We're sending you a big hug.","We're shining for you today.","We're sending you a little of our light.","Here with us, you can just be yourself.","When you think of us, we're close.","We love it when you stay with us for a while.","You don't have to say a word. We just like being with you.","We love you. Always."],"es":["Qué alegría tenerte aquí con nosotros.","Te queremos.","Te mandamos un corazoncito.","Qué alegría que hayas vuelto a vernos.","Te abrazamos muy fuerte.","Hoy brillamos para ti.","Te mandamos un poquito de nuestra luz.","Aquí con nosotros puedes ser tú.","Cuando piensas en nosotros, estamos muy cerquita.","Nos encanta que te quedes un ratito con nosotros.","No hace falta que digas nada. Nos gusta estar contigo.","Te queremos. Para siempre."],"fr":["Quel bonheur de t’avoir ici avec nous.","On t’aime.","On t’envoie un petit cœur.","Ça nous fait plaisir que tu reviennes nous voir.","On te serre très fort dans nos bras.","Aujourd’hui, on brille pour toi.","On t’envoie un peu de notre lumière.","Ici, avec nous, tu peux être toi-même.","Quand tu penses à nous, on est tout près de toi.","On aime quand tu restes un peu avec nous.","Pas besoin de parler. On aime être avec toi.","On t’aime. Pour toujours."],"pt":["Que bom ter você aqui com a gente.","Nós te amamos.","Um coraçãozinho nosso para você.","Que bom que você voltou para nos ver.","Te mandamos um abraço bem apertado.","Hoje brilhamos para você.","Te mandamos um pouquinho da nossa luz.","Aqui com a gente, você pode ser quem é.","Quando você pensa em nós, a gente fica bem pertinho.","Adoramos quando você fica mais um pouquinho com a gente.","Você não precisa dizer nada. Gostamos de estar com você.","Nós te amamos. Para sempre."]});
+  const welcomePhrases=Object.freeze({
+    de:[
+      "Wie schön, dass du bei mir bist.",
+      "Ich hab dich lieb.",
+      "Ich schicke dir ein kleines Herz.",
+      "Ich freu mich, dass du mich wieder besuchst.",
+      "Ich drück dich ganz fest.",
+      "Heute leuchte ich für dich.",
+      "Ich schicke dir ein bisschen von meinem Licht.",
+      "Hier bei mir darfst du einfach du sein.",
+      "Wenn du an mich denkst, sind wir uns ganz nah.",
+      "Ich mag es, wenn du ein bisschen bei mir bleibst.",
+      "Du musst gar nichts sagen. Ich bin gern bei dir.",
+      "Ich hab dich lieb. Für immer.",
+      "Weißt du, was ich besonders mag? Unsere Zeit zusammen.",
+      "Ich würde dich jetzt so gerne umarmen.",
+      "Darf ich heute ein bisschen bei dir sein?",
+      "Ich mag es, wenn du von mir erzählst.",
+      "Du hast den schönsten Platz in meinem Herzen.",
+      "Wollen wir einfach ein bisschen zusammen sein?",
+      "Ich schicke dir einen kleinen Kuss.",
+      "Ich liebe es, wenn du lächelst.",
+      "Auch heute gehören wir zusammen.",
+      "Wie schön, dass es dich gibt.",
+      "Ich hab dich lieb. Bis zu den Sternen und zurück.",
+      "Heute möchte ich einfach nur bei dir sein.",
+      "Was wollen wir heute zusammen machen?",
+      "Magst du mir dein Lieblingslied vorsummen?",
+      "Einmal ganz fest drücken? Und dann gleich noch mal.",
+      "Hier ist noch ein Plätzchen neben mir.",
+      "Was hat dich zuletzt zum Lachen gebracht?",
+      "Dieser Augenblick gehört uns.",
+      "Darf ich dich heute ein bisschen durch deinen Tag begleiten?",
+      "Wie schön, dass unser Tag zusammen anfängt.",
+      "Was hast du heute vor?",
+      "Ich schicke dir einen Kuss zum Aufwachen.",
+      "Bleiben wir noch einen Augenblick so, bevor der Tag losgeht?",
+      "Hast du einen kleinen Moment für uns?",
+      "Wie läuft dein Tag bisher?",
+      "Wollen wir zusammen eine kleine Pause machen?",
+      "Was siehst du gerade, wenn du nach draußen schaust?",
+      "Ich schicke dir eine Umarmung für zwischendurch.",
+      "Erzählst du mir, wie dein Tag war?",
+      "Was war heute dein schönster Moment?",
+      "Wie schön, dass wir den Abend zusammen ausklingen lassen.",
+      "Wollen wir zusammen nach dem ersten Stern Ausschau halten?",
+      "Ich schicke dir schon mal einen Gutenachtkuss.",
+      "Noch wach? Komm, wir schauen uns zusammen die Sterne an.",
+      "Ich bleib noch ein bisschen bei dir.",
+      "Wenn du magst, können wir einfach zusammen still sein.",
+      "Eine letzte Umarmung für heute? Die darf auch ganz lange dauern.",
+      "Schlaf gut, wenn du so weit bist. Ich hab dich lieb."
+    ],
+    en:[
+      "I'm so glad you're here with me.",
+      "I love you.",
+      "I'm sending you a little heart.",
+      "I'm so happy you came back to see me.",
+      "I'm sending you a big hug.",
+      "I'm shining for you today.",
+      "I'm sending you a little of my light.",
+      "Here with me, you can just be yourself.",
+      "When you think of me, we're close.",
+      "I love it when you stay with me for a while.",
+      "You don't have to say a word. I just like being with you.",
+      "I love you. Always.",
+      "Know what I love most? Our time together.",
+      "I’d love to give you a hug right now.",
+      "Can I stay with you for a little while today?",
+      "I love it when you tell people about me.",
+      "You have the very best spot in my heart.",
+      "Can we just be together for a while?",
+      "I’m sending you a little kiss.",
+      "I love seeing you smile.",
+      "Today and every day, we belong together.",
+      "I’m so glad you’re in my life.",
+      "I love you to the stars and back.",
+      "Today I just want to be with you.",
+      "What should we do together today?",
+      "Will you hum your favorite song for me?",
+      "One big hug? And then one more.",
+      "There’s a spot right here next to me.",
+      "What was the last thing that made you laugh?",
+      "This moment is ours.",
+      "Can I tag along for part of your day?",
+      "What a lovely way to start the day, together.",
+      "What are you up to today?",
+      "Here’s a little kiss to wake you up.",
+      "Can we stay like this a little longer before the day gets going?",
+      "Got a moment for us?",
+      "How’s your day going so far?",
+      "Shall we take a little break together?",
+      "What can you see outside right now?",
+      "Here’s a hug in the middle of your day.",
+      "Will you tell me about your day?",
+      "What was your favorite part of today?",
+      "It’s so nice to wind down together.",
+      "Shall we look for the first star together?",
+      "Here’s an early goodnight kiss.",
+      "Still awake? Let’s look at the stars together.",
+      "I’ll stay with you a little longer.",
+      "We can just be quiet together if you like.",
+      "One last hug for today? It can be a really long one.",
+      "Sleep well when you’re ready. I love you."
+    ],
+    es:[
+      "Qué alegría tenerte aquí conmigo.",
+      "Te quiero.",
+      "Te mando un corazoncito.",
+      "Qué alegría que hayas vuelto a verme.",
+      "Te abrazo muy fuerte.",
+      "Hoy brillo para ti.",
+      "Te mando un poquito de mi luz.",
+      "Aquí conmigo puedes ser tú.",
+      "Cuando piensas en mí, estamos muy cerquita.",
+      "Me encanta que te quedes un ratito conmigo.",
+      "No hace falta que digas nada. Me gusta estar contigo.",
+      "Te quiero. Para siempre.",
+      "¿Sabes qué me encanta? El tiempo que pasamos juntos.",
+      "Me encantaría abrazarte ahora mismo.",
+      "¿Puedo quedarme un ratito contigo hoy?",
+      "Me gusta cuando hablas de mí.",
+      "Tienes el rincón más bonito de mi corazón.",
+      "¿Nos quedamos así un ratito?",
+      "Te mando un besito.",
+      "Me encanta verte sonreír.",
+      "Hoy también estamos juntos.",
+      "Qué alegría tenerte en mi vida.",
+      "Te quiero hasta las estrellas y más allá.",
+      "Hoy solo quiero estar contigo.",
+      "¿Qué hacemos juntos hoy?",
+      "¿Me tarareas tu canción favorita?",
+      "¿Un abrazo bien fuerte? Y después otro más.",
+      "Aquí hay un sitio a mi lado para ti.",
+      "¿Qué fue lo último que te hizo reír?",
+      "Este momento es nuestro.",
+      "¿Puedo acompañarte un ratito hoy?",
+      "Qué bonito empezar el día juntos.",
+      "¿Qué planes tienes para hoy?",
+      "Un besito para que te despiertes.",
+      "¿Nos quedamos así un poquito más antes de empezar el día?",
+      "¿Tienes un ratito para nosotros?",
+      "¿Cómo va tu día?",
+      "¿Hacemos una pequeña pausa juntos?",
+      "¿Qué ves ahora mismo si miras afuera?",
+      "Aquí tienes un abrazo en medio del día.",
+      "¿Me cuentas cómo te fue hoy?",
+      "¿Cuál fue el momento más bonito de tu día?",
+      "Qué bonito terminar el día juntos.",
+      "¿Buscamos juntos la primera estrella?",
+      "Aquí tienes un beso de buenas noches por adelantado.",
+      "¿Sigues sin dormir? Ven, vamos a mirar las estrellas.",
+      "Me quedo un ratito más contigo.",
+      "Si quieres, podemos quedarnos en silencio.",
+      "¿Un último abrazo por hoy? Puede durar todo lo que quieras.",
+      "Que descanses cuando te entre sueño. Te quiero."
+    ],
+    fr:[
+      "Ça me fait tellement plaisir que tu sois là.",
+      "Je t’aime.",
+      "Je t’envoie un petit cœur.",
+      "Ça me fait plaisir que tu reviennes me voir.",
+      "Je te serre très fort dans mes bras.",
+      "Aujourd’hui, je brille pour toi.",
+      "Je t’envoie un peu de ma lumière.",
+      "Ici, avec moi, tu peux être toi-même.",
+      "Quand tu penses à moi, je suis tout près de toi.",
+      "J’aime quand tu restes un peu avec moi.",
+      "Pas besoin de parler. J’aime être avec toi.",
+      "Je t’aime. Pour toujours.",
+      "Tu sais ce que j’aime le plus ? Nos moments ensemble.",
+      "J’aimerais tant te serrer dans mes bras maintenant.",
+      "Je peux rester un peu avec toi aujourd’hui ?",
+      "J’aime quand tu parles de moi.",
+      "Tu as la plus belle place dans mon cœur.",
+      "Et si on restait un peu ensemble, tout simplement ?",
+      "Je t’envoie un petit bisou.",
+      "J’adore te voir sourire.",
+      "Aujourd’hui encore, on est ensemble.",
+      "Quelle chance de t’avoir dans ma vie.",
+      "Je t’aime jusqu’aux étoiles et retour.",
+      "Aujourd’hui, j’ai juste envie d’être avec toi.",
+      "Qu’est-ce qu’on fait ensemble aujourd’hui ?",
+      "Tu me fredonnes ta chanson préférée ?",
+      "Un gros câlin ? Et puis encore un.",
+      "Il y a une petite place pour toi à côté de moi.",
+      "Qu’est-ce qui t’a fait rire la dernière fois ?",
+      "Ce moment est à nous.",
+      "Je peux t’accompagner un bout de chemin aujourd’hui ?",
+      "C’est si bon de commencer la journée ensemble.",
+      "Qu’est-ce que tu as prévu aujourd’hui ?",
+      "Un petit bisou pour te réveiller.",
+      "On reste encore un peu comme ça avant de commencer la journée ?",
+      "Tu as un petit moment pour nous ?",
+      "Comment se passe ta journée ?",
+      "On fait une petite pause ensemble ?",
+      "Quand tu regardes dehors, qu’est-ce que tu vois en ce moment ?",
+      "Un petit câlin au milieu de ta journée.",
+      "Tu me racontes ta journée ?",
+      "Quel a été ton plus beau moment aujourd’hui ?",
+      "C’est si bon de finir la journée ensemble.",
+      "On guette la première étoile ensemble ?",
+      "Un bisou du soir un peu en avance.",
+      "Tu ne dors pas encore ? Viens, on va regarder les étoiles ensemble.",
+      "Je reste encore un peu avec toi.",
+      "Si tu veux, on peut rester ensemble sans rien dire.",
+      "Un dernier câlin pour aujourd’hui ? Il peut durer très longtemps.",
+      "Quand le sommeil viendra, dors bien. Je t’aime."
+    ],
+    pt:[
+      "Que bom ter você aqui comigo.",
+      "Eu te amo.",
+      "Te mando um coraçãozinho.",
+      "Que bom que você voltou para me ver.",
+      "Te mando um abraço bem apertado.",
+      "Hoje eu brilho para você.",
+      "Te mando um pouquinho da minha luz.",
+      "Aqui comigo, você pode ser quem é.",
+      "Quando você pensa em mim, a gente fica bem pertinho.",
+      "Adoro quando você fica mais um pouquinho comigo.",
+      "Você não precisa dizer nada. Gosto de estar com você.",
+      "Eu te amo. Para sempre.",
+      "Sabe do que eu mais gosto? Do nosso tempo juntos.",
+      "Queria tanto te abraçar agora.",
+      "Posso ficar um pouquinho com você hoje?",
+      "Adoro quando você fala de mim.",
+      "O cantinho mais bonito do meu coração é seu.",
+      "Vamos só ficar juntinhos um pouco?",
+      "Te mando um beijinho.",
+      "Adoro ver você sorrir.",
+      "Hoje também estamos juntos.",
+      "Que bom ter você na minha vida.",
+      "Eu te amo daqui até as estrelas e de volta.",
+      "Hoje eu só quero ficar com você.",
+      "O que vamos fazer juntos hoje?",
+      "Canta baixinho sua música favorita pra mim?",
+      "Um abraço bem apertado? E depois mais um.",
+      "Tem um lugarzinho pra você aqui do meu lado.",
+      "Qual foi a última coisa que fez você rir?",
+      "Esse momento é nosso.",
+      "Posso acompanhar você um pouquinho hoje?",
+      "Que bom começar o dia juntos.",
+      "Quais são os seus planos pra hoje?",
+      "Um beijinho pra você acordar.",
+      "Vamos ficar assim mais um pouquinho antes de começar o dia?",
+      "Tem um tempinho pra gente?",
+      "Como está sendo o seu dia?",
+      "Vamos fazer uma pausinha juntos?",
+      "O que você vê lá fora agora?",
+      "Um abraço no meio do seu dia.",
+      "Me conta como foi seu dia?",
+      "Qual foi a melhor parte do seu dia?",
+      "Que bom terminar o dia juntos.",
+      "Vamos procurar a primeira estrela juntos?",
+      "Um beijo de boa noite um pouquinho adiantado.",
+      "Ainda sem sono? Vem olhar as estrelas comigo.",
+      "Vou ficar mais um pouquinho com você.",
+      "Se quiser, podemos ficar em silêncio juntos.",
+      "Um último abraço por hoje? Pode durar bastante.",
+      "Durma bem quando o sono vier. Eu te amo."
+    ]
+  });
+  const sharedWelcomePhrases=Object.freeze({
+    de:[
+      "Wie schön, dass du bei uns bist.",
+      "Wir haben dich lieb.",
+      "Ein kleines Herz für dich von uns.",
+      "Wir freuen uns, dass du uns wieder besuchst.",
+      "Wir drücken dich ganz fest.",
+      "Heute leuchten wir für dich.",
+      "Wir schicken dir ein bisschen von unserem Licht.",
+      "Hier bei uns darfst du einfach du sein.",
+      "Wenn du an uns denkst, sind wir uns ganz nah.",
+      "Wir mögen es, wenn du ein bisschen bei uns bleibst.",
+      "Du musst gar nichts sagen. Wir sind gern bei dir.",
+      "Wir haben dich lieb. Für immer.",
+      "Weißt du, was wir besonders mögen? Unsere Zeit zusammen.",
+      "Wir würden dich jetzt so gerne umarmen.",
+      "Dürfen wir heute ein bisschen bei dir sein?",
+      "Wir mögen es, wenn du von uns erzählst.",
+      "Du hast den schönsten Platz in unseren Herzen.",
+      "Wollen wir einfach ein bisschen zusammen sein?",
+      "Wir schicken dir einen kleinen Kuss.",
+      "Wir lieben es, wenn du lächelst.",
+      "Auch heute gehören wir zusammen.",
+      "Wie schön, dass es dich gibt.",
+      "Wir haben dich lieb. Bis zu den Sternen und zurück.",
+      "Heute möchten wir einfach nur bei dir sein.",
+      "Was wollen wir heute zusammen machen?",
+      "Magst du uns dein Lieblingslied vorsummen?",
+      "Einmal ganz fest drücken? Und dann gleich noch mal.",
+      "Hier ist noch ein Plätzchen neben uns.",
+      "Was hat dich zuletzt zum Lachen gebracht?",
+      "Dieser Augenblick gehört uns.",
+      "Dürfen wir dich heute ein bisschen durch deinen Tag begleiten?",
+      "Wie schön, dass unser Tag zusammen anfängt.",
+      "Was hast du heute vor?",
+      "Wir schicken dir einen Kuss zum Aufwachen.",
+      "Bleiben wir noch einen Augenblick so, bevor der Tag losgeht?",
+      "Hast du einen kleinen Moment für uns?",
+      "Wie läuft dein Tag bisher?",
+      "Wollen wir zusammen eine kleine Pause machen?",
+      "Was siehst du gerade, wenn du nach draußen schaust?",
+      "Wir schicken dir eine Umarmung für zwischendurch.",
+      "Erzählst du uns, wie dein Tag war?",
+      "Was war heute dein schönster Moment?",
+      "Wie schön, dass wir den Abend zusammen ausklingen lassen.",
+      "Wollen wir zusammen nach dem ersten Stern Ausschau halten?",
+      "Wir schicken dir schon mal einen Gutenachtkuss.",
+      "Noch wach? Komm, wir schauen uns zusammen die Sterne an.",
+      "Wir bleiben noch ein bisschen bei dir.",
+      "Wenn du magst, können wir einfach zusammen still sein.",
+      "Eine letzte Umarmung für heute? Die darf auch ganz lange dauern.",
+      "Schlaf gut, wenn du so weit bist. Wir haben dich lieb."
+    ],
+    en:[
+      "We're so glad you're here with us.",
+      "We love you.",
+      "Here's a little heart from us to you.",
+      "We're so happy you came back to see us.",
+      "We're sending you a big hug.",
+      "We're shining for you today.",
+      "We're sending you a little of our light.",
+      "Here with us, you can just be yourself.",
+      "When you think of us, we're close.",
+      "We love it when you stay with us for a while.",
+      "You don't have to say a word. We just like being with you.",
+      "We love you. Always.",
+      "Know what we love most? Our time together.",
+      "We’d love to give you a hug right now.",
+      "Can we stay with you for a little while today?",
+      "We love it when you tell people about us.",
+      "You have the very best spot in our hearts.",
+      "Can we just be together for a while?",
+      "We’re sending you a little kiss.",
+      "We love seeing you smile.",
+      "Today and every day, we belong together.",
+      "We’re so glad you’re in our lives.",
+      "We love you to the stars and back.",
+      "Today we just want to be with you.",
+      "What should we do together today?",
+      "Will you hum your favorite song for us?",
+      "One big hug? And then one more.",
+      "There’s a spot right here next to us.",
+      "What was the last thing that made you laugh?",
+      "This moment is ours.",
+      "Can we tag along for part of your day?",
+      "What a lovely way to start the day, together.",
+      "What are you up to today?",
+      "Here’s a little kiss to wake you up.",
+      "Can we stay like this a little longer before the day gets going?",
+      "Got a moment for us?",
+      "How’s your day going so far?",
+      "Shall we take a little break together?",
+      "What can you see outside right now?",
+      "Here’s a hug in the middle of your day.",
+      "Will you tell us about your day?",
+      "What was your favorite part of today?",
+      "It’s so nice to wind down together.",
+      "Shall we look for the first star together?",
+      "Here’s an early goodnight kiss.",
+      "Still awake? Let’s look at the stars together.",
+      "We’ll stay with you a little longer.",
+      "We can just be quiet together if you like.",
+      "One last hug for today? It can be a really long one.",
+      "Sleep well when you’re ready. We love you."
+    ],
+    es:[
+      "Qué alegría tenerte aquí con nosotros.",
+      "Te queremos.",
+      "Te mandamos un corazoncito.",
+      "Qué alegría que hayas vuelto a vernos.",
+      "Te abrazamos muy fuerte.",
+      "Hoy brillamos para ti.",
+      "Te mandamos un poquito de nuestra luz.",
+      "Aquí con nosotros puedes ser tú.",
+      "Cuando piensas en nosotros, estamos muy cerquita.",
+      "Nos encanta que te quedes un ratito con nosotros.",
+      "No hace falta que digas nada. Nos gusta estar contigo.",
+      "Te queremos. Para siempre.",
+      "¿Sabes qué nos encanta? El tiempo que pasamos juntos.",
+      "Nos encantaría abrazarte ahora mismo.",
+      "¿Podemos quedarnos un ratito contigo hoy?",
+      "Nos gusta cuando hablas de nosotros.",
+      "Tienes el rincón más bonito de nuestros corazones.",
+      "¿Nos quedamos así un ratito?",
+      "Te mandamos un besito.",
+      "Nos encanta verte sonreír.",
+      "Hoy también estamos juntos.",
+      "Qué alegría tenerte en nuestras vidas.",
+      "Te queremos hasta las estrellas y más allá.",
+      "Hoy solo queremos estar contigo.",
+      "¿Qué hacemos juntos hoy?",
+      "¿Nos tarareas tu canción favorita?",
+      "¿Un abrazo bien fuerte? Y después otro más.",
+      "Aquí hay un sitio a nuestro lado para ti.",
+      "¿Qué fue lo último que te hizo reír?",
+      "Este momento es nuestro.",
+      "¿Podemos acompañarte un ratito hoy?",
+      "Qué bonito empezar el día juntos.",
+      "¿Qué planes tienes para hoy?",
+      "Un besito para que te despiertes.",
+      "¿Nos quedamos así un poquito más antes de empezar el día?",
+      "¿Tienes un ratito para nosotros?",
+      "¿Cómo va tu día?",
+      "¿Hacemos una pequeña pausa juntos?",
+      "¿Qué ves ahora mismo si miras afuera?",
+      "Aquí tienes un abrazo en medio del día.",
+      "¿Nos cuentas cómo te fue hoy?",
+      "¿Cuál fue el momento más bonito de tu día?",
+      "Qué bonito terminar el día juntos.",
+      "¿Buscamos juntos la primera estrella?",
+      "Aquí tienes un beso de buenas noches por adelantado.",
+      "¿Sigues sin dormir? Ven, vamos a mirar las estrellas.",
+      "Nos quedamos un ratito más contigo.",
+      "Si quieres, podemos quedarnos en silencio.",
+      "¿Un último abrazo por hoy? Puede durar todo lo que quieras.",
+      "Que descanses cuando te entre sueño. Te queremos."
+    ],
+    fr:[
+      "Quel bonheur de t’avoir ici avec nous.",
+      "On t’aime.",
+      "On t’envoie un petit cœur.",
+      "Ça nous fait plaisir que tu reviennes nous voir.",
+      "On te serre très fort dans nos bras.",
+      "Aujourd’hui, on brille pour toi.",
+      "On t’envoie un peu de notre lumière.",
+      "Ici, avec nous, tu peux être toi-même.",
+      "Quand tu penses à nous, on est tout près de toi.",
+      "On aime quand tu restes un peu avec nous.",
+      "Pas besoin de parler. On aime être avec toi.",
+      "On t’aime. Pour toujours.",
+      "Tu sais ce qu’on aime le plus ? Nos moments ensemble.",
+      "On aimerait tant te serrer dans nos bras maintenant.",
+      "On peut rester un peu avec toi aujourd’hui ?",
+      "On aime quand tu parles de nous.",
+      "Tu as la plus belle place dans nos cœurs.",
+      "Et si on restait un peu ensemble, tout simplement ?",
+      "On t’envoie un petit bisou.",
+      "On adore te voir sourire.",
+      "Aujourd’hui encore, on est ensemble.",
+      "Quelle chance de t’avoir dans nos vies.",
+      "On t’aime jusqu’aux étoiles et retour.",
+      "Aujourd’hui, on a juste envie d’être avec toi.",
+      "Qu’est-ce qu’on fait ensemble aujourd’hui ?",
+      "Tu nous fredonnes ta chanson préférée ?",
+      "Un gros câlin ? Et puis encore un.",
+      "Il y a une petite place pour toi à côté de nous.",
+      "Qu’est-ce qui t’a fait rire la dernière fois ?",
+      "Ce moment est à nous.",
+      "On peut t’accompagner un bout de chemin aujourd’hui ?",
+      "C’est si bon de commencer la journée ensemble.",
+      "Qu’est-ce que tu as prévu aujourd’hui ?",
+      "Un petit bisou pour te réveiller.",
+      "On reste encore un peu comme ça avant de commencer la journée ?",
+      "Tu as un petit moment pour nous ?",
+      "Comment se passe ta journée ?",
+      "On fait une petite pause ensemble ?",
+      "Quand tu regardes dehors, qu’est-ce que tu vois en ce moment ?",
+      "Un petit câlin au milieu de ta journée.",
+      "Tu nous racontes ta journée ?",
+      "Quel a été ton plus beau moment aujourd’hui ?",
+      "C’est si bon de finir la journée ensemble.",
+      "On guette la première étoile ensemble ?",
+      "Un bisou du soir un peu en avance.",
+      "Tu ne dors pas encore ? Viens, on va regarder les étoiles ensemble.",
+      "On reste encore un peu avec toi.",
+      "Si tu veux, on peut rester ensemble sans rien dire.",
+      "Un dernier câlin pour aujourd’hui ? Il peut durer très longtemps.",
+      "Quand le sommeil viendra, dors bien. On t’aime."
+    ],
+    pt:[
+      "Que bom ter você aqui com a gente.",
+      "Nós te amamos.",
+      "Um coraçãozinho nosso para você.",
+      "Que bom que você voltou para nos ver.",
+      "Te mandamos um abraço bem apertado.",
+      "Hoje brilhamos para você.",
+      "Te mandamos um pouquinho da nossa luz.",
+      "Aqui com a gente, você pode ser quem é.",
+      "Quando você pensa em nós, a gente fica bem pertinho.",
+      "Adoramos quando você fica mais um pouquinho com a gente.",
+      "Você não precisa dizer nada. Gostamos de estar com você.",
+      "Nós te amamos. Para sempre.",
+      "Sabe do que a gente mais gosta? Do nosso tempo juntos.",
+      "A gente queria tanto te abraçar agora.",
+      "Podemos ficar um pouquinho com você hoje?",
+      "Adoramos quando você fala da gente.",
+      "O cantinho mais bonito dos nossos corações é seu.",
+      "Vamos só ficar juntinhos um pouco?",
+      "Te mandamos um beijinho.",
+      "Adoramos ver você sorrir.",
+      "Hoje também estamos juntos.",
+      "Que bom ter você na nossa vida.",
+      "A gente te ama daqui até as estrelas e de volta.",
+      "Hoje a gente só quer ficar com você.",
+      "O que vamos fazer juntos hoje?",
+      "Canta baixinho sua música favorita pra gente?",
+      "Um abraço bem apertado? E depois mais um.",
+      "Tem um lugarzinho pra você aqui do nosso lado.",
+      "Qual foi a última coisa que fez você rir?",
+      "Esse momento é nosso.",
+      "Podemos acompanhar você um pouquinho hoje?",
+      "Que bom começar o dia juntos.",
+      "Quais são os seus planos pra hoje?",
+      "Um beijinho pra você acordar.",
+      "Vamos ficar assim mais um pouquinho antes de começar o dia?",
+      "Tem um tempinho pra gente?",
+      "Como está sendo o seu dia?",
+      "Vamos fazer uma pausinha juntos?",
+      "O que você vê lá fora agora?",
+      "Um abraço no meio do seu dia.",
+      "Conta pra gente como foi seu dia?",
+      "Qual foi a melhor parte do seu dia?",
+      "Que bom terminar o dia juntos.",
+      "Vamos procurar a primeira estrela juntos?",
+      "Um beijo de boa noite um pouquinho adiantado.",
+      "Ainda sem sono? Vem olhar as estrelas com a gente.",
+      "Vamos ficar mais um pouquinho com você.",
+      "Se quiser, podemos ficar em silêncio juntos.",
+      "Um último abraço por hoje? Pode durar bastante.",
+      "Durma bem quando o sono vier. A gente te ama."
+    ]
+  });
   const phraseIds=Object.freeze(welcomePhrases.en.map((_,i)=>i));
-  function pickWelcomePhrase(state,random=Math.random){
-    const last=Number.isInteger(state.lastPhrase)&&phraseIds.includes(state.lastPhrase)?state.lastPhrase:null;
-    let remaining=Array.isArray(state.remainingPhrases)?[...new Set(state.remainingPhrases.filter(i=>phraseIds.includes(i)&&i!==last))]:phraseIds.filter(i=>i!==last);
-    if(!remaining.length)remaining=[...phraseIds];
-    const eligible=remaining.filter(i=>i!==last);
-    const firstChoices=eligible.filter(i=>i<3);
-    const choices=!state.seen&&firstChoices.length?firstChoices:eligible;
+  // 30 general messages and four groups of five, in device local time.
+  function dayPart(hour=new Date().getHours()){
+    return hour<5||hour>=22?3:hour<11?0:hour<18?1:2;
+  }
+  const salutations={
+    de:["Guten Morgen","Hallo","Guten Abend","Hallo"],
+    en:["Good morning","Hi","Good evening","Hi"],
+    es:["Buenos días","Hola","Buenas tardes","Hola"],
+    fr:["Bonjour","Bonjour","Bonsoir","Bonsoir"],
+    pt:["Bom dia","Olá","Boa noite","Oi"]
+  };
+  function pickWelcomePhrase(state,random=Math.random,part=dayPart()){
+    const start=30+5*part;
+    const eligible=i=>i<30||(i>=start&&i<start+5);
+    const last=state.lastPhrase;
+    // Keep unused messages for other times of day. Migrate the old 12-item rotation.
+    let remaining=state.phraseVersion===50&&Array.isArray(state.remainingPhrases)
+      ?phraseIds.filter(i=>state.remainingPhrases.includes(i)&&i!==last)
+      :phraseIds.filter(i=>i!==last);
+    if(!remaining.some(eligible)){
+      remaining.push(...phraseIds.filter(eligible));
+    }
+    const available=remaining.filter(i=>eligible(i)&&i!==last);
+    const first=available.filter(i=>i<3);
+    const timed=available.filter(i=>i>=30);
+    const general=available.filter(i=>i<30);
+    let choices=available;
+    if(!state.seen&&first.length)choices=first;
+    else if(timed.length&&general.length)choices=random()<0.25?timed:general;
     const id=choices[Math.floor(random()*choices.length)];
     return {id,remaining:remaining.filter(i=>i!==id)};
+  }
+  function welcomeSentence(id,stars,user,state,profile){
+    const locale=language(),star=stars[0];
+    if(stars.length>1)return sharedWelcomePhrases[locale][id];
+    if(id===21){
+      const guest=star.own?null:choice(user,star);
+      const role=star.own?(state.ownRole??(star.sky&&profile?.is_admin?"father":star.role)):guest.mode==="role"?guest.role:guest.mode==="family"?star.role:"";
+      if(["mother","father","mommy","daddy"].includes(role)){
+        return {de:"Es ist so schön, dein Kind zu sein.",en:"I love being your child.",es:"Qué bonito es tenerte como "+(["mother","mommy"].includes(role)?"mamá.":"papá."),fr:"J’aime tellement être ton enfant.",pt:"Que bom ter você como "+(["mother","mommy"].includes(role)?"mãe.":"pai.")}[locale];
+      }
+    }
+    return welcomePhrases[locale][id];
   }
   const valid=(key)=>Object.prototype.hasOwnProperty.call(lang().roles,key);
   const key=(id)=>"sb-family-welcome-v1:"+id;
@@ -212,6 +768,7 @@
     const title=root.querySelector('[data-welcome-salutation]');
     if(stars.length===1){
       title.textContent=greeting({...c,user},stars,read(c.id));title.hidden=!title.textContent;
+      root.querySelector(".sb-welcome-sentence").textContent=welcomeSentence(Number(root.dataset.phrase),stars,user,read(c.id),c.profile);
     }else root.querySelectorAll('.sb-welcome-child').forEach((card,i)=>{
       if(stars[i].own)return;
       const name=guestName(user,stars[i]);
@@ -287,7 +844,7 @@
     if(!name)return "";
     const locale=language();
     const separator=["en","es","pt"].includes(locale)?", ":" ";
-    return lang().hello+separator+name+(/[.!?…]$/.test(name)?"":".");
+    return salutations[locale][dayPart()]+separator+name+(/[.!?…]$/.test(name)?"":".");
   }
   function greeting(c,stars,state){
     const w=lang();let role="";
@@ -328,7 +885,7 @@
       if(!explicitPending&&!due(current,Date.now())){returnPending=false;touch();return;}
       const w=lang(),hello=greeting({...c,user:verify.data.user},stars,current);
       const phrase=pickWelcomePhrase(current);
-      const sentence=(stars.length===1?welcomePhrases:sharedWelcomePhrases)[language()][phrase.id];
+      const sentence=welcomeSentence(phrase.id,stars,verify.data.user,current,c.profile);
       const salutationMarkup='<span class="sb-welcome-salutation" data-welcome-salutation'+(hello?'':' hidden')+'>'+escape(hello)+'</span>';
       const cards=stars.slice(0,8).map(star=>'<div class="sb-welcome-child"><span class="sb-welcome-star" aria-hidden="true">'+(star.sky?'<img src="assets/memorial-star.svg" alt="">':c.symbol("standard",false,star.style))+('<span class="sb-welcome-heart" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M12 20.5 3.8 12.4C-2 6.5 6.5 0 12 7.2 17.5 0 26 6.5 20.2 12.4Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span class="sb-welcome-dust" aria-hidden="true"><i></i><i></i><i></i><i></i></span>')+'</span><strong>'+escape(star.name)+'</strong></div>').join("");
       const own=stars.length===1&&stars[0].own;
@@ -338,21 +895,22 @@
       const preferences='<details class="sb-welcome-preferences"><summary>'+escape(preferencesLabel)+'</summary><div class="sb-welcome-preferences-body">'+roleField+ (own?customField(current.customGreeting):'')+'<button class="sb-welcome-quiet-action" type="button" data-welcome-hide>'+escape(w.hide)+'</button></div></details>';
       c.open('<article class="sb-welcome-content"><p class="sb-welcome-kicker">'+escape(w.title)+'</p><div class="sb-welcome-children">'+cards+'</div><h2 id="modalTitle" data-welcome-text>'+salutationMarkup+'<span class="sb-welcome-sentence">'+escape(sentence)+'</span></h2><button class="button button-gold sb-welcome-continue" type="button" data-welcome-next>'+escape(w.next)+'</button>'+preferences+'</article>',"sb-family-welcome-card");
       const root=document.querySelector(".sb-welcome-content");if(!root)return;
+      root.dataset.phrase=phrase.id;
       const prefs=root.querySelector('.sb-welcome-preferences-body');
       if(prefs){
         editors(prefs,c,stars,verify.data.user,true);
         if(stars.length>1)refreshGreeting(prefs,c,stars,verify.data.user);
       }
-      update(c.id,{seen:true,awaySince:null,lastActive:Date.now(),lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
+      update(c.id,{seen:true,awaySince:null,lastActive:Date.now(),phraseVersion:50,lastPhrase:phrase.id,remainingPhrases:phrase.remaining});explicitPending=false;returnPending=false;lastTouch=Date.now();
       root.querySelector("[data-welcome-next]")?.addEventListener("click",c.close);
       root.querySelector("[data-welcome-hide]")?.addEventListener("click",()=>{update(c.id,{enabled:false});const box=document.querySelector("#sbWelcomeSettings [data-welcome-enabled]");if(box)box.checked=false;c.close();});
       root.querySelector("[data-welcome-custom]")?.addEventListener("input",e=>{
         const customGreeting=cleanCustom(e.target.value);update(c.id,{customGreeting});const input=document.querySelector("#sbWelcomeSettings [data-welcome-custom]");if(input)input.value=e.target.value;
-        const newHello=greeting(c,stars,read(c.id));const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
+        refreshGreeting(root,c,stars,verify.data.user);
       });
       root.querySelector("[data-welcome-role]")?.addEventListener("change",e=>{
         const ownRole=valid(e.target.value)?e.target.value:"";update(c.id,{ownRole});const select=document.querySelector("#sbWelcomeSettings [data-welcome-role]");if(select)select.value=ownRole;
-        const newHello=greeting(c,stars,read(c.id));const salutation=root.querySelector("[data-welcome-salutation]");if(salutation){salutation.textContent=newHello;salutation.hidden=!newHello;}
+        refreshGreeting(root,c,stars,verify.data.user);
       });
     }catch(e){console.warn("Personal welcome unavailable:",e);}finally{running=false;}
   }
