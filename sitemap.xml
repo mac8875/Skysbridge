@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://skysbridge.org/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
@@ -12,7 +12,7 @@
   </url>
   <url>
     <loc>https://skysbridge.org/index-de.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
@@ -22,7 +22,7 @@
   </url>
   <url>
     <loc>https://skysbridge.org/index-es.html</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/" />
     <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/index-de.html" />
     <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/index-es.html" />
@@ -502,6 +502,7 @@
   </url>
 <url>
 <loc>https://skysbridge.org/psychological-support.html</loc>
+<lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/psychological-support.html" />
 <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/psychological-support-de.html" />
 <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/psychological-support-es.html" />
@@ -511,6 +512,7 @@
 </url>
 <url>
 <loc>https://skysbridge.org/psychological-support-de.html</loc>
+<lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/psychological-support.html" />
 <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/psychological-support-de.html" />
 <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/psychological-support-es.html" />
@@ -520,6 +522,7 @@
 </url>
 <url>
 <loc>https://skysbridge.org/psychological-support-es.html</loc>
+<lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/psychological-support.html" />
 <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/psychological-support-de.html" />
 <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/psychological-support-es.html" />
@@ -529,6 +532,7 @@
 </url>
 <url>
 <loc>https://skysbridge.org/psychological-support-fr.html</loc>
+<lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/psychological-support.html" />
 <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/psychological-support-de.html" />
 <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/psychological-support-es.html" />
@@ -538,6 +542,7 @@
 </url>
 <url>
 <loc>https://skysbridge.org/psychological-support-pt.html</loc>
+<lastmod>2026-12-18</lastmod>
 <xhtml:link rel="alternate" hreflang="en" href="https://skysbridge.org/psychological-support.html" />
 <xhtml:link rel="alternate" hreflang="de" href="https://skysbridge.org/psychological-support-de.html" />
 <xhtml:link rel="alternate" hreflang="es" href="https://skysbridge.org/psychological-support-es.html" />
