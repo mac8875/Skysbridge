@@ -17,7 +17,7 @@ for p in root.rglob('*'):
   assert 'urlnadzbsccvtvijgyrs' not in p.read_text(),p
 for suffix in ['','-de','-es','-pt','-fr']:
  s=(root/('index'+suffix+'.html')).read_text()
- assert 'sb-request' in s and 'local-demo.js' in s and 'room-private-replies.js' in s,suffix
+ assert 'id="postForm"' in s and 'local-demo.js' in s and 'id="roomList"' in s,suffix
 manifest=Path('android/app/src/main/AndroidManifest.xml')
 s=manifest.read_text().replace('<manifest ','<manifest xmlns:tools="http://schemas.android.com/tools" ',1)
 s=re.sub(r'<uses-permission[^>]*android.permission.INTERNET[^>]*/>', '<uses-permission android:name="android.permission.INTERNET" tools:node="remove"/>',s)

@@ -1,4 +1,4 @@
-name: Offline closed test
+name: Offline peer-community test
 on:
   push:
     branches: [codex/isolated-android-dec21]
@@ -30,10 +30,13 @@ jobs:
       - run: python3 scripts/test-stamp-version.py
       - run: npm ci
       - run: npm run build:mobile
+      - name: Set isolated test app identity
+        run: |
+          node -e 'const fs=require("fs"),p="capacitor.config.json",c=JSON.parse(fs.readFileSync(p));c.appId="org.skysbridge.app.offline";c.appName="Skysbridge Test";fs.writeFileSync(p,JSON.stringify(c,null,2))'
       - run: npx cap add android
       - run: node scripts/patch-android-intro-fullscreen.mjs
-      - run: node --check scripts/local-demo.js && python3 scripts/offline.py
-      - name: Exercise local room consent in five languages
+      - run: node --check scripts/local-demo.js && python3 scripts/strip-android-support.py && python3 scripts/offline.py && python3 scripts/strip-android-support.py --check
+      - name: Exercise local peer rooms in five languages
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.56.1
           python3 -m http.server 8123 --directory www &
@@ -55,9 +58,25 @@ jobs:
           test -s "$manifest"
           if grep -q android.permission.INTERNET "$manifest"; then exit 1; fi
           unzip -p "$apk" assets/public/index.html | grep -q local-demo.js
+          "$aapt" dump badging "$apk" | grep -q "package: name='org.skysbridge.app.offline'"
+          python3 - <<'PYVERIFY'
+          import re, zipfile
+          from pathlib import Path
+          bad=re.compile(r"sousan|psychological-support|room-private-replies|sb_room_support|sbSupport|sb-request|sb-reply|sb-inbox|sb-psych|sb-launch|support-launch\.css|sb-support-launched|publish_email_v1",re.I)
+          for package in [Path("app/build/outputs/apk/debug/app-debug.apk"),Path("app/build/outputs/bundle/release/app-release.aab")]:
+              with zipfile.ZipFile(package) as z:
+                  public=[n for n in z.namelist() if "/assets/public/" in "/"+n]
+                  assert public, package
+                  for n in public:
+                      assert not bad.search(n),n
+                      if n.lower().endswith((".html",".js",".mjs",".json",".css",".svg",".xml")):
+                          content=z.read(n).decode("utf-8","replace")
+                          assert not bad.search(content),n
+                          assert "urlnadzbsccvtvijgyrs" not in content,n
+          PYVERIFY
       - uses: actions/upload-artifact@v4
         with:
-          name: offline-preview
+          name: offline-peer-preview
           path: |
             android/app/build/outputs/apk/debug/app-debug.apk
             android/app/build/outputs/bundle/release/app-release.aab
