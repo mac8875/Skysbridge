@@ -33,6 +33,13 @@ jobs:
       - run: npx cap add android
       - run: node scripts/patch-android-intro-fullscreen.mjs
       - run: node --check scripts/local-demo.js && python3 scripts/offline.py
+      - name: Exercise local room consent in five languages
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.56.1
+          python3 -m http.server 8123 --directory www &
+          server=$!
+          trap 'kill "$server"' EXIT
+          node scripts/check-local.mjs
       - run: npx @capacitor/assets generate --android
       - run: npx cap sync android
       - run: |
