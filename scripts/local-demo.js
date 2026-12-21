@@ -40,7 +40,17 @@ return q;
 return q;
 }
 const auth=new Proxy({getUser:async()=>ok({user}),getSession:async()=>ok({session}),onAuthStateChange(cb){queueMicrotask(()=>cb('INITIAL_SESSION',session));return {data:{subscription:{unsubscribe(){}}}};}},{get:(o,k)=>o[k]||deny});
+let mine=null;
 const db={auth,from,rpc:async(name,args)=>{
+if(name==='public_star_candle_lights_v2')return ok({lights:0});
+if(['family_star_candles_v2','light_family_star_candle_v2','set_family_star_candle_public_v2','extinguish_family_star_candle_v2'].includes(name)){
+ if(args.p_memorial_id!==uuid(20))return ok({api:2,access:false});
+ if(name==='light_family_star_candle_v2')mine={shared:true,public:!!args.p_share_publicly,title:args.p_title,title_key:args.p_title_key,at:Date.now()};
+ if(mine&&Date.now()-mine.at>=86400000)mine=null;
+ if(name==='set_family_star_candle_public_v2'&&mine)mine.public=!!args.p_share_publicly;
+ if(name==='extinguish_family_star_candle_v2')mine=null;
+ return ok({api:2,access:true,is_owner:true,mine,candles:mine?[{mine:true,label:mine.title,label_key:mine.title_key,burn:Math.floor((Date.now()-mine.at)/10800000)}]:[]});
+}
 if(name==='sb_auto_rooms')return ok(rooms.map(r=>r.id));
 if(name==='sb_room_support'&&args?.action_name==='email_state_v1')return ok({available:true,inbox:false});
 if(name==='sb_room_support'&&args?.action_name==='mine')return ok([]);

@@ -51,6 +51,9 @@ jobs:
           aapt=$(find "$ANDROID_HOME/build-tools" -name aapt | sort -V | tail -1)
           "$aapt" dump permissions "$apk" > permissions.txt
           ! grep -q android.permission.INTERNET permissions.txt || exit 1
+          manifest=$(find app/build/intermediates -path '*/release/*' -name AndroidManifest.xml | grep -E 'merged_manifest[s]?/' | head -1)
+          test -s "$manifest"
+          if grep -q android.permission.INTERNET "$manifest"; then exit 1; fi
           unzip -p "$apk" assets/public/index.html | grep -q local-demo.js
       - uses: actions/upload-artifact@v4
         with:

@@ -20,6 +20,14 @@ const messages=await t.evaluate(()=>[false,true].map(v=>{
 }));
 console.log(suffix,messages);
 assert(messages[0]&&messages[1]&&messages[0]!==messages[1]);
+assert(await t.evaluate(async()=>{
+ const db=window.supabase.createClient();
+ const {data:stars}=await db.from('memorials').select();
+ const args={p_memorial_id:stars[0].id,p_title_key:'father'};
+ const lit=await db.rpc('light_family_star_candle_v2',args);
+ const off=await db.rpc('extinguish_family_star_candle_v2',args);
+ return stars.length===13&&lit.data.candles.length===1&&off.data.candles.length===0;
+}));
 await t.close();
 }
 }finally{await browser.close()}
