@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer"><title>Sky’s Bridge</title></head>
+<body><script>
+(()=>{
+  if(window===top || location.origin!=="https://skysbridge.org" ||
+     sessionStorage.getItem("sb-stats-v1")!=="yes" || parent.location.origin!==location.origin) return;
+  const id="G-RLPB6BM867";
+  window.dataLayer=[];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"granted"});
+  gtag("js",new Date());
+  gtag("config",id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,
+    cookie_domain:"none",cookie_expires:2592000,cookie_update:false,
+    page_title:"Sky’s Bridge",page_location:"https://skysbridge.org/",page_referrer:""});
+  gtag("event","page_view",{send_to:id});
+  const tag=document.createElement("script");
+  tag.async=true;
+  tag.src="https://www.googletagmanager.com/gtag/js?id="+id;
+  document.head.append(tag);
+})();
+</script></body></html>
