@@ -340,6 +340,7 @@
         if (action !== "out" && state.is_owner && !preferred && (picked.key || picked.title)) {
           window.SkysbridgeFamilyWelcome?.rememberCandleTitle?.(ctx.userId, picked);
         }
+        ctx.candleChanged?.();
         ctx.open = keepOpen && settings.open;
         apply(card, data, ctx, message, keepOpen ? "submit" : "summary");
       } catch {
@@ -377,6 +378,7 @@
       });
       if (!isCurrent(ctx)) return;
       if (error || !data || data.access !== true || data.api !== 2) {
+        ctx.disconnectLive?.();
         // Access ended (e.g. membership removed): remove everything extra, fail closed.
         ctx.card.querySelector(".sb-fc-panel")?.remove();
         window.SkysbridgeMemorialCard?.setCandles?.(ctx.card, ctx.annual ? [{ kind: "annual" }] : [], "family");
@@ -435,10 +437,132 @@
    * @param {HTMLElement} card  enhanced .modal-card
    * @param {{db: object, signedIn: boolean, starSlug?: string, memorialId?: string, annual?: boolean}} options
    */
+  const liveLabels = {
+  "de": [
+    "Gemeinsam erinnern",
+    "Familienmitglieder, die diese Karte gerade geöffnet haben, sehen deine Herzen, Flügel und Schneeflocken live.",
+    "Nur auf diesem Gerät sichtbar"
+  ],
+  "en": [
+    "Remember together",
+    "Family members with this card open can see your hearts, wings and snowflakes live.",
+    "Only visible on this device"
+  ],
+  "es": [
+    "Recordar juntos",
+    "Los familiares con esta tarjeta abierta ven tus corazones, alas y copos de nieve en directo.",
+    "Solo visible en este dispositivo"
+  ],
+  "fr": [
+    "Se souvenir ensemble",
+    "Les proches qui ont cette carte ouverte voient tes cœurs, tes ailes et tes flocons en direct.",
+    "Visible uniquement sur cet appareil"
+  ],
+  "pt": [
+    "Recordar juntos",
+    "Os familiares com este cartão aberto veem os teus corações, asas e flocos de neve em tempo real.",
+    "Visível apenas neste dispositivo"
+  ]
+};
+  const liveOff = new Set();
+  function connectFamily(ctx) {
+    const {card,db,userId,target} = ctx;
+    const controls = card.querySelector(".memorial-greeting-controls");
+    if (!userId || !controls || !db.channel || location.protocol !== "https:" ||
+        window.Capacitor?.isNativePlatform?.() || ["android","ios"].includes(window.Capacitor?.getPlatform?.())) return;
+    const room = "sb-live:" + (target.p_memorial_id || target.p_star_slug);
+    const key = "sb-family-live-v1:" + userId;
+    const [title,notice,local] = liveLabels[document.documentElement.lang.slice(0,2)] || liveLabels.en;
+    const label = document.createElement("label");
+    label.style.cssText = "display:block;max-width:32em;margin:6px auto;text-align:center;font:inherit;font-size:15px;line-height:1.3;cursor:pointer";
+    const toggle = document.createElement("input");
+    toggle.type = "checkbox";
+    toggle.style.cssText = "width:16px;height:16px;vertical-align:middle;accent-color:#bc954b";
+    const caption = document.createElement("small");
+    caption.style.display = "block";
+    label.append(toggle, " " + title, caption);
+    controls.after(label);
+    label.style.gridColumn = "1 / -1";
+    let channel, ready = false, receiving = false, last = 0;
+    const effects = new Map();
+    for (const el of controls.querySelectorAll("[data-greeting],[data-seasonal]")) {
+      const name = el.dataset.greeting || el.dataset.seasonal;
+      if (["heart","wings","snow"].includes(name)) effects.set(name,el);
+    }
+    function valid() {
+      return isCurrent(ctx) && label.isConnected && !document.hidden && toggle.checked;
+    }
+    function stop() {
+      const old = channel;
+      channel = null;
+      ready = false;
+      caption.textContent = local;
+      if (old) db.removeChannel(old).catch(()=>{});
+    }
+    function send(effect) {
+      if (!ready || receiving || !valid()) return;
+      channel.send({type:"broadcast",event:"gesture",payload:{effect}}).catch(()=>{});
+    }
+    function sync() {
+      if (!valid()) return stop();
+      if (channel) return;
+      const ch = db.channel(room,{config:{private:true,broadcast:{self:false}}});
+      channel = ch;
+      ch.on("broadcast",{event:"gesture"},({payload})=>{
+        if (channel !== ch || !ready || !valid() || Date.now()-last < 350) return;
+        last = Date.now();
+        if (payload?.effect === "candle") return void refresh(ctx);
+        const el = effects.get(payload?.effect);
+        if (!el?.isConnected) return;
+        receiving = true;
+        try { el.click(); } finally { receiving = false; }
+      }).subscribe(status=>{
+        if (channel !== ch) return;
+        ready = status === "SUBSCRIBED";
+        caption.textContent = ready ? notice : local;
+      });
+    }
+    function preference() {
+      try { toggle.checked = !liveOff.has(key) && localStorage.getItem(key) !== "off"; }
+      catch { toggle.checked = !liveOff.has(key); }
+      sync();
+    }
+    toggle.onchange = ()=>{
+      if (toggle.checked) liveOff.delete(key); else liveOff.add(key);
+      try { localStorage.setItem(key,toggle.checked ? "on" : "off"); } catch {}
+      sync();
+    };
+    const events = new AbortController();
+    const opts = {signal:events.signal};
+    for (const [name,el] of effects) el.addEventListener("click",()=>send(name),opts);
+    ctx.candleChanged = ()=>send("candle");
+    window.addEventListener("storage",e=>{
+      if (e.key === key) { liveOff.delete(key); preference(); }
+    },opts);
+    document.addEventListener("visibilitychange",sync,opts);
+    window.addEventListener("pagehide",stop,opts);
+    window.addEventListener("pageshow",sync,opts);
+    const observer = new MutationObserver(()=>{ if (!label.isConnected || !isCurrent(ctx)) ctx.disconnectLive(); });
+    const auth = db.auth.onAuthStateChange((event,session)=>{
+      if (session?.user?.id !== userId) ctx.disconnectLive?.();
+    });
+    ctx.disconnectLive = ()=>{
+      events.abort();
+      observer.disconnect();
+      auth.data.subscription.unsubscribe();
+      label.remove();
+      stop();
+    };
+    observer.observe(card,{childList:true,subtree:true});
+    stop();
+    preference();
+  }
+
   async function attach(card, options = {}) {
     if (!card) return;
     const ctx = { card, db: options.db, annual: Boolean(options.annual), generation: ++generation, target: target(options), seq: card.dataset.sbMcSeq, open: false };
     clearTimeout(refreshTimer);
+    activeCtx?.disconnectLive?.();
     activeCtx = ctx;
     card.querySelector(".sb-fc-panel")?.remove();
     delete card.dataset.sbFcTarget;
@@ -460,6 +584,7 @@
         ctx.mode = "family";
         // Family view: every family-visible candle once, public ones included.
         apply(card, data, ctx, "");
+        connectFamily(ctx);
         return;
       }
       // Fail closed: an error shows nothing extra. A verified "no family access"
