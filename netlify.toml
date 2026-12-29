@@ -1,12 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
   publish = "."
-  # Optional CC0 seasonal sound; the rest of the website never depends on audio availability.
-  command = "python3 scripts/bundle-christmas-bells.py && python3 scripts/stamp-version.py --root . --platform web"
+  # Archive the seasonal public routes at build time without altering the native source.
+  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web"
 
 # Production never ships the simulated-candle review fixtures or the local DB test files.
 # Deploy previews keep them (noindex) for design review.
 [context.production]
-  command = "python3 scripts/bundle-christmas-bells.py && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
+  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
 
 [functions]
   # esbuild follows only the real import graph; the legacy bundler fails to trace
