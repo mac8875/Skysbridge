@@ -6,7 +6,7 @@
 :root{--night:#04121f;--night-2:#0a2940;--panel:#0d3551;--panel-deep:#061c2d;--gold:#e8b556;--gold-soft:#f4d792;--ivory:#f8f3e9;--muted:#b7c1cb;--line:rgba(232,181,86,.34);--cream:#f2eadb;--card-gold:#e8cc91;--card-copy:#f5f0e6;--card-note:#b8c3ce;--card-line:rgb(232 204 145 / 35%);--card-serif:"Cormorant Garamond",Georgia,serif;--card-ui:Inter,Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;color-scheme:dark}body{margin:0;color:var(--ivory);background:linear-gradient(180deg,#071b2d 0%,var(--night) 58%,#020a12 100%);font-family:Inter,Arial,sans-serif;min-height:100svh}
 button,input{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--card-gold);outline-offset:3px}
-.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(20px,calc((100vw - 1400px)/2));border-bottom:1px solid rgba(232,181,86,.14);background:rgba(5,22,36,.91);backdrop-filter:blur(16px)}
+.site-header{position:relative;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px max(20px,calc((100vw - 1400px)/2));border-bottom:1px solid rgba(232,181,86,.14);background:rgba(5,22,36,.91);backdrop-filter:blur(16px)}
 .brand{display:flex;align-items:center;text-decoration:none;min-width:205px}.brand img{display:block;width:min(245px,24vw);height:64px;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 15px rgba(232,181,86,.14))}
 .header-tools{display:flex;align-items:center;gap:14px;flex:0 0 auto}
 .language-switch{display:inline-flex;align-items:center;padding:3px;border:1px solid rgba(232,181,86,.34);border-radius:999px;background:rgba(2,14,24,.62);box-shadow:inset 0 1px rgba(255,255,255,.025)}
@@ -197,7 +197,7 @@ footer{text-align:center;font:400 12px/1.5 var(--card-ui);color:var(--muted);pad
 <body><header class="site-header"><a id="homeLink" class="brand" href="https://skysbridge.org/index-de.html#stars" aria-label="Sky’s Bridge"><img id="logo" alt="Sky’s Bridge" src="/skys-bridge-wordmark.svg"></a><div class="header-tools"><nav class="language-switch notranslate" translate="no" aria-label="Language / Sprache" role="group"></nav></div></header>
 <main class="wrap"><article class="cw-card"><div class="cw-close-row"><button class="cw-close" id="close" aria-label="Schließen" title="Schließen" type="button"></button></div><section class="hero"><p class="eyebrow">2027</p><h1 id="heading">Ein neues Jahr ohne dich</h1><p class="intro" id="sub">Ein neues Jahr beginnt. Unsere Liebe bleibt für immer.</p></section>
 <figure class="scene"><img class="bg" src="/assets/how-wooden-bridge-3840.webp" alt="" width="3840" height="2161"><canvas id="sky" aria-hidden="true"></canvas><div class="destination" id="destination" aria-hidden="true"><img src="/assets/memorial-star.svg" alt=""></div><figcaption class="dedication" id="dedication"><span id="nameEnd"></span><small id="lineEnd"></small></figcaption></figure>
-<section class="controls"><div class="demo-controls" id="demoControls" hidden aria-hidden="true"><button id="guestMode" type="button" aria-pressed="true">Gast</button><button id="memberMode" type="button" aria-pressed="false">Mitglied (Beispiel)</button></div><div class="control-row"><div id="guestField"><label for="child" class="field" id="label">Der Name deines Kindes (freiwillig)</label><input id="child" type="text" maxlength="70" placeholder="Name" autocomplete="off"></div><div id="memberField" hidden><label for="children" class="field" id="memberLabel">Wähle den Stern deines Kindes</label><div class="member-select-row"><div id="memberStar" aria-hidden="true"></div><select id="children"></select></div><p class="note" id="demoNote" hidden>Vorschau mit frei erfundenen Beispieldaten</p></div><button class="button button-gold" id="send" type="button">Eine Sternschnuppe senden</button></div><p class="status" id="status" aria-live="polite"></p><p class="note" id="private">Nur für dich. Der Name wird nicht gespeichert oder übertragen.</p><p class="closing" id="closing">Für immer geliebt. Für immer unvergessen.</p></section>
+<section class="controls"><div class="demo-controls" id="demoControls" hidden aria-hidden="true"><button id="guestMode" type="button" aria-pressed="true">Gast</button><button id="memberMode" type="button" aria-pressed="false">Mitglied (Beispiel)</button></div><div class="control-row"><div id="guestField"><label for="child" class="field" id="label">Der Name deines Kindes (freiwillig)</label><input id="child" type="text" maxlength="70" placeholder="Name" autocomplete="off"></div><div id="memberField" hidden><label for="children" class="field" id="memberLabel">Wähle den Stern deines Kindes</label><div class="member-select-row"><div id="memberStar" aria-hidden="true"></div><select id="children"></select></div><p class="note" id="demoNote" hidden>Vorschau mit frei erfundenen Beispieldaten</p></div><button class="button button-gold" id="send" type="button">Eine Sternschnuppe senden</button></div><label style="display:flex;justify-content:center;align-items:center;gap:9px;min-height:44px;color:#ffe1a5;cursor:pointer"><input type="checkbox" id="chime" autocomplete="off" style="width:18px;height:18px;accent-color:#edc27b"><span id="soundLabel">Sanfter Klang</span></label><p class="status" id="status" aria-live="polite"></p><p class="note" id="private">Nur für dich. Der Name wird nicht gespeichert oder übertragen.</p><p class="closing" id="closing">Für immer geliebt. Für immer unvergessen.</p></section>
 </article></main><footer id="footer">Sky’s Bridge</footer>
 <p class="site-version" style="font:400 12px/1.5 Inter,Arial,sans-serif;text-align:center;color:#b7c1cb;margin:0 auto 16px" data-web-published-date hidden></p>
 <script>
@@ -216,33 +216,71 @@ const closeLabels={de:"Schließen",en:"Close",es:"Cerrar",fr:"Fermer",pt:"Fechar
 const previewLabels={de:"Private Vorschau",en:"Private preview",es:"Vista previa privada",fr:"Aperçu privé",pt:"Pré-visualização privada"};
 let lang="de",w=0,h=0,dpr=1,anim=0,started=false,playing=false,start=0,finalName="",lastElapsed=0;
 for(const key of ["de","en","es","fr","pt"]){const a=document.createElement("a");a.textContent=key.toUpperCase();a.dataset.lang=key;a.href="#"+key;a.lang=key;a.title=languageNames[key];a.setAttribute("aria-label",languageNames[key]);a.addEventListener("click",e=>{e.preventDefault();setLanguage(key);history.replaceState(null,"","?lang="+key)});document.querySelector(".language-switch").append(a)}
-function setLanguage(key){lang=key;document.documentElement.lang=key;document.title=words[key].heading+" | Sky’s Bridge";for(const id of ["heading","sub","label","private","closing"])$(id).textContent=words[key][id];$("child").placeholder=words[key].placeholder;$("send").textContent=words[key][started?"again":"send"];$("lineEnd").textContent=words[key].end;$("nameEnd").textContent=finalName||words[key].unnamed;$("status").textContent=playing?words[key].playing:started?words[key].done:"";$("close").title=closeLabels[key];$("close").setAttribute("aria-label",closeLabels[key]);$("homeLink").href="https://skysbridge.org/"+homepage[key]+"#stars";$("logo").src=key==="es"?logos.es:logos.normal;$("footer").textContent="Sky’s Bridge";for(const a of document.querySelectorAll(".language-switch a")){const on=a.dataset.lang===key;a.classList.toggle("is-active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}renderMemberLabels()}
+function setLanguage(key){lang=key;$("soundLabel").textContent=soundLabels[key];document.documentElement.lang=key;document.title=words[key].heading+" | Sky’s Bridge";for(const id of ["heading","sub","label","private","closing"])$(id).textContent=words[key][id];$("child").placeholder=words[key].placeholder;$("send").textContent=words[key][started?"again":"send"];$("lineEnd").textContent=words[key].end;$("nameEnd").textContent=finalName||words[key].unnamed;$("status").textContent=playing?words[key].playing:started?words[key].done:"";$("close").title=closeLabels[key];$("close").setAttribute("aria-label",closeLabels[key]);$("homeLink").href="https://skysbridge.org/"+homepage[key]+"#stars";$("logo").src=key==="es"?logos.es:logos.normal;$("footer").textContent="Sky’s Bridge";for(const a of document.querySelectorAll(".language-switch a")){const on=a.dataset.lang===key;a.classList.toggle("is-active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}renderMemberLabels()}
 $("close").addEventListener("click",()=>{location.assign($("homeLink").href)});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("close").click()});
 function resize(){const r=scene.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,3,3840/Math.max(w,1),2160/Math.max(h,1));canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);if(started&&!playing)draw(lastElapsed)}
-new ResizeObserver(resize).observe(scene);resize();
-const paths=[
-{t:0.2,d:1.55,a:[.065,.08],b:[.32,.17],size:1.05,c:[255,226,174]},
-{t:1.0,d:1.45,a:[.94,.045],b:[.69,.12],size:.88,c:[220,238,255]},
-{t:1.9,d:1.44,a:[.21,.035],b:[.32,.15],size:.96,c:[252,236,197]},
-{t:2.9,d:1.60,a:[.92,.42],b:[.67,.28],size:1.12,c:[255,214,146]},
-{t:3.9,d:1.45,a:[.045,.37],b:[.25,.29],size:.95,c:[255,237,203]},
-{t:4.9,d:1.65,a:[.88,.11],b:[.68,.14],size:1.30,c:[255,226,159]}
-];
-const clamp=x=>Math.min(1,Math.max(0,x)),smooth=x=>{x=clamp(x);return x*x*(3-2*x)},rgba=(c,a)=>"rgba("+c.join(",")+","+clamp(a)+")";
-function xy(m,u){u=clamp(u);const v=1-u;return{x:(v*v*m.a[0]+2*v*u*m.b[0]+u*u*.5)*w,y:(v*v*m.a[1]+2*v*u*m.b[1]+u*u*.25)*h}}
-function glow(x,y,r,c,a){if(r<=0||a<=0)return;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,rgba(c,a));g.addColorStop(.10,rgba(c,a*.70));g.addColorStop(.32,rgba(c,a*.20));g.addColorStop(.62,rgba(c,a*.045));g.addColorStop(1,rgba(c,0));ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function trail(m,t){const q=(t-m.t)/m.d;if(q<0||q>1.08)return;const u=clamp(q),head=xy(m,u),fade=smooth(u*7)*smooth((1.08-q)*12);if(fade<.002)return;const scale=Math.min(2,Math.max(.7,w/850))*m.size,c=m.c;ctx.save();ctx.globalCompositeOperation="screen";
-const length=.25;for(let i=0;i<58;i++){const k=i/58,k2=(i+1)/58,a=Math.max(0,u-length*(1-k)),b=Math.max(0,u-length*(1-k2));if(b-a<.00002)continue;const aa=xy(m,a),bb=xy(m,b);let strength=fade*Math.pow(k2,2.5);for(const [width,mult] of [[13,.035],[6,.10],[2.3,.44],[.7,.9]]){ctx.beginPath();ctx.lineCap="round";ctx.lineWidth=width*scale*(.35+.65*k2);ctx.strokeStyle=rgba(c,strength*mult);ctx.moveTo(aa.x,aa.y);ctx.lineTo(bb.x,bb.y);ctx.stroke()}}
-glow(head.x,head.y,22*scale,c,.75*fade);glow(head.x,head.y,5*scale,[255,253,245],fade);
-for(let i=1;i<=40;i++){const k=i/40,back=Math.max(0,u-k*.30),pos=xy(m,back),seed=.5+.5*Math.sin(i*24.123+m.t*31.1),offset=(3+k*11)*scale,life=Math.pow(1-k,1.4);const px=pos.x+Math.sin(i*6.31+m.t)*offset,py=pos.y+Math.cos(i*3.27+m.t)*offset;ctx.fillStyle=rgba(c,fade*life*(.2+seed*.6));ctx.beginPath();ctx.arc(px,py,(.23+seed*.68)*scale,0,Math.PI*2);ctx.fill()}
-ctx.restore()}
-function draw(t){ctx.clearRect(0,0,w,h);let landed=0,arrival=0;
-if(reduce.matches){landed=paths.length}else for(const p of paths){trail(p,t);const dt=t-p.t-p.d;if(dt>=0){landed++;arrival+=Math.exp(-dt*5)*.55}}
-const amount=landed/paths.length,burst=Math.min(.72,arrival);const sz=Math.min(2.2,Math.max(.75,w/700));ctx.save();ctx.globalCompositeOperation="screen";if(amount>0){glow(w*.5,h*.25,82*sz,[235,173,75],amount*.34+burst*.46);glow(w*.5,h*.25,23*sz,[255,222,153],amount*.48+burst*.3)}ctx.restore();
-const star=$("destination");star.style.opacity=String(clamp(amount*.92+arrival*.24));star.classList.toggle("active",landed===paths.length);star.style.filter="drop-shadow(0 0 "+(8+8*amount+12*burst)+"px #ffedb7) drop-shadow(0 0 "+(15+25*amount)+"px #e9b841a0)"}
+if(window.ResizeObserver)new ResizeObserver(resize).observe(scene);else window.addEventListener("resize",resize);resize();
+const soundLabels={de:"Sanfter Klang",en:"Soft chime",es:"Sonido suave",fr:"Son doux",pt:"Som suave"};
+let audioCtx,hit=false;
+function unlock(){
+ if(!$("chime").checked)return;
+ try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{$("chime").checked=false})}catch{$("chime").checked=false}
+}
+$("chime").onchange=()=>{if($("chime").checked)unlock();else if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null}};
+function shimmer(){
+ if(hit)return;hit=true;
+ if(!$("chime").checked||!audioCtx||audioCtx.state!=="running"||document.hidden)return;
+ const t=audioCtx.currentTime;
+ [784,1571,2412].forEach((f,i)=>{
+ const o=audioCtx.createOscillator(),g=audioCtx.createGain();
+ o.frequency.value=f;g.gain.setValueAtTime(0,t);
+ g.gain.linearRampToValueAtTime([.045,.012,.004][i],t+.075);
+ g.gain.exponentialRampToValueAtTime(.00001,t+2.6-i*.55);
+ o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+2.7);
+ });
+}
+const clamp=x=>Math.min(1,Math.max(0,x));
+function shower(c,t,W,H,Y){
+let seed=77,R=()=> (seed=seed*16807%2147483647)/2147483647,S=Math.sin,C=Math.cos,k=Math.min(W,H)/1080
+c.save();c.globalCompositeOperation='lighter'
+function flare(x,y,r,a,ray=0){
+c.globalAlpha=Math.max(0,Math.min(a,1))
+let g=c.createRadialGradient(x,y,0,x,y,r)
+for(let [u,v] of [[0,'#fffce8'],[.055,'#ffe2a9'],[.19,'#ffac4370'],[.5,'#f7832320'],[1,'#ec941100']])g.addColorStop(u,v)
+c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)
+if(ray){c.save();c.translate(x,y);c.fillStyle='#fff4cf';for(let i=0;i<8;i++){let b=ray*(i%2?.33:i%4?.76:1);c.beginPath();c.moveTo(-b*.06,0);c.quadraticCurveTo(0,-b*.11,0,-b);c.quadraticCurveTo(0,-b*.11,b*.06,0);c.fill();c.rotate(Math.PI/4)}c.restore()}
+}
+for(let i=0;i<120;i++){let x=R()*W,y=R()*H*.62,r=R();flare(x,y,k*(4+14*r),.32+.3*S(t*3+i),i%8?0:9*k)}
+for(let i=0;i<=49;i++){
+let hero=i===49,start=hero?4.9:i<3?.1+i*.75:2+R()*2.73,d=hero?1.65:.68+R()*.86,q=(t-start)/d,z=hero?2.7:.38+R()*.83,x0=hero?W*1.05:W*(R()*1.42-.06),y0=hero?-.05*H:-R()*H*.2,dx=hero?W*.5-x0:-W*(.18+.52*R()),dy=hero?Y-y0:H*(.31+R()*.39)
+if(q<0||q>1.2)continue
+let u=Math.min(q,1),a=Math.min(1,q*6,hero?(1.2-q)*5:(1-q)*4);if(a<=0)continue
+let X=p=>x0+p*dx,Yp=p=>y0+dy*p*(.76+.24*p),x=X(u),y=Yp(u)
+for(let j=0;j<3;j++){
+let v=Math.max(0,u-(hero?.68:.45)),g=c.createLinearGradient(X(v),Yp(v),x,y);g.addColorStop(0,'#ffb74b00');g.addColorStop(.72,i%4?'#ffbb6080':'#a3ceff80');g.addColorStop(1,'#fffdec');c.strokeStyle=g;c.globalAlpha=a*[.09,.28,.93][j];c.lineWidth=k*z*[10,3,1][j];c.beginPath();for(let l=0;l<=32;l++){let p=v+(u-v)*l/32;c.lineTo(X(p),Yp(p))}c.stroke()}
+for(let l=0;l<(hero?490:44);l++){let f=(l*.618%1)*.55,p=u-f,off=k*z*f*16*S(l*371+i);if(p>0){c.globalAlpha=a*(1-f*1.8)*(.55+.44*S(l+t*12));c.fillStyle='#ffda96';c.fillRect(X(p)+off,Yp(p)+off*C(l),k*z,k*z)}}
+flare(x,y,k*z*34,a,k*z*12)
+}
+let b=t-6.55
+if(b>=0){
+let x=W/2,p=1-Math.exp(-b*1.45)
+flare(x,Y,k*(280+430*p),.89*Math.exp(-b*1.7))
+for(let i=0;i<2600;i++){
+let theta=R()*6.283,r=k*p*(i<720?510+R()*30:70+R()**2*710),xx=x+r*C(theta),yy=Y+r*S(theta)*.73+k*b*b*R()*7,s=k*(.7+R()*2.5),a=Math.exp(-b*.95)*(.61+.38*S(i+t*7))
+if(i%19===0)flare(xx,yy,s*6,a,s*4);else{c.globalAlpha=a;c.fillStyle='#ffcf79';c.fillRect(xx,yy,s,s)}}
+flare(x,Y,k*(185+200*Math.exp(-3*b)),.87+.12*S(3*b),k*(0+110*Math.exp(-3*b)+6*S(b*3)))
+}
+c.restore()}
+
+function draw(t){
+ctx.clearRect(0,0,w,h);
+if(!reduce.matches && t>0)shower(ctx,t,w,h,h*.25);
+let amount=reduce.matches?1:clamp((t-6.45)*4),arrival=0,burst=amount*Math.exp(-Math.max(0,t-6.55)*3),landed=amount===1?1:0;
+const star=$("destination");star.style.opacity=String(clamp(amount*.92+arrival*.24));star.classList.toggle("active",landed===1);star.style.filter="drop-shadow(0 0 "+(8+8*amount+12*burst)+"px #ffedb7) drop-shadow(0 0 "+(15+25*amount)+"px #e9b841a0)"}
 function finish(){playing=false;$("send").disabled=false;$("send").textContent=words[lang].again;$("status").textContent=words[lang].done;$("dedication").classList.add("visible")}
-function tick(now){const t=(now-start)/1000;lastElapsed=t;draw(t);if(t>6.55)$("dedication").classList.add("visible");if(t<9)anim=requestAnimationFrame(tick);else finish()}
-function launch(){if(playing)return;cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=words[lang].end;$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
+function tick(now){const t=(now-start)/1000;lastElapsed=t;draw(t);if(t>=6.55&&t<7.1)shimmer();if(t>6.55)$("dedication").classList.add("visible");if(t<11.5)anim=requestAnimationFrame(tick);else finish()}
+scene.style.cursor="pointer";scene.addEventListener("click",launch);
+function launch(){if(playing)return;hit=false;unlock();$("child").blur();resize();scene.scrollIntoView({block:"center",behavior:"auto"});cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=words[lang].end;$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);shimmer();finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
 $("send").addEventListener("click",launch);$("child").addEventListener("keydown",e=>{if(e.key==="Enter")launch()})
 const DEFAULT_STAR=$("destination").querySelector("img").src;
 
