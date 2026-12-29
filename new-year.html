@@ -197,7 +197,7 @@ footer{text-align:center;font:400 12px/1.5 var(--card-ui);color:var(--muted);pad
 <body><header class="site-header"><a id="homeLink" class="brand" href="https://skysbridge.org/index-de.html#stars" aria-label="Sky’s Bridge"><img id="logo" alt="Sky’s Bridge" src="/skys-bridge-wordmark.svg"></a><div class="header-tools"><nav class="language-switch notranslate" translate="no" aria-label="Language / Sprache" role="group"></nav></div></header>
 <main class="wrap"><article class="cw-card"><div class="cw-close-row"><button class="cw-close" id="close" aria-label="Schließen" title="Schließen" type="button"></button></div><section class="hero"><p class="eyebrow">2027</p><h1 id="heading">Ein neues Jahr ohne dich</h1><p class="intro" id="sub">Ein neues Jahr beginnt. Unsere Liebe bleibt für immer.</p></section>
 <figure class="scene"><img class="bg" src="/assets/how-wooden-bridge-3840.webp" alt="" width="3840" height="2161"><canvas id="sky" aria-hidden="true"></canvas><div class="destination" id="destination" aria-hidden="true"><img src="/assets/memorial-star.svg" alt=""></div><figcaption class="dedication" id="dedication"><span id="nameEnd"></span><small id="lineEnd"></small></figcaption></figure>
-<section class="controls"><div class="demo-controls" id="demoControls" hidden aria-hidden="true"><button id="guestMode" type="button" aria-pressed="true">Gast</button><button id="memberMode" type="button" aria-pressed="false">Mitglied (Beispiel)</button></div><div class="control-row"><div id="guestField"><label for="child" class="field" id="label">Der Name deines Kindes (freiwillig)</label><input id="child" type="text" maxlength="70" placeholder="Name" autocomplete="off"></div><div id="memberField" hidden><label for="children" class="field" id="memberLabel">Wähle den Stern deines Kindes</label><div class="member-select-row"><div id="memberStar" aria-hidden="true"></div><select id="children"></select></div><p class="note" id="demoNote" hidden>Vorschau mit frei erfundenen Beispieldaten</p></div><button class="button button-gold" id="send" type="button">Eine Sternschnuppe senden</button></div><label style="display:flex;justify-content:center;align-items:center;gap:9px;min-height:44px;color:#ffe1a5;cursor:pointer"><input type="checkbox" id="chime" autocomplete="off" style="width:18px;height:18px;accent-color:#edc27b"><span id="soundLabel">Sanfter Klang</span></label><p class="status" id="status" aria-live="polite"></p><p class="note" id="private">Nur für dich. Der Name wird nicht gespeichert oder übertragen.</p><p class="closing" id="closing">Für immer geliebt. Für immer unvergessen.</p></section>
+<section class="controls"><div class="demo-controls" id="demoControls" hidden aria-hidden="true"><button id="guestMode" type="button" aria-pressed="true">Gast</button><button id="memberMode" type="button" aria-pressed="false">Mitglied (Beispiel)</button></div><div class="control-row"><div id="guestField"><label for="child" class="field" id="label">Der Name deines Kindes (freiwillig)</label><input id="child" type="text" maxlength="70" placeholder="Name" autocomplete="off"></div><div id="memberField" hidden><label for="children" class="field" id="memberLabel">Wähle den Stern deines Kindes</label><div class="member-select-row"><div id="memberStar" aria-hidden="true"></div><select id="children"></select></div><p class="note" id="demoNote" hidden>Vorschau mit frei erfundenen Beispieldaten</p></div><button class="button button-gold" id="send" type="button">Eine Sternschnuppe senden</button></div><label style="display:flex;justify-content:center;align-items:center;gap:9px;min-height:44px;color:#ffe1a5;cursor:pointer"><input type="checkbox" id="chime" autocomplete="off" style="width:18px;height:18px;accent-color:#edc27b"><span id="soundLabel">Klang: Lichtzauber</span></label><p class="status" id="status" aria-live="polite"></p><p class="note" id="private">Nur für dich. Der Name wird nicht gespeichert oder übertragen.</p><p class="closing" id="closing">Für immer geliebt. Für immer unvergessen.</p></section>
 </article></main><footer id="footer">Sky’s Bridge</footer>
 <p class="site-version" style="font:400 12px/1.5 Inter,Arial,sans-serif;text-align:center;color:#b7c1cb;margin:0 auto 16px" data-web-published-date hidden></p>
 <script>
@@ -220,24 +220,28 @@ function setLanguage(key){lang=key;$("soundLabel").textContent=soundLabels[key];
 $("close").addEventListener("click",()=>{location.assign($("homeLink").href)});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("close").click()});
 function resize(){const r=scene.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,3,3840/Math.max(w,1),2160/Math.max(h,1));canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);if(started&&!playing)draw(lastElapsed)}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(scene);else window.addEventListener("resize",resize);resize();
-const soundLabels={de:"Sanfter Klang",en:"Soft chime",es:"Sonido suave",fr:"Son doux",pt:"Som suave"};
-let audioCtx,hit=false;
+const soundLabels={de:"Klang: Lichtzauber",en:"Sound: Shimmering Light",es:"Sonido: Magia de luz",fr:"Son : Magie de lumière",pt:"Som: Magia de luz"};
+let audioCtx,clip,source,hit=false;
+function stopSound(){if(source){source.stop();source=null}}
 function unlock(){
  if(!$("chime").checked)return;
- try{audioCtx??=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume().catch(()=>{$("chime").checked=false})}catch{$("chime").checked=false}
+ try{
+ audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+ audioCtx.resume().catch(()=>{$("chime").checked=false});
+ clip??=fetch("/assets/lichtzauber.mp3").then(r=>r.arrayBuffer()).then(b=>audioCtx.decodeAudioData(b)).catch(()=>{clip=null;$("chime").checked=false;return null});
+ }catch{$("chime").checked=false}
 }
-$("chime").onchange=()=>{if($("chime").checked)unlock();else if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null}};
-function shimmer(){
- if(hit)return;hit=true;
- if(!$("chime").checked||!audioCtx||audioCtx.state!=="running"||document.hidden)return;
- const t=audioCtx.currentTime;
- [784,1571,2412].forEach((f,i)=>{
- const o=audioCtx.createOscillator(),g=audioCtx.createGain();
- o.frequency.value=f;g.gain.setValueAtTime(0,t);
- g.gain.linearRampToValueAtTime([.045,.012,.004][i],t+.075);
- g.gain.exponentialRampToValueAtTime(.00001,t+2.6-i*.55);
- o.connect(g).connect(audioCtx.destination);o.start(t);o.stop(t+2.7);
- });
+$("chime").onchange=()=>{if($("chime").checked)unlock();else stopSound()};
+async function shimmer(){
+ if(hit||!$("chime").checked||!clip)return;
+ hit=true;
+ const run=start,buffer=await clip;
+ if(!buffer||!hit||run!==start||!$("chime").checked||document.hidden)return;
+ stopSound();
+ source=audioCtx.createBufferSource();
+ source.buffer=buffer;
+ source.connect(audioCtx.destination);
+ source.start();
 }
 const clamp=x=>Math.min(1,Math.max(0,x));
 function shower(c,t,W,H,Y){
@@ -278,9 +282,9 @@ if(!reduce.matches && t>0)shower(ctx,t,w,h,h*.25);
 let amount=reduce.matches?1:clamp((t-6.45)*4),arrival=0,burst=amount*Math.exp(-Math.max(0,t-6.55)*3),landed=amount===1?1:0;
 const star=$("destination");star.style.opacity=String(clamp(amount*.92+arrival*.24));star.classList.toggle("active",landed===1);star.style.filter="drop-shadow(0 0 "+(8+8*amount+12*burst)+"px #ffedb7) drop-shadow(0 0 "+(15+25*amount)+"px #e9b841a0)"}
 function finish(){playing=false;$("send").disabled=false;$("send").textContent=words[lang].again;$("status").textContent=words[lang].done;$("dedication").classList.add("visible")}
-function tick(now){const t=(now-start)/1000;lastElapsed=t;draw(t);if(t>=6.55&&t<7.1)shimmer();if(t>6.55)$("dedication").classList.add("visible");if(t<11.5)anim=requestAnimationFrame(tick);else finish()}
+function tick(now){const t=(now-start)/1000;lastElapsed=t;draw(t);if(t>=4.95&&t<6.6)shimmer();if(t>6.55)$("dedication").classList.add("visible");if(t<11.5)anim=requestAnimationFrame(tick);else finish()}
 scene.style.cursor="pointer";scene.addEventListener("click",launch);
-function launch(){if(playing)return;hit=false;unlock();$("child").blur();resize();scene.scrollIntoView({block:"center",behavior:"auto"});cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=words[lang].end;$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);shimmer();finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
+function launch(){if(playing)return;stopSound();hit=false;unlock();$("child").blur();resize();scene.scrollIntoView({block:"center",behavior:"auto"});cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=words[lang].end;$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);shimmer();finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
 $("send").addEventListener("click",launch);$("child").addEventListener("keydown",e=>{if(e.key==="Enter")launch()})
 const DEFAULT_STAR=$("destination").querySelector("img").src;
 
@@ -298,7 +302,7 @@ const live=true;
 let mode="guest",selectedChild=null,availableChildren=[],memberGeneration=0,verifiedViewer=null;
 function starMarkup(style){const val=STAR_STYLES.includes(style)?style:"radiant";const depth=FLAT_STYLES.includes(val)?"":[1,2,3,4,5].map(l=>'<span class="memorial-star-depth star-'+val+'" style="--star-depth:'+l+'px"></span>').join("");return '<span class="memorial-star-volume" aria-hidden="true">'+depth+'<span class="memorial-star-shape star-'+val+'"></span></span>'}
 function setDestination(){if(mode==="member"&&selectedChild){$("destination").innerHTML=starMarkup(selectedChild.style);$("memberStar").innerHTML=starMarkup(selectedChild.style)}else $("destination").innerHTML='<img src="'+DEFAULT_STAR+'" alt="">'}
-function resetScene(){cancelAnimationFrame(anim);playing=false;started=false;finalName="";lastElapsed=0;draw(0);$("destination").style.opacity="0";$("destination").classList.remove("active");$("dedication").classList.remove("visible");$("nameEnd").textContent="";$("child").value="";$("send").disabled=false;$("send").textContent=words[lang].send;$("status").textContent=""}
+function resetScene(){hit=false;stopSound();cancelAnimationFrame(anim);playing=false;started=false;finalName="";lastElapsed=0;draw(0);$("destination").style.opacity="0";$("destination").classList.remove("active");$("dedication").classList.remove("visible");$("nameEnd").textContent="";$("child").value="";$("send").disabled=false;$("send").textContent=words[lang].send;$("status").textContent=""}
 function renderMemberLabels(){const v=memberWords[lang];$("guestMode").textContent=v.guest;$("memberMode").textContent=v.member;$("memberLabel").textContent=v.choose;$("demoNote").textContent=v.example;$("guestMode").setAttribute("aria-pressed",String(mode==="guest"));$("memberMode").setAttribute("aria-pressed",String(mode==="member"));$("demoControls").hidden=live; $("demoNote").hidden=live||mode!=="member"}
 function setMode(next,list=[]){resetScene();mode=next;availableChildren=list;selectedChild=list[0]??null;$("guestField").hidden=next==="member"&&list.length>0;$("memberField").hidden=next!=="member"||!list.length;$("children").replaceChildren();for(const c of list){const opt=document.createElement("option");opt.value=c.id;opt.textContent=c.name;$("children").append(opt)}if(selectedChild)$("children").value=selectedChild.id;setDestination();renderMemberLabels()}
 $("guestMode").addEventListener("click",()=>{if(!live)setMode("guest")});
