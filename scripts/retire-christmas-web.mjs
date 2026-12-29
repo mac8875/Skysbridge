@@ -40,8 +40,7 @@ for (const file of readdirSync(root).filter(name=>name.endsWith(".html"))) {
   const before=readFileSync(full,"utf8"), after=t.html(before,file);
   if (before!==after) writeFileSync(full,after);
 }
-const livePage=readFileSync(join(root,".web-seasonal","new-year.html"),"utf8");
-writeFileSync(join(root,"new-year.html"),livePage);
+if (!existsSync(join(root,"new-year.html"))) throw Error("Missing New Year page");
 const sitemap=join(root,"sitemap.xml");
 if (existsSync(sitemap)) writeFileSync(sitemap,t.sitemap(readFileSync(sitemap,"utf8")));
 const redirects = [];

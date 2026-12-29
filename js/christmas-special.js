@@ -6,7 +6,8 @@
   const native = Boolean(cap?.isNativePlatform?.() || ["android","ios"].includes(platform) ||
     ["capacitor:","ionic:","file:"].includes(location.protocol) ||
     ["localhost","127.0.0.1"].includes(location.hostname) || /\bCapacitor\b/i.test(navigator.userAgent));
-  // Enable the bundled Christmas experience on Android as well as the website.
+  // The Christmas experience is retired on the public web; native bundles retain their existing edition.
+  if (!native) return;
   // Keep other native platforms unchanged.
   if (native && platform !== "android" && (platform === "ios" || !/\bAndroid\b/i.test(navigator.userAgent))) return;
   const artwork = `<svg viewBox="0 0 244 96" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">

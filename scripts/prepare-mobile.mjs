@@ -22,7 +22,7 @@ const excludedDirectories = new Set([
   '.git', '.github', '.netlify', 'android', 'ios', 'node_modules', 'supabase', 'www', 'mobile-assets'
 ]);
 const excludedFiles = new Set([
-  'capacitor.config.json', 'package.json', 'package-lock.json', 'README.md', 'README.txt', 'skysbridge-android.apk'
+  'capacitor.config.json', 'package.json', 'package-lock.json', 'README.md', 'README.txt', 'skysbridge-android.apk', 'new-year.html'
 ]);
 const excludedExtensions = new Set(['.md', '.sql', '.txt']);
 
@@ -42,6 +42,26 @@ async function copyPublicFiles(source, destination) {
 }
 
 await copyPublicFiles(root, output);
+
+// The seasonal New Year addition is web-only. Restore the previous article link in mobile output.
+const oldChristmas={"de":{"href":"weihnachten-ohne-mein-kind.html","text":"Weihnachten ohne mein Kind"},"en":{"href":"christmas-without-my-child.html","text":"Christmas without my child"},"es":{"href":"navidad-sin-mi-hijo.html","text":"Navidad sin mi hijo"},"fr":{"href":"noel-sans-mon-enfant.html","text":"Noël sans mon enfant"},"pt":{"href":"natal-sem-meu-filho.html","text":"Natal sem meu filho"}};
+async function restoreMobileSeasonLinks(rootDir) {
+  for (const entry of await readdir(rootDir, {withFileTypes:true})) {
+    const file=path.join(rootDir,entry.name);
+    if(entry.isDirectory()) await restoreMobileSeasonLinks(file);
+    else if(entry.isFile()&&entry.name.endsWith(".html")) {
+      const original=await readFile(file,"utf8");
+      let html=original.replace(/<div\s+data-new-year-link\b[^>]*>[\s\S]*?<\/div\s*>/gi,"");
+      html=html.replace(/<a\s+data-new-year-article="([a-z]{2})"[^>]*>[\s\S]*?<\/a\s*>/gi,(match,lang)=>{
+        const old=oldChristmas[lang]; if(!old)return "";
+        return match.replace(/\sdata-new-year-article="[a-z]{2}"/i,"").replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+old.href+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+old.text+'</a>');
+      });
+      if(html!==original)await writeFile(file,html);
+    }
+  }
+}
+await restoreMobileSeasonLinks(output);
+
 await mkdir(path.join(output, 'assets'), { recursive: true });
 const introVideo = path.join(output, 'assets/skysbridge-app-intro.mp4');
 await cp(
