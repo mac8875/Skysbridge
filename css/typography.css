@@ -405,3 +405,38 @@ html body .wall-primary-actions > .button{
 .star-picker,.star-picker-grid,.star-picker-grid .star-choice{min-width:0}
 html body .star-picker-grid .star-choice{grid-template-columns:minmax(0,1fr)}
 html body .star-picker-grid .star-choice>span:last-child{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;font-size:.8125rem;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+
+/* Fit the entire navigation, including localized Android and account labels. */
+@media (width > 1600px) {
+  .site-header:has(> .main-nav) {
+    padding-inline: max(20px, (100% - 1820px) / 2);
+  }
+  .site-header > .main-nav {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 10px clamp(12px, calc(4vw - 52px), 22px);
+  }
+  .site-header:has(> .main-nav) > .brand { min-width: 182px; }
+  .site-header:has(> .main-nav) > .brand img { max-width: 100%; }
+}
+@media (max-width: 440px) {
+  .site-header:has(> .main-nav) {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 4px;
+  }
+  .site-header:has(> .main-nav) > .brand {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+  .site-header:has(> .main-nav) > .brand img {
+    width: min(190px, 70vw) !important;
+    height: 46px;
+  }
+  .site-header:has(> .main-nav) > .header-tools {
+    max-width: 100%;
+    margin-inline: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
