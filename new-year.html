@@ -201,6 +201,107 @@ footer{text-align:center;font:400 12px/1.5 var(--card-ui);color:var(--muted);pad
 </article></main><footer id="footer">Sky’s Bridge</footer>
 <p class="site-version" style="font:400 12px/1.5 Inter,Arial,sans-serif;text-align:center;color:#b7c1cb;margin:0 auto 16px" data-web-published-date hidden></p>
 <script>
+const wishes = [
+  {
+    "de": "Auch in diesem Jahr trage ich dich in meinem Herzen.",
+    "en": "This year, too, I carry you in my heart.",
+    "es": "Este año también te llevo en mi corazón.",
+    "fr": "Cette année encore, je te porte dans mon cœur.",
+    "pt": "Este ano também te levo no meu coração."
+  },
+  {
+    "de": "Ein neues Jahr beginnt. Meine Liebe zu dir bleibt.",
+    "en": "A new year begins. My love for you endures.",
+    "es": "Comienza un nuevo año. Mi amor por ti permanece.",
+    "fr": "Une nouvelle année commence. Mon amour pour toi demeure.",
+    "pt": "Começa um novo ano. O meu amor por ti permanece."
+  },
+  {
+    "de": "Du gehörst zu jedem Jahr meines Lebens.",
+    "en": "You’re part of every year of my life.",
+    "es": "Formas parte de cada año de mi vida.",
+    "fr": "Tu fais partie de chaque année de ma vie.",
+    "pt": "Fazes parte de cada ano da minha vida."
+  },
+  {
+    "de": "Ein weiteres Jahr, in dem ich dich unendlich vermisse.",
+    "en": "Another year of missing you endlessly.",
+    "es": "Otro año en el que te extraño infinitamente.",
+    "fr": "Une année de plus où tu me manques infiniment.",
+    "pt": "Mais um ano em que sinto saudades infinitas de ti."
+  },
+  {
+    "de": "Auch im neuen Jahr bist du ein Teil von mir.",
+    "en": "In the new year, you’re still a part of me.",
+    "es": "En el nuevo año sigues siendo parte de mí.",
+    "fr": "En cette nouvelle année, tu fais toujours partie de moi.",
+    "pt": "Neste novo ano, continuas a fazer parte de mim."
+  },
+  {
+    "de": "Die Jahre vergehen. Meine Liebe zu dir bleibt für immer.",
+    "en": "The years go by. My love for you lasts forever.",
+    "es": "Pasan los años. Mi amor por ti durará para siempre.",
+    "fr": "Les années passent. Mon amour pour toi durera toujours.",
+    "pt": "Os anos passam. O meu amor por ti durará para sempre."
+  },
+  {
+    "de": "Wohin mich dieses Jahr auch führt, du kommst mit.",
+    "en": "Wherever this year takes me, you’re coming with me.",
+    "es": "Adondequiera que me lleve este año, vienes conmigo.",
+    "fr": "Où que cette année me mène, tu viens avec moi.",
+    "pt": "Onde quer que este ano me leve, vens comigo."
+  },
+  {
+    "de": "Ein neues Jahr beginnt. Du hast deinen Platz in meinem Herzen.",
+    "en": "A new year begins. You have a place in my heart.",
+    "es": "Comienza un nuevo año. Tienes tu lugar en mi corazón.",
+    "fr": "Une nouvelle année commence. Tu as ta place dans mon cœur.",
+    "pt": "Começa um novo ano. Tens o teu lugar no meu coração."
+  },
+  {
+    "de": "Dein Licht begleitet mich auch durch dieses Jahr.",
+    "en": "Your light stays with me through this year, too.",
+    "es": "Tu luz me acompaña también a lo largo de este año.",
+    "fr": "Cette année encore, ta lumière m’accompagne.",
+    "pt": "Também este ano, a tua luz acompanha-me do início ao fim."
+  },
+  {
+    "de": "Wieder ein Jahreswechsel mit dir im Herzen.",
+    "en": "Another New Year with you in my heart.",
+    "es": "Otro cambio de año contigo en el corazón.",
+    "fr": "Encore un passage à la nouvelle année avec toi dans mon cœur.",
+    "pt": "Mais uma passagem de ano contigo no coração."
+  },
+  {
+    "de": "Wenn heute die Sterne leuchten, denke ich an dich.",
+    "en": "When the stars shine tonight, I’ll be thinking of you.",
+    "es": "Cuando brillen las estrellas esta noche, pensaré en ti.",
+    "fr": "Ce soir, quand les étoiles brilleront, je penserai à toi.",
+    "pt": "Esta noite, quando as estrelas brilharem, vou pensar em ti."
+  },
+  {
+    "de": "Ein neues Jahr beginnt. Du fehlst. Du bleibst. Du wirst geliebt.",
+    "en": "A new year begins. I miss you. You stay with me. I love you.",
+    "es": "Comienza un nuevo año. Me haces falta. Sigues conmigo. Te quiero.",
+    "fr": "Une nouvelle année commence. Tu me manques. Tu restes avec moi. Je t’aime.",
+    "pt": "Começa um novo ano. Fazes-me falta. Continuas comigo. Amo-te."
+  },
+  {
+    "de": "Das Jahr ändert sich. Meine Liebe zu dir niemals.",
+    "en": "The year changes. My love for you never will.",
+    "es": "El año cambia. Mi amor por ti, jamás.",
+    "fr": "L’année change. Mon amour pour toi, jamais.",
+    "pt": "O ano muda. O meu amor por ti, nunca."
+  }
+];
+let remainingWishes = [], currentWish = null;
+function nextWish(){
+  if (!remainingWishes.length) remainingWishes = wishes.slice();
+  const choices = remainingWishes.filter(item => item !== currentWish);
+  currentWish = choices[Math.floor(Math.random()*choices.length)];
+  remainingWishes.splice(remainingWishes.indexOf(currentWish),1);
+  return currentWish;
+}
 const words={
 de:{heading:"Ein neues Jahr ohne dich",sub:"Ein neues Jahr beginnt. Unsere Liebe bleibt für immer.",label:"Der Name deines Kindes (freiwillig)",placeholder:"Name",send:"Eine Sternschnuppe senden",again:"Noch eine Sternschnuppe senden",private:"Nur für dich. Der Name wird nicht gespeichert oder übertragen.",closing:"Für immer geliebt. Für immer unvergessen.",end:"Für immer geliebt.",unnamed:"Für dich",playing:"Ein Licht auf seinem Weg …",done:"Ein Licht für dein Kind."},
 en:{heading:"A New Year Without You",sub:"A new year begins. Our love lasts forever.",label:"Your child's name (optional)",placeholder:"Name",send:"Send a shooting star",again:"Send another shooting star",private:"Just for you. The name is neither saved nor sent.",closing:"Forever loved. Forever remembered.",end:"Forever loved.",unnamed:"For you",playing:"A light on its way …",done:"A light for your child."},
@@ -216,7 +317,7 @@ const closeLabels={de:"Schließen",en:"Close",es:"Cerrar",fr:"Fermer",pt:"Fechar
 const previewLabels={de:"Private Vorschau",en:"Private preview",es:"Vista previa privada",fr:"Aperçu privé",pt:"Pré-visualização privada"};
 let lang="de",w=0,h=0,dpr=1,anim=0,started=false,playing=false,start=0,finalName="",lastElapsed=0;
 for(const key of ["de","en","es","fr","pt"]){const a=document.createElement("a");a.textContent=key.toUpperCase();a.dataset.lang=key;a.href="#"+key;a.lang=key;a.title=languageNames[key];a.setAttribute("aria-label",languageNames[key]);a.addEventListener("click",e=>{e.preventDefault();setLanguage(key);history.replaceState(null,"","?lang="+key)});document.querySelector(".language-switch").append(a)}
-function setLanguage(key){lang=key;$("soundLabel").textContent=soundLabels[key];document.documentElement.lang=key;document.title=words[key].heading+" | Sky’s Bridge";for(const id of ["heading","sub","label","private","closing"])$(id).textContent=words[key][id];$("child").placeholder=words[key].placeholder;$("send").textContent=words[key][started?"again":"send"];$("lineEnd").textContent=words[key].end;$("nameEnd").textContent=finalName||words[key].unnamed;$("status").textContent=playing?words[key].playing:started?words[key].done:"";$("close").title=closeLabels[key];$("close").setAttribute("aria-label",closeLabels[key]);$("homeLink").href="https://skysbridge.org/"+homepage[key]+"#stars";$("logo").src=key==="es"?logos.es:logos.normal;$("footer").textContent="Sky’s Bridge";for(const a of document.querySelectorAll(".language-switch a")){const on=a.dataset.lang===key;a.classList.toggle("is-active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}renderMemberLabels()}
+function setLanguage(key){lang=key;$("soundLabel").textContent=soundLabels[key];document.documentElement.lang=key;document.title=words[key].heading+" | Sky’s Bridge";for(const id of ["heading","sub","label","private","closing"])$(id).textContent=words[key][id];$("child").placeholder=words[key].placeholder;$("send").textContent=words[key][started?"again":"send"];$("lineEnd").textContent=currentWish ? currentWish[key] : "";$("nameEnd").textContent=finalName||words[key].unnamed;$("status").textContent=playing?words[key].playing:started?words[key].done:"";$("close").title=closeLabels[key];$("close").setAttribute("aria-label",closeLabels[key]);$("homeLink").href="https://skysbridge.org/"+homepage[key]+"#stars";$("logo").src=key==="es"?logos.es:logos.normal;$("footer").textContent="Sky’s Bridge";for(const a of document.querySelectorAll(".language-switch a")){const on=a.dataset.lang===key;a.classList.toggle("is-active",on);if(on)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")}renderMemberLabels()}
 $("close").addEventListener("click",()=>{location.assign($("homeLink").href)});document.addEventListener("keydown",e=>{if(e.key==="Escape")$("close").click()});
 function resize(){const r=scene.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,3,3840/Math.max(w,1),2160/Math.max(h,1));canvas.width=Math.max(1,Math.round(w*dpr));canvas.height=Math.max(1,Math.round(h*dpr));ctx.setTransform(dpr,0,0,dpr,0,0);if(started&&!playing)draw(lastElapsed)}
 if(window.ResizeObserver)new ResizeObserver(resize).observe(scene);else window.addEventListener("resize",resize);resize();
@@ -284,7 +385,7 @@ const star=$("destination");star.style.opacity=String(clamp(amount*.92+arrival*.
 function finish(){playing=false;$("send").disabled=false;$("send").textContent=words[lang].again;$("status").textContent=words[lang].done;$("dedication").classList.add("visible")}
 function tick(now){const t=(now-start)/1000;lastElapsed=t;draw(t);if(t>=4.95&&t<6.6)shimmer();if(t>6.55)$("dedication").classList.add("visible");if(t<11.5)anim=requestAnimationFrame(tick);else finish()}
 scene.style.cursor="pointer";scene.addEventListener("click",launch);
-function launch(){if(playing)return;stopSound();hit=false;unlock();$("child").blur();resize();scene.scrollIntoView({block:"center",behavior:"auto"});cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=words[lang].end;$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);shimmer();finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
+function launch(){if(playing)return;stopSound();hit=false;unlock();$("child").blur();resize();scene.scrollIntoView({block:"center",behavior:"auto"});cancelAnimationFrame(anim);finalName=mode==="member"&&selectedChild?selectedChild.name:$("child").value.trim();setDestination();$("nameEnd").textContent=finalName||words[lang].unnamed;$("lineEnd").textContent=nextWish()[lang];$("status").textContent=words[lang].playing;started=true;playing=true;$("send").disabled=true;$("dedication").classList.remove("visible");$("destination").style.opacity="0";$("destination").classList.remove("active");if(reduce.matches){lastElapsed=9;draw(9);shimmer();finish();return}start=performance.now();anim=requestAnimationFrame(tick)}
 $("send").addEventListener("click",launch);$("child").addEventListener("keydown",e=>{if(e.key==="Enter")launch()})
 const DEFAULT_STAR=$("destination").querySelector("img").src;
 
