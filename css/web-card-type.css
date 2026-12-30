@@ -54,7 +54,7 @@ html:not(.native-app):not(.skysbridge-native) body .modal-card button.modal-clos
 html:not(.native-app):not(.skysbridge-native) body :is(main,#community,#support,#story,#contact,#modalContent) :is(.support-card,.help-card,.how-note,.story-text,.seo-content,.guideline-card,.sky-story-article,.approved-memory-card,.room-card,.dashboard-card,.post-card) p:not(.eyebrow,.notice,.error,.success,.approved-memory-author,.room-status,.post-meta,.memory-intro,.help-review-notice) {
   color:#f5f0e6!important;
 }
-html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .button.button-gold:not(:disabled,:hover,:active,.memory-photo-picker,.button-danger) {
+html:not(.native-app):not(.skysbridge-native) body .modal-card :is(#modalContent,.ny-content) .button.button-gold:not(:disabled,:hover,:active,.memory-photo-picker,.button-danger) {
   background:#e8cc91!important;border-color:#e8cc91!important;color:#071522!important;box-shadow:none!important;
 }
 html:not(.native-app):not(.skysbridge-native) body .modal-card #modalContent .button.button-outline:not(:disabled,:hover,:active,.button-danger) {
@@ -85,11 +85,13 @@ html:not(.native-app):not(.skysbridge-native) body #roomView .post-form-footer s
 }
 
 /* Memorial creation: keep the title, explanatory copy and labels in one type family. */
-.modal-card #modalContent:has(> #memorialForm) {
+.modal-card #modalContent:has(> #memorialForm),
+#sb-ny .ny-content {
   --memorial-form-serif:"Cormorant Garamond",Georgia,serif;
   --memorial-form-gold:#e8cc91;
 }
-.modal-card #modalContent:has(> #memorialForm) > h2#modalTitle {
+.modal-card #modalContent:has(> #memorialForm) > h2#modalTitle,
+#sb-ny .ny-content > h2 {
   font:600 clamp(1.9rem,5.7vw,2.45rem)/1.12 var(--memorial-form-serif);
   color:var(--memorial-form-gold);
   text-align:center;
@@ -97,7 +99,8 @@ html:not(.native-app):not(.skysbridge-native) body #roomView .post-form-footer s
   margin:0 auto .5rem;
   padding-inline:0;
 }
-.modal-card #modalContent:has(> #memorialForm) > p {
+.modal-card #modalContent:has(> #memorialForm) > p,
+#sb-ny .ny-content > p {
   max-width:36ch;
   margin:0 auto 1.15rem;
   font:500 clamp(1.1rem,2.5vw,1.25rem)/1.38 var(--memorial-form-serif);
@@ -117,3 +120,12 @@ html:is(.native-app,.skysbridge-native) .modal-card #modalContent #memorialForm 
 .modal-card #modalContent #memorialForm > .muted {
   font:400 .875rem/1.45 Inter,Arial,sans-serif;
 }
+
+/* The native dialog uses the shared modal card, close control and gold action. */
+dialog#sb-ny.modal-card {
+  position:fixed;inset:0;margin:auto;width:min(29rem,92vw);
+  padding:2rem 1.35rem 2.3rem;text-align:center;
+  color:var(--card-copy,var(--ivory));
+}
+#sb-ny::backdrop {background:rgb(2 9 24 / 72%);backdrop-filter:blur(4px)}
+#sb-ny .ny-content > svg {margin-bottom:.9rem}

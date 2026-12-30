@@ -110,11 +110,11 @@
     fr: ['Une nouvelle année commence.', 'Notre amour est éternel.', 'Envoie une étoile filante dans le ciel pour ton enfant.', 'Envoyer une étoile filante', 'Fermer'],
     pt: ['Começa um novo ano.', 'O nosso amor é eterno.', 'Envia uma estrela cadente para o céu pelo teu filho ou pela tua filha.', 'Enviar uma estrela cadente', 'Fechar']
   }[lang];
-  const star = '<svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" style="vertical-align:middle;color:#f3d596;filter:drop-shadow(0 0 5px #f8cb7077)"><path fill="currentColor" d="M23 1l1.7 6.3L31 9l-6.3 1.7L23 17l-1.7-6.3L15 9l6.3-1.7zM18 11Q9 14 1 23Q10 16 20 13zM14 10Q7 12 2 17Q8 13 16 11Z"/></svg>';
+  const star = '<svg aria-hidden="true" width="32" height="24" viewBox="0 0 32 24" style="vertical-align:middle;color:var(--card-gold,var(--gold-soft))"><path fill="currentColor" d="M23 1l1.7 6.3L31 9l-6.3 1.7L23 17l-1.7-6.3L15 9l6.3-1.7zM18 11Q9 14 1 23Q10 16 20 13zM14 10Q7 12 2 17Q8 13 16 11Z"/></svg>';
   const link = document.createElement('a');
   link.href = source.href;
   link.dataset.ny = '';
-  link.style.color = '#eed39e';
+  link.style.color = 'var(--card-gold,var(--gold-soft))';
   link.innerHTML = star;
   link.append(' ' + source.textContent);
   nav.insertBefore(link, nav.querySelector(':scope > .android-app-link'));
@@ -145,17 +145,10 @@
     const box = document.createElement('dialog');
     box.setAttribute('aria-labelledby','sb-ny-title');
     box.id = 'sb-ny';
-    box.innerHTML = `<style>
-      #sb-ny{position:fixed;inset:0;margin:auto;width:min(29rem,92vw);max-height:88dvh;box-sizing:border-box;padding:2rem 1.35rem 2.3rem;border:1px solid #e8cc9180;border-radius:24px;text-align:center;background:radial-gradient(ellipse at 50% 0,#233951,#08182d 70%);color:#fff5e1;box-shadow:0 20px 80px #0009}
-      #sb-ny::backdrop{background:#020918b8;backdrop-filter:blur(4px)}
-      #sb-ny h2,#sb-ny p{font-family:"Cormorant Garamond",Garamond,serif;line-height:1.18;margin:.9rem auto}
-      #sb-ny h2{font-size:clamp(1.85rem,6vw,2.35rem);color:#f3d596}
-      #sb-ny p{font-size:1.42rem}
-      #sb-ny .button{white-space:normal;max-width:100%;margin-top:.55rem}
-      #sb-ny .modal-close{position:absolute;right:10px;top:10px}
-    </style><button type="button" class="modal-close" aria-label="${close}">×</button>
-    ${star}<h2 id="sb-ny-title"></h2><p>${first}<br>${second}</p>
-    <p>${invite}</p><a class="button button-outline">${action}</a>`;
+    box.className = 'modal-card';
+    box.innerHTML = `<button type="button" class="modal-close" aria-label="${close}">×</button>
+    <div class="ny-content">${star}<h2 id="sb-ny-title"></h2><p>${first}<br>${second}</p>
+    <p>${invite}</p><a class="button button-gold">${action}</a></div>`;
     box.querySelector('h2').textContent = source.textContent;
     box.querySelector('a').href = source.href;
     box.querySelector('button').onclick = () => box.close();
