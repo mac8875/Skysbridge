@@ -16,3 +16,17 @@
  #sb-launch span{font-size:10px}
  #sb-launch strong{font-size:18px}
 }
+
+a.sb-new-year {
+  position:relative; z-index:2; display:flex; flex-wrap:wrap; gap:3px 18px;
+  align-items:center; justify-content:center; padding:10px 14px;
+  background:radial-gradient(ellipse at top,#193349,#091a2b 78%);
+  border-bottom:1px solid #e8cc9159; color:#e8cc91;
+  text-align:center; text-decoration:none; font:600 20px/1.2 var(--card-serif,"Cormorant Garamond",Georgia,serif);
+}
+.sb-new-year span {display:inline-flex; align-items:center; gap:8px; text-wrap:balance}
+.sb-new-year svg {flex:none}
+.sb-new-year small {color:#fff5df;font:500 17px/1.3 var(--card-serif,"Cormorant Garamond",Georgia,serif)}
+.sb-new-year:hover small {text-decoration:underline;text-underline-offset:4px}
+.sb-new-year:focus-visible {outline:2px solid #e8cc91;outline-offset:-3px}
+@media(max-width:640px){a.sb-new-year{flex-direction:column;font-size:18px}.sb-new-year small{font-size:16px}}
