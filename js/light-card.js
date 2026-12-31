@@ -1,0 +1,1 @@
+new IntersectionObserver(([e])=>e.target.classList.toggle('sleep',!e.isIntersecting)).observe(document.getElementById('lichtkarte'))
