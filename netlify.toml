@@ -1,45 +1,15 @@
-"$schema" = "https://open-api.netlify.com/netlify.schema.json"
 [build]
-  publish = "."
-  # Archive the seasonal public routes at build time without altering the native source.
-  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web"
-
-# Production never ships the simulated-candle review fixtures or the local DB test files.
-# Deploy previews keep them (noindex) for design review.
+publish = "test-output"
+command = "node test-build.mjs"
 [context.production]
-  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
-
+command = "exit 1"
 [functions]
-  # esbuild follows only the real import graph; the legacy bundler fails to trace
-  # @supabase/supabase-js 2.x (EISDIR during "Functions bundling").
-  node_bundler = "esbuild"
-
+directory = "test-handlers"
+node_bundler = "esbuild"
 [[headers]]
-  for = "/*"
-  [headers.values]
-    X-Frame-Options = "DENY"
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=(self)"
-
-
-# Review fixtures (deploy previews only; production deletes them): never indexed.
-[[headers]]
-  for = "/sky-card-preview*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/memorial-card-preview*"
-  [headers.values]
-    X-Robots-Tag = "noindex, nofollow"
-
-[[headers]]
-  for = "/*.html"
-  [headers.values]
-    Cache-Control = "no-cache, no-store, must-revalidate"
-
-[[headers]]
-  for = "/js/app-de-v41.js"
-  [headers.values]
-    Cache-Control = "public, max-age=31536000, immutable"
+for = "/*"
+[headers.values]
+Cache-Control = "private, no-store"
+X-Robots-Tag = "noindex, nofollow, noarchive"
+Referrer-Policy = "no-referrer"
+X-Frame-Options = "DENY"
