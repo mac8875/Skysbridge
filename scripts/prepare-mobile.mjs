@@ -43,8 +43,7 @@ async function copyPublicFiles(source, destination) {
 
 await copyPublicFiles(root, output);
 
-// The seasonal New Year addition is web-only. Restore the previous article link in mobile output.
-const oldChristmas={"de":{"href":"weihnachten-ohne-mein-kind.html","text":"Weihnachten ohne mein Kind"},"en":{"href":"christmas-without-my-child.html","text":"Christmas without my child"},"es":{"href":"navidad-sin-mi-hijo.html","text":"Navidad sin mi hijo"},"fr":{"href":"noel-sans-mon-enfant.html","text":"Noël sans mon enfant"},"pt":{"href":"natal-sem-meu-filho.html","text":"Natal sem meu filho"}};
+// Use the year-round lantern editor in place of the web-only seasonal article.
 async function restoreMobileSeasonLinks(rootDir) {
   for (const entry of await readdir(rootDir, {withFileTypes:true})) {
     const file=path.join(rootDir,entry.name);
@@ -53,8 +52,8 @@ async function restoreMobileSeasonLinks(rootDir) {
       const original=await readFile(file,"utf8");
       let html=original.replace(/<div\s+data-new-year-link\b[^>]*>[\s\S]*?<\/div\s*>/gi,"");
       html=html.replace(/<a\s+data-new-year-article="([a-z]{2})"[^>]*>[\s\S]*?<\/a\s*>/gi,(match,lang)=>{
-        const old=oldChristmas[lang]; if(!old)return "";
-        return match.replace(/\sdata-new-year-article="[a-z]{2}"/i,"").replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+old.href+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+old.text+'</a>');
+        if (!["de","en","es","fr","pt"].includes(lang)) return "";
+        return match.replace(/\sdata-new-year-article="[a-z]{2}"/i,"").replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+'skys-light.html?lang='+lang+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+'Sky’s Light'+'</a>');
       });
       if(html!==original)await writeFile(file,html);
     }

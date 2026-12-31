@@ -10,8 +10,6 @@ const archived = {
   "noel-sans-mon-enfant.html": "child-loss-memorial-fr.html",
   "natal-sem-meu-filho.html": "child-loss-memorial-pt.html"
 };
-const labels={"de":["Ein neues Jahr ohne mein Kind","Ein neues Jahr ohne dich"],"en":["A New Year Without My Child","A New Year Without You"],"es":["Un año nuevo sin mi hijo","Un año nuevo sin ti"],"fr":["Une nouvelle année sans mon enfant","Une nouvelle année sans toi"],"pt":["Um novo ano sem o meu filho","Um novo ano sem ti"]};
-const homepageFiles=new Set(["index.html","index-de.html","index-es.html","index-fr.html","index-pt.html"]);
 function transforms(archived) {
   const names = Object.keys(archived).map(name=>name.replace(/\./g,"\\.")).join("|");
   const path = `(?:https:\\/\\/skysbridge\\.org\\/|\\/)?(?:${names})(?:[?#][^"']*)?`;
@@ -20,14 +18,9 @@ function transforms(archived) {
   return {
     html(s,file) {
       const lang=(s.match(/<html\b[^>]*\blang=["']([a-z]{2})/i)?.[1]||"en").toLowerCase();
-      const locale=Object.hasOwn(labels,lang)?lang:"en";
-      const [footerTitle,cardTitle]=labels[locale],url="new-year.html?lang="+locale;
+      const locale=["en","de","es","fr","pt"].includes(lang)?lang:"en";
+      const footerTitle="Sky’s Light",url="skys-light.html?lang="+locale;
       let result=s.replace(new RegExp(anchor,"gi"),match=>match.replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+url+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+footerTitle+'</a>')).replace(script,"");
-      if(homepageFiles.has(file)&&!result.includes('data-new-year-link')){
-        const marker='<p class="wall-status" id="wallStatus"';
-        if(!result.includes(marker))throw Error("Missing star wall on "+file);
-        result=result.replace(marker,'<div data-new-year-link style="display:flex;justify-content:center;margin:0 auto 14px"><a class="button button-outline" href="'+url+'">'+cardTitle+'</a></div>\n      '+marker);
-      }
       return result;
     },
     sitemap(s) { return s.replace(/<url>[\s\S]*?<\/url>\s*/g,part=>new RegExp(`<loc>https:\\/\\/skysbridge\\.org\\/(?:${names})<\\/loc>`,"i").test(part)?"":part); }
@@ -55,4 +48,4 @@ const markerStart="# BEGIN retired seasonal pages",markerEnd="# END retired seas
 const previous=existsSync(redirectsFile)?readFileSync(redirectsFile,"utf8"):"";
 const remainder=previous.replace(/# BEGIN retired seasonal pages[\s\S]*?# END retired seasonal pages\n?/g,"");
 writeFileSync(redirectsFile,[markerStart,...redirects,markerEnd,remainder].join("\n"));
-console.log("Website Christmas retired; five New Year links and standalone seasonal page prepared without modifying native source.");
+console.log("Website Christmas retired; Sky’s Light links enabled.");
