@@ -2,12 +2,12 @@
 [build]
   publish = "."
   # Archive the seasonal public routes at build time without altering the native source.
-  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web"
+  command = "python3 scripts/android-download.py && node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web"
 
 # Production never ships the simulated-candle review fixtures or the local DB test files.
 # Deploy previews keep them (noindex) for design review.
 [context.production]
-  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
+  command = "python3 scripts/android-download.py && node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
 
 [functions]
   # esbuild follows only the real import graph; the legacy bundler fails to trace
@@ -43,3 +43,10 @@
   for = "/js/app-de-v41.js"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/Skysbridge-1232.apk"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = 'attachment; filename="Skysbridge-1232.apk"'
+    X-Robots-Tag = "noindex"
