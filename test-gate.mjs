@@ -1,6 +1,6 @@
 import {createHash,timingSafeEqual} from 'node:crypto'
 const end=1798713600000
-export const config={path:['/','/test','/skys-light','/skys-light.html','/index','/index.html',...['de','fr','pt','es'].flatMap(l=>['/index-'+l,'/index-'+l+'.html'])]}
+export const config={path:["/","/test","/skys-light","/skys-light.html","/index","/index.html","/index-de","/index-de.html","/index-fr","/index-fr.html","/index-pt","/index-pt.html","/index-es","/index-es.html"]}
 export default async req=>{
 const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, noarchive','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}
 const send=(body,status=200)=>new Response(body,{status,headers})
