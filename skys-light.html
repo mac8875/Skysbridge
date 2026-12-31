@@ -1060,23 +1060,45 @@ function spin(now){
  }}
  wc.restore()
 }
-const globeSong=new Audio(),speaker=$('worldAudio')
 const pianoLoop='assets/skys-light/world-piano.wav'
-globeSong.loop=true
+let ctxP, pianoBuffer, pianoNode, pianoGain, pianoTicket=0, pianoOffset=0, pianoStart=0
+const speaker=$('worldAudio')
 function speakerIcon(){
- const off=globeSong.paused
+ const off=!pianoNode
  speaker.title=T[off?21:20];speaker.setAttribute('aria-label',speaker.title)
  $('waveMark').setAttribute('d',off?'M16 9l6 6m0-6-6 6':'M16 8q4 4 0 8M19 5q7 7 0 14')
 }
-function resumeWorld(){globeSong.play().catch(speakerIcon)}
-globeSong.onplaying=globeSong.onpause=speakerIcon
-speaker.onclick=()=>globeSong.paused?resumeWorld():globeSong.pause()
-function endWorldAudio(){globeSong.pause();globeSong.removeAttribute('src');globeSong.load()}
+async function resumeWorld(){
+ const ticket=++pianoTicket
+ try{
+ ctxP ||= new (window.AudioContext||window.webkitAudioContext)()
+ const ready=ctxP.resume()
+ pianoBuffer ||= fetch(pianoLoop).then(r=>r.arrayBuffer()).then(b=>ctxP.decodeAudioData(b))
+ const [buf]=await Promise.all([pianoBuffer,ready])
+ if(ticket!==pianoTicket||!globe.open||document.hidden||pianoNode)return
+ pianoNode=ctxP.createBufferSource();pianoNode.buffer=buf;pianoNode.loop=true
+ pianoGain=ctxP.createGain();pianoNode.connect(pianoGain).connect(ctxP.destination)
+ const now=ctxP.currentTime
+ pianoGain.gain.setValueAtTime(0,now);pianoGain.gain.linearRampToValueAtTime(1,now+.04)
+ pianoStart=now;pianoNode.start(now,pianoOffset)
+ }catch(e){pianoBuffer=null;pianoNode=null}
+ speakerIcon()
+}
+function pausePiano(){
+ ++pianoTicket
+ if(pianoNode){
+ const now=ctxP.currentTime
+ pianoOffset=(pianoOffset+now-pianoStart)%pianoNode.buffer.duration
+ pianoGain.gain.cancelScheduledValues(now);pianoGain.gain.setTargetAtTime(0,now,.009)
+ pianoNode.stop(now+.055);pianoNode=null
+ }
+ speakerIcon()
+}
+speaker.onclick=()=>pianoNode?pausePiano():resumeWorld()
+function endWorldAudio(){pausePiano();pianoOffset=0}
 window.addEventListener('pagehide',endWorldAudio)
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&globe.open)globeSong.pause()})
-window.addEventListener('pageshow',()=>{if(globe.open&&!globeSong.hasAttribute('src'))globeSong.src=pianoLoop})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&globe.open)pausePiano()})
 $('viewWorld').onclick=()=>{
- globeSong.src=pianoLoop
  speakerIcon()
  if(!player.muted)resumeWorld()
 
