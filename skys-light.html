@@ -394,7 +394,7 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 #places #worldNote b{font:600 4.4cqw var(--card-serif)}
 #placesSheet{z-index:4}#placesSheet[hidden]{display:none}
 #demoTag{bottom:.7%}
-</style><style>
+ #viewWorld[hidden]{display:none!important}</style><style>
 #type:before{content:"";display:inline-block;width:19px;height:14px;vertical-align:-2px;margin-right:7px;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 16' fill='none' stroke='black' stroke-width='1.5'%3E%3Crect x='1' y='1' width='20' height='14' rx='3'/%3E%3Cpath stroke-dasharray='2 2' d='M4 5h15M4 8h15'/%3E%3Cpath d='M7 11h8'/%3E%3C/svg%3E") center/contain no-repeat}
 #sample{width:44px;height:44px;color:#ffe3a4;background:radial-gradient(circle,#edc47c12 12px,#e9c17fc9 13px,transparent 14px)}
 #sample svg{width:11px;height:11px}#sample svg:not([viewBox]){width:14px;height:14px;transform:scale(.67)}
@@ -503,9 +503,7 @@ sample.onclick=()=>{
 }
 musicChoice.onchange=()=>{stopSample();player.src=songs[musicChoice.selectedIndex];player.load()}
 window.addEventListener('pagehide',stopSample)
-if(params.get('event')==='day'){
- $('word').textContent='Day';document.title='Sky’s Day | Sky’s Bridge'
-}
+
 
 const STAR_STYLES=["radiant","classic","guiding","halo","signature","comet","petal","north","morning","evening","heart","spark","christmas","snow","six_point","seven_point","eight_point","north_star","double_star","silver","amber","radiant_v2","classic_v2","guiding_v2","north_v2","heart_v2","spark_v2"];
 const FLAT_STYLES=["radiant_v2","classic_v2","guiding_v2","north_v2","heart_v2","spark_v2","six_point","seven_point","eight_point","north_star","double_star","silver","amber","halo"];
@@ -1080,7 +1078,10 @@ const demoWorld=location.protocol==='file:',globe=$('allWorld'),wc=$('globeCanva
 for(const [code,a,b] of Object.values(zones))if(!countries.has(code))countries.set(code,[a,b])
 const eventOpen=()=>Date.now()>=Date.parse('2027-02-08T10:00Z')&&Date.now()<Date.parse('2027-02-10T12:00Z')
 function worldLabels(){
- if(eventOpen()){$('word').textContent='Day';document.title='Sky’s Day | Sky’s Bridge'}
+ const active=eventOpen()
+ $('word').textContent=active?'Day':'Light';document.title='Sky’s '+$('word').textContent+' | Sky’s Bridge'
+ $('viewWorld').hidden=!active
+ if(!active&&globe.open)globe.close()
  const m=copyWorld[locale]
  $('dedication').textContent=m[0];$('viewWorld').textContent=m[1];$('worldTitle').textContent=m[1];$('closeWorld').setAttribute('aria-label',T[19]);$('countInfo').textContent=m[5]
 }
@@ -1097,7 +1098,7 @@ let skyCounts=[],cycle=0,poll=0,worldRequest=0,launchCountry,localCounts={}
 try{localCounts=JSON.parse(localStorage.getItem('skyWorldDemo')||'{}')}catch{}
 async function countryLaunch(n){
  const country=launchCountry
- if(!countries.has(country))return
+ if(!eventOpen()||!countries.has(country))return
  if(demoWorld){localCounts[country]=(localCounts[country]||0)+n;try{localStorage.setItem('skyWorldDemo',JSON.stringify(localCounts))}catch{};return}
  if(!eventOpen()||!dbStars)return
  for(let left=n;left>0;left-=100){
@@ -1245,7 +1246,7 @@ speaker.onclick=()=>pianoNode?pausePiano():resumeWorld()
 function endWorldAudio(){pausePiano();pianoOffset=0}
 window.addEventListener('pagehide',endWorldAudio)
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&globe.open)pausePiano()})
-$('viewWorld').onclick=()=>{
+$('viewWorld').onclick=()=>{if(!eventOpen())return;
  speakerIcon()
  if(!player.muted)resumeWorld()
 
@@ -1257,7 +1258,7 @@ $('viewWorld').onclick=()=>{
 $('closeWorld').onclick=()=>globe.close()
 globe.onclose=()=>{endWorldAudio();worldRequest++;clearInterval(poll);cancelAnimationFrame(cycle)}
 
-pic.src='assets/skys-light/paper.jpg';init();openTargets();Promise.all([pic.decode(),document.fonts.load('90px Pen')]).then(()=>{refresh();album()})
+setInterval(worldLabels,30000);pic.src='assets/skys-light/paper.jpg';init();openTargets();Promise.all([pic.decode(),document.fonts.load('90px Pen')]).then(()=>{refresh();album()})
 </script><!--Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
