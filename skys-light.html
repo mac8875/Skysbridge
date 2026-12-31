@@ -970,6 +970,7 @@ function makeLamps(o){
 }
 function lift(c,i,x,y,s,t){
  c.save();c.translate(x,y);c.rotate(.044*Math.sin(t*1.2+i*2)+.016*Math.sin(t*2.1+i));c.scale(s,s)
+ if(lamps.length>1)c.scale(c===lc?1.045:1.17,.91)
  c.drawImage(lamps[i],-155,-254)
  c.globalCompositeOperation='lighter'
  const flick=.14+.039*Math.sin(t*9+i)+.021*Math.cos(17*t+3*i)+.025*Math.sin(t*5.3+i)
@@ -1526,26 +1527,18 @@ function familyScene(t){
    const u=E((q-time)/(19.98-time)),v=E((q-19.68)/3.05)
    const h=Math.max(0,q-time),w=1-Math.exp(-h*1.45)
    const x=360+(lane*w+Math.sin(h*2+i)*10*w+Math.sin(v*Math.PI)*lane*.24)*(1-v)
-   const y=176+(sy-176-(sy-463-94*row)*(.54*w+.46*u)-16*Math.sin(i+q*1.35)*w)*(1-v)
+   const y=176+(n===2?(rank-.5)*53*w:0)*(1-v)+ (sy-176-(sy-463-94*row)*(.54*w+.46*u)-16*Math.sin(i+q*1.35)*w)*(1-v)
    return [x,y]
   }
   const [x,y]=at(t),scale=sz*(.029+.199*E(dt/1.08)+.074*E((t-18.75)/1.36))*(1-E((t-20.19)/2.54))
   const opacity=E(dt/.22)*(1-E((t-22.44)/.29))
-  oc.save();oc.globalCompositeOperation='lighter'
-  const count=n>8?10:28
-  for(let k=1;k<=count;k++){
-   const h=k/count,age=h*Math.min(dt,.85),[px,py]=at(t-age)
-   oc.globalAlpha=opacity*(1-h)*.77;oc.fillStyle=k%3?'#ffcc76':'#fffada'
-   oc.beginPath();oc.arc(px+Math.sin(i+age*23+t*2)*h*11,py+age*49+scale*164*(1-h),.45+(1-h)*1.6,0,7);oc.fill()
-  }
-  oc.restore()
-  glow(x,y+scale*145,scale*335,.63*opacity)
+  glow(x,y+scale*78,scale*340,.46*opacity)
   oc.save();oc.globalAlpha=opacity;lift(oc,i,x,y,scale,t);oc.restore()
   if(label&&n<=5){
    oc.save();oc.globalAlpha=E((dt-.35)/.5)*(1-E((t-19.94)/.64));oc.textAlign='center'
    oc.font='italic 30px Georgia,serif';oc.shadowColor='#010614';oc.shadowBlur=6;oc.fillStyle='#fff2c8'
    const w=Math.min(190,610/n),lx=Math.max(w/2+10,Math.min(710-w/2,x))
-   oc.fillText(label,lx,y+254*scale+39,w);oc.restore()
+   oc.fillText(label,lx,y+231*scale+39,w);oc.restore()
   }
  }
  const pulse=E((t-22.17)/.65)*(1-E((t-22.82)/1.18))
