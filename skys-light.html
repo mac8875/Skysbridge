@@ -354,15 +354,25 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
  #destSelect{max-width:60%;min-width:0;flex:1;background:#07192c;color:#ffe8b7;border:1px solid #b69a63;border-radius:12px;padding:11px;font:15px Inter,sans-serif}
  #destSelect[aria-invalid=true]{outline:2px solid gold} #destName[hidden],#destSelect[hidden]{display:none!important}
  #destName{margin-bottom:8px}#destError:empty{display:none}
+ .top{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#050e2190,#020e27aa),url(assets/skys-light/lake.png) center 31%/cover}
+ #skyHeader{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+ #dedication{font:500 clamp(18px,2vw,23px)/1.25 var(--card-serif);text-wrap:balance;color:#fff5dc;max-width:68%;margin:9px auto 16px;text-shadow:0 1px 5px #000}
+ #viewWorld{background:#07162bcc;color:#ffdf99;border:1px solid #e7bb7080;border-radius:30px;padding:11px 20px;font:500 14px Inter,sans-serif}
+ #viewWorld:before{content:"✧";margin-right:8px}
+ #allWorld{width:min(100vw,56.25dvh);height:auto;max-width:100vw;max-height:100dvh;padding:0;border:none;overflow:hidden;background:#030917;color:#ffecca}
+ #allWorld::backdrop{background:#010717f7}#globeCanvas{display:block;width:100%;height:auto}
+ .skyCapt{position:absolute;inset:10% 0 auto;text-align:center}.skyCapt h2{font:600 clamp(22px,4vh,36px) var(--card-serif);margin:0}.skyCapt p{font:14px Inter,sans-serif;color:#ffdc98}
+ #closeWorld{position:absolute;right:14px;top:14px}
+ @media(max-width:650px){#skyHeader{height:59%;top:18%}.top .hero{padding-inline:6px}}
  </style>
 <header class="site-header"><a class="brand" id="homeLink"><img alt="Sky’s Bridge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPlNreSdzIEJyaWRnZTwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNreSdzIEJyaWRnZSDigJQgQnVpbGRpbmcgQnJpZGdlcyBUaHJvdWdoIEdyaWVmPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQ4ODkiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iI2U2YTgzZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjRjZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzaWx2ZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2NiZDNkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzZWVlMyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTYwJSIgeT0iLTYwJSIgd2lkdGg9IjIyMCUiIGhlaWdodD0iMjIwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMi4yIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CjwvZGVmcz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik02MiAxOCBMNjggNzUgTDEyMiA4MSBMNjggODcgTDYyIDE0NCBMNTYgODcgTDIgODEgTDU2IDc1IFoiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0ibm9uZSIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPHBhdGggZD0iTTEyOCAxMjkgQzIwNSAxNDcgMjY0IDE0NyAzMzggMTMyIEMzNjUgMTI2IDM4OSAxMzEgNDA4IDE1MSBDNDI3IDEzMSA0NTEgMTI2IDQ3OCAxMzIgQzU1MiAxNDcgNjExIDE0NyA2ODggMTI5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTI4IDEzOSBDMjA1IDE1NyAyNjQgMTU3IDMzOCAxNDIgQzM2NiAxMzYgMzg5IDE0MSA0MDggMTYxIEM0MjcgMTQxIDQ1MCAxMzYgNDc4IDE0MiBDNTUyIDE1NyA2MTEgMTU3IDY4OCAxMzkiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuNzUiLz4KICA8cGF0aCBkPSJNMTQ1IDE3MCBIMjcyIE01NDQgMTcwIEg2NzEiIHN0cm9rZS13aWR0aD0iMS43IiBvcGFjaXR5PSIuODUiLz4KPC9nPgo8dGV4dCB4PSIxMzIiIHk9IjExMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSI4NCIgbGV0dGVyLXNwYWNpbmc9Ii0yIj48dHNwYW4gZmlsbD0idXJsKCNnb2xkKSI+U2t54oCZczwvdHNwYW4+PHRzcGFuIGZpbGw9InVybCgjc2lsdmVyKSI+IEJyaWRnZTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyOTEiIHk9IjE3OCIgZmlsbD0iI2U3YjQ1YSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGxldHRlci1zcGFjaW5nPSI1LjUiPkJVSUxESU5HIEJSSURHRVMgVEhST1VHSCBHUklFRjwvdGV4dD4KPC9zdmc+Cg=="></a><div class="header-tools"><nav class="language-switch notranslate" translate="no" id="languages"></nav></div></header>
-<main class="wrap" id="shell"><article class="cw-card"><div class="top"><div class="cw-close-row"><button class="cw-close" id="close"></button></div><section class="hero"><p hidden id="date"></p><h1><span>Sky’s</span> <span id="word">Light</span></h1></section></div>
+<main class="wrap" id="shell"><article class="cw-card"><div class="top"><canvas id="skyHeader" width="1200" height="350" aria-hidden="true"></canvas><div class="cw-close-row"><button class="cw-close" id="close"></button></div><section class="hero"><p hidden id="date"></p><h1><span>Sky’s</span> <span id="word">Light</span></h1><p id="dedication"></p><button id="viewWorld"></button></section></div>
 <div class="cols"><section class="panel"><div class="seg"><button id="type" data-t="2"></button><button id="pen" data-t="3"></button></div><canvas id="edit" width="900" height="700"></canvas><div id="tools" hidden><button id="undo" class="link" data-t="4"></button><button id="clearer" class="link" data-t="5"></button></div><p class="note" id="hint"></p></section>
 <section class="panel"><div id="typed"><label class="field" for="entry" data-t="8"></label><input id="entry" maxlength="32" autocomplete="off"></div>
 <details id="cardFields"><summary id="cardToggle"></summary><label class="field" for="author" data-t="9"></label><input id="author" maxlength="45" autocomplete="off"><label class="field" for="letter" data-t="10"></label><textarea id="letter" rows="3" maxlength="1000"></textarea></details>
 <div id="destRow"><span id="destIcon"></span><label class="note" id="destLabel" for="destSelect"></label><select id="destSelect"></select></div><input id="destName" maxlength="42" autocomplete="off"><p class="note" id="destError" role="status"></p><label for="region" id="regionTitle" class="note"></label><select id="region" style="display:block;width:100%;max-width:100%;min-width:0;padding:11px;border:1px solid #b69a63;border-radius:14px;background:#07192c;color:#ffedbf;font:14px Inter,sans-serif;margin:6px 0 14px"></select><div class="songs"><span aria-hidden="true">♫</span><select id="music"><option>Sky’s Lullaby</option><option>A Little Piece of Heaven</option><option>Forever in My Heart</option></select><button id="sample" type="button"></button></div><button class="button button-gold" id="go" data-t="11"></button><button class="button outline" id="save" data-t="12"></button><p id="status" role="status"></p><button id="jump" class="link"></button></section></div></article>
-<section class="cw-card collection" id="album"><img class="star" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2t54oCZcyBCcmlkZ2UgbWVtb3JpYWwgc3RhcjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkFuIGVsZWdhbnQgZm91ci1wb2ludCBnb2xkIHN0YXIgd2l0aCBhIHNvZnRseSBmYWNldGVkIGNlbnRyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im91dGVyR29sZCIgeDE9IjAuMTgiIHkxPSIwLjA4IiB4Mj0iMC44MiIgeTI9IjAuOTQiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM0IiBzdG9wLWNvbG9yPSIjZjhkODg5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iI2U0YWE0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiODZmMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNlbnRyZUxpZ2h0IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZkZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM2IiBzdG9wLWNvbG9yPSIjZmZmMmI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YTgzYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdEdsb3ciIHg9Ii00NSUiIHk9Ii00NSUiIHdpZHRoPSIxOTAlIiBoZWlnaHQ9IjE5MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVDb2xvck1hdHJpeCBpbj0iYmx1ciIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjEgMCAwIDAgMC45NCAgMCAwLjc4IDAgMCAwLjUwICAwIDAgMC4yMiAwIDAuMTAgIDAgMCAwIDAuNDggMCIgcmVzdWx0PSJnb2xkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImdvbGRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSI+CiAgICA8IS0tIEFuIGVpZ2h0LXBvaW50IGNlbGVzdGlhbCBzcGFya2xlOiBmb3VyIGxvbmcgcmF5cyBhbmQgZm91ciBmaW5lIHJheXMuIC0tPgogICAgPHBhdGggZD0iTTEwMCA0IEwxMDguNCA3OS43IEwxMzMuOSA2Ni4xIEwxMjAuMyA5MS42IEwxOTYgMTAwIEwxMjAuMyAxMDguNCBMMTMzLjkgMTMzLjkgTDEwOC40IDEyMC4zIEwxMDAgMTk2IEw5MS42IDEyMC4zIEw2Ni4xIDEzMy45IEw3OS43IDEwOC40IEw0IDEwMCBMNzkuNyA5MS42IEw2Ni4xIDY2LjEgTDkxLjYgNzkuNyBaIiBmaWxsPSJ1cmwoI291dGVyR29sZCkiLz4KICAgIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMjgiIGZpbGw9InVybCgjY2VudHJlTGlnaHQpIi8+CiAgICA8cGF0aCBkPSJNMTAwIDczIEwxMjcgMTAwIEwxMDAgMTI3IEw3MyAxMDAgWiIgZmlsbD0iI2ZmZjBhZSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQuNCIgZmlsbD0iI2ZmZmRmMiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""><h2 data-t="13"></h2><div id="multi" hidden><span id="howMany" aria-live="polite"></span><button class="link" id="all"></button><button class="button button-gold" id="multiGo"></button></div><div id="cards"></div><p class="intro" id="empty" data-t="15"></p></section><footer class="foot"><a class="link" id="map" data-t="16"></a><details id="detailsInfo"><summary id="about">ⓘ</summary><p class="note" data-t="14"></p><p class="note" data-t="33"></p><p class="note">NASA Earth Observatory · Black Marble 2016</p></details></footer></main>
-<dialog id="detail"><div class="cw-close-row"><button class="cw-close" id="dismiss"></button></div><img class="star" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2t54oCZcyBCcmlkZ2UgbWVtb3JpYWwgc3RhcjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkFuIGVsZWdhbnQgZm91ci1wb2ludCBnb2xkIHN0YXIgd2l0aCBhIHNvZnRseSBmYWNldGVkIGNlbnRyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im91dGVyR29sZCIgeDE9IjAuMTgiIHkxPSIwLjA4IiB4Mj0iMC44MiIgeTI9IjAuOTQiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM0IiBzdG9wLWNvbG9yPSIjZjhkODg5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iI2U0YWE0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiODZmMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNlbnRyZUxpZ2h0IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZkZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM2IiBzdG9wLWNvbG9yPSIjZmZmMmI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YTgzYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdEdsb3ciIHg9Ii00NSUiIHk9Ii00NSUiIHdpZHRoPSIxOTAlIiBoZWlnaHQ9IjE5MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVDb2xvck1hdHJpeCBpbj0iYmx1ciIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjEgMCAwIDAgMC45NCAgMCAwLjc4IDAgMCAwLjUwICAwIDAgMC4yMiAwIDAuMTAgIDAgMCAwIDAuNDggMCIgcmVzdWx0PSJnb2xkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImdvbGRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSI+CiAgICA8IS0tIEFuIGVpZ2h0LXBvaW50IGNlbGVzdGlhbCBzcGFya2xlOiBmb3VyIGxvbmcgcmF5cyBhbmQgZm91ciBmaW5lIHJheXMuIC0tPgogICAgPHBhdGggZD0iTTEwMCA0IEwxMDguNCA3OS43IEwxMzMuOSA2Ni4xIEwxMjAuMyA5MS42IEwxOTYgMTAwIEwxMjAuMyAxMDguNCBMMTMzLjkgMTMzLjkgTDEwOC40IDEyMC4zIEwxMDAgMTk2IEw5MS42IDEyMC4zIEw2Ni4xIDEzMy45IEw3OS43IDEwOC40IEw0IDEwMCBMNzkuNyA5MS42IEw2Ni4xIDY2LjEgTDkxLjYgNzkuNyBaIiBmaWxsPSJ1cmwoI291dGVyR29sZCkiLz4KICAgIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMjgiIGZpbGw9InVybCgjY2VudHJlTGlnaHQpIi8+CiAgICA8cGF0aCBkPSJNMTAwIDczIEwxMjcgMTAwIEwxMDAgMTI3IEw3MyAxMDAgWiIgZmlsbD0iI2ZmZjBhZSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQuNCIgZmlsbD0iI2ZmZmRmMiIvPgogIDwvZz4KPC9zdmc+Cg=="><h2 id="cardTitle"></h2><p id="message"></p><div class="note" id="signature"></div><button class="button button-gold" id="again" data-t="11"></button><br><button class="link" id="remove"></button></dialog>
+<section class="cw-card collection" id="album"><img class="star" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2t54oCZcyBCcmlkZ2UgbWVtb3JpYWwgc3RhcjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkFuIGVsZWdhbnQgZm91ci1wb2ludCBnb2xkIHN0YXIgd2l0aCBhIHNvZnRseSBmYWNldGVkIGNlbnRyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im91dGVyR29sZCIgeDE9IjAuMTgiIHkxPSIwLjA4IiB4Mj0iMC44MiIgeTI9IjAuOTQiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM0IiBzdG9wLWNvbG9yPSIjZjhkODg5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iI2U0YWE0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiODZmMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNlbnRyZUxpZ2h0IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZkZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM2IiBzdG9wLWNvbG9yPSIjZmZmMmI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YTgzYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdEdsb3ciIHg9Ii00NSUiIHk9Ii00NSUiIHdpZHRoPSIxOTAlIiBoZWlnaHQ9IjE5MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVDb2xvck1hdHJpeCBpbj0iYmx1ciIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjEgMCAwIDAgMC45NCAgMCAwLjc4IDAgMCAwLjUwICAwIDAgMC4yMiAwIDAuMTAgIDAgMCAwIDAuNDggMCIgcmVzdWx0PSJnb2xkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImdvbGRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSI+CiAgICA8IS0tIEFuIGVpZ2h0LXBvaW50IGNlbGVzdGlhbCBzcGFya2xlOiBmb3VyIGxvbmcgcmF5cyBhbmQgZm91ciBmaW5lIHJheXMuIC0tPgogICAgPHBhdGggZD0iTTEwMCA0IEwxMDguNCA3OS43IEwxMzMuOSA2Ni4xIEwxMjAuMyA5MS42IEwxOTYgMTAwIEwxMjAuMyAxMDguNCBMMTMzLjkgMTMzLjkgTDEwOC40IDEyMC4zIEwxMDAgMTk2IEw5MS42IDEyMC4zIEw2Ni4xIDEzMy45IEw3OS43IDEwOC40IEw0IDEwMCBMNzkuNyA5MS42IEw2Ni4xIDY2LjEgTDkxLjYgNzkuNyBaIiBmaWxsPSJ1cmwoI291dGVyR29sZCkiLz4KICAgIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMjgiIGZpbGw9InVybCgjY2VudHJlTGlnaHQpIi8+CiAgICA8cGF0aCBkPSJNMTAwIDczIEwxMjcgMTAwIEwxMDAgMTI3IEw3MyAxMDAgWiIgZmlsbD0iI2ZmZjBhZSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQuNCIgZmlsbD0iI2ZmZmRmMiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""><h2 data-t="13"></h2><div id="multi" hidden><span id="howMany" aria-live="polite"></span><button class="link" id="all"></button><button class="button button-gold" id="multiGo"></button></div><div id="cards"></div><p class="intro" id="empty" data-t="15"></p></section><footer class="foot"><a class="link" id="map" data-t="16"></a><details id="detailsInfo"><summary id="about">ⓘ</summary><p class="note" id="countInfo"></p><p class="note" data-t="14"></p><p class="note" data-t="33"></p><p class="note">NASA Earth Observatory · Black Marble 2016</p></details></footer></main>
+<dialog id="allWorld" aria-labelledby="worldTitle"><canvas id="globeCanvas" width="720" height="1280"></canvas><div class="skyCapt"><h2 id="worldTitle"></h2><p id="worldNote" role="status"></p></div><button id="closeWorld" class="cw-close"></button></dialog><dialog id="detail"><div class="cw-close-row"><button class="cw-close" id="dismiss"></button></div><img class="star" alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2t54oCZcyBCcmlkZ2UgbWVtb3JpYWwgc3RhcjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkFuIGVsZWdhbnQgZm91ci1wb2ludCBnb2xkIHN0YXIgd2l0aCBhIHNvZnRseSBmYWNldGVkIGNlbnRyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im91dGVyR29sZCIgeDE9IjAuMTgiIHkxPSIwLjA4IiB4Mj0iMC44MiIgeTI9IjAuOTQiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM0IiBzdG9wLWNvbG9yPSIjZjhkODg5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iI2U0YWE0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiODZmMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNlbnRyZUxpZ2h0IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZkZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM2IiBzdG9wLWNvbG9yPSIjZmZmMmI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YTgzYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdEdsb3ciIHg9Ii00NSUiIHk9Ii00NSUiIHdpZHRoPSIxOTAlIiBoZWlnaHQ9IjE5MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVDb2xvck1hdHJpeCBpbj0iYmx1ciIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjEgMCAwIDAgMC45NCAgMCAwLjc4IDAgMCAwLjUwICAwIDAgMC4yMiAwIDAuMTAgIDAgMCAwIDAuNDggMCIgcmVzdWx0PSJnb2xkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImdvbGRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSI+CiAgICA8IS0tIEFuIGVpZ2h0LXBvaW50IGNlbGVzdGlhbCBzcGFya2xlOiBmb3VyIGxvbmcgcmF5cyBhbmQgZm91ciBmaW5lIHJheXMuIC0tPgogICAgPHBhdGggZD0iTTEwMCA0IEwxMDguNCA3OS43IEwxMzMuOSA2Ni4xIEwxMjAuMyA5MS42IEwxOTYgMTAwIEwxMjAuMyAxMDguNCBMMTMzLjkgMTMzLjkgTDEwOC40IDEyMC4zIEwxMDAgMTk2IEw5MS42IDEyMC4zIEw2Ni4xIDEzMy45IEw3OS43IDEwOC40IEw0IDEwMCBMNzkuNyA5MS42IEw2Ni4xIDY2LjEgTDkxLjYgNzkuNyBaIiBmaWxsPSJ1cmwoI291dGVyR29sZCkiLz4KICAgIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMjgiIGZpbGw9InVybCgjY2VudHJlTGlnaHQpIi8+CiAgICA8cGF0aCBkPSJNMTAwIDczIEwxMjcgMTAwIEwxMDAgMTI3IEw3MyAxMDAgWiIgZmlsbD0iI2ZmZjBhZSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQuNCIgZmlsbD0iI2ZmZmRmMiIvPgogIDwvZz4KPC9zdmc+Cg=="><h2 id="cardTitle"></h2><p id="message"></p><div class="note" id="signature"></div><button class="button button-gold" id="again" data-t="11"></button><br><button class="link" id="remove"></button></dialog>
 <section id="film" hidden><div id="screen"><audio id="v" preload="auto" src="assets/skys-light/lullaby.m4a"></audio><canvas id="ink" width="720" height="1280"></canvas><canvas id="orb" hidden width="720" height="1280" style="position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none"></canvas><div id="dest"><div id="destArt"></div><div id="destText"></div></div><button class="button outline" id="back" data-t="17"></button><button class="button outline" id="sound"></button><button class="button outline" id="play"></button><p hidden id="err" data-t="18"></p></div></section>
 <script>
 
@@ -520,7 +530,7 @@ async function openTargets(){
 function lang(l){
  locale=l;T=tr[l];regionMenu();document.documentElement.lang=l;$('languages').setAttribute('aria-label',T[32]);$('date').textContent=T[0];$('close').title=$('dismiss').title=T[19];for(let id of ['close','dismiss'])$(id).setAttribute('aria-label',T[19]);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T[e.dataset.t]);$('homeLink').href=$('map').href=(location.protocol==='file:'?'https://skysbridge.org/':'')+'index'+(l==='en'?'':'-'+l)+'.html#stars'
  $('languages').replaceChildren();for(let code of ['en','de','es','fr','pt']){let a=document.createElement('a');a.href='?lang='+code;a.textContent=code.toUpperCase();a.lang=code;if(code===l){a.className='is-active';a.setAttribute('aria-current','true')}a.onclick=e=>{e.preventDefault();try{localStorage.setItem('skysbridge-language',code)}catch{}lang(code)};$('languages').append(a)}
- $('status').textContent=warn?T[30]:'';choose(mode);album();controls();musicLabels();destinationMenu()
+ $('status').textContent=warn?T[30]:'';choose(mode);album();controls();musicLabels();destinationMenu();worldLabels()
 }
 function store(next){try{localStorage.setItem(k,JSON.stringify(next));items=next;warn=false;return true}catch{$('status').textContent=T[30];return false}}
 function album(){for(let p of picks)if(!items.includes(p))picks.delete(p);
@@ -579,6 +589,7 @@ strip.onload=()=>{
  ;['#4c100765','#8f270820','#ffd26700','#ffb43c0a','#7a1b044f'].forEach((v,i)=>shade.addColorStop(i/4,v))
  c.fillStyle=shade;c.fillRect(x,y,320,520);side.push(b)
  }
+ headerLights()
 }
 function field(c,t,earth){
  if(side.length<4)return
@@ -616,9 +627,9 @@ const surf=document.createElement('canvas'),sc=surf.getContext('2d'),D=720,R=D/2
 surf.width=surf.height=D
 const pixels=sc.createImageData(D,D),out=new Uint32Array(pixels.data.buffer),indices=new Int32Array(D*D)
 let tex,tilt,lon,lat
-function prepareEarth(){
- const place=zones[region.value||localKey]||['',0,-new Date().getTimezoneOffset()/4]
- lon=place[2];lat=place[1]
+function prepareEarth(override){
+ const place=override||zones[region.value||localKey]||['',0,-new Date().getTimezoneOffset()/4]
+ if(!override)launchCountry=place[0];lon=place[2];lat=place[1]
  if(tilt===lat)return
  tilt=lat
  let a=lat*Math.PI/180,s=Math.sin(a),c=Math.cos(a)
@@ -696,7 +707,7 @@ function lights(t,r,angle,ease){
  }
  cluster(lat,lon,lamps.length,seen)
  if(t>=18.65&&!registered){
- registered=true
+ registered=true;countryLaunch(lamps.length).catch(()=>{})
  const list=previous.filter(p=>p[0]!==lat||p[1]!==lon)
  list.push([lat,lon,seen+lamps.length])
  try{localStorage.setItem(historyKey,JSON.stringify(list))}catch{}
@@ -851,6 +862,102 @@ function orbit(t){
  let n=lamps.length;lights(t,r,angle,ease)
  oc.restore();worldwide(t,r,center,angle)
 }
+const copyWorld={
+ de:['Schick einem Menschen, den du vermisst, ein Licht.','Laternen weltweit','Vorschau','Noch keine Laternen','Weltansicht nicht verfügbar','Für die Weltansicht werden nur Land und Anzahl gezählt.'],
+ en:['Send a light to someone you miss.','Lanterns worldwide','Preview','No lanterns yet','World view unavailable','Only the country and number of lanterns are counted for the world view.'],
+ es:['Envía una luz a alguien que extrañas.','Faroles en el mundo','Vista previa','Aún no hay faroles','Vista mundial no disponible','Solo se cuentan el país y la cantidad de faroles.'],
+ fr:['Envoie une lumière à une personne qui te manque.','Lanternes du monde','Aperçu','Pas encore de lanternes','Vue indisponible','Seuls le pays et le nombre de lanternes sont pris en compte.'],
+ pt:['Envia uma luz a alguém de quem tens saudades.','Luzes pelo mundo','Prévia','Ainda não há luzes','Vista indisponível','Só se contabilizam o país e o número de luzes.']
+}
+const demoWorld=location.protocol==='file:',globe=$('allWorld'),wc=$('globeCanvas').getContext('2d'),countries=new Map()
+for(const [code,a,b] of Object.values(zones))if(!countries.has(code))countries.set(code,[a,b])
+const eventOpen=()=>Date.now()>=Date.parse('2027-02-08T10:00Z')&&Date.now()<Date.parse('2027-02-10T12:00Z')
+function worldLabels(){
+ if(eventOpen()){$('word').textContent='Day';document.title='Sky’s Day | Sky’s Bridge'}
+ const m=copyWorld[locale]
+ $('dedication').textContent=m[0];$('viewWorld').textContent=m[1];$('worldTitle').textContent=m[1];$('closeWorld').setAttribute('aria-label',T[19]);$('countInfo').textContent=m[5]
+}
+function headerLights(){
+ if(!side.length)return
+ const c=$('skyHeader').getContext('2d')
+ c.clearRect(0,0,1200,350)
+ for(let [x,y,w] of [[48,85,19],[119,210,67],[210,95,23],[280,270,16],[349,42,12],[943,46,21],[1015,147,53],[1120,253,38],[890,292,14],[1170,116,12]]){
+ c.save();c.translate(x,y);c.rotate(.11*Math.sin(x));c.shadowBlur=w*.55;c.shadowColor='#f8993a';c.drawImage(side[x%4],-w/2,-w*.82,w,w*1.64);c.restore()
+ }}
+let skyCounts=[],cycle=0,poll=0,worldRequest=0,launchCountry,localCounts={}
+try{localCounts=JSON.parse(localStorage.getItem('skyWorldDemo')||'{}')}catch{}
+async function countryLaunch(n){
+ const country=launchCountry
+ if(!countries.has(country))return
+ if(demoWorld){localCounts[country]=(localCounts[country]||0)+n;try{localStorage.setItem('skyWorldDemo',JSON.stringify(localCounts))}catch{};return}
+ if(!eventOpen()||!dbStars)return
+ for(let left=n;left>0;left-=100){
+ const result=await dbStars.rpc('sky_day_launch',{p_country:country,p_count:Math.min(left,100)})
+ if(result.error)break
+ }}
+async function readWorld(){
+ const ticket=++worldRequest,m=copyWorld[locale]
+ const preview=demoWorld||!eventOpen()
+ try{
+ let rows=[]
+ if(preview){
+ const counts={DE:4,IN:4,JP:5,AU:6,CA:4,US:8,BR:7,AR:2,ZA:3,FR:3,ES:2,GB:5,NG:3,EG:4,AE:3,MX:4,CL:2,KR:3,ID:4,NZ:3,TH:4,PE:3,KE:2,PT:3,IT:3,CN:5,PH:2,TR:2}
+ for(const [k,n] of Object.entries(localCounts))counts[k]=(counts[k]||0)+n
+ rows=Object.entries(counts).map(([country,total])=>({country,total}))
+ }else{
+ const {data,error}=await dbStars.from('sky_day_counts').select('country,total')
+ if(error)throw error
+ rows=data
+ }
+ if(ticket!==worldRequest)return
+ skyCounts=rows.filter(v=>countries.has(v.country)&&v.total>0)
+ const total=skyCounts.reduce((v,r)=>v+Number(r.total),0)
+ $('worldNote').textContent=preview?m[2]:total?'✦ '+total.toLocaleString(locale):m[3]
+ }catch{if(ticket===worldRequest)$('worldNote').textContent=m[4]}
+}
+const worldSurface=document.createElement('canvas')
+worldSurface.width=worldSurface.height=720
+const wsc=worldSurface.getContext('2d'),wimg=wsc.createImageData(720,720),wout=new Uint32Array(wimg.data.buffer)
+let viewStart=0,worldFrame=-1,startLng=0
+function spin(now){
+ if(!globe.open)return
+ cycle=requestAnimationFrame(spin)
+ const t=(now-viewStart)/1000
+ if(!tex||!side.length||t<0||worldFrame===Math.floor(t*30))return
+ worldFrame=Math.floor(t*30)
+ const meridian=startLng+t*9,shift=Math.round(meridian*4096/360+4096)&4095
+ for(let i=0;i<indices.length;i++)if(indices[i]>=0)wout[i]=tex[(indices[i]&~4095)+((indices[i]+shift)&4095)]
+ wsc.putImageData(wimg,0,0)
+ wc.drawImage(space,0,0);wc.save();wc.translate(360,780)
+ const atmosphere=wc.createRadialGradient(0,0,278,0,0,347)
+ for(let [v,c] of [[0,'#499cff00'],[.4,'#51bcff33'],[.556,'#b8efffdd'],[.59,'#43b2fb60'],[1,'#11448900']])atmosphere.addColorStop(v,c)
+ wc.drawImage(worldSurface,-316,-316,632,632);wc.fillStyle=atmosphere;wc.fillRect(-350,-350,700,700)
+ const f=Math.PI/180
+ for(const {country,total} of skyCounts){
+ const [a,b]=countries.get(country),q=f*a,d=(b-meridian)*f,cs=Math.cos(q),sn=Math.sin(q),depth=sn*Math.sin(lat*f)+cs*Math.cos(lat*f)*Math.cos(d)
+ if(depth<=0)continue
+ const x=316*cs*Math.sin(d),y=316*(Math.sin(lat*f)*cs*Math.cos(d)-Math.cos(lat*f)*sn)
+ wc.globalAlpha=easeField(depth*5)
+ wc.drawImage(spark,x-16,y-16,32,32)
+ const count=Math.min(total,14),seed=country.charCodeAt(0)*29+country.charCodeAt(1)
+ for(let j=0;j<count;j++){
+ const u=(t/9+seed*.131+j/count)%1,k=j*12.7+seed
+ const scale=easeField(u*4),w=(14+8*Math.sin(k*17)**2)*scale*(1-.65*u*u)
+ wc.save();wc.globalAlpha*=easeField((y+780-272*u**1.25-290)/105)*easeField(u*6)*(1-easeField((u-.62)/.38))
+ wc.translate(x+(x*.31+Math.sin(k*2)*57)*u+8*Math.sin(k+t*.67)*scale,y-272*u**1.25)
+ wc.rotate(.12*Math.sin(k+t*.83));wc.drawImage(side[(seed+j)%4],-w/2,-1.64*w,w,1.64*w);wc.restore()
+ }}
+ wc.restore()
+}
+$('viewWorld').onclick=()=>{
+ stopSample();globe.showModal();$('worldNote').textContent='…'
+ startLng=(zones[region.value||localKey]?.[2]||0)-18
+ prepareEarth(['',15,startLng]);viewStart=performance.now();worldFrame=-1;skyCounts=[]
+ readWorld();poll=setInterval(readWorld,15000);spin(viewStart)
+}
+$('closeWorld').onclick=()=>globe.close()
+globe.onclose=()=>{worldRequest++;clearInterval(poll);cancelAnimationFrame(cycle)}
+
 pic.src='assets/skys-light/paper.jpg';init();openTargets();Promise.all([pic.decode(),document.fonts.load('90px Pen')]).then(()=>{refresh();album()})
 </script><!--Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
 
