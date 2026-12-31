@@ -1044,17 +1044,17 @@ function lift(c,i,x,y,s,t){
  c.fillStyle=glow;c.fillRect(-114,47,228,228);c.restore()
 }
 function lakeFx(t,lights){
- const power=1-easeField((t-3.15)/2.55)
+ const rise=easeField((t-3.1)/2.55),power=1-easeField((t-3.65)/2.25)
  if(power<=0||!lakeImg.naturalWidth)return
  lc.save()
- lc.translate(0,563)
+
  const n=lights.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols)
  const width=Math.min(623/(cols*347),823/(rows*604))*347
  for(const [,,,i] of lights){
   const count=Math.min(cols,n-Math.floor(i/cols)*cols)
   if(i<cols*(rows-1))continue
   const anchor=360+(i%cols-(count-1)/2)*width
-  rippleSurface(lc,t,i,anchor,510,0,power*(n===1?1.05:.82))
+  rippleSurface(lc,t,i,anchor,1199-53*rise,0,power*(n===1?1.05:.82),70-12*rise)
  }
  lc.restore()
 }
@@ -1083,14 +1083,13 @@ const rippleSurface=(()=>{
   }
   return mirror.get(lamp)
  }
- return (c,t,idx,x,start,p,strength)=>{
+ return (c,t,idx,x,start,p,strength,length)=>{
   const pixels=sampleLamp(lamps[idx])
-  start=Math.max(start,idx?515:510)
-  const rows=Math.min(H,Math.ceil((640-start)*.76))
+  const rows=Math.min(H,Math.ceil(length*2))
   if(rows<=0)return
   const wind=idx?1.14:.84
   for(let y=0;y<rows;y++){
-   const z=y/380,sy=92*Math.log(1+z*2.4),spread=.64+z*.85
+   const z=y/380,sy=92*Math.log(1+z*2.4)+.6*start,spread=.76+z*.85
    const v0=y/rows
    const power=1.24*easeField(v0*6)*(1-easeField((v0-.19)/.8))*strength
    for(let j=0;j<W;j+=2){
@@ -1117,7 +1116,8 @@ const rippleSurface=(()=>{
 function pairedWater(t,i,p,merge,photo,crop,ch){
  const c=lc
  const lightX=i?374:348
- const strength=1.12*(1-merge)*(1-easeField((t-3.15-i*.38)/2.55))
+ const rise=easeField((t-3.1-i*.38)/2.55)
+ const strength=1.12*(1-merge)*(1-easeField((t-3.65-i*.38)/2.25))
  if(strength<.01)return
  c.save()
  // Shoreline mask follows the source photograph as the camera pans.
@@ -1131,7 +1131,7 @@ function pairedWater(t,i,p,merge,photo,crop,ch){
   start=(369*photo.naturalHeight/506-y0)*640/ch
  }else start=640-(.137-.32*p)*photo.naturalHeight*640/ch
  if(start>=640){c.restore();return}
- rippleSurface(c,t,i,lightX,start,p,strength)
+ rippleSurface(c,t,i,lightX,Math.max(start,582-31*rise),p,strength,51-9*rise)
  c.restore()
 }
 
