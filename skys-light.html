@@ -1114,10 +1114,64 @@ const lakeFx=(()=>{
 
 const secondShore=new Image()
 secondShore.src='assets/skys-light/lake-cover.webp'
+const rippleSurface=(()=>{
+ const W=400,H=420,canvas=document.createElement('canvas')
+ canvas.width=W;canvas.height=H
+ const g=canvas.getContext('2d'),im=g.createImageData(W,H),data=im.data
+ let seed=733
+ const noise=Float32Array.from({length:65536},()=>((seed=seed*16807%2147483647)/1073741824)-1)
+ function wave(x,y){
+  let a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b
+  u*=u*(3-2*u);v*=v*(3-2*v)
+  let j=(b&255)*256,k=(b+1&255)*256,i=a&255,l=a+1&255
+  return (noise[j+i]*(1-u)+noise[j+l]*u)*(1-v)+(noise[k+i]*(1-u)+noise[k+l]*u)*v
+ }
+ const exp=Float32Array.from({length:4096},(_,k)=>Math.exp(-k/256))
+ const fall=x=>exp[Math.min(4095,Math.floor(256*x*x))]
+ const mirror=new WeakMap()
+ function sampleLamp(lamp){
+  if(!mirror.has(lamp)){
+   const cv=document.createElement('canvas');cv.width=64;cv.height=80
+   const ctx=cv.getContext('2d');ctx.drawImage(lamp,0,0,64,80)
+   mirror.set(lamp,ctx.getImageData(0,0,64,80).data)
+  }
+  return mirror.get(lamp)
+ }
+ return (c,t,idx,x,start,p,strength)=>{
+  const pixels=sampleLamp(lamps[idx])
+  start=Math.max(start,idx?512+16*p:489-116*p)
+  const rows=Math.min(H,Math.ceil((640-start)*.76))
+  if(rows<=0)return
+  const wind=idx?1.14:.84
+  for(let y=0;y<rows;y++){
+   const z=y/380,sy=92*Math.log(1+z*2.4),spread=.64+z*.85
+   const v0=y/rows
+   const power=1.24*easeField(v0*6)*(1-easeField((v0-.19)/.8))*strength
+   for(let j=0;j<W;j+=2){
+    const dx=(j-200)*.5,u=dx/spread
+    const a=wave(u*.022+t*.34,sy*.25-t*.65+idx*80)
+    const b=wave(u*.054-t*.63,sy*.97+t*.94+.55*a)
+    const d=wave(u*.15+t*.94,sy*2.4-t*1.42+b*.48)
+    const slope=(a*.65+b*.76+d*.32)*wind
+    const lateral=u+18*a+9*b+4*d
+    const spec=fall(lateral/26)*fall((slope-.15+z*.39-p*.58)/.235)
+    const diffuse=fall(lateral/56)*(.44+.33*b+.17*d)
+    const xx=Math.floor(32+(dx+18*a+9*b+4*d)*.41)
+    const yy=Math.floor(78-v0*76+10*slope)
+    const ix=4*(64*yy+xx)
+    const reflected=xx>=0&&xx<64&&yy>=0&&yy<80?pixels[ix+1]*pixels[ix+3]/65025:0
+    const v=power*(.32*diffuse+spec*(.44+.2*d)+.28*reflected*(.7+.3*b))
+    const k=(y*W+j)*4
+    data[k]=data[k+4]=v*231;data[k+1]=data[k+5]=v*(105+69*spec);data[k+2]=data[k+6]=v*(28+57*spec);data[k+3]=data[k+7]=255
+   }
+  }
+  if(rows>0){g.putImageData(im,0,0,0,0,W,rows);c.globalCompositeOperation='screen';c.globalAlpha=1;c.drawImage(canvas,0,0,W,rows,x-100,start,200,rows/2)}
+ }
+})()
 function pairedWater(t,i,p,merge,photo,crop,ch){
  const c=lc
  const lightX=360+(i?1:-1)*(12+36*p)+8*Math.sin(t*.71+i*3)
- const strength=(1-merge)*(1-.88*p)
+ const strength=(1-merge)*(1-easeField(p/.29))
  if(strength<.01)return
  c.save()
  // Shoreline mask follows the source photograph as the camera pans.
@@ -1131,28 +1185,14 @@ function pairedWater(t,i,p,merge,photo,crop,ch){
   start=(369*photo.naturalHeight/506-y0)*640/ch
  }else start=640-(.137-.32*p)*photo.naturalHeight*640/ch
  if(start>=640){c.restore();return}
- c.globalCompositeOperation='lighter'
- const glow=c.createLinearGradient(lightX-102,0,lightX+102,0)
- for(const [q,a] of [[0,0],[.3,.06],[.5,.24],[.7,.06],[1,0]])glow.addColorStop(q,'rgba(255,145,34,'+a+')')
- c.globalAlpha=strength;c.fillStyle=glow;c.fillRect(lightX-102,start,204,640-start)
- for(let j=0;j<155;j++){
-  const y=start+j*1.32
-  if(y>640)break
-  const z=j/155,phase=t*3.1+j*.54+Math.sin(j*2.7+t)
-  const shift=(9+z*27)*(.62*Math.sin(j*37.2+t*1.4)+.38*Math.sin(phase))
-  const w=(11+z*65)*(.62+.29*Math.sin(j*67.6+phase)+.21*Math.cos(j*4.1))
-  const b=(.48+.44*Math.sin(phase*1.6+j*45))*(.86-.38*z)
-  c.fillStyle=j%3?'#ff9c29':'#ffe495'
-  c.globalAlpha=strength*b;c.fillRect(lightX+shift-w/2,y,w,.45+z*1.65)
-  c.globalAlpha=strength*b*.51;c.fillRect(lightX+shift-w,y+.56,2*w,.52)
- }
+ rippleSurface(c,t,i,lightX,start,p,strength)
  c.restore()
 }
 
 function pairedOrigins(t,itemsHere){
  const E=easeField,merge=E((t-7.9)/2.85)
  lakeImg.hidden=true
- lc.save();lc.globalAlpha=1;lc.drawImage(space,0,0)
+ lc.save();lc.globalAlpha=1;if(orb.hidden)lc.drawImage(space,0,0)
  for(let i=0;i<2;i++){
   const top=i*640,photo=i?secondShore:lakeImg
   const p=E((t-3.1-.38*i)/7.9)
@@ -1184,12 +1224,14 @@ function pairedOrigins(t,itemsHere){
  line.addColorStop(0,'#ffda8200');line.addColorStop(.5,'#ffda82');line.addColorStop(1,'#ffda8200')
  lc.fillStyle=line;lc.fillRect(0,639,720,2)
  for(let i=0;i<2;i++){
-  const p=E((t-3.1-i*.38)/7.9),turn=E((t-9.38)/2.97)
+  const p=E((t-3.1-i*.38)/7.9),turn=E((t-8.92)/4.95)
   const x=360+(i?1:-1)*(12+36*p+56*turn)+8*Math.sin(t*.71+i*3)
   const y=(i?929:325)-p*(i?202:179)+Math.sin(.97*t+i*2)*5
-  const scale=(.696-.532*p)*(1-.89*turn)
-  lc.globalAlpha=1-E((t-10.55)/1.75)
-  lift(lc,i,x,y+(i?-581:0)*turn,scale,t)
+  const scale=(.696-.532*p)*(1-.87*turn)
+  lc.globalAlpha=1-E((t-12.35)/2.25)
+  const fy=y+(i?-551:-37)*turn
+  lift(lc,i,x,fy,scale,t)
+  if(turn>0){lc.save();lc.globalCompositeOperation='lighter';lc.globalAlpha*=turn*.88;lc.drawImage(spark,x-27,fy-27,54,54);lc.restore()}
  }
  lc.restore()
 }
@@ -1198,16 +1240,16 @@ function motion(t){
  const reflections=[]
  lc.clearRect(0,0,720,1280)
  lakeImg.hidden=!orb.hidden
- if(!orb.hidden)return
+ if(t>=14.65&&!orb.hidden)return
  if(Array.isArray(showing)&&showing.length===2&&showing.every(o=>Object.hasOwn(zones,o.zone))&&showing[0].zone!==showing[1].zone)return pairedOrigins(t,showing)
- if(lakeImg.naturalWidth){
- const pan=easeField((t-9.55)/2.8)
+ if(orb.hidden&&lakeImg.naturalWidth){
+ const pan=easeField((t-8.6)/2.15)
  lakeImg.style.maskImage=pan?'linear-gradient(transparent,black 16%)':'none';lakeImg.style.transform=pan?'translateY('+(420*pan/12.8)+'%)':'none'
  if(pan){lc.globalAlpha=pan;lc.drawImage(space,0,0);lc.globalAlpha=1}
  }
- field(lc,t,false)
+ if(orb.hidden)field(lc,t,false)
  let n=lamps.length,cols=Math.ceil(Math.sqrt(n)),rows=Math.ceil(n/cols),size=n===1?1.04:Math.min(623/(cols*347),823/(rows*604))
- const drift=easeField((t-3.3)/9.1),away=easeField((t-8)/4.1)
+ const drift=easeField((t-3.3)/9.1),away=easeField((t-9.35)/4.52)
  for(let i=0;i<n;i++){
  let row=Math.floor(i/cols),count=Math.min(cols,n-row*cols),j=i%cols-(count-1)/2
  let delay=.52*i/n,p=easeField((t-3.3-delay)/8.5)
@@ -1215,16 +1257,16 @@ function motion(t){
  let x=360+j*size*347*(1-.41*drift)+Math.sin(t*.59+i*2)*10+36*Math.sin(drift*4.6)
  let dy=(row-(rows-1)/2)*size*604+(count===2&&rows===1?j*112:size*36*Math.sin(4.4*i+1))
  let y=590-461*drift-60*away+dy*(1-.78*drift)+Math.sin(t*.91+i)*6
- lc.globalAlpha=1-easeField((t-9.42-delay)/2.4)
+ lc.globalAlpha=1-easeField((t-12.1-delay)/2.01)
  reflections.push([x,y,scale,i]);lift(lc,i,x,y,scale,t)
  }
- lc.globalAlpha=1;lakeFx(t,reflections)
+ lc.globalAlpha=1;if(orb.hidden)lakeFx(t,reflections)
 }
 function animateLight(){
  cancelAnimationFrame(rafLight)
  if(!showing)return
  const t=vid.currentTime
- if(t>=12.35)orbit(t);else orb.hidden=true
+ if(t>=10.75)orbit(t);else orb.hidden=true
  showDestination(t)
  motion(t)
  if(!vid.paused&&!vid.ended)rafLight=requestAnimationFrame(animateLight)
@@ -1323,15 +1365,15 @@ function routes(){
 }
 
 function orbit(t){
- orb.hidden=t<12.35||!tex
+ orb.hidden=t<10.75||!tex
  if(orb.hidden)return
  if(voyage)return familyScene(t)
  const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
- const fade=ease((t-12.35)/1.5),turn=ease((t-12.35)/4.65),angle=-87*(1-turn),shift=Math.round((lon+angle)*4096/360+4096)&4095
+ const fade=ease((t-10.75)/1.5),turn=ease((t-10.75)/6.25),angle=-87*(1-turn),shift=Math.round((lon+angle)*4096/360+4096)&4095
  if(shift!==prevShift){prevShift=shift;for(let i=0;i<indices.length;i++)if(indices[i]>=0)out[i]=tex[(indices[i]&~4095)+((indices[i]+shift)&4095)]
  sc.putImageData(pixels,0,0)}
  oc.globalAlpha=1;const frozen=cached&&t>=22.85;if(!frozen){oc.drawImage(space,0,0);oc.globalAlpha=fade}else oc.drawImage(stillEarth,0,0)
- const zoom=ease((t-16.4)/4.7),center=740+64*zoom+298*ease((t-17.4)/5.45)+1060*(1-ease((t-12.35)/3.45));oc.save();oc.translate(360,center);let r=440-123*ease((t-12.35)/3.45)+393*zoom
+ const zoom=ease((t-16.4)/4.7),center=740+64*zoom+298*ease((t-17.4)/5.45)+1389*(1-ease((t-10.75)/5.05));oc.save();oc.translate(360,center);let r=751-434*ease((t-10.75)/5.05)+393*zoom
  if(!frozen){let halo=oc.createRadialGradient(0,0,.82*r,0,0,1.105*r)
  for(let [v,col] of [[0,'#258eff00'],[.5,'#3cbeff28'],[.61,'#62eaff99'],[.63,'#c0faffff'],[.65,'#19afffa0'],[.72,'#157cef30'],[1,'#015ad500']])halo.addColorStop(v,col)
  oc.drawImage(hdReady&&turn===1?hd:surf,-r,-r,2*r,2*r);oc.fillStyle=halo;oc.fillRect(-2*r,-2*r,4*r,4*r)
@@ -1615,14 +1657,14 @@ function prepareFlight(o){
 }
 function familyScene(t){
  const {left,width,stops}=voyage,E=easeField,F=Math.PI/180,n=stops.length
- const turn=E((t-14.98)/3.84),entry=E((t-12.35)/2.63),pull=E((t-18.82)/3.9)
+ const turn=E((t-14.98)/3.84),entry=E((t-10.75)/4.23),pull=E((t-18.82)/3.9)
  const mer=left+width*turn-64*(1-entry),shift=Math.round(mer*4096/360)&4095
- const radius=316+120*(1-entry)-87*pull,cy=789+942*(1-entry)+234*pull
+ const radius=316+435*(1-entry)-87*pull,cy=789+1340*(1-entry)+234*pull
  if(shift!==prevShift){
   for(let j=0;j<indices.length;j++){const a=indices[j];if(a>=0)out[j]=tex[(a&~4095)+((a+shift)&4095)]}
   sc.putImageData(pixels,0,0);prevShift=shift
  }
- oc.save();oc.drawImage(space,0,0);oc.globalAlpha=E((t-12.35)/1.1)
+ oc.save();oc.drawImage(space,0,0);oc.globalAlpha=E((t-10.75)/1.5)
  const air=oc.createRadialGradient(360,cy,radius*.76,360,cy,radius*1.18)
  for(const [p,c] of [[0,'#247bff00'],[.47,'#2d92f931'],[.55,'#57caffb0'],[.57,'#d2fafff2'],[.59,'#60bfff89'],[.69,'#2276f331'],[1,'#1246e000']])air.addColorStop(p,c)
  oc.drawImage(surf,360-radius,cy-radius,2*radius,2*radius)
