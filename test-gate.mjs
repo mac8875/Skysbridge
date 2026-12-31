@@ -1,0 +1,16 @@
+import {createHash,timingSafeEqual} from 'node:crypto'
+const end=1798713600000
+export const config={path:['/','/test','/skys-light','/skys-light.html','/index','/index.html',...['de','fr','pt','es'].flatMap(l=>['/index-'+l,'/index-'+l+'.html'])]}
+export default async req=>{
+const headers={'Content-Type':'text/html; charset=utf-8','Cache-Control':'private, no-store','X-Robots-Tag':'noindex, noarchive','Referrer-Policy':'no-referrer','X-Frame-Options':'DENY'}
+const send=(body,status=200)=>new Response(body,{status,headers})
+const remaining=Math.floor((end-Date.now())/1000)
+if(remaining<=0)return send('Test beendet.',410)
+const post=req.method==='POST'
+const key=post?new URLSearchParams(await req.text()).get('key'):req.headers.get('cookie')?.match(/(?:^|; *)__Host-qa=([\w-]+)/)?.[1]
+if(!key||!timingSafeEqual(createHash('sha256').update(key).digest(),Buffer.from('93175c54fe46e45fe96bb51f884305ba0007865400474834f7e8b59927d564f2','hex')))return send(`<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>body{background:#09182e;color:#ffe4ab;text-align:center;margin:22vh auto;font:20px Georgia}input,button{padding:12px;border-radius:18px;font-size:16px;max-width:80%}</style><h1>Sky’s Light</h1><form method=post action=/test><label>Testcode<br><br><input type=password name=key required autocomplete=off></label><p><button>Test öffnen</button></form>`,401)
+if(post){headers['Set-Cookie']='__Host-qa='+key+'; Secure; HttpOnly; SameSite=Strict; Path=/; Max-Age='+remaining;headers.Location='/skys-light.html?lang=de';return send('',303)}
+let name=new URL(req.url).pathname.slice(1).replace(/\.html$/,'')
+if(!Object.hasOwn(pages,name))name='skys-light'
+return send(pages[name].replace(/<meta/i,'<script>let qaDeadline=performance.now()+'+remaining+'000;function qaClose(){if(performance.now()>=qaDeadline||Date.now()>='+end+'){sessionStorage.clear();location.replace("/test")}}setInterval(qaClose,500);addEventListener("pageshow",qaClose)</script><meta'))
+}
