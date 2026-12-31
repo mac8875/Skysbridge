@@ -12,6 +12,9 @@
     for (const key of Object.keys(layerSettings)) layerSettings[key] = savedSettings[key] === true;
   } catch {}
 
+
+
+
   const canvas = document.createElement("canvas");
   canvas.className = "sky-three-d-layer";
   canvas.setAttribute("aria-hidden", "true");
@@ -26,7 +29,7 @@
   let previousTime = 0;
   let motionX = 0;
   let motionY = 0;
-  let comet = null;
+  
   let memorialBounds = [];
   let boundsCheckedAt = -Infinity;
   const planetOffsets = new Map();
@@ -79,7 +82,7 @@
       draw(0);
     }
   }
-  let nextCometAt = performance.now() + 5000;
+  let nextCometAt = performance.now() + 1100;
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let seed = 773;
   const random = () => {
@@ -94,8 +97,9 @@
       const key = toggle.dataset.skyLayerToggle;
       if (key in layerSettings) toggle.checked = layerSettings[key];
     });
-    try { localStorage.setItem(LAYER_SETTINGS_KEY, JSON.stringify(layerSettings)); } catch {}
-    if (reducedMotion) draw(0);
+    
+    try{localStorage.setItem(LAYER_SETTINGS_KEY,JSON.stringify(layerSettings))}catch{}
+    if (reducedMotion || flight?.playState==="running") draw(0);
   }
 
   layerToggles.forEach(toggle => {
@@ -103,7 +107,7 @@
       const key = toggle.dataset.skyLayerToggle;
       if (!(key in layerSettings)) return;
       layerSettings[key] = toggle.checked;
-      if (key === "comets" && !toggle.checked) comet = null;
+      if (key === "comets" && !toggle.checked) flight?.cancel();
       if (key === "comets" && toggle.checked) nextCometAt = performance.now() + 6500;
       applyLayerSettings();
     });
@@ -129,23 +133,100 @@
     { name: "Neptune", x: .16, y: -.75, z: .52, radius: 5.2, color: "#648ed9", glow: "#365cac" }
   ];
 
-  function resize() {
+const pics={}
+for(const [name,url] of Object.entries({"Saturn":"assets/sky-v6/Saturn.png","Jupiter":"assets/sky-v6/Jupiter.png","Venus":"assets/sky-v6/Venus.png","Mercury":"assets/sky-v6/Mercury.png","Mars":"assets/sky-v6/Mars.png","Uranus":"assets/sky-v6/Uranus.png","Neptune":"assets/sky-v6/Neptune.png"})){
+ const img=pics[name]=new Image();img.src=url
+ img.onload=()=>{if(reducedMotion)draw(0)}
+}
+const cache=new Map()
+function finePlanet({object:o,point:p,radius:r}){
+const img=pics[o.name];if(!img.naturalWidth)return
+let size=r*(o.ringed?4.1:2.08),pixels=Math.ceil(context.getTransform().a*size),key=o.name+pixels
+if(!cache.has(key)){
+ let src=img
+ while(src.width>pixels*2){let t=document.createElement('canvas');t.width=t.height=Math.ceil(src.width/2);t.getContext('2d').drawImage(src,0,0,t.width,t.height);src=t}
+ if(cache.size>60)cache.clear()
+ cache.set(key,src)
+}
+context.save();context.globalAlpha=1;context.imageSmoothingQuality='high';context.drawImage(cache.get(key),p.x-size/2,p.y-size/2,size,size);context.restore()
+}
+function fineStar(point,radius,star){
+ const x=point.x,y=point.y,r=Math.min(radius,1.65),a=context.globalAlpha
+ context.fillStyle=star.tint
+ if(radius>1.1){
+ context.globalAlpha=a*.13;context.beginPath();context.arc(x,y,r*2.1,0,Math.PI*2);context.fill()
+ context.globalAlpha=a*.58;context.beginPath();context.moveTo(x-r*3,y);context.lineTo(x,y-.38);context.lineTo(x+r*3,y);context.lineTo(x,y+.38);context.fill()
+ context.beginPath();context.moveTo(x,y-r*3.6);context.lineTo(x-.38,y);context.lineTo(x,y+r*3.6);context.lineTo(x+.38,y);context.fill()
+ }
+ context.globalAlpha=Math.min(1,a*1.25);context.beginPath();context.arc(x,y,Math.max(.42,r*.72),0,Math.PI*2);context.fill()
+}
+
+function cometImage(ctx,L){
+ const W=Math.ceil(L*3),H=240,buf=document.createElement('canvas');buf.width=W;buf.height=H
+ const g=buf.getContext('2d'),im=g.createImageData(W,H)
+ for(let i=0;i<W;i++){
+ const u=i/W,fade=(1-u)**1.65,curve=21*u*u,sw=1+.13*Math.sin(17*u)+.07*Math.sin(38*u)
+ for(let j=0;j<H;j++){
+ const y=(j-120)/3,G=(z,w)=>Math.exp(-(z*z)/(w*w))
+ const jet=.78*G(y+.9*u,.52+u*1.7)+.21*G(y+2.4*u,1.9+u*5)
+ const dust=(.47*G(y-curve,1.8+u*11)+.23*G(y-curve*.72,.65+u*2.7)+.16*G(y-curve*1.55,.65+u*3.2))*sw
+ const mist=.16*G(y-curve*.5,4+u*16),a=jet+dust+mist
+ im.data.set([100+139*dust/(a+.001),179+44*dust/(a+.001),255-34*dust/(a+.001),255*Math.min(1,a*fade)*Math.min(1,i/7)*Math.min(1,(H-j)/12,j/12)],4*(j*W+i))
+ }}
+ g.putImageData(im,0,0);ctx.drawImage(buf,20,0,L,80)
+ ctx.globalCompositeOperation='lighter'
+ const halo=ctx.createRadialGradient(20,40,0,20,40,19)
+ for(const [p,c] of [[0,'#ffffff'],[.07,'#fffffe'],[.14,'#bdefffbb'],[.3,'#70baff57'],[.6,'#477ed312'],[1,'#4085ff00']])halo.addColorStop(p,c)
+ ctx.fillStyle=halo;ctx.fillRect(0,20,40,40)
+}
+const streak=document.createElement('canvas')
+streak.className='comet-flight'
+streak.setAttribute('aria-hidden','true')
+streak.style.cssText='position:absolute;left:0;top:0;pointer-events:none;z-index:2;opacity:0;will-change:transform,opacity;transform-origin:20px 40px'
+wall.append(streak)
+let flight=null,skyTime=0
+function paintStreak(){
+ const len=Math.min(288,Math.max(136,width*.31)),ratio=Math.min(3,Math.max(2,devicePixelRatio))
+ streak.width=Math.ceil((len+24)*ratio);streak.height=80*ratio
+ streak.style.width=(len+24)+'px';streak.style.height='80px'
+ const ctx=streak.getContext('2d')
+ ctx.scale(ratio,ratio)
+ cometImage(ctx,len)
+}
+function showComet(event){
+ if(!layerSettings.comets){layerSettings.comets=true;applyLayerSettings()}
+ flight?.cancel()
+ const fromLeft=!event&&random()<.5,originX=fromLeft?-30:width+30,end=width-originX,y=height*(fromLeft?.86:.115),dy=height*(fromLeft?-.265:.265)
+ const angle=Math.atan2(dy,end-originX)+Math.PI
+ const frame=(f,opacity)=>({offset:f,opacity,transform:'translate3d('+(originX-20+(end-originX)*f)+'px,'+(y-40+dy*f)+'px,0) rotate('+angle+'rad)'})
+ streak.style.visibility="visible";wall.classList.add("flying");
+ const duration=Math.max(8700,Math.min(13000,width*10.3))
+ const current=flight=streak.animate([frame(0,0),frame(.17,1),frame(.76,1),frame(1,0)],{duration,easing:'linear'})
+ current.onfinish=current.oncancel=()=>{if(current===flight){wall.classList.remove('flying');start()}}
+ stop();
+ nextCometAt=performance.now()+34000
+}
+
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&flight?.playState==='running')flight.pause();else if(!document.hidden&&flight?.playState==='paused')flight.play()})
+
+
+function resize() {
     const bounds = wall.getBoundingClientRect();
     width = Math.max(1, bounds.width);
     height = Math.max(1, bounds.height);
-    const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+    const ratio = Math.min(3,Math.max(2,devicePixelRatio),Math.sqrt(8400000/(width*height)));
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     boundsCheckedAt = -Infinity;
-    planetOffsets.clear();
+    planetOffsets.clear();paintStreak();
     draw(0);
   }
 
   function project(x, y, z, time = 0) {
     const depth = z + .42;
     const scale = Math.min(width, height) * .72 / depth;
-    const drift = reducedMotion ? 0 : Math.sin(time * .00012 + z * 2) * 2;
+    const drift = 0;
     return {
       x: width / 2 + (x + motionX * .045) * scale + drift,
       y: height / 2 + (y + motionY * .04) * scale - drift * .35,
@@ -225,222 +306,16 @@
     if (planets.some(planet => Math.hypot(point.x - planet.point.x, point.y - planet.point.y) < planet.clearance + radius + 5)) return;
     const shimmer = reducedMotion ? 1 : .72 + .28 * Math.sin(time * .001 + star.x * 16 + star.y * 9);
     context.globalAlpha = star.alpha * shimmer;
-    context.fillStyle = star.tint;
-    context.beginPath();
-    context.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    context.fill();
+    fineStar(point,radius,star);
   }
-
-  function drawObject({ object, point, radius }) {
-    const ringRx = radius * 1.92;
-    const ringRy = radius * .66;
-    if (object.ringed) {
-      context.save();
-      context.globalAlpha = .74;
-      context.strokeStyle = "#c4a975";
-      context.lineWidth = Math.max(1, radius * .12);
-      context.beginPath();
-      context.ellipse(point.x, point.y, ringRx, ringRy, -.25, 0, Math.PI * 2);
-      context.stroke();
-      context.globalAlpha = .4;
-      context.strokeStyle = "#f0dfb3";
-      context.lineWidth = Math.max(.6, radius * .045);
-      context.beginPath();
-      context.ellipse(point.x, point.y, radius * 1.55, radius * .5, -.25, 0, Math.PI * 2);
-      context.stroke();
-      context.restore();
-    }
-
-    const glow = context.createRadialGradient(point.x, point.y, radius * .3, point.x, point.y, radius * 3.1);
-    glow.addColorStop(0, `${object.glow || object.color}3b`);
-    glow.addColorStop(1, "#00000000");
-    context.globalAlpha = .52;
-    context.fillStyle = glow;
-    context.beginPath();
-    context.arc(point.x, point.y, radius * 3.2, 0, Math.PI * 2);
-    context.fill();
-
-    const sphere = context.createRadialGradient(point.x - radius * .38, point.y - radius * .42, radius * .05, point.x, point.y, radius * 1.2);
-    sphere.addColorStop(0, "#fff8e8");
-    sphere.addColorStop(.25, object.color);
-    sphere.addColorStop(.72, object.color);
-    sphere.addColorStop(1, object.glow || object.color);
-    context.globalAlpha = .98;
-    context.fillStyle = sphere;
-    context.beginPath();
-    context.arc(point.x, point.y, radius, 0, Math.PI * 2);
-    context.fill();
-
-    if (object.surface === "bands" || object.surface === "clouds") {
-      context.save();
-      context.beginPath();
-      context.arc(point.x, point.y, radius * .98, 0, Math.PI * 2);
-      context.clip();
-      const bands = object.surface === "bands"
-        ? [{ y: -.58, w: .13, c: "#8d614e", a: .42 }, { y: -.29, w: .09, c: "#f1d5ae", a: .45 }, { y: .02, w: .16, c: "#9d7058", a: .4 }, { y: .39, w: .1, c: "#f0d9b6", a: .45 }, { y: .66, w: .12, c: "#9a6c55", a: .36 }]
-        : [{ y: -.42, w: .11, c: "#fff0ce", a: .25 }, { y: -.08, w: .08, c: "#bf985f", a: .2 }, { y: .3, w: .12, c: "#fff0ce", a: .22 }, { y: .62, w: .08, c: "#bc9158", a: .18 }];
-      bands.forEach(band => {
-        context.globalAlpha = band.a;
-        context.strokeStyle = band.c;
-        context.lineWidth = Math.max(1, radius * band.w);
-        context.beginPath();
-        context.moveTo(point.x - radius, point.y + radius * band.y);
-        context.bezierCurveTo(point.x - radius * .32, point.y + radius * (band.y - .1), point.x + radius * .32, point.y + radius * (band.y + .1), point.x + radius, point.y + radius * band.y);
-        context.stroke();
-      });
-      context.restore();
-    }
-
-    if (object.surface === "craters" || object.surface === "mars") {
-      const craters = object.surface === "mars"
-        ? [{ x: -.34, y: .12, r: .16 }, { x: .35, y: -.16, r: .12 }]
-        : [{ x: -.28, y: .12, r: .2 }, { x: .32, y: -.18, r: .13 }, { x: .1, y: .48, r: .09 }];
-      craters.forEach(crater => {
-        context.globalAlpha = .22;
-        context.fillStyle = object.glow;
-        context.beginPath();
-        context.arc(point.x + radius * crater.x, point.y + radius * crater.y, radius * crater.r, 0, Math.PI * 2);
-        context.fill();
-        context.globalAlpha = .18;
-        context.strokeStyle = "#fff0dc";
-        context.lineWidth = Math.max(.45, radius * .035);
-        context.beginPath();
-        context.arc(point.x + radius * crater.x - radius * .025, point.y + radius * crater.y - radius * .025, radius * crater.r * .72, Math.PI * 1.05, Math.PI * 1.9);
-        context.stroke();
-      });
-    }
-
-    const terminator = context.createLinearGradient(point.x - radius, point.y, point.x + radius, point.y);
-    terminator.addColorStop(0, "#ffffff00");
-    terminator.addColorStop(.5, "#07101a08");
-    terminator.addColorStop(1, "#07101a66");
-    context.globalAlpha = .8;
-    context.fillStyle = terminator;
-    context.beginPath();
-    context.arc(point.x, point.y, radius * .99, 0, Math.PI * 2);
-    context.fill();
-
-    context.globalAlpha = .24;
-    context.fillStyle = "#fff9e9";
-    context.beginPath();
-    context.ellipse(point.x - radius * .38, point.y - radius * .52, radius * .17, radius * .1, -.5, 0, Math.PI * 2);
-    context.fill();
-
-    if (object.ringed) {
-      context.globalAlpha = .78;
-      context.strokeStyle = "#dbc995";
-      context.lineWidth = Math.max(1.1, radius * .13);
-      context.beginPath();
-      context.ellipse(point.x, point.y, ringRx, ringRy, -.25, Math.PI * .08, Math.PI * .92);
-      context.stroke();
-    }
-  }
-
-  function launchComet(time) {
-    const edge = Math.floor(random() * 4);
-    const margin = 32;
-    let x;
-    let y;
-    let angle;
-    if (edge === 0) {
-      x = -margin;
-      y = random() * height;
-      angle = (random() - .5) * Math.PI * .56;
-    } else if (edge === 1) {
-      x = width + margin;
-      y = random() * height;
-      angle = Math.PI + (random() - .5) * Math.PI * .56;
-    } else if (edge === 2) {
-      x = random() * width;
-      y = -margin;
-      angle = Math.PI / 2 + (random() - .5) * Math.PI * .56;
-    } else {
-      x = random() * width;
-      y = height + margin;
-      angle = -Math.PI / 2 + (random() - .5) * Math.PI * .56;
-    }
-    const duration = 5200 + random() * 2000;
-    const distance = Math.hypot(width, height) * (.86 + random() * .28);
-    comet = {
-      x, y,
-      vx: Math.cos(angle) * distance / duration,
-      vy: Math.sin(angle) * distance / duration,
-      startedAt: time,
-      duration,
-      tailLength: Math.max(90, Math.min(width, height) * (.24 + random() * .08)),
-      curve: (random() - .5) * 18,
-      color: random() > .5 ? "#d9efff" : "#f2dba9"
-    };
-    nextCometAt = time + 26000 + random() * 12000;
-  }
-
-  function drawComet(time) {
-    if (!time) return;
-    if (comet && time >= comet.startedAt + comet.duration) comet = null;
-    if (!comet && time >= nextCometAt) launchComet(time);
-    if (!comet) return;
-
-    const progress = Math.max(0, Math.min(1, (time - comet.startedAt) / comet.duration));
-    const headX = comet.x + comet.vx * (time - comet.startedAt);
-    const headY = comet.y + comet.vy * (time - comet.startedAt);
-    const speed = Math.hypot(comet.vx, comet.vy);
-    const directionX = comet.vx / speed;
-    const directionY = comet.vy / speed;
-    const normalX = -directionY;
-    const normalY = directionX;
-    const tailX = headX - directionX * comet.tailLength;
-    const tailY = headY - directionY * comet.tailLength;
-    const controlX = headX - directionX * comet.tailLength * .48 + normalX * comet.curve;
-    const controlY = headY - directionY * comet.tailLength * .48 + normalY * comet.curve;
-    const fade = Math.min(1, progress * 3.5, (1 - progress) * 3.5);
-    const trail = context.createLinearGradient(tailX, tailY, headX, headY);
-    trail.addColorStop(0, "#ffffff00");
-    trail.addColorStop(.34, `${comet.color}18`);
-    trail.addColorStop(.78, `${comet.color}66`);
-    trail.addColorStop(1, `${comet.color}bb`);
-
-    context.save();
-    context.globalCompositeOperation = "lighter";
-    context.globalAlpha = fade;
-    context.fillStyle = trail;
-    context.beginPath();
-    context.moveTo(headX + normalX * 5.5, headY + normalY * 5.5);
-    context.quadraticCurveTo(controlX + normalX * 2.8, controlY + normalY * 2.8, tailX, tailY);
-    context.quadraticCurveTo(controlX - normalX * 2.8, controlY - normalY * 2.8, headX - normalX * 5.5, headY - normalY * 5.5);
-    context.closePath();
-    context.fill();
-
-    context.lineCap = "round";
-    context.strokeStyle = `${comet.color}70`;
-    context.lineWidth = 1;
-    context.beginPath();
-    context.moveTo(tailX, tailY);
-    context.quadraticCurveTo(controlX, controlY, headX - directionX * 4, headY - directionY * 4);
-    context.stroke();
-
-    const glow = context.createRadialGradient(headX, headY, 0, headX, headY, 20);
-    glow.addColorStop(0, "#ffffffee");
-    glow.addColorStop(.22, `${comet.color}dd`);
-    glow.addColorStop(1, "#ffffff00");
-    context.fillStyle = glow;
-    context.beginPath();
-    context.arc(headX, headY, 20, 0, Math.PI * 2);
-    context.fill();
-    context.globalAlpha = fade;
-    context.fillStyle = "#fffdf4";
-    context.beginPath();
-    context.arc(headX, headY, 2.1, 0, Math.PI * 2);
-    context.fill();
-    context.restore();
-  }
-
+  const drawObject=finePlanet;
   function draw(time) {
-    context.clearRect(0, 0, width, height);
+    if(time>0 && flight?.playState!=="running")skyTime+=Math.min(45,time-previousTime);context.clearRect(0, 0, width, height);
     const orderedStars = stars.slice().sort((a, b) => b.z - a.z);
     const planets = layerSettings.planets ? placePlanets(time) : [];
     planets.forEach(drawObject);
-    orderedStars.forEach(star => drawStar(star, time, planets));
-    if (layerSettings.comets) drawComet(time);
+    orderedStars.forEach(star => drawStar(star, skyTime, planets));
+    if (!reducedMotion && layerSettings.comets && time>=nextCometAt) showComet();
     context.globalAlpha = 1;
   }
 
@@ -450,6 +325,7 @@
       return;
     }
 
+    if(flight?.playState==="running"){animationFrame=0;return}
     const elapsed = previousTime ? Math.min(80, time - previousTime) : 32;
     const smoothing = 1 - Math.exp(-elapsed / 235);
     motionX += (targetMotionX - motionX) * smoothing;
@@ -457,11 +333,12 @@
     if (Math.abs(targetMotionX - motionX) < 0.002) motionX = targetMotionX;
     if (Math.abs(targetMotionY - motionY) < 0.002) motionY = targetMotionY;
 
-    if (time - previousTime >= 16) {
-      draw(time);
+    if (time - previousTime >= 30) {
+
+      if(flight?.playState!=='running')draw(time);
       previousTime = time;
     }
-    animationFrame = window.requestAnimationFrame(animate);
+    if(flight?.playState!=="running")animationFrame = window.requestAnimationFrame(animate);
   }
 
   function start() {
