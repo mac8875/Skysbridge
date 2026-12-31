@@ -542,21 +542,34 @@ function worldwide(t,r,center,angle){
  x+=X*rise*.28+Math.sin(.73*t+k)*v*8;y-=rise
  if(x<-24||x>744||y<-32||y>1310)continue
  oc.save();oc.translate(x,y);oc.rotate(.1*Math.sin(k+.7*t))
- oc.globalAlpha*=1.39*(1-.58*easeField((u-.69)/.31))
+ oc.globalAlpha*=(1-.8*easeField((t-20)/3))*1.39*(1-.58*easeField((u-.69)/.31))
  oc.drawImage(side[k%4],-w*.5,-w*1.62,w,1.62*w);oc.restore()
  }
  oc.restore()
- const n=lamps.length
+ const n=lamps.length,tx=360,ty=208
+ const arrival=easeField((t-22.08)/.83),rest=easeField((t-22.94)/1.06)
+ const strength=.8+.05*Math.sin(2.4*t)+arrival*.76-rest*.48
+ oc.save()
+ oc.globalAlpha=easeField((t-13.4)/2.3)
+ oc.translate(tx,ty)
+ const radius=113*strength
+ const bloom=oc.createRadialGradient(0,0,0,0,0,radius)
+ for(const [at,col] of [[0,'#fffde1'],[.075,'#ffe4a3ea'],[.22,'#ffc15365'],[.49,'#ffaf4326'],[1,'#faaa3400']])bloom.addColorStop(at,col)
+ oc.fillStyle=bloom;oc.fillRect(-radius,-radius,2*radius,2*radius)
+ const star=document.querySelector('#album img.star'),d=101*strength
+ if(star.naturalWidth)oc.drawImage(star,-d/2,-d/2,d,d)
+ oc.restore()
  for(let i=0;i<n;i++){
- const dt=t-17.18-.55*i/n
+ const delay=.36*i/n,dt=t-17.08-delay
  if(dt<=0)continue
- const u=Math.min(1,dt/6.55),spread=easeField(dt/5.2)
- const j=i-(n-1)/2
- const x=360+j*Math.min(183,530/Math.max(1,n-1))*spread+10*spread*Math.sin(.93*t+i)
- const s=(.009+.31*easeField(dt/4.9))*Math.min(1,5/n)*(1-.3*easeField((dt-5)/1.6))
- const y=center-246*s-594*(.22*u+.78*u*u*(1.52-.52*u))+spread*22*Math.sin(i*4)
- oc.save();oc.globalAlpha=easeField(dt/1.16)
- lift(oc,i,x,y,s,t);oc.restore()
+ const u=Math.min(1,dt/5.67),v=easeField(u)
+ const fan=Math.sin(Math.PI*v),j=i-(n-1)/2
+ const x=tx+(j*Math.min(198,512/Math.max(1,n-1))+26*Math.sin(5*u+i*.7))*fan
+ const s=(.008+.33*easeField(u/.49))*(1-easeField((u-.53)/.47))*Math.min(1,5/n)
+ const y=ty+(center-ty)*(1-v)-225*s+15*fan*Math.sin(i*3)
+ oc.save();oc.globalAlpha=easeField(dt/.76)*(1-easeField((u-.96)/.04))
+ if(s>.001)lift(oc,i,x,y,s,t)
+ oc.restore()
  }
 }
 let cities=[]
@@ -579,12 +592,12 @@ function orbit(t){
  const fade=ease((t-12.35)/1.5),turn=ease((t-12.35)/4.65),angle=-87*(1-turn),shift=Math.round((lon+angle)*4096/360+4096)&4095
  if(shift!==prevShift){prevShift=shift;for(let i=0;i<indices.length;i++)if(indices[i]>=0)out[i]=tex[(indices[i]&~4095)+((indices[i]+shift)&4095)]
  sc.putImageData(pixels,0,0)}
- oc.globalAlpha=1;const frozen=cached&&t>=21.1;if(!frozen){oc.drawImage(space,0,0);oc.globalAlpha=fade}else oc.drawImage(stillEarth,0,0)
- const zoom=ease((t-16.4)/4.7),center=740+64*zoom+1060*(1-ease((t-12.35)/3.45));oc.save();oc.translate(360,center);let r=440-123*ease((t-12.35)/3.45)+393*zoom
+ oc.globalAlpha=1;const frozen=cached&&t>=22.85;if(!frozen){oc.drawImage(space,0,0);oc.globalAlpha=fade}else oc.drawImage(stillEarth,0,0)
+ const zoom=ease((t-16.4)/4.7),center=740+64*zoom+298*ease((t-17.4)/5.45)+1060*(1-ease((t-12.35)/3.45));oc.save();oc.translate(360,center);let r=440-123*ease((t-12.35)/3.45)+393*zoom
  if(!frozen){let halo=oc.createRadialGradient(0,0,.82*r,0,0,1.105*r)
  for(let [v,col] of [[0,'#258eff00'],[.5,'#3cbeff28'],[.61,'#62eaff99'],[.63,'#c0faffff'],[.65,'#19afffa0'],[.72,'#157cef30'],[1,'#015ad500']])halo.addColorStop(v,col)
  oc.drawImage(hdReady&&turn===1?hd:surf,-r,-r,2*r,2*r);oc.fillStyle=halo;oc.fillRect(-2*r,-2*r,4*r,4*r)
- if(t>=21.1){stillEarth.getContext("2d").drawImage(orb,0,0);cached=true}}
+ if(t>=22.85){stillEarth.getContext("2d").drawImage(orb,0,0);cached=true}}
  let x=r*Math.cos(lat*Math.PI/180)*Math.sin(-angle*Math.PI/180),y=-r*Math.sin(lat*Math.PI/180)*Math.cos(lat*Math.PI/180)*(1-Math.cos(angle*Math.PI/180))
  oc.globalCompositeOperation='lighter'
  let n=lamps.length;lights(t,r,angle,ease)
