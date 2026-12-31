@@ -1030,6 +1030,43 @@ const worldSurface=document.createElement('canvas')
 worldSurface.width=worldSurface.height=720
 const wsc=worldSurface.getContext('2d'),wimg=wsc.createImageData(720,720),wout=new Uint32Array(wimg.data.buffer)
 let viewStart=0,worldFrame=-1,startLng=0
+// Decorative sky for the worldwide view only
+const drawWorldSky=(()=>{
+ const still=matchMedia('(prefers-reduced-motion: reduce)')
+ let seed=2191
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ const sprites=['187,213,255','255,225,176','222,235,255'].map(rgb=>{
+  const c=document.createElement('canvas');c.width=c.height=128
+  const g=c.getContext('2d');g.translate(64,64)
+  const h=g.createRadialGradient(0,0,0,0,0,64)
+  for(const [p,a] of [[0,1],[.055,.96],[.11,.55],[.22,.24],[.5,.075],[1,0]])h.addColorStop(p,'rgba('+rgb+','+a+')')
+  g.fillStyle=h;g.fillRect(-64,-64,128,128)
+  for(let i=0;i<4;i++){
+   g.rotate(Math.PI/2);const len=i%2?40:57
+   const b=g.createLinearGradient(0,0,len,0);b.addColorStop(0,'white');b.addColorStop(1,'rgba('+rgb+',0)')
+   g.fillStyle=b;g.beginPath();g.moveTo(0,-5);g.quadraticCurveTo(7,-.8,len,0);g.quadraticCurveTo(7,.8,0,5);g.fill()
+  }
+  g.fillStyle='#fffefa';g.beginPath();g.arc(0,0,4.8,0,Math.PI*2);g.fill();return c
+ })
+ const lights=[[101,297,79],[231,410,54],[525,331,66],[632,253,49],[401,272,38],[335,52,57],[560,76,33],[57,492,42],[668,453,61],[149,77,40]]
+ for(let i=0;i<165;i++){
+  const x=rand()*720,y=rand()*558
+  if((y<114&&(x<125||x>595))||(y>106&&y<243&&x>48&&x<672)||Math.hypot(x-360,y-780)<353||lights.slice(0,10).some(([a,b])=>Math.hypot(x-a,y-b)<34))continue
+  lights.push([x,y,7+rand()**3*21])
+ }
+ const stars=lights.map(([x,y,d],i)=>({x,y,d,p:rand()*6.28,v:.72+rand()*1.26,img:sprites[i%5===1?1:i%2?0:2]}))
+ return time=>{
+  const t=still.matches?0:time
+  wc.save();wc.globalCompositeOperation='lighter'
+  for(const {x,y,d,p,v,img} of stars){
+   const a=.5+.32*Math.sin(p+t*v)+.18*Math.sin(3*p+t*v*1.77)
+   const size=d*(.76+.32*a)
+   wc.globalAlpha=(.29+.71*a)*(d<30?.79:1)
+   wc.drawImage(img,x-size/2,y-size/2,size,size)
+  }
+  wc.restore()
+ }
+})()
 function spin(now){
  if(!globe.open)return
  cycle=requestAnimationFrame(spin)
@@ -1039,7 +1076,7 @@ function spin(now){
  const meridian=startLng+t*9,shift=Math.round(meridian*4096/360+4096)&4095
  for(let i=0;i<indices.length;i++)if(indices[i]>=0)wout[i]=tex[(indices[i]&~4095)+((indices[i]+shift)&4095)]
  wsc.putImageData(wimg,0,0)
- wc.drawImage(space,0,0);wc.save();wc.translate(360,780)
+ wc.drawImage(space,0,0);drawWorldSky(t);wc.save();wc.translate(360,780)
  const atmosphere=wc.createRadialGradient(0,0,278,0,0,347)
  for(let [v,c] of [[0,'#499cff00'],[.4,'#51bcff33'],[.556,'#b8efffdd'],[.59,'#43b2fb60'],[1,'#11448900']])atmosphere.addColorStop(v,c)
  wc.drawImage(worldSurface,-316,-316,632,632);wc.fillStyle=atmosphere;wc.fillRect(-350,-350,700,700)
