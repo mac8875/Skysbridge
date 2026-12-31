@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Sky’s Bridge · Android Beta</title>
+<style>body{background:radial-gradient(ellipse at top,#132f4a,#04111f 75%);color:#fff4db;margin:0;display:grid;min-height:100svh;place-items:center;text-align:center;font:18px/1.5 system-ui}main{padding:24px}h1{font:38px Georgia;color:#edcb87}b{font-size:54px;color:#ffe2a3;text-shadow:0 0 32px #ffbb44}progress{accent-color:#edcb87;width:min(82vw,340px)}a,button{border:0;border-radius:30px;padding:13px 23px;background:#edcb87;color:#091828;text-decoration:none;font:600 16px system-ui}p{margin:28px auto}</style>
+<main><b>✦</b><h1>Sky’s Bridge</h1>Android Beta · 1.0.1232 · 57 MB<p id="msg" role="status">JavaScript required</p><progress max="10" value="0"></progress><a hidden download="Skysbridge-1232.apk" id="save"></a><button hidden onclick="location.reload()"></button></main>
+<script>
+const texts={de:['Download wird vorbereitet …','Die APK ist geprüft. Falls der Download nicht startet, tippe unten.','APK herunterladen','Download fehlgeschlagen.','Erneut versuchen'],en:['Preparing download …','APK verified. If the download does not start, tap below.','Download APK','Download failed.','Retry'],es:['Preparando la descarga …','APK verificado. Si la descarga no se inicia, pulsa abajo.','Descargar APK','Error de descarga.','Reintentar'],fr:['Préparation du téléchargement …','APK vérifié. Si le téléchargement ne démarre pas, appuyez ci-dessous.','Télécharger l’APK','Échec du téléchargement.','Réessayer'],pt:['Preparando o download …','APK verificado. Se o download não começar, toque abaixo.','Baixar APK','Falha no download.','Tentar novamente']};
+const lang=new URLSearchParams(location.search).get('lang')||navigator.language.slice(0,2);
+const t=Object.hasOwn(texts,lang)?texts[lang]:texts.en;
+document.documentElement.lang=t===texts.en?'en':lang;
+const progress=document.querySelector('progress'),msg=document.querySelector('#msg'),save=document.querySelector('#save'),retry=document.querySelector('button');
+async function prepare(){
+ msg.textContent=t[0];let next=0;const parts=[];
+ async function worker(){while(next<10){
+  const i=next++;
+  const r=await fetch('mobile-assets/android-beta/part-0'+i+'?v=1232');
+  if(!r.ok)throw Error('HTTP '+r.status);
+  parts[i]=await r.blob();progress.value++;
+ }}
+ await Promise.all([worker(),worker(),worker()]);
+ const apk=new Blob(parts,{type:'application/vnd.android.package-archive'});
+ const digest=await crypto.subtle.digest('SHA-256',await apk.arrayBuffer());
+ if(Array.from(new Uint8Array(digest),x=>x.toString(16).padStart(2,'0')).join('')!=='340f8a2ae1b519cca2593c52d81b34723f776d17e6acc60fac357c847bb3ddfd')throw Error('Integrity');
+ save.href=URL.createObjectURL(apk);save.textContent=t[2];save.hidden=false;progress.hidden=true;msg.textContent=t[1];save.click()
+}
+prepare().catch(()=>{msg.textContent=t[3];progress.hidden=true;retry.textContent=t[4];retry.hidden=false})
+</script></html>
