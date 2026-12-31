@@ -457,7 +457,7 @@ const state=()=>({recipient:guestName.value.trim(),name:entry.value.trim(),hand:
 function refresh(){c.setTransform(3.5,0,0,3.5,-810,-1400);if(pic.naturalWidth)c.drawImage(pic,0,0,720,1280);draw(c,track[0]);$('go').disabled=$('save').disabled=!strokes.length&&!entry.value.trim();$('undo').disabled=$('clearer').disabled=!strokes.length}
 function choose(m){mode=m;ed.classList.toggle('hand',m);$('typed').hidden=false;$('tools').hidden=!m;$('type').setAttribute('aria-pressed',!m);$('pen').setAttribute('aria-pressed',m);$('hint').textContent=T[m?7:6]+' '+T[33];refresh();refreshDestination()}
 const player=$('v'),musicChoice=$('music'),sample=$('sample'),originalSong=player.getAttribute('src')
-const songs=[originalSong,'assets/skys-light/heaven.mp3','assets/skys-light/heart.mp3','assets/skys-light/dawn.mp3','assets/skys-light/embrace.mp3']
+const songs=[originalSong,'assets/skys-light/heaven.mp3','assets/skys-light/heart.mp3','assets/skys-light/dawn-smooth.mp3','assets/skys-light/embrace-smooth.mp3']
 const uiMusic={de:['Musik','Anhören','Stopp','Ort','Speichern','Karte hinzufügen','Schreiben','Zeichnen'],en:['Music','Listen','Stop','Location','Save','Add a card','Write','Draw'],es:['Música','Escuchar','Parar','Lugar','Guardar','Añadir tarjeta','Escribir','A mano'],fr:['Musique','Écouter','Arrêter','Lieu','Enregistrer','Ajouter une carte','Écrire','À la main'],pt:['Música','Ouvir','Parar','Local','Guardar','Adicionar cartão','Escrever','À mão']}
 const teaser=new Audio()
 function musicLabels(){
