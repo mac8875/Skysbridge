@@ -8,7 +8,7 @@
     const wallRect = container.getBoundingClientRect();
     const skyRect = sky.getBoundingClientRect();
     if (!wallRect.width || !wallRect.height || !skyRect.width || !skyRect.height) return;
-    const x = ((skyRect.left + skyRect.width / 2 - wallRect.left) / wallRect.width) * 100;
+    {const matrix=constellation.ownerSVGElement.getScreenCTM();if(matrix){const q=new DOMPoint(skyRect.left+skyRect.width/2,skyRect.top+skyRect.height/2).matrixTransform(matrix.inverse());const scale=Math.max(.25,Math.min(1.05,q.x/13,(100-q.x)/40,q.y/27,(100-q.y)/14));constellation.setAttribute("transform","translate("+q.x+" "+q.y+") scale("+scale+") translate(-50 -50)");return}}const x = ((skyRect.left + skyRect.width / 2 - wallRect.left) / wallRect.width) * 100;
     const y = ((skyRect.top + skyRect.height / 2 - wallRect.top) / wallRect.height) * 100;
     const scale = Math.max(.25, Math.min(1.05, x / 13, (100 - x) / 40, y / 27, (100 - y) / 14));
     constellation.setAttribute("transform", `translate(${x} ${y}) scale(${scale}) translate(-50 -50)`);
