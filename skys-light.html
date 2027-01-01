@@ -956,10 +956,24 @@ $('close').onclick=()=>{if(!window.dispatchEvent(new CustomEvent('skysday:close'
 function controls(){$('sound').textContent=T[vid.muted?21:20];$('play').textContent=T[vid.ended?24:vid.paused?23:22]}
 function playVideo(){vid.play().catch(e=>{if(e.name!=='AbortError')$('err').hidden=false})}
 $('film').addEventListener('selectstart',e=>e.preventDefault())
-function start(o){if(!confirmTarget(o))return;window.getSelection()?.removeAllRanges();targetStart(o);stopSample();prepareFlight(o);routes();resetCounts();if(!voyage)detail();g.resetTransform();g.clearRect(0,0,720,1280);makeLamps(o);lc.clearRect(0,0,720,1280);orb.hidden=true;lastFrame=-1;showing=o;$('film').hidden=false;$('shell').inert=true;$('back').focus();vid.currentTime=0;motion(0);playVideo()}
+let pendingFlight=null
+function countLaunch(){
+ if(!pendingFlight||!dbStars||!showing||location.protocol==='file:')return
+ const flight=pendingFlight
+ pendingFlight=null
+ const places=flightPlaces.map(p=>/^[A-Z]{2}$/.test(p[0])?p[0]:'ZZ')
+ async function send(){
+ for(let i=0;i<2;i++){
+ try{const {error}=await dbStars.rpc('record_lantern_flight',{f:flight,places});if(!error)return}catch{}
+ if(!i)await new Promise(resolve=>setTimeout(resolve,1750))
+ }
+ }
+ send().catch(()=>{})
+}
+function start(o){if(!confirmTarget(o))return;window.getSelection()?.removeAllRanges();targetStart(o);stopSample();prepareFlight(o);routes();resetCounts();if(!voyage)detail();g.resetTransform();g.clearRect(0,0,720,1280);makeLamps(o);lc.clearRect(0,0,720,1280);orb.hidden=true;lastFrame=-1;showing=o;pendingFlight=window.crypto?.randomUUID?.()||null;$('film').hidden=false;$('shell').inert=true;$('back').focus();vid.currentTime=0;motion(0);playVideo()}
 $('back').onclick=()=>{cancelAnimationFrame(timer);vid.pause();$('film').hidden=true;$('shell').inert=false;showing=null}
 $('sound').onclick=()=>{vid.muted=!vid.muted;controls()};$('play').onclick=()=>vid.paused?playVideo():vid.pause()
-vid.onplaying=()=>{controls();$('err').hidden=true};vid.onpause=vid.onended=controls
+vid.onplaying=()=>{controls();countLaunch();$('err').hidden=true};vid.onpause=vid.onended=controls
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&showing)$('back').click()})
 let lastFrame=-1
 function init(){let pref;try{pref=localStorage.getItem('skysbridge-language')}catch{}lang([params.get('lang'),pref,navigator.language.slice(0,2),'en'].find(x=>langs.includes(x)))}
