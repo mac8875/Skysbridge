@@ -469,6 +469,15 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 <section class="panel"><div id="typed"><label class="field" for="entry" data-t="8"></label><input id="entry" maxlength="32" autocomplete="off"></div>
 
 <style>
+#familyConfirm{padding:24px 18px;max-height:90dvh;overflow:auto;box-sizing:border-box}
+#familyConfirm label:not([hidden]){display:block;text-align:left;margin:14px 0;line-height:1.45}
+#familyConfirm label[hidden]{display:none!important}
+#familyConfirm select,#familyConfirm input:not([type=checkbox]),#familyPicker{box-sizing:border-box;display:block;width:100%;min-height:48px;margin:7px 0;padding:9px;border:1px solid #cfb277;border-radius:14px;background:#061929;color:#ffedce;font:16px Inter,sans-serif}
+#familyConfirm .familyCheck:not([hidden]){display:flex;flex-direction:row-reverse;align-items:center;justify-content:flex-end;gap:12px;min-height:44px}
+#familyConfirm input[type=checkbox]{flex:none;width:24px;height:24px;accent-color:#edcf96}
+#familyConfirm .familyInfo{font:15px/1.5 Inter,sans-serif;color:#d2dbe1;margin:18px 0}
+#familyConfirm button,#cards .familyAction{width:100%;height:auto;min-height:48px;white-space:normal;line-height:1.3;padding:11px 12px;margin:6px auto}
+#familyConfirm h2{overflow-wrap:anywhere}
 #shell #forWho{font:600 clamp(1.375rem,6.4vw,1.625rem)/1.22 var(--card-serif);text-wrap:balance;overflow-wrap:anywhere;color:#ffe2aa;text-align:center;margin:25px 0 18px}
 #shell :is(#destLabel,#otherLabel,#regionTitle){display:block;text-align:center;font:500 16px/1.45 Inter,sans-serif;color:#ffe2aa;margin:0 auto 10px}
 #shell #regionTitle{margin-top:24px}
@@ -612,7 +621,7 @@ function loadAlbum(){
  album()
 }
 function scopeChange(id){
- if(scope===id)return; $('choice').close()
+ if(scope===id)return; $('familyConfirm')?.close(); $('choice').close()
  if(scope!==null||id===null){
   if(showing)$('back').click()
   if($('detail').open)$('detail').close()
@@ -695,11 +704,11 @@ async function permittedChildren(db,uid){
  const {data:members,error:memberError}=await db.from("memorial_family_members").select("invite_id,owner_user_id").eq("member_user_id",uid).not("accepted_at","is",null);
  if(memberError)throw memberError;
  const byInvite=new Map((members||[]).map(m=>[m.invite_id,m.owner_user_id]));let invites=[];
- if(byInvite.size){const r=await db.from("memorial_family_invites").select("id,owner_user_id").in("id",[...byInvite.keys()]);if(r.error)throw r.error;invites=(r.data||[]).filter(i=>byInvite.get(i.id)===i.owner_user_id)}
+ if(byInvite.size){const r=await db.from("memorial_family_invites").select("id,owner_user_id,family_relationship").in("id",[...byInvite.keys()]);if(r.error)throw r.error;invites=(r.data||[]).filter(i=>byInvite.get(i.id)===i.owner_user_id)}
  const owners=[...new Set([uid,...invites.map(i=>i.owner_user_id)])];
  const [mem,legacy]=await Promise.all([db.from("memorials").select("id,user_id,child_name,star_style").in("user_id",owners).eq("archived",false).is("rejection_reason",null),db.from("stars").select("slug,created_by,child_name,name").in("created_by",owners)]);
  if(mem.error||legacy.error)throw Error("Memorial access could not be verified");
- return [...(mem.data||[]).map(m=>({id:"mem:"+m.id,owner:m.user_id,name:m.child_name,style:m.star_style})),...(legacy.data||[]).map(m=>({id:"legacy:"+m.slug,owner:m.created_by,name:m.child_name||m.name,style:m.slug==="sky"?"signature":"radiant"}))].filter(m=>m.name&&owners.includes(m.owner));
+ return [...(mem.data||[]).map(m=>({id:"mem:"+m.id,owner:m.user_id,name:m.child_name,style:m.star_style})),...(legacy.data||[]).map(m=>({id:"legacy:"+m.slug,owner:m.created_by,name:m.child_name||m.name,style:m.slug==="sky"?"signature":"radiant"}))].filter(m=>m.name&&owners.includes(m.owner)).map(a=>({...a,relationship:invites.find(i=>i.owner_user_id===a.owner)?.family_relationship}));
 }
 
 const targetMenu=$('destSelect'),guestName=$('destName'),dest=$('dest'),starText=$('destText')
@@ -917,7 +926,7 @@ function album(){for(let p of picks)if(!items.includes(p))picks.delete(p);
  add('strong',recipientOf(o)||o.author||o.name||T[31]);if(o.temporary)add('div',$('keepMode').options[1].textContent,'note');add('div',o.time?new Date(o.time).toLocaleDateString(locale,{dateStyle:'long'}):o.date,'note')
  if(o.message?.trim()||o.author?.trim())add('button',T[25],'link').onclick=()=>{$('again').hidden=false;$('remove').hidden=true;selected=o;del=false;$('remove').textContent=T[26];$('cardTitle').textContent=o.name||T[31];$('message').textContent=o.message||'';$('signature').textContent=o.author;$('detail').showModal()}
  add('button',T[11],'button outline').onclick=()=>start(o)
- if(!o.temporary&&o.starId&&activeStar()?.id===o.starId)add('button',fw(1),'link').onclick=()=>familyShare(o)
+ if(me&&scope===me&&!o.temporary&&starsForMe.some(a=>!o.starId||a.id===o.starId))add('button',ownShares.has(o.shareId)?fl(8):'♡ '+fl(11),'button outline familyAction').onclick=()=>ownShares.has(o.shareId)?family.scrollIntoView():familyShare(o)
  }updatePicks()}
 const saveBox=$('choice'),radios=saveBox.querySelectorAll('input')
 $('cancelChoice').onclick=()=>saveBox.close()
@@ -928,7 +937,7 @@ $('save').onclick=()=>{
  saveBox.querySelectorAll('label').forEach((l,i)=>{l.querySelector('b').textContent=$('keepMode').options[i].textContent;l.querySelector('small').textContent=word[i+1]})
  let share=$('shareFamily')
  if(!share){share=document.createElement('button');share.type='button';share.id='shareFamily';share.className='button outline';share.style.cssText='white-space:normal;height:auto;padding:10px;margin:10px auto';$('confirmChoice').before(share);share.onclick=()=>{radios[0].checked=true;$('confirmChoice').click();if(items[0]?.starId===activeStar()?.id&&items[0]?.shareId&&JSON.stringify({...items[0],time:undefined,shareId:undefined})===JSON.stringify({...state(),temporary:false}))familyShare(items[0])}}
- share.hidden=!activeStar();share.style.display=activeStar()?'inline-block':'none';share.textContent=fw(1)+' · '+city(region.value||localKey)
+ share.hidden=!activeStar();share.style.display=activeStar()?'inline-block':'none';share.textContent=fl(11)
  radios[0].checked=true;saveBox.showModal()
 }
 $('confirmChoice').onclick=()=>{if(!saveBox.open)return;$('keepMode').selectedIndex=radios[1].checked?1:0;saveBox.close();let o=state();o.temporary=$('keepMode').value==='session';let id=JSON.stringify(o);if(id===last){$('status').textContent=T[29];return}o.time=Date.now();o.shareId=crypto.randomUUID();if(store([o,...items])){last=id;album();$('status').textContent=T[28];$('album').scrollIntoView()}}
@@ -1710,11 +1719,15 @@ fr:['Nos lanternes en famille','Partager en famille','Partager le message, la si
 pt:['Lanternas da família','Partilhar com a família','Partilhar a mensagem, a assinatura e o local de partida com a família desta estrela?','Parar de partilhar','Selecionar todas','Lançar em conjunto','Aguardar o lançamento conjunto','Cancelar','Atualizar','Tentar novamente','Ainda sem lanternas partilhadas','Partilhar com','Só eu','Partida em']}
 const fw=i=>familyWords[locale][i],family=document.createElement('section')
 family.className='cw-card collection';family.style.textAlign='center';family.hidden=true;$('album').before(family)
-let familyKey='',generation=0,flightPlaces=[]
+let familyKey='',generation=0,flightPlaces=[],ownShares=new Set()
 function familyReset(force=false){
- const key=me&&scope===me&&activeStar()?me+activeStar().id+locale:''
+ const old=familyPicker.value
+ familyPicker.id='familyPicker';familyPicker.setAttribute('aria-label',fw(0))
+ familyPicker.replaceChildren(...starsForMe.map((a,i)=>new Option(a.name+(starsForMe.filter(v=>v.name===a.name).length>1?' · '+(i+1):''),a.id)))
+ familyPicker.value=starsForMe.some(a=>a.id===old)?old:activeStar()?.id||starsForMe[0]?.id||''
+ const key=me&&scope===me&&familyStar()?me+familyStar().id+locale:''
  if(!force&&key===familyKey)return
- generation++;familyKey=key;family.replaceChildren();family.hidden=!key
+ generation++;familyKey=key;ownShares.clear();family.replaceChildren();family.hidden=!key
  family.style.display=key?'block':'none';if(key)familyLoad()
 }
 function city(z){return z==='Europe/Vienna'&&locale==='de'?'Wien':String(z||'').split('/').pop().replaceAll('_',' ')}
@@ -1723,16 +1736,91 @@ function familyNode(parent,tag,text,action){
  if(action){n.type='button';n.className='button outline';n.onclick=action;n.style.cssText='height:auto;white-space:normal;margin:6px 3px;max-width:97%;padding:10px 14px'}
  parent.append(n);return n
 }
-async function familyShare(o){
- if(!activeStar()||o.starId!==activeStar().id)return
- const zone=o.zone||region.value||localKey||''
- if(!confirm(fw(2)+'\n'+activeStar().name+' · '+city(zone)+'\n'+o.message))return
- if(!o.shareId){o.shareId=crypto.randomUUID();try{localStorage.setItem(k+scope,JSON.stringify(items.filter(z=>!z.temporary)))}catch{delete o.shareId;alert(fw(9));return}}
- await familyLoad('share',[o.shareId],{name:o.name,paths:o.paths,message:o.message,author:o.author,zone})
- family.scrollIntoView()
+const familyLabels={
+de:['Eine Laterne für','Von','Von wem ist die Laterne?','Bitte auswählen','Eigene Bezeichnung','Persönliche Karte mit Unterschrift teilen','Startort anzeigen','Abbrechen','Bereits im Familienalbum','Nur die bestätigte Familie dieses Sterns kann die Laterne sehen.','Meine Familie','Mit meiner Familie teilen'],
+en:['A lantern for','From','Who made this lantern?','Please choose','Custom name','Share the personal card and signature','Show starting place','Cancel','Already in the family album','Only this star’s confirmed family can see the lantern.','My family','Share with my family'],
+es:['Un farol para','De','¿Quién hizo el farol?','Elige una opción','Otro nombre','Compartir la tarjeta personal con la firma','Mostrar lugar de salida','Cancelar','Ya está en el álbum familiar','Solo los familiares confirmados de esta estrella podrán ver el farol.','Mi familia','Compartir con mi familia'],
+fr:['Une lanterne pour','De la part de','Qui a créé cette lanterne ?','Choisir','Autre nom','Partager la carte personnelle et la signature','Afficher le lieu de départ','Annuler','Déjà dans l’album familial','Seuls les proches confirmés de cette étoile pourront voir la lanterne.','Ma famille','Partager avec ma famille'],
+pt:['Uma lanterna para','De','Quem criou a lanterna?','Selecione','Outro nome','Compartilhar o cartão pessoal com a assinatura','Mostrar local de partida','Cancelar','Já está no álbum da família','Apenas os familiares confirmados desta estrela poderão ver a lanterna.','Minha família','Compartilhar com minha família']
+}
+const fl=i=>familyLabels[locale][i]
+const roleNames={"de": {"mother": "Mama", "father": "Papa", "grandmother": "Oma", "grandfather": "Opa", "greatgrandmother": "Uroma", "greatgrandfather": "Uropa", "sister": "Schwester", "brother": "Bruder", "aunt": "Tante", "uncle": "Onkel", "greataunt": "Großtante", "greatuncle": "Großonkel", "female_cousin": "Cousine", "male_cousin": "Cousin", "godmother": "Patentante", "godfather": "Patenonkel", "stepmother": "Stiefmama", "stepfather": "Stiefpapa", "halfsister": "Halbschwester", "halfbrother": "Halbbruder", "stepsister": "Stiefschwester", "stepbrother": "Stiefbruder", "fostermother": "Pflegemama", "fosterfather": "Pflegepapa", "female_friend": "Freundin", "male_friend": "Freund", "mommy": "Mami", "daddy": "Papi", "granny": "Omi", "granddad": "Opi", "little_sister": "Schwesterchen", "little_brother": "Brüderchen", "big_sister": "Große Schwester", "big_brother": "Großer Bruder", "twin_sister": "Zwillingsschwester", "twin_brother": "Zwillingsbruder", "best_female_friend": "Beste Freundin", "best_male_friend": "Bester Freund", "other": "Andere nahestehende Person"}, "en": {"mother": "Mom", "father": "Dad", "grandmother": "Grandma", "grandfather": "Grandpa", "greatgrandmother": "Great-Grandma", "greatgrandfather": "Great-Grandpa", "sister": "Sister", "brother": "Brother", "aunt": "Aunt", "uncle": "Uncle", "greataunt": "Great-Aunt", "greatuncle": "Great-Uncle", "female_cousin": "Cousin", "male_cousin": "Cousin", "godmother": "Godmother", "godfather": "Godfather", "stepmother": "Stepmom", "stepfather": "Stepdad", "halfsister": "Half-Sister", "halfbrother": "Half-Brother", "stepsister": "Stepsister", "stepbrother": "Stepbrother", "fostermother": "Foster Mom", "fosterfather": "Foster Dad", "female_friend": "Friend", "male_friend": "Friend", "mommy": "Mommy", "daddy": "Daddy", "granny": "Granny", "granddad": "Granddad", "little_sister": "Little sister", "little_brother": "Little brother", "big_sister": "Big sister", "big_brother": "Big brother", "twin_sister": "Twin sister", "twin_brother": "Twin brother", "best_female_friend": "Best friend", "best_male_friend": "Best friend", "other": "Other loved one"}, "es": {"mother": "Mamá", "father": "Papá", "grandmother": "Abuela", "grandfather": "Abuelo", "greatgrandmother": "Bisabuela", "greatgrandfather": "Bisabuelo", "sister": "Hermana", "brother": "Hermano", "aunt": "Tía", "uncle": "Tío", "greataunt": "Tía abuela", "greatuncle": "Tío abuelo", "female_cousin": "Prima", "male_cousin": "Primo", "godmother": "Madrina", "godfather": "Padrino", "stepmother": "Madrastra", "stepfather": "Padrastro", "halfsister": "Media hermana", "halfbrother": "Medio hermano", "stepsister": "Hermanastra", "stepbrother": "Hermanastro", "fostermother": "Mamá de acogida", "fosterfather": "Papá de acogida", "female_friend": "Amiga", "male_friend": "Amigo", "mommy": "Mamita", "daddy": "Papito", "granny": "Abuelita", "granddad": "Abuelito", "little_sister": "Hermanita", "little_brother": "Hermanito", "big_sister": "Hermana mayor", "big_brother": "Hermano mayor", "twin_sister": "Hermana gemela", "twin_brother": "Hermano gemelo", "best_female_friend": "Mejor amiga", "best_male_friend": "Mejor amigo", "other": "Otra persona cercana"}, "fr": {"mother": "Maman", "father": "Papa", "grandmother": "Mamie", "grandfather": "Papi", "greatgrandmother": "Arrière-grand-mère", "greatgrandfather": "Arrière-grand-père", "sister": "Sœur", "brother": "Frère", "aunt": "Tante", "uncle": "Oncle", "greataunt": "Grand-tante", "greatuncle": "Grand-oncle", "female_cousin": "Cousine", "male_cousin": "Cousin", "godmother": "Marraine", "godfather": "Parrain", "stepmother": "Belle-maman", "stepfather": "Beau-papa", "halfsister": "Demi-sœur", "halfbrother": "Demi-frère", "stepsister": "Quasi-sœur", "stepbrother": "Quasi-frère", "fostermother": "Maman d’accueil", "fosterfather": "Papa d’accueil", "female_friend": "Amie", "male_friend": "Ami", "mommy": "Mamounette", "daddy": "Papounet", "granny": "Mémé", "granddad": "Pépé", "little_sister": "Petite sœur", "little_brother": "Petit frère", "big_sister": "Grande sœur", "big_brother": "Grand frère", "twin_sister": "Sœur jumelle", "twin_brother": "Frère jumeau", "best_female_friend": "Meilleure amie", "best_male_friend": "Meilleur ami", "other": "Autre personne proche"}, "pt": {"mother": "Mãe", "father": "Pai", "grandmother": "Avó", "grandfather": "Avô", "greatgrandmother": "Bisavó", "greatgrandfather": "Bisavô", "sister": "Irmã", "brother": "Irmão", "aunt": "Tia", "uncle": "Tio", "greataunt": "Tia-avó", "greatuncle": "Tio-avô", "female_cousin": "Prima", "male_cousin": "Primo", "godmother": "Madrinha", "godfather": "Padrinho", "stepmother": "Madrasta", "stepfather": "Padrasto", "halfsister": "Meia-irmã", "halfbrother": "Meio-irmão", "stepsister": "Irmã de coração", "stepbrother": "Irmão de coração", "fostermother": "Mãe de acolhimento", "fosterfather": "Pai de acolhimento", "female_friend": "Amiga", "male_friend": "Amigo", "mommy": "Mãezinha", "daddy": "Paizinho", "granny": "Avozinha", "granddad": "Avozinho", "little_sister": "Irmãzinha", "little_brother": "Irmãozinho", "big_sister": "Irmã mais velha", "big_brother": "Irmão mais velho", "twin_sister": "Irmã gêmea", "twin_brother": "Irmão gêmeo", "best_female_friend": "Melhor amiga", "best_male_friend": "Melhor amigo", "other": "Outra pessoa querida"}}
+const familyPicker=document.createElement('select')
+familyPicker.onchange=()=>familyReset(true)
+function familyStar(){return starsForMe.find(a=>a.id===familyPicker.value)}
+function byline(b){
+ const who=Object.hasOwn(roleNames[locale],b.roleCode)?roleNames[locale][b.roleCode]:b.creatorLabel||b.author
+ return who?fl(1)+' '+who:''
+}
+function familyShare(o){
+ if(!me||scope!==me||!items.includes(o))return; if(ownShares.has(o.shareId)){family.scrollIntoView();return}
+ const account=me,allowed=starsForMe.filter(a=>!o.starId||a.id===o.starId)
+ if(!allowed.length)return
+ const dlg=document.createElement('dialog');dlg.id='familyConfirm';document.body.append(dlg)
+ dlg.onclose=()=>dlg.remove()
+ const form=familyNode(dlg,'form','')
+ const head=familyNode(form,'h2',fl(0));head.id='shareHeading';dlg.setAttribute('aria-labelledby',head.id)
+ const field=(tag,title)=>{const label=familyNode(form,'label',title),input=familyNode(label,tag,'');return input}
+ const pick=field('select',recipientCopy[locale][1]);pick.required=true
+ pick.add(new Option(fl(3),''))
+ for(const a of allowed)pick.add(new Option(a.name+(allowed.filter(x=>x.name===a.name).length>1?' · '+targetWords[locale][a.owner===me?4:3]+' '+(allowed.indexOf(a)+1):''),a.id))
+ pick.value=o.starId||'';pick.parentNode.hidden=!!o.starId
+ const role=field('select',fl(2));role.required=true;role.add(new Option(fl(3),''))
+ for(const [id,label] of Object.entries(roleNames[locale]))if(id!=='other')role.add(new Option(label,id))
+ role.add(new Option(fl(4),'other'))
+ const custom=field('input',fl(4));custom.maxLength=40;custom.pattern='.*\\S.*'
+ role.onchange=()=>{custom.parentNode.hidden=role.value!=='other';custom.required=!custom.parentNode.hidden}
+ pick.onchange=()=>{
+  const a=allowed.find(v=>v.id===pick.value)
+  head.textContent=fl(0)+' '+(a?.name||o.recipient||'…')
+  let preferred=a?.relationship
+  if(a?.owner===account)try{preferred=JSON.parse(localStorage.getItem('sb-family-welcome-v1:'+account)||'{}').ownRole}catch{}
+  role.value=Object.hasOwn(roleNames[locale],preferred)&&preferred!=='other'?preferred:''
+  custom.value='';role.onchange()
+ }
+ pick.onchange()
+ const check=(text,available)=>{const n=field('input',text);n.type='checkbox';n.parentNode.className='familyCheck';n.parentNode.hidden=!available;return n}
+ const card=check(fl(5),o.message||o.author),place=check(fl(6)+' · '+city(o.zone),o.zone&&zones[o.zone])
+ familyNode(form,'div',fl(9)).className='familyInfo'
+ const status=familyNode(form,'div','');status.setAttribute('role','status')
+ const ok=familyNode(form,'button',fl(11));ok.type='submit';ok.className='button button-gold'
+ const cancel=familyNode(form,'button',fl(7),()=>dlg.close())
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  const star=starsForMe.find(a=>a.id===pick.value&&allowed.some(v=>v.id===a.id))
+  if(!star||account!==me||account!==scope||!items.includes(o)||ok.disabled)return
+  const creatorLabel=role.value==='other'?custom.value.trim():roleNames[locale][role.value]
+  if(!creatorLabel)return
+  const body={name:o.name,paths:o.paths,roleCode:role.value==='other'?'':role.value,creatorLabel,
+   author:card.checked?o.author||'':'',message:card.checked?o.message||'':'',zone:place.checked?o.zone:'',savedAt:o.time||null}
+  ok.disabled=cancel.disabled=true;dlg.oncancel=e=>e.preventDefault()
+  try{
+   if(o.shareId){
+    const prior=await dbStars.rpc('family_lights_v1',{target:star.id,action:'list',chosen:null,payload:null})
+    if(prior.error||account!==me||account!==scope||!dlg.open)throw Error()
+    if(prior.data?.rows?.some(r=>r.id===o.shareId&&r.mine)){
+     dlg.close();familyPicker.value=star.id;familyReset(true);family.scrollIntoView();return
+    }
+   }
+   if(!o.shareId){
+    o.shareId=crypto.randomUUID()
+    try{(o.temporary?sessionStorage:localStorage).setItem(k+scope+(o.temporary?':temp':''),JSON.stringify(items.filter(v=>!!v.temporary===!!o.temporary)))}
+    catch(err){delete o.shareId;throw err}
+   }
+   const {data,error}=await dbStars.rpc('family_lights_v1',{target:star.id,action:'share',chosen:[o.shareId],payload:body})
+   if(account!==me||account!==scope||!dlg.open)return
+   const shared=data?.rows?.find(r=>r.id===o.shareId&&r.mine)
+   if(error||!shared)throw Error()
+   dlg.close();familyPicker.value=star.id;familyReset(true);family.scrollIntoView()
+  }catch{status.textContent=fw(9);ok.disabled=cancel.disabled=false;dlg.oncancel=null}
+ }
+ dlg.showModal()
+}
+function forFlight(b,star){
+ return {name:b.name,paths:b.paths,hand:b.paths.length>0,zone:b.zone||'',starId:star.id,familyFlight:true}
 }
 async function familyLoad(action='list',chosen=null,payload=null){
- const star=activeStar(),ticket=++generation
+ const star=familyStar(),ticket=++generation
  if(!star||!familyKey)return
  
  try{
@@ -1741,22 +1829,30 @@ async function familyLoad(action='list',chosen=null,payload=null){
  if(error)throw error
  
  family.replaceChildren()
- familyNode(family,'h2',fw(0)+' · '+star.name)
+ familyNode(family,'h2',fw(0)+' · '+star.name);if(starsForMe.length>1)family.append(familyPicker)
  const rows=data.rows.filter(({body:b})=>b&&['name','message','author'].every(k=>typeof b[k]==='string')&&Array.isArray(b.paths)&&b.paths.every(p=>Array.isArray(p)&&p.length&&p.every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite))))
+ ownShares=new Set(rows.filter(r=>r.mine).map(r=>r.id));album()
  const picksHere=new Map()
  if(!rows.length)familyNode(family,'p',fw(10))
  for(const {id,body:b,mine} of rows){
  const row=familyNode(family,'div','');row.style.cssText='border-top:1px solid #dabc7455;padding:14px;overflow-wrap:anywhere'
  const l=familyNode(row,'label',''),box=familyNode(l,'input','');box.type='checkbox';box.style.cssText='width:20px;height:20px;accent-color:#e2bd76'
  picksHere.set(id,box)
- l.append(' '+[b.author,city(b.zone),b.name].filter(Boolean).join(' · '))
- if(b.paths.length){const cv=familyNode(row,'canvas','');cv.width=450;cv.height=350;cv.style.cssText='display:block;width:115px;margin:auto';const ctx=cv.getContext('2d');ctx.setTransform(1.75,0,0,1.75,-405,-700);paintPanel(ctx,b)}
- if(b.message)familyNode(row,'p',b.message)
+ l.append(' '+fl(0)+' '+star.name)
+ if(byline(b))familyNode(row,'div',byline(b)).style.cssText='font:600 24px/1.4 var(--card-serif);color:#ffe0a2;margin:8px 0'
+ const info=[Number.isFinite(b.savedAt)?new Date(b.savedAt).toLocaleDateString(locale,{dateStyle:'long'}):'',city(b.zone)].filter(Boolean).join(' · ')
+ if(info)familyNode(row,'div',info).className='note'
+ if(b.paths.length||b.name){const cv=familyNode(row,'canvas','');cv.width=450;cv.height=350;cv.style.cssText='display:block;width:min(220px,100%);border-radius:14px;margin:14px auto';const ctx=cv.getContext('2d');ctx.setTransform(1.75,0,0,1.75,-405,-700);paintPanel(ctx,b)}
+ if(b.message||b.author)familyNode(row,'button',T[25],()=>{
+  del=false;selected=null;$('remove').hidden=true;$('again').hidden=true
+  $('cardTitle').textContent=fl(0)+' '+star.name;$('message').textContent=b.message;$('signature').textContent=b.author;$('detail').showModal()
+ })
+ familyNode(row,'button',T[11],()=>start(forFlight(b,star)))
  if(mine)familyNode(row,'button',fw(3),()=>{if(confirm(fw(3)+'?'))familyLoad('remove',[id])})
  }
  if(rows.length){
  familyNode(family,'button',fw(4),()=>{for(const box of picksHere.values())box.checked=true})
- familyNode(family,'button',fw(5),()=>{const ids=[...picksHere].filter(x=>x[1].checked).map(x=>x[0]);if(ids.length){start(rows.filter(r=>ids.includes(r.id)).map(r=>({...r.body,starId:star.id,familyFlight:true})))}else alert(fw(4))})
+ familyNode(family,'button',fw(5),()=>{const ids=[...picksHere].filter(x=>x[1].checked).map(x=>x[0]);if(ids.length){start(rows.filter(r=>ids.includes(r.id)).map(r=>forFlight(r.body,star)))}else alert(fw(4))})
  }
  familyNode(family,'button',fw(8),()=>familyReset(true))
  }catch{if(ticket===generation){family.replaceChildren();familyNode(family,'button',fw(9),()=>familyReset(true))}}
