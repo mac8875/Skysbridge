@@ -98,7 +98,25 @@
   #lichtkarte h2 span.light-word {color:LinkText!important;-webkit-text-fill-color:currentColor!important}
 }
 </style>
-</head>
+<style>#sb-announcements{display:grid;grid-auto-rows:1fr;grid-template-columns:minmax(0,1fr)}
+#sb-announcements > aside:is(#sb-launch,.android-beta-banner){
+ background:#071522fa!important;box-sizing:border-box;min-height:54px;border-bottom:1px solid #e8cc9159;
+}
+#sb-announcements .android-beta-banner{padding:7px 54px}
+#sb-announcements .android-beta-banner__content{min-width:0;row-gap:5px}
+#sb-announcements .android-beta-banner__link{max-width:100%;white-space:normal;text-align:center}
+#sb-announcements > aside:is(#sb-launch,.android-beta-banner) > button{
+ position:absolute;right:6px;top:50%;transform:translateY(-50%);width:44px;height:44px;
+ background:transparent!important;border:0!important;border-radius:0;box-shadow:none!important;
+}
+#sb-announcements > aside:is(#sb-launch,.android-beta-banner) > button::before{
+ content:"";position:absolute;inset:10px;width:24px;height:24px;mask:none;
+ background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5L19 19M19 5L5 19' stroke='%23e8cc91' stroke-width='1.65' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+@media(max-width:600px){
+ #sb-announcements > aside.android-beta-banner{padding-inline:14px 48px}
+ #sb-announcements #sb-launch{grid-template-columns:14px minmax(0,1fr) 48px}
+}</style></head>
 <body>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Skysbridge home">
@@ -414,6 +432,17 @@
   <script src="js/family-candles.js?v=1250"></script>
   <script src="js/language-switch.js?v=84"></script>
   <script src="js/platform-ui.js?v=1232"></script>
+<script>(()=>{function groupNotices(){
+ const support=document.getElementById('sb-launch');
+ if(!support)return;
+ const beta=document.querySelector('aside.android-beta-banner');
+ const notices=document.createElement('div');
+ notices.id='sb-announcements';
+ support.before(notices);
+ if(beta)notices.append(beta);
+ notices.append(support);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',groupNotices,{once:true});else groupNotices();})()</script>
   <script src="js/app-intro.js?v=18"></script>
   <script src="js/sky-map.js?v=16"></script>
   <script src="js/map-fullscreen.js?v=8"></script>
