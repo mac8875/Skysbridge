@@ -465,6 +465,118 @@
   ]
 };
 
+  function cardVisit(ctx,room,box,notify){
+    const names={
+      de:['Schön, dass du da bist','ist auch gerade bei mir.','sind auch gerade bei mir.','war gerade bei mir.','waren gerade bei mir.','Gerade bei','Für die Familie sichtbar','Meine Anwesenheit verbergen','Deine Familie sieht deinen Namen während dieses Besuchs und bis zu 15 Minuten danach.','So sieht dich deine Familie','Jetzt sichtbar sein','Abbrechen','Verbindung unterbrochen. Bitte erneut versuchen.'],
+      en:['I’m glad you’re here','is here with me too.','are here with me too.','was just here with me.','were just here with me.','Here with','Visible to family','Hide my presence','Your family can see your name during this visit and for up to 15 minutes afterwards.','Name shown to your family','Show my presence','Cancel','Connection lost. Please try again.'],
+      es:['Me alegra que estés aquí','también está conmigo.','también están conmigo.','acaba de estar conmigo.','acaban de estar conmigo.','Ahora con','Visible para la familia','Ocultar mi presencia','Tu familia verá tu nombre durante esta visita y hasta 15 minutos después.','Nombre que verá tu familia','Mostrar mi presencia','Cancelar','Se perdió la conexión. Inténtalo de nuevo.'],
+      fr:['Ça me fait plaisir de te voir','est aussi là avec moi.','sont aussi là avec moi.','vient de passer me voir.','viennent de passer me voir.','En ce moment avec','Visible pour la famille','Masquer ma présence','Votre famille verra votre nom pendant cette visite et jusqu’à 15 minutes après.','Nom visible par votre famille','Afficher ma présence','Annuler','Connexion interrompue. Veuillez réessayer.'],
+      pt:['Que bom que você está aqui','também está aqui comigo.','também estão aqui comigo.','acabou de me visitar.','acabaram de me visitar.','Agora com','Visível para a família','Ocultar minha presença','Sua família verá seu nome durante esta visita e por até 15 minutos depois.','Nome que a família verá','Mostrar minha presença','Cancelar','Conexão interrompida. Tente novamente.']
+    }
+    const code=lang(),w=names[code]||names.en
+    const add=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
+    const root=add(box,'section');root.className='sb-visit';root.style.cssText='text-align:center;padding:4px 0;overflow-wrap:anywhere'
+    const hello=add(root,'div'),now=add(root,'div'),action=add(root,'button'),err=add(root,'div')
+    const gold='font:600 22px/1.28 "Cormorant Garamond",Georgia,serif;color:#f4d99f;white-space:pre-line;'
+    hello.style.cssText=gold+'transition:opacity .6s ease';now.style.cssText=gold+'font-size:20px'
+    hello.setAttribute('role','status');now.setAttribute('aria-live','polite');hello.hidden=now.hidden=action.hidden=true
+    action.type='button';action.style.cssText='background:transparent;border:1px solid #bea473;border-radius:26px;min-height:44px;max-width:100%;padding:9px 15px;margin-top:8px;color:#ffe2ad;font:500 15px/1.4 Inter,sans-serif;white-space:normal'
+    const session=crypto.randomUUID(),me=ctx.userId
+    let opted=false,closed=false,shown=false,hidden=false,serial=Promise.resolve(),name='',timer,fade,drop,dialog,busy=false
+    const current=()=>!closed&&isCurrent(ctx)&&box.isConnected&&!document.hidden&&!hidden
+    const rpc=async(op,label)=>{
+      const {data,error}=await ctx.db.rpc('sb_card_visit',{room_key_in:room,operation:op,session_in:session,label_in:label||null})
+      if(error||!data)throw Error()
+      return data
+    }
+    function draw(data){
+      const people=data.people||[],others=people.filter(p=>!p.mine),live=others.filter(p=>p.live)
+      let suggested=data.owner?window.SkysbridgeFamilyWelcome?.candleTitle?.(me,room==='sb-live:sky'):null
+      const role=data.owner?suggested?.key:data.role
+      const mine=people.find(p=>p.mine&&p.live)
+      if(!name)name=suggested?.title||(role&&role!=='other'&&Object.hasOwn(roles(),role)?roles()[role]:'')
+      if(!shown){
+        shown=true
+        const list=live.length?live:others
+        const group=list.length?new Intl.ListFormat(code,{type:'conjunction'}).format(list.map(p=>p.label))+' '+w[(live.length?1:3)+(list.length>1?1:0)]:''
+        hello.textContent=w[0]+(name?', '+name:'')+'. ♡'+(group?'\n'+group:'')
+        hello.hidden=false
+        fade=setTimeout(()=>hello.style.opacity='0',7400);drop=setTimeout(()=>hello.hidden=true,8000)
+      }
+      now.hidden=!live.length
+      now.textContent=live.length?w[5]+' '+data.child+'\n♡ '+people.filter(p=>p.live).map(p=>p.label).join(' · '):''
+      action.hidden=false;action.textContent=opted||mine?w[7]:w[10]
+      action.dataset.active=opted||mine?'yes':'no'
+      err.textContent=''
+    }
+    function queue(op,label){
+      const run=async()=>{
+        if(op==='leave'&&!opted)return
+        if(!current()&&op!=='leave'&&op!=='off')return
+        try{
+          const data=await rpc(op,label)
+          if(op==='join') {opted=true;name=label}
+          if(op==='off')opted=false
+          if(op!=='beat'&&op!=='read')notify()
+          if(!current())return
+          if(op==='off'){
+            hello.hidden=true;now.hidden=true;action.dataset.active='no';action.textContent=w[10];err.textContent=''
+            const updated=await rpc('read');if(current())draw(updated);return
+          }
+          if(op==='leave')return
+          if(op==='beat'&&!data.people?.some(p=>p.mine&&p.live))opted=false
+          draw(data)
+        }catch{
+          if(!current())return
+          hello.hidden=now.hidden=true
+          err.textContent=w[12]
+        }
+      }
+      serial=serial.then(run,run);return serial
+    }
+    async function change(op,label){
+      if(busy)return
+      busy=true;action.disabled=true
+      try{await queue(op,label)}finally{busy=false;action.disabled=false}
+    }
+    action.onclick=()=>{
+      if(action.dataset.active==='yes')return change('off')
+      if(dialog?.open)return
+      const d=dialog=add(root,'dialog')
+      d.style.cssText='box-sizing:border-box;background:#091c2c;color:#fff0d5;padding:22px;width:min(92vw,390px);max-height:90dvh;overflow:auto;border-radius:20px;border:1px solid #bca474;text-align:center;margin:auto;font:16px/1.45 Inter,sans-serif'
+      d.setAttribute('aria-label',w[6]);d.onclose=()=>d.remove()
+      const f=add(d,'form');add(f,'div',w[6]).style.cssText=gold
+      add(f,'p',w[8]);const input=add(add(f,'label',w[9]),'input')
+      input.required=true;input.maxLength=40;input.value=name;input.autocomplete='off'
+      input.style.cssText=action.style.cssText+';width:100%;color:white;box-sizing:border-box;text-align:center'
+      const yes=add(f,'button',w[10]),no=add(f,'button',w[11])
+      yes.style.cssText=action.style.cssText+';background:#f5d48a;color:#091c2c;width:100%';no.style.cssText=action.style.cssText
+      no.type='button';no.onclick=()=>d.close()
+      f.onsubmit=e=>{e.preventDefault();const value=cleanTitle(input.value);if(!value)return input.focus();d.close();change('join',value)}
+      d.showModal()
+    }
+    function pause(){
+      if(hidden)return;hidden=true;clearInterval(timer);hello.hidden=now.hidden=true
+      if(dialog?.open)dialog.close()
+      queue('leave')
+    }
+    function resume(){
+      if(closed||document.hidden)return
+      hidden=false;clearInterval(timer)
+      queue(opted?'join':'read',name)
+      timer=setInterval(()=>{if(current()&&!busy)queue(opted?'beat':'read')},8000)
+    }
+    function visibility(){document.hidden?pause():resume()}
+    document.addEventListener('visibilitychange',visibility)
+    window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume)
+    resume()
+    let debounce
+    return {update(){clearTimeout(debounce);debounce=setTimeout(()=>{if(current())queue('read')},300)},
+      close(){if(closed)return;pause();closed=true;clearTimeout(debounce);clearTimeout(fade);clearTimeout(drop)
+        document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pause);window.removeEventListener('pageshow',resume)
+        root.remove()}}
+  }
+
   function connectFamily(ctx) {
     const {card,db,userId,target} = ctx;
     const controls = card.querySelector(".memorial-greeting-controls");
@@ -472,14 +584,17 @@
     const room = "sb-live:" + (target.p_memorial_id || target.p_star_slug);
     const [title,notice,local] = liveLabels[document.documentElement.lang.slice(0,2)] || liveLabels.en;
     const label=document.createElement("div");
-    label.setAttribute("role","status");
+    label.setAttribute("aria-label",title);
     label.style.cssText="max-width:32em;margin:8px auto;text-align:center;font:inherit;font-size:16px;line-height:1.4";
     const caption = document.createElement("small");
-    caption.style.display = "block";
+    caption.style.display = "block";caption.setAttribute("role","status");
     label.append(title,caption);
     controls.after(label);
     label.style.gridColumn = "1 / -1";
     let channel, pending=null, ready = false, receiving = false, last = 0;
+    const visit=cardVisit(ctx,room,label,()=>{
+      if(ready&&channel)channel.send({type:'broadcast',event:'visit-update',payload:{}}).catch(()=>{})
+    })
     const effects = new Map();
     for (const el of controls.querySelectorAll("[data-greeting],[data-seasonal]")) {
       const name = el.dataset.greeting || el.dataset.seasonal;
@@ -505,6 +620,7 @@
       if (channel) return;
       const ch = db.channel(room,{config:{private:true,broadcast:{self:false}}});
       channel = ch;
+      ch.on("broadcast",{event:"visit-update"},()=>{if(channel===ch&&valid())visit.update()})
       ch.on("broadcast",{event:"gesture"},({payload})=>{
         if (channel !== ch || !ready || !valid() || Date.now()-last < 350) return;
         last = Date.now();
@@ -532,7 +648,7 @@
       if (session?.user?.id !== userId) ctx.disconnectLive?.();
     });
     ctx.disconnectLive = ()=>{
-      events.abort();
+      visit.close();events.abort();
       observer.disconnect();
       auth.data.subscription.unsubscribe();
       label.remove();
