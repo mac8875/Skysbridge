@@ -3,6 +3,7 @@ import { readFileSync, writeFileSync, readdirSync, unlinkSync, existsSync } from
 import { join } from "node:path";
 const root = process.argv[2] || ".";
 const archived = {
+  "new-year.html": "index.html#stars",
   "christmas.html": "index.html#stars",
   "christmas-without-my-child.html": "child-loss-memorial.html",
   "weihnachten-ohne-mein-kind.html": "sternenkind-kindsverlust.html",
@@ -20,7 +21,10 @@ function transforms(archived) {
       const lang=(s.match(/<html\b[^>]*\blang=["']([a-z]{2})/i)?.[1]||"en").toLowerCase();
       const locale=["en","de","es","fr","pt"].includes(lang)?lang:"en";
       const footerTitle="Sky’s Light",url="skys-light.html?lang="+locale;
-      let result=s.replace(new RegExp(anchor,"gi"),match=>match.replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+url+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+footerTitle+'</a>')).replace(script,"");
+      const cleaned=s.replace(/<div data-new-year-link\b[^>]*>[\s\S]*?<\/div>/gi,"")
+        .replace(/<p>\s*<a data-new-year-article\b[^>]*>[\s\S]*?<\/a>\s*<\/p>/gi,"")
+        .replace(/<a class="sb-new-year"[^>]*>[\s\S]*?<\/a>/gi,"");
+      let result=cleaned.replace(new RegExp(anchor,"gi"),match=>match.replace(/\bhref\s*=\s*["'][^"']*["']/i,'href="'+url+'"').replace(/>[\s\S]*?<\/a\s*>$/i,'>'+footerTitle+'</a>')).replace(script,"");
       return result;
     },
     sitemap(s) { return s.replace(/<url>[\s\S]*?<\/url>\s*/g,part=>new RegExp(`<loc>https:\\/\\/skysbridge\\.org\\/(?:${names})<\\/loc>`,"i").test(part)?"":part); }
@@ -33,11 +37,10 @@ for (const file of readdirSync(root).filter(name=>name.endsWith(".html"))) {
   const before=readFileSync(full,"utf8"), after=t.html(before,file);
   if (before!==after) writeFileSync(full,after);
 }
-if (!existsSync(join(root,"new-year.html"))) throw Error("Missing New Year page");
 const sitemap=join(root,"sitemap.xml");
 if (existsSync(sitemap)) writeFileSync(sitemap,t.sitemap(readFileSync(sitemap,"utf8")));
 const redirects = [];
-for (const route of ["christmas.html","christmas"]) {
+for (const route of ["christmas.html","christmas","new-year.html","new-year"]) {
   for (const lang of ["de","es","fr","pt"]) redirects.push(`/${route} lang=${lang} /index-${lang}.html#stars 302!`);
 }
 for (const [old,target] of Object.entries(archived)) {
@@ -48,4 +51,4 @@ const markerStart="# BEGIN retired seasonal pages",markerEnd="# END retired seas
 const previous=existsSync(redirectsFile)?readFileSync(redirectsFile,"utf8"):"";
 const remainder=previous.replace(/# BEGIN retired seasonal pages[\s\S]*?# END retired seasonal pages\n?/g,"");
 writeFileSync(redirectsFile,[markerStart,...redirects,markerEnd,remainder].join("\n"));
-console.log("Website Christmas retired; Sky’s Light links enabled.");
+console.log("Website seasonal pages retired; Sky’s Light links enabled.");
