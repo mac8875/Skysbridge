@@ -26,6 +26,6 @@
 .leo-map polyline{stroke:rgba(244,215,146,.55);stroke-width:.54;vector-effect:non-scaling-stroke}
 .leo-map circle{fill:#fffae6;filter:none}
 #memorialGrid::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,#03091eb8,transparent 42%),url(../assets/sky-v6/galaxy.jpg) 50% 55%/cover no-repeat;opacity:.265;filter:saturate(.32);animation:none;transform:none;z-index:0}
-#memorialGrid{background:linear-gradient(160deg,#020408,#050b12,#010305);transform-style:flat;perspective:none}
+#memorialGrid{background:radial-gradient(ellipse at 45% 65%,#0b2040 0%,#06132b 55%,#020818 100%);transform-style:flat;perspective:none}
 #memorialGrid .comet-flight{backface-visibility:hidden;contain:strict}
 #memorialGrid.flying *:not(.comet-flight),#memorialGrid.flying *::before,#memorialGrid.flying *::after{animation-play-state:paused!important} #memorialGrid .sky-three-d-layer{will-change:transform}</style>
