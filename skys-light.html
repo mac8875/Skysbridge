@@ -462,6 +462,18 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 #cards .tile{border:1px solid #e9c17f70;background:linear-gradient(160deg,#152e47ed,#061629f5);box-shadow:0 6px 16px #0003}
 #cards .tile.picked{border-color:#ffdc94;box-shadow:0 0 14px #eab35938}
 @media(max-width:650px){#album:before{background-size:100% auto}}
+
+@media (orientation:landscape) and (pointer:coarse) and (min-width:520px) and (max-height:550px) {
+  #shell .cols {
+    grid-template-columns:minmax(0,1fr);
+    max-width:608px;
+    margin-inline:auto;
+    padding:10px 24px;
+    gap:6px;
+  }
+  #shell #edit {width:100%;height:auto;max-height:none;aspect-ratio:9/7}
+  #shell #entry {width:100%;font-size:20px}
+}
 </style>
 <header class="site-header"><a class="brand" id="homeLink"><img alt="Sky’s Bridge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPlNreSdzIEJyaWRnZTwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNreSdzIEJyaWRnZSDigJQgQnVpbGRpbmcgQnJpZGdlcyBUaHJvdWdoIEdyaWVmPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQ4ODkiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iI2U2YTgzZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjRjZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzaWx2ZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2NiZDNkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzZWVlMyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTYwJSIgeT0iLTYwJSIgd2lkdGg9IjIyMCUiIGhlaWdodD0iMjIwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMi4yIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CjwvZGVmcz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik02MiAxOCBMNjggNzUgTDEyMiA4MSBMNjggODcgTDYyIDE0NCBMNTYgODcgTDIgODEgTDU2IDc1IFoiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0ibm9uZSIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPHBhdGggZD0iTTEyOCAxMjkgQzIwNSAxNDcgMjY0IDE0NyAzMzggMTMyIEMzNjUgMTI2IDM4OSAxMzEgNDA4IDE1MSBDNDI3IDEzMSA0NTEgMTI2IDQ3OCAxMzIgQzU1MiAxNDcgNjExIDE0NyA2ODggMTI5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTI4IDEzOSBDMjA1IDE1NyAyNjQgMTU3IDMzOCAxNDIgQzM2NiAxMzYgMzg5IDE0MSA0MDggMTYxIEM0MjcgMTQxIDQ1MCAxMzYgNDc4IDE0MiBDNTUyIDE1NyA2MTEgMTU3IDY4OCAxMzkiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuNzUiLz4KICA8cGF0aCBkPSJNMTQ1IDE3MCBIMjcyIE01NDQgMTcwIEg2NzEiIHN0cm9rZS13aWR0aD0iMS43IiBvcGFjaXR5PSIuODUiLz4KPC9nPgo8dGV4dCB4PSIxMzIiIHk9IjExMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSI4NCIgbGV0dGVyLXNwYWNpbmc9Ii0yIj48dHNwYW4gZmlsbD0idXJsKCNnb2xkKSI+U2t54oCZczwvdHNwYW4+PHRzcGFuIGZpbGw9InVybCgjc2lsdmVyKSI+IEJyaWRnZTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyOTEiIHk9IjE3OCIgZmlsbD0iI2U3YjQ1YSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGxldHRlci1zcGFjaW5nPSI1LjUiPkJVSUxESU5HIEJSSURHRVMgVEhST1VHSCBHUklFRjwvdGV4dD4KPC9zdmc+Cg=="></a><div class="header-tools"><nav class="language-switch notranslate" translate="no" id="languages"></nav></div></header>
 <main class="wrap" id="shell"><article class="cw-card"><div class="top"><canvas id="skyHeader" width="1200" height="350" aria-hidden="true"></canvas><div class="cw-close-row"><button class="cw-close" id="close"></button></div><section class="hero"><p hidden id="date"></p><h1><span>Sky’s</span> <span id="word">Light</span></h1><p id="dedication"></p><button id="viewWorld"></button></section></div>
