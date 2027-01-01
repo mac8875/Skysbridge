@@ -828,3 +828,77 @@
     }
   }
 })();
+
+/* Keep the web header on one row. Reuse the original links and auth action. */
+;(() => {
+  const header = document.querySelector('.site-header');
+  const tools = header?.querySelector('.header-tools');
+  const links = tools?.querySelector('.language-switch');
+  const menu = tools?.querySelector('.menu-button');
+  const nav = header?.querySelector('.main-nav');
+  if (!links || !menu || !nav || header.querySelector('.sb-mobile-lang')) return;
+  const choices = Array.from(links.querySelectorAll('a[data-language-link]'));
+  if (!choices.length) return;
+  const auth = tools.querySelector('[data-header-auth]');
+  const mobile = matchMedia('(max-width: 900px)');
+  const style = document.createElement('style');
+  style.textContent = `
+    html body .site-header .sb-mobile-lang {display:none}
+    @media (max-width:900px) {
+      html body header.site-header.sb-one-row {
+        flex-flow:row nowrap;justify-content:space-between;gap:6px;padding:7px 12px;
+      }
+      html body header.site-header.sb-one-row > .brand {
+        flex:1 1 auto;min-width:0;justify-content:flex-start;
+      }
+      html body header.site-header.sb-one-row > .brand img {
+        width:min(100%,215px)!important;max-width:100%;height:48px;object-fit:contain;object-position:left center;
+      }
+      html body header.site-header.sb-one-row > .header-tools {
+        margin:0;flex:0 0 auto;flex-wrap:nowrap;gap:8px;
+      }
+      html body header.sb-one-row .header-tools .language-switch {display:none!important}
+      html body header.sb-one-row .sb-mobile-lang {
+        display:grid;place-items:center;position:relative;width:60px;height:44px;
+        font:600 13px system-ui;color:#f4d493;
+      }
+      .sb-mobile-lang::before {content:"";position:absolute;inset:5px 0;border:1px solid #e8bf7180;border-radius:20px}
+      .sb-mobile-lang:focus-within::before {outline:2px solid #ffe2a1}
+      html body header.sb-one-row .sb-mobile-lang select {
+        position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px;
+      }
+      html body header.sb-one-row nav.main-nav.open {max-height:calc(100dvh - 68px);overflow-y:auto;box-sizing:border-box}
+      html body header.sb-one-row nav.main-nav > [data-header-auth] {
+        display:flex;flex:none;width:auto;min-height:44px;align-self:stretch;margin:4px 0;font-size:16px;
+      }
+    }`;
+  document.head.append(style);
+  const box = document.createElement('div');
+  box.className = 'sb-mobile-lang notranslate';
+  const select = document.createElement('select');
+  const lang = document.documentElement.lang.split('-')[0];
+  select.setAttribute('aria-label',({de:'Sprache',es:'Idioma',pt:'Idioma',fr:'Langue'})[lang] || 'Language');
+  const current = choices.find(a=>a.matches('.is-active,[aria-current="page"]')) ||
+    choices.find(a=>a.dataset.languageLink===lang) || choices[0];
+  for (const a of choices) select.add(new Option(a.title || a.textContent,a.dataset.languageLink));
+  select.value = current.dataset.languageLink;
+  select.onchange = () => {
+    const target = choices[select.selectedIndex];
+    select.value = current.dataset.languageLink;
+    target?.click();
+  };
+  box.append(current.dataset.languageLink.toUpperCase()+' ▾',select);
+  links.after(box);
+  function syncHeader(){
+    const compact = mobile.matches && !document.documentElement.matches('.native-app,.skysbridge-native') && !window.Capacitor?.isNativePlatform?.();
+    header.classList.toggle('sb-one-row',compact);
+    if (!auth) return;
+    if (compact) nav.append(auth);
+    else menu.before(auth);
+  }
+  auth?.addEventListener('click',()=>{
+    if (nav.contains(auth) && nav.classList.contains('open')) menu.click();
+  });
+  mobile.addEventListener('change',syncHeader);
+  syncHeader();
+})();
