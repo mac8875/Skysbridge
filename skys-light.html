@@ -1263,7 +1263,12 @@ const rippleSurface=(()=>{
     const reflected=xx>=0&&xx<64&&yy>=0&&yy<80?pixels[ix+1]*pixels[ix+3]/65025:0
     const v=power*(.32*diffuse+spec*(.44+.2*d)+.28*reflected*(.7+.3*b))
     const k=(y*W+j)*4
-    data[k]=data[k+4]=v*231;data[k+1]=data[k+5]=v*(105+69*spec);data[k+2]=data[k+6]=v*(28+57*spec);data[k+3]=data[k+7]=255
+    // Keep unlit water transparent on the overlay above the lake photo.
+    const alpha=Math.min(255,Math.round(v*231))
+    data[k]=data[k+4]=255
+    data[k+1]=data[k+5]=alpha?v*(105+69*spec)*255/alpha:0
+    data[k+2]=data[k+6]=alpha?v*(28+57*spec)*255/alpha:0
+    data[k+3]=data[k+7]=alpha
    }
   }
   if(rows>0){g.putImageData(im,0,0,0,0,W,rows);c.globalCompositeOperation='screen';c.globalAlpha=1;c.drawImage(canvas,0,0,W,rows,x-100,start,200,rows/2)}
