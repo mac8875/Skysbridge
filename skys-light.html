@@ -425,12 +425,12 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 #shell :is(#entry,#destName,#region,#destSelect,.songs,#cardToggle,#author,#letter){border:1px solid #eac68c69!important;border-radius:13px;box-shadow:inset 0 1px 6px #0003,0 1px 0 #ffdf9c12}
 #shell :is(input,select,textarea,summary,button):focus-visible{outline:2px solid #ffdb98;outline-offset:2px}
 #album{background:radial-gradient(ellipse at 50% 25%,#152d4e,#071728 70%);position:relative;isolation:isolate}
-#album:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lanterns) center top/100% auto repeat-y;mask-image:linear-gradient(to bottom,#000 0%,#0009 50%,#0005);pointer-events:none}
+#album:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lanterns) center top/100% auto no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#0009 50%,#0005);pointer-events:none}
 #album h2{text-shadow:0 1px 7px #04142b}
 #multi{border:0;background:linear-gradient(90deg,transparent,#edc47c87,transparent) top/100% 1px no-repeat,linear-gradient(90deg,transparent,#edc47c87,transparent) bottom/100% 1px no-repeat}
 #cards .tile{border:1px solid #e9c17f70;background:linear-gradient(160deg,#152e47ed,#061629f5);box-shadow:0 6px 16px #0003}
 #cards .tile.picked{border-color:#ffdc94;box-shadow:0 0 14px #eab35938}
-@media(max-width:650px){#album:before{background-size:100% 130px}}
+@media(max-width:650px){#album:before{background-size:100% auto}}
 </style><style>
 #typed label,#destLabel,#regionTitle,#cardFields label{display:block;width:100%;text-align:center;font:500 14px/1.4 Inter,sans-serif;color:#ffdfaa;margin:15px auto 7px}
 #destRow{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin:0}
@@ -456,12 +456,12 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 #shell :is(#entry,#destName,#region,#destSelect,.songs,#cardToggle,#author,#letter){border:1px solid #eac68c69!important;border-radius:13px;box-shadow:inset 0 1px 6px #0003,0 1px 0 #ffdf9c12}
 #shell :is(input,select,textarea,summary,button):focus-visible{outline:2px solid #ffdb98;outline-offset:2px}
 #album{background:radial-gradient(ellipse at 50% 25%,#152d4e,#071728 70%);position:relative;isolation:isolate}
-#album:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lanterns) center top/100% auto repeat-y;mask-image:linear-gradient(to bottom,#000 0%,#0009 50%,#0005);pointer-events:none}
+#album:before{content:"";position:absolute;inset:0;z-index:-1;background:var(--lanterns) center top/100% auto no-repeat;mask-image:linear-gradient(to bottom,#000 0%,#0009 50%,#0005);pointer-events:none}
 #album h2{text-shadow:0 1px 7px #04142b}
 #multi{border:0;background:linear-gradient(90deg,transparent,#edc47c87,transparent) top/100% 1px no-repeat,linear-gradient(90deg,transparent,#edc47c87,transparent) bottom/100% 1px no-repeat}
 #cards .tile{border:1px solid #e9c17f70;background:linear-gradient(160deg,#152e47ed,#061629f5);box-shadow:0 6px 16px #0003}
 #cards .tile.picked{border-color:#ffdc94;box-shadow:0 0 14px #eab35938}
-@media(max-width:650px){#album:before{background-size:100% 130px}}
+@media(max-width:650px){#album:before{background-size:100% auto}}
 </style>
 <header class="site-header"><a class="brand" id="homeLink"><img alt="Sky’s Bridge" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+Cjx0aXRsZSBpZD0idGl0bGUiPlNreSdzIEJyaWRnZTwvdGl0bGU+PGRlc2MgaWQ9ImRlc2MiPlNreSdzIEJyaWRnZSDigJQgQnVpbGRpbmcgQnJpZGdlcyBUaHJvdWdoIEdyaWVmPC9kZXNjPgo8ZGVmcz4KICA8bGluZWFyR3JhZGllbnQgaWQ9ImdvbGQiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmQ4ODkiLz48c3RvcCBvZmZzZXQ9Ii41MiIgc3RvcC1jb2xvcj0iI2U2YTgzZiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2ZmZjRjZiIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGxpbmVhckdyYWRpZW50IGlkPSJzaWx2ZXIiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZmZmYiLz48c3RvcCBvZmZzZXQ9Ii40OCIgc3RvcC1jb2xvcj0iI2NiZDNkYyIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2YzZWVlMyIvPjwvbGluZWFyR3JhZGllbnQ+CiAgPGZpbHRlciBpZD0iZ2xvdyIgeD0iLTYwJSIgeT0iLTYwJSIgd2lkdGg9IjIyMCUiIGhlaWdodD0iMjIwJSI+PGZlR2F1c3NpYW5CbHVyIHN0ZERldmlhdGlvbj0iMi4yIiByZXN1bHQ9ImIiLz48ZmVNZXJnZT48ZmVNZXJnZU5vZGUgaW49ImIiLz48ZmVNZXJnZU5vZGUgaW49IlNvdXJjZUdyYXBoaWMiLz48L2ZlTWVyZ2U+PC9maWx0ZXI+CjwvZGVmcz4KPGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2dvbGQpIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgogIDxwYXRoIGQ9Ik02MiAxOCBMNjggNzUgTDEyMiA4MSBMNjggODcgTDYyIDE0NCBMNTYgODcgTDIgODEgTDU2IDc1IFoiIGZpbGw9InVybCgjZ29sZCkiIHN0cm9rZT0ibm9uZSIgZmlsdGVyPSJ1cmwoI2dsb3cpIi8+CiAgPHBhdGggZD0iTTEyOCAxMjkgQzIwNSAxNDcgMjY0IDE0NyAzMzggMTMyIEMzNjUgMTI2IDM4OSAxMzEgNDA4IDE1MSBDNDI3IDEzMSA0NTEgMTI2IDQ3OCAxMzIgQzU1MiAxNDcgNjExIDE0NyA2ODggMTI5IiBzdHJva2Utd2lkdGg9IjMiLz4KICA8cGF0aCBkPSJNMTI4IDEzOSBDMjA1IDE1NyAyNjQgMTU3IDMzOCAxNDIgQzM2NiAxMzYgMzg5IDE0MSA0MDggMTYxIEM0MjcgMTQxIDQ1MCAxMzYgNDc4IDE0MiBDNTUyIDE1NyA2MTEgMTU3IDY4OCAxMzkiIHN0cm9rZS13aWR0aD0iMS42IiBvcGFjaXR5PSIuNzUiLz4KICA8cGF0aCBkPSJNMTQ1IDE3MCBIMjcyIE01NDQgMTcwIEg2NzEiIHN0cm9rZS13aWR0aD0iMS43IiBvcGFjaXR5PSIuODUiLz4KPC9nPgo8dGV4dCB4PSIxMzIiIHk9IjExMiIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsICdUaW1lcyBOZXcgUm9tYW4nLCBzZXJpZiIgZm9udC1zaXplPSI4NCIgbGV0dGVyLXNwYWNpbmc9Ii0yIj48dHNwYW4gZmlsbD0idXJsKCNnb2xkKSI+U2t54oCZczwvdHNwYW4+PHRzcGFuIGZpbGw9InVybCgjc2lsdmVyKSI+IEJyaWRnZTwvdHNwYW4+PC90ZXh0Pgo8dGV4dCB4PSIyOTEiIHk9IjE3OCIgZmlsbD0iI2U3YjQ1YSIgZm9udC1mYW1pbHk9IkFyaWFsLCBIZWx2ZXRpY2EsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTQiIGxldHRlci1zcGFjaW5nPSI1LjUiPkJVSUxESU5HIEJSSURHRVMgVEhST1VHSCBHUklFRjwvdGV4dD4KPC9zdmc+Cg=="></a><div class="header-tools"><nav class="language-switch notranslate" translate="no" id="languages"></nav></div></header>
 <main class="wrap" id="shell"><article class="cw-card"><div class="top"><canvas id="skyHeader" width="1200" height="350" aria-hidden="true"></canvas><div class="cw-close-row"><button class="cw-close" id="close"></button></div><section class="hero"><p hidden id="date"></p><h1><span>Sky’s</span> <span id="word">Light</span></h1><p id="dedication"></p><button id="viewWorld"></button></section></div>
@@ -1573,8 +1573,27 @@ function headerLights(){
   c.shadowColor='#ffab47b0';c.shadowBlur=a*.33*ratio
   c.imageSmoothingQuality='high';c.drawImage(img,-a/2,-b/2,a,b);c.restore()
  })
- $('album').style.setProperty('--lanterns','url("'+el.toDataURL()+'")')
+ const album=$('album'),aw=album.clientWidth||w
+ if(!aw)return
+ const bg=document.createElement('canvas'),ah=aw<650?102:Math.min(620,aw*.69)
+ bg.width=Math.ceil(aw*ratio);bg.height=Math.ceil(ah*ratio)
+ const ctx=bg.getContext('2d');ctx.scale(ratio,ratio)
+ for(let j=1;j<=46;j++){
+  const x=aw*((j*0.618034)%1),y=ah*((j*j*.0371+.11)%1)
+  if(Math.abs(x-aw/2)<aw*.21)continue
+  ctx.fillStyle=j%4?'#e0edff77':'#ffe9baca'
+  ctx.beginPath();ctx.arc(x,y,j%4?.8:1.4,0,Math.PI*2);ctx.fill()
+ }
+ const points=aw<650?[[.07,.54,17],[.91,.34,13]]:[[.09,.28,34],[.87,.14,21],[.92,.73,27]]
+ points.forEach(([x,y,b],i)=>{
+  const img=side[i],h=b*img.height/img.width
+  ctx.save();ctx.translate(x*aw,y*ah);ctx.rotate(i===1?-.09:.06)
+  ctx.globalAlpha=.83;ctx.shadowColor='#ffb45577';ctx.shadowBlur=8*ratio
+  ctx.drawImage(img,-b/2,-h/2,b,h);ctx.restore()
+ })
+ album.style.setProperty('--lanterns','url("'+bg.toDataURL()+'")')
 }
+if(window.ResizeObserver)new ResizeObserver(headerLights).observe($('album'))
 if(window.ResizeObserver)new ResizeObserver(headerLights).observe($('skyHeader'))
 else window.addEventListener('resize',headerLights)
 let skyCounts=[],cycle=0,poll=0,worldRequest=0,launchCountry,localCounts={}
