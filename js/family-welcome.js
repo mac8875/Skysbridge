@@ -630,7 +630,7 @@
   function customField(value){return '<label class="sb-welcome-custom-label">'+escape({"de":"Eigene Anrede (freiwillig)","en":"Custom greeting name (optional)","es":"Nombre afectivo personalizado (opcional)","fr":"Nom affectueux personnalisé (facultatif)","pt":"Nome carinhoso personalizado (opcional)"}[language()])+'<input type="text" maxlength="40" autocomplete="off" data-welcome-custom value="'+escape(cleanCustom(value))+'"></label>';}
   function blocked(c){return nativeLifecycle()?.active===false||nativePaused||departed||document.visibilityState==="hidden"||c.isBlocked()||document.querySelector("dialog[open]")||document.documentElement.matches(".web-first-visit-pending,.skysbridge-intro-pending")||document.querySelector(".app-intro:not(.is-leaving),.web-first-visit:not(.is-leaving)");}
   function retry(){clearTimeout(timer);timer=setTimeout(()=>consider(),1500);}
-  function clear(){context=null;explicitPending=false;returnPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();}
+  function clear(){context=null;explicitPending=false;returnPending=false;clearTimeout(timer);timer=null;document.getElementById("sbWelcomeSettings")?.remove();document.getElementById("sbVisitSetting")?.remove();}
   function touch(){
     const c=context;
     if(!c)return;
@@ -808,6 +808,7 @@
     el.querySelector("[data-welcome-role]").addEventListener("change",e=>{if(context?.id!==c.id)return;update(c.id,{ownRole:valid(e.target.value)?e.target.value:""});});
     el.querySelector("[data-welcome-custom]").addEventListener("input",e=>{if(context?.id!==c.id)return;update(c.id,{customGreeting:cleanCustom(e.target.value)});});
     panel.appendChild(el);
+    window.SkysbridgeFamilyCandles?.visitSettings?.(c,panel);
     children(c).then(stars=>{
       if(el.isConnected&&context?.id===c.id)editors(el,c,stars,context.user);
     }).catch(()=>{if(el.isConnected)el.dataset.retryChoices='1';});

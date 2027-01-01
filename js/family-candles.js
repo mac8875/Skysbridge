@@ -465,6 +465,54 @@
   ]
 };
 
+  const visibilityCopy={
+    de:['Meine Sichtbarkeit für die Familie','Wenn du die Sichtbarkeit einschaltest, sieht die bestätigte Familie des jeweiligen Sterns deinen Namen bei jedem Besuch und bis zu 15 Minuten danach. Das gilt in der App und auf der Website, bis du es ausschaltest.','Angezeigter Name','Sichtbarkeit einschalten','Sichtbarkeit ausschalten','Du bist nicht sichtbar.','Sichtbar als ','Erneut versuchen','Name ändern'],
+    en:['My visibility to family','When you turn this on, each star’s confirmed family can see your name during every visit and for up to 15 minutes afterwards. This applies in the app and on the website until you turn it off.','Display name','Turn visibility on','Turn visibility off','You are hidden.','Visible as ','Try again','Change name'],
+    es:['Mi visibilidad para la familia','Si activas esta opción, la familia confirmada de cada estrella verá tu nombre en cada visita y hasta 15 minutos después. Se aplica en la app y en la web hasta que la desactives.','Nombre visible','Activar visibilidad','Desactivar visibilidad','No eres visible.','Visible como ','Reintentar','Cambiar nombre'],
+    fr:['Ma visibilité pour la famille','Si vous activez cette option, les proches confirmés de chaque étoile verront votre nom à chaque visite et jusqu’à 15 minutes après. Ce choix reste actif dans l’application et sur le site jusqu’à sa désactivation.','Nom affiché','Activer la visibilité','Désactiver la visibilité','Vous êtes invisible.','Visible sous le nom de ','Réessayer','Modifier le nom'],
+    pt:['Minha visibilidade para a família','Ao ativar esta opção, a família confirmada de cada estrela verá seu nome em cada visita e por até 15 minutos depois. A opção vale no aplicativo e no site até você desativá-la.','Nome exibido','Ativar visibilidade','Desativar visibilidade','Você está invisível.','Visível como ','Tentar novamente','Alterar nome']
+  }
+  function visitSettings(c,panel){
+    const v=visibilityCopy[lang()]||visibilityCopy.en
+    const box=document.createElement('details');box.className='sb-welcome-settings';box.id='sbVisitSetting'
+    document.getElementById(box.id)?.remove()
+    const add=(tag,text='')=>{const n=document.createElement(tag);n.textContent=text;box.appendChild(n);return n}
+    add('summary',v[0]);add('p',v[1])
+    const state=add('div');state.setAttribute('role','status')
+    const label=add('label',v[2]),field=document.createElement('input')
+    field.type='text';field.maxLength=40;field.autocomplete='off';field.style.cssText='display:block;width:100%;box-sizing:border-box;min-height:48px;font-size:16px'
+    label.appendChild(field)
+    const save=add('button',v[3]),off=add('button',v[4]),again=add('button',v[7])
+    for(const button of [save,off,again]){button.type='button';button.className='button button-outline';button.style.cssText='min-height:46px;white-space:normal;margin:6px 0'}
+    function show(el,on){el.hidden=!on;el.style.setProperty('display',on?'block':'none','important')}
+    for(const n of [save,off,again,label])show(n,false)
+    panel.appendChild(box)
+    let pending=false
+    async function request(action){
+      if(pending||!box.isConnected)return
+      const value=cleanTitle(field.value)
+      if(action==='enable'&&!value){field.focus();return}
+      pending=true;save.disabled=off.disabled=again.disabled=true
+      try{
+        const {data,error}=await c.db.rpc('sb_visit_setting',{account_in:c.id,action_in:action,name_in:action==='enable'?value:null})
+        if(error||!data)throw Error()
+        if(!box.isConnected)return
+        state.textContent=data.enabled?v[6]+data.displayLabel:v[5]
+        field.value=data.displayLabel||''
+        show(label,true);show(save,true);show(off,!!data.enabled);show(again,false)
+        save.textContent=data.enabled?v[8]:v[3]
+        if(action!=='get')window.dispatchEvent(new Event('sb-visibility-updated'))
+      }catch{state.textContent=v[7];show(again,true)}
+      finally{save.disabled=off.disabled=again.disabled=false;pending=false}
+    }
+    save.onclick=()=>request('enable');off.onclick=()=>request('disable');again.onclick=()=>request('get')
+    box.ontoggle=()=>{if(box.open)request('get')}
+    window.addEventListener('sb-visibility-updated',function update(){
+      if(!box.isConnected)window.removeEventListener('sb-visibility-updated',update)
+      else if(box.open)request('get')
+    })
+  }
+
   function cardVisit(ctx,room,box,notify){
     const names={
       de:['Schön, dass du da bist','ist auch gerade bei mir.','sind auch gerade bei mir.','war gerade bei mir.','waren gerade bei mir.','Gerade bei','Für die Familie sichtbar','Meine Anwesenheit verbergen','Deine Familie sieht deinen Namen während dieses Besuchs und bis zu 15 Minuten danach.','So sieht dich deine Familie','Jetzt sichtbar sein','Abbrechen','Verbindung unterbrochen. Bitte erneut versuchen.'],
@@ -474,9 +522,11 @@
       pt:['Que bom que você está aqui','também está aqui comigo.','também estão aqui comigo.','acabou de me visitar.','acabaram de me visitar.','Agora com','Visível para a família','Ocultar minha presença','Sua família verá seu nome durante esta visita e por até 15 minutos depois.','Nome que a família verá','Mostrar minha presença','Cancelar','Conexão interrompida. Tente novamente.']
     }
     const code=lang(),w=names[code]||names.en
+    const v=visibilityCopy[code]||visibilityCopy.en
+    w[7]=v[4];w[8]=v[1];w[10]=v[3]
     const add=(parent,tag,text='')=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el}
     const root=add(box,'section');root.className='sb-visit';root.style.cssText='text-align:center;padding:4px 0;overflow-wrap:anywhere'
-    const hello=add(root,'div'),now=add(root,'div'),action=add(root,'button'),err=add(root,'div')
+    const hello=add(root,'div'),now=add(root,'div'),identity=add(root,'small'),action=add(root,'button'),err=add(root,'div')
     const gold='font:600 22px/1.28 "Cormorant Garamond",Georgia,serif;color:#f4d99f;white-space:pre-line;'
     hello.style.cssText=gold+'transition:opacity .6s ease';now.style.cssText=gold+'font-size:20px'
     hello.setAttribute('role','status');now.setAttribute('aria-live','polite');hello.hidden=now.hidden=action.hidden=true
@@ -485,7 +535,8 @@
     let opted=false,closed=false,shown=false,hidden=false,serial=Promise.resolve(),name='',timer,fade,drop,dialog,busy=false
     const current=()=>!closed&&isCurrent(ctx)&&box.isConnected&&!document.hidden&&!hidden
     const rpc=async(op,label)=>{
-      const {data,error}=await ctx.db.rpc('sb_card_visit',{room_key_in:room,operation:op,session_in:session,label_in:label||null})
+      const action=op==='join'?'enable':op==='off'?'disable':op==='leave'?'leave':'sync'
+      const {data,error}=await ctx.db.rpc('sb_visit_setting',{account_in:me,room_in:room,action_in:action,session_id_in:session,name_in:action==='enable'?label:null})
       if(error||!data)throw Error()
       return data
     }
@@ -505,6 +556,7 @@
       }
       now.hidden=!live.length
       now.textContent=live.length?w[5]+' '+data.child+'\n♡ '+people.filter(p=>p.live).map(p=>p.label).join(' · '):''
+      identity.style.display='block';identity.textContent=opted?v[6]+name:''
       action.hidden=false;action.textContent=opted||mine?w[7]:w[10]
       action.dataset.active=opted||mine?'yes':'no'
       err.textContent=''
@@ -515,16 +567,13 @@
         if(!current()&&op!=='leave'&&op!=='off')return
         try{
           const data=await rpc(op,label)
-          if(op==='join') {opted=true;name=label}
-          if(op==='off')opted=false
-          if(op!=='beat'&&op!=='read')notify()
-          if(!current())return
-          if(op==='off'){
-            hello.hidden=true;now.hidden=true;action.dataset.active='no';action.textContent=w[10];err.textContent=''
-            const updated=await rpc('read');if(current())draw(updated);return
-          }
-          if(op==='leave')return
-          if(op==='beat'&&!data.people?.some(p=>p.mine&&p.live))opted=false
+          const changed=opted!==data.enabled
+          opted=!!data.enabled
+          if(opted)name=data.displayLabel
+          if(op==='join'||op==='off')window.dispatchEvent(new Event('sb-visibility-updated'))
+          if(op==='join'||op==='off'||op==='leave'||changed)notify()
+          if(!current()||op==='leave')return
+          if(op==='off')hello.hidden=true
           draw(data)
         }catch{
           if(!current())return
@@ -563,16 +612,18 @@
     function resume(){
       if(closed||document.hidden)return
       hidden=false;clearInterval(timer)
-      queue(opted?'join':'read',name)
+      queue('read')
       timer=setInterval(()=>{if(current()&&!busy)queue(opted?'beat':'read')},8000)
     }
     function visibility(){document.hidden?pause():resume()}
+    const changedSetting=()=>{if(current()&&!busy)queue('read')}
+    window.addEventListener('sb-visibility-updated',changedSetting)
     document.addEventListener('visibilitychange',visibility)
     window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume)
     resume()
     let debounce
     return {update(){clearTimeout(debounce);debounce=setTimeout(()=>{if(current())queue('read')},300)},
-      close(){if(closed)return;pause();closed=true;clearTimeout(debounce);clearTimeout(fade);clearTimeout(drop)
+      close(){if(closed)return;window.removeEventListener('sb-visibility-updated',changedSetting);pause();closed=true;clearTimeout(debounce);clearTimeout(fade);clearTimeout(drop)
         document.removeEventListener('visibilitychange',visibility);window.removeEventListener('pagehide',pause);window.removeEventListener('pageshow',resume)
         root.remove()}}
   }
@@ -698,5 +749,5 @@
     }
   }
 
-  window.SkysbridgeFamilyCandles = Object.freeze({ attach });
+  window.SkysbridgeFamilyCandles = Object.freeze({ attach,visitSettings });
 })();
