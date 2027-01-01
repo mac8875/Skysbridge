@@ -15,7 +15,7 @@
  *    the owner may confirm a title for themselves.
  *  - Visitors who are not family see only anonymous public lights (server count, no
  *    names, roles, times or burn steps). Family never sees a candle twice.
- *  - No times, counts, history or notifications are shown or sent. Burn-down is a
+ *  - Only the caller gets their own remaining seconds. Other candles retain a
  *    coarse server step (0…7, about 3 hours each) for family-visible candles only.
  */
 (() => {
@@ -186,15 +186,44 @@
     return null;
   }
 
+  let waxTimer;
+  function trackWax(card,state) {
+    clearTimeout(waxTimer);
+    const left=state.mine?.seconds_left;
+    if(!Number.isInteger(left)||left<0||left>86400)return;
+    const ctx=activeCtx;
+    const deadline=Date.now()+left*1000;
+    function tick(){
+      if(!ctx || activeCtx!==ctx || !isCurrent(ctx) || ctx.card!==card)return;
+      const node=card.querySelector('[data-candle-key="self"]:not(.is-leaving) .sb-candle');
+      const ms=Math.max(0,deadline-Date.now());
+      if(node){
+        const remaining=ms/86400000;
+        node.style.setProperty('--sb-wax',String(.06+.94*remaining));
+        const late=Math.min(1,remaining*12);
+        const flame=node.querySelector('.sb-candle__flame');
+        if(flame){
+          flame.style.scale=String(.72+.28*late);
+          flame.style.transformOrigin='50% 34%';
+        }
+        if(ms===0)node.classList.add('is-out');
+      }
+      if(ms===0){ctx.stale=true;refresh(ctx);return}
+      waxTimer=setTimeout(tick,Math.min(ms,node?15000:3000));
+    }
+    tick();
+  }
+
   function renderCandles(card, state, annual) {
     const candles = annual ? [{ kind: "annual" }] : [];
     for (const item of state.candles || []) {
       const label = labelOf(item);
       // "burn" is the server's coarse step (0…7, ≈3 h each); no times are ever received.
       const burn = Number.isInteger(item.burn) && item.burn >= 0 && item.burn <= 7 ? item.burn : 0;
-      candles.push({ kind: "family", mine: item.mine === true, label, sharedWithFamily: Boolean(label), burn });
+      candles.push({ kind: "family", key:item.mine===true?"self":undefined, mine: item.mine === true, label, sharedWithFamily: Boolean(label), burn });
     }
     window.SkysbridgeMemorialCard?.setCandles?.(card, candles, "family");
+    trackWax(card,state);
   }
 
   /** Anonymous public lights for visitors without family access: no labels, no burn steps. */
@@ -414,7 +443,7 @@
 
   document.addEventListener("visibilitychange", () => {
     const ctx = activeCtx;
-    if (document.visibilityState === "visible" && ctx?.stale) { ctx.stale = false; refresh(ctx); }
+    if (document.visibilityState === "visible" && ctx && (ctx.stale || ctx.state?.mine)) { ctx.stale = false; refresh(ctx); }
   });
 
   function apply(card, state, ctx, message, focusTarget = "summary") {
@@ -713,6 +742,7 @@
   async function attach(card, options = {}) {
     if (!card) return;
     const ctx = { card, db: options.db, annual: Boolean(options.annual), generation: ++generation, target: target(options), seq: card.dataset.sbMcSeq, open: false };
+    clearTimeout(waxTimer);
     clearTimeout(refreshTimer);
     activeCtx?.disconnectLive?.();
     activeCtx = ctx;

@@ -16,6 +16,11 @@ function attach(root){
  canvas.width=1000;canvas.height=560;canvas.setAttribute('aria-hidden','true');
  canvas.style.cssText='position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(96vw,390px);width:min(97cqw,390px);max-width:none;height:auto;pointer-events:none;z-index:-1';
  target.style.isolation='isolate';target.prepend(canvas);
+ const near=canvas.cloneNode(false);
+ near.style.zIndex='10';
+ target.append(near);
+ const front=near.getContext('2d');
+ front.translate(500,280);
  const ctx=canvas.getContext('2d'),sprites=graphics(),star=target.querySelector('.memorial-star-volume,.memorial-star-shape,img,.sky-symbol')||target;
  const status=controls.parentNode.querySelector('.memorial-love-status')||root.querySelector('#memorialLoveStatus');
  const btns=names.map(n=>controls.querySelector('[data-greeting="'+n+'"]'));
@@ -27,7 +32,7 @@ function attach(root){
  const {sin,cos,PI,round,exp}=Math;
 function smooth(x){x=Math.min(1,Math.max(x,0));return x*x*(3-2*x)}
 function wingLight(x,y,r,alpha){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,249,196,'+alpha+')');g.addColorStop(.32,'rgba(255,211,61,'+alpha*.52+')');g.addColorStop(1,'rgba(255,196,45,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
-function light(x,y,r,alpha){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,248,216,'+alpha+')');g.addColorStop(.32,'rgba(248,216,137,'+alpha*.52+')');g.addColorStop(1,'rgba(228,170,67,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
+function light(x,y,r,alpha,ctx=c){const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(255,248,216,'+alpha+')');g.addColorStop(.32,'rgba(248,216,137,'+alpha*.52+')');g.addColorStop(1,'rgba(228,170,67,0)');ctx.fillStyle=g;ctx.fillRect(x-r,y-r,r*2,r*2)}
 function wings(t){
  ctx.globalAlpha=smooth((t-.04)/.51)*smooth((3.24-t)/.58);
  for(let side of [-1,1]){
@@ -40,14 +45,26 @@ function wings(t){
  ctx.restore()}ctx.globalAlpha=1
 }
 function hearts(t){
- for(let j=0;j<3;j++){
- let u=t-j*.15,a=-1.55+j*2*PI/3+2.25*u+.13*sin(3*u+j),f=smooth(u/.66)*smooth((3.18-u)/.83);
- if(f<.04)continue;
- let x=(310-29*j)*cos(a)*f,y=(130*sin(a)+14*cos(2*a+j))*f,r=f*(145+19*sin(a)+9*j);
- for(let i=1;i<22;i++){let v=a-i*.023;light((310-29*j)*cos(v)*f,(130*sin(v)+14*cos(2*v+j))*f,8-i*.24,(22-i)*.033)}
- light(x,y,r*.78,.37);ctx.save();ctx.translate(x,y);ctx.rotate(-.22*sin(2*u+j));ctx.drawImage(sprites[round(10+10*sin(2.3*u+j))],-r/2,-r/2,r,r);ctx.restore()
- }}
-function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
+  // Draw the far arc behind the original symbol and the near arc above it.
+  const period=2*PI/2.67;
+  for(let j=0;j<3;j++){
+   const u=t-j*.13, f=smooth(u/.48)*smooth((3.39-u)/.56);
+   if(f<.035)continue;
+   const angle=-1.4+j*2*PI/3+u*2*PI/period+.08*sin(3*u+j);
+   const point=a=>[(318-22*j)*cos(a)*f,(56*sin(a)+29*cos(a)+9*cos(2*a+j))*f];
+   const depth=sin(angle),layer=depth>0?front:c;
+   const [x,y]=point(angle),size=f*(141+34*depth+5*j);
+   for(let i=1;i<22;i++){
+    const v=angle-i*.023;
+    light(...point(v),8-i*.24,(22-i)*.033,sin(v)>0?front:c)
+   }
+   light(x,y,size*.72,.3,layer);
+   layer.save();layer.translate(x,y);layer.rotate(-.22*sin(2*u+j));
+   layer.drawImage(sprites[round(10+10*sin(2.3*u+j))],-size/2,-size/2,size,size);
+   layer.restore()
+  }
+ }
+ function path(d,fill,line,w=1){let p=new Path2D(d);if(fill){c.fillStyle=fill;c.fill(p)}if(line){c.strokeStyle=line;c.lineWidth=w;c.stroke(p)}}
 function grad(a,b,d,e,colors){let g=c.createLinearGradient(a,b,d,e);colors.forEach((v,i)=>g.addColorStop(i/(colors.length-1),v));return g}
 function spark(x,y,r){light(x,y,3*r,.55);c.save();c.translate(x,y);c.scale(r,r);path('M0 -1 Q.06 -.08 .8 0 Q.06 .06 0 1 Q-.06 .06 -.8 0 Q-.06 -.08 0 -1','#fffbdd');c.restore()}
 function dust(t){
@@ -77,7 +94,7 @@ function dust(t){
   p.play().catch(()=>{if(voice===p)voice=null})
  }
  function stop(){
-  quiet();cancelAnimationFrame(raf);active=-1;ctx.clearRect(-500,-280,1000,560);
+  quiet();cancelAnimationFrame(raf);active=-1;ctx.clearRect(-500,-280,1000,560);front.clearRect(-500,-280,1000,560);
   star.style.filter=initialFilter;
   for(const btn of btns){btn.classList.remove('is-active');btn.setAttribute('aria-pressed','false')}
   if(status)status.textContent=initial
@@ -95,7 +112,7 @@ function dust(t){
    const elapsed=Math.max(0,(now-start)/1000);
    const end=k===1?3.6:k===0?3.8:7.6;
    const t=reduced?end*.42:(elapsed*(k===1 ? .75 : 1))%end;
-   ctx.clearRect(-500,-280,1000,560);
+   ctx.clearRect(-500,-280,1000,560);front.clearRect(-500,-280,1000,560);
    const peak=exp(-(((t-end+.53)/.32)**2));
    if(!reduced)star.style.filter='brightness('+(1+peak*.85)+')';
    ctx.save();
@@ -116,7 +133,7 @@ function dust(t){
  },opts);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()},opts);
  window.addEventListener('pagehide',stop,opts);
- current=()=>{events.abort();stop();canvas.remove()}
+ current=()=>{events.abort();stop();canvas.remove();near.remove()}
 }
 window.SkyGreetings={attach,close};
 })();
