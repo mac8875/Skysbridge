@@ -676,6 +676,11 @@ const uiMusic={de:['Musik','Anhören','Stopp','Ort','Speichern','Karte hinzufüg
 songs.push(...['Panfloete-Klavier','Gitarre','Orchester','Harfe-Sternenlicht'].map(n=>'assets/skys-light/'+n+'.mp3'))
 const moreTracks={de:['Panflöte & Klavier','Gitarre','Orchester','Harfe – Sternenlicht'],en:['Pan flute & piano','Guitar','Orchestra','Harp – Starlight'],fr:['Flûte de Pan et piano','Guitare','Orchestre','Harpe – Lumière des étoiles'],es:['Flauta de pan y piano','Guitarra','Orquesta','Arpa – Luz de estrellas'],pt:['Flauta de Pã e piano','Guitarra','Orquestra','Harpa – Luz das estrelas']}
 for(const title of moreTracks[locale]||moreTracks.en)musicChoice.add(new Option(title))
+const lanternMusicTitles=["Gentle Jazz","Midnight Memories","Eternal Love","Still With Me","Heaven Is Near","Somewhere With You","Beyond the Horizon","Close to My Heart","Missing You","Until We Meet Again","Under the Same Moon","Silent Blossom","Alma","A Gentle Breeze","Among the Stars","Endless Sky"]
+for(const title of lanternMusicTitles){
+ songs.push('assets/skys-light/'+title.replace(/ /g,'-')+'.mp3')
+ musicChoice.add(new Option(title))
+}
 const teaser=new Audio()
 function musicLabels(){
  (moreTracks[locale]||moreTracks.en).forEach((name,i)=>musicChoice.options[i+5].text=name)
