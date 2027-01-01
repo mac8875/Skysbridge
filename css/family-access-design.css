@@ -166,7 +166,7 @@ html body #adminPanel .admin-workspace-note{
  color:#c6cbd2;font:400 13px/1.5 Inter,Arial,sans-serif;
  margin:9px 0 0;text-align:left;max-width:62ch;
 }
-html body #adminPanel #refreshAdmin{
+html body #adminPanel :is(#refreshAdmin,#refreshLanterns){
  flex:none;min-height:42px;padding:9px 18px;background:#1d2c3b;
  border-color:#bca16b;color:#f1cf85;box-shadow:none;
 }
@@ -360,3 +360,7 @@ html body :is(.sb-welcome-role,.sb-welcome-settings) select[data-welcome-role]:f
 html body :is(#familySharingSection,.sb-welcome-settings,.sb-welcome-preferences) :is(input.family-custom-greeting,input[data-welcome-custom]){box-sizing:border-box;display:block;width:min(100%,18rem);min-height:44px;padding:8px 12px;border:1px solid var(--gold-soft);border-radius:12px;background:var(--panel-deep);color:var(--ivory);font:500 1.125rem/1.3 "Cormorant Garamond",Georgia,serif;}
 html body .sb-welcome-custom-label{display:grid;justify-items:center;gap:6px;width:100%;text-align:center;color:var(--ivory)}
 html body :is(#familySharingSection,.sb-welcome-settings,.sb-welcome-preferences) :is(input.family-custom-greeting,input[data-welcome-custom]):focus-visible{outline:2px solid var(--gold-soft);outline-offset:3px}
+
+html body #adminPanel #refreshLanterns{display:flex;width:fit-content;max-width:100%;margin:22px auto 0;border-radius:999px}
+html body #adminPanel .admin-card:has(#refreshLanterns){padding-bottom:22px}
+html body #adminPanel #refreshLanterns:disabled{opacity:.65;cursor:wait}

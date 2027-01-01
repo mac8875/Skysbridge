@@ -12,7 +12,7 @@ pt:'Lanternas lançadas|Total|Hoje|Ontem|Este mês|Visitantes|Membros|Países de
 const card=document.createElement('article')
 card.className='admin-card'
 card.style.marginTop='1rem'
-card.innerHTML='<h3></h3><div aria-live="polite"></div><button class="secondary" type="button"></button>'
+card.innerHTML='<h3></h3><div aria-live="polite"></div><button id="refreshLanterns" class="button button-outline" type="button"></button>'
 const [title,body,button]=card.children
 title.textContent=labels[0]+' · Dubai (UTC+4)'
 button.textContent=labels[8]

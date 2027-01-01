@@ -36,66 +36,6 @@
   const nav = document.querySelector(".main-nav");
   const authButtons = Array.from(document.querySelectorAll("[data-open-auth]"));
   const headerAuthButton = document.querySelector("[data-header-auth]");
-  let activeGreetingAudio = null;
-  let greetingFadeFrame = 0;
-  let seasonalAnimationTimer = null;
-
-  function stopGreetingAudio(fadeMs = 0) {
-    if (greetingFadeFrame) window.cancelAnimationFrame(greetingFadeFrame);
-    greetingFadeFrame = 0;
-    const player = activeGreetingAudio;
-    if (!player) return;
-    if (fadeMs > 0 && !player.paused) {
-      const startingVolume = player.volume;
-      const startedAt = window.performance.now();
-      const fadeFrame = now => {
-        if (activeGreetingAudio !== player) {
-          greetingFadeFrame = 0;
-          return;
-        }
-        const progress = Math.min(1, (now - startedAt) / fadeMs);
-        player.volume = Math.max(0, startingVolume * (1 - progress));
-        if (progress < 1) {
-          greetingFadeFrame = window.requestAnimationFrame(fadeFrame);
-          return;
-        }
-        greetingFadeFrame = 0;
-        try {
-          player.pause();
-          player.currentTime = 0;
-          player.volume = startingVolume;
-        } catch {}
-        activeGreetingAudio = null;
-      };
-      greetingFadeFrame = window.requestAnimationFrame(fadeFrame);
-      return;
-    }
-    try {
-      player.pause();
-      player.currentTime = 0;
-      player.volume = .45;
-    } catch {}
-    activeGreetingAudio = null;
-  }
-
-  function playGreetingSound(greeting) {
-    const source = window.SkysbridgeGreetingSounds?.[greeting];
-    if (!source) return;
-    stopGreetingAudio();
-    const player = new Audio(source);
-    player.volume = 0.45;
-    activeGreetingAudio = player;
-    player.addEventListener("ended", () => {
-      if (activeGreetingAudio === player) activeGreetingAudio = null;
-      if (greetingFadeFrame) window.cancelAnimationFrame(greetingFadeFrame);
-      greetingFadeFrame = 0;
-    }, { once: true });
-    const playback = player.play();
-    if (playback?.catch) playback.catch(() => {
-      if (activeGreetingAudio === player) activeGreetingAudio = null;
-    });
-  }
-
   function setHidden(element, hidden) {
     if (!element) return;
 
@@ -192,10 +132,7 @@
   });
   function openModal(html, cardClass = "") {
     if (!modal || !modalContent) return;
-    window.clearTimeout(seasonalAnimationTimer);
-    seasonalAnimationTimer = null;
-    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-    stopGreetingAudio();
+    window.SkyGreetings?.close();
     modalRequestGeneration += 1;
 
     if (modalPhotoUrl) URL.revokeObjectURL(modalPhotoUrl);
@@ -216,11 +153,7 @@
 
   function closeModal() {
     if (!modal || !modalContent) return;
-    window.clearTimeout(seasonalAnimationTimer);
-    seasonalAnimationTimer = null;
-    modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-    modalCard?.classList.remove("is-snowing");
-    stopGreetingAudio();
+    window.SkyGreetings?.close();
     modalRequestGeneration += 1;
 
     setHidden(modal, true);
@@ -809,11 +742,11 @@
       <article class="star-remembrance ${slug === "sky" ? `is-sky is-${window.SkyRemembrance.state()}` : ""}">
         <header class="star-remembrance-header">
           <p class="eyebrow">A light remembered</p>
-          <span class="star-remembrance-symbol${canSendLove ? " memorial-love-target" : ""}" aria-hidden="true">${slug === "sky" ? window.SkyRemembrance.symbol(true, undefined, Boolean(window.SkysbridgeMemorialCard?.isEnabled?.())) : '<img src="assets/memorial-star.svg?v=55" alt="">'}${canSendLove ? '<span class="memorial-greeting-effects" aria-hidden="true"><span class="memorial-love-orbit"><i>♡</i><i>♡</i><i>♡</i></span><span class="memorial-wing-orbit"><img src="assets/memorial-angel-wings.svg" alt=""></span></span>' : ""}</span>
+          <span class="star-remembrance-symbol${canSendLove ? " memorial-love-target" : ""}" aria-hidden="true">${slug === "sky" ? window.SkyRemembrance.symbol(true, undefined, Boolean(window.SkysbridgeMemorialCard?.isEnabled?.())) : '<img src="assets/memorial-star.svg?v=55" alt="">'}</span>
           <h2 id="modalTitle">${starName}</h2>
           <p class="star-remembrance-subtitle">His life was short. His light remains.</p>
           ${slug === "sky" ? '<p class="memorial-detail-meta">Born on <time datetime="2019-02-09">9 February 2019</time></p>' : ""}
-          ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Choose a greeting or seasonal effect"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Heart</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Wings</button><button type="button" class="memorial-love-button memorial-seasonal-choice" data-seasonal="snow" aria-label="Snowfall" aria-pressed="false"><span aria-hidden="true">❄</span>Snowfall</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Turn sound off" title="Turn sound off" data-sound-on-label="Turn sound off" data-sound-off-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Choose a greeting for this star</p>' : ""}
+          ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Choose a greeting"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Heart</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Wings</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="dust"><span aria-hidden="true">✧</span>Stardust</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Turn sound off" title="Turn sound off" data-sound-on-label="Turn sound off" data-sound-off-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Choose a greeting for this star</p>' : ""}
         </header>
 
         ${slug === "sky" ? `<figure class="sky-footprints">
@@ -861,87 +794,7 @@
       });
     }
 
-    const loveButtons = modalContent.querySelectorAll(".memorial-love-choice");
-    const loveTarget = modalContent.querySelector(".memorial-love-target");
-    const loveStatus = modalContent.querySelector("#memorialLoveStatus");
-    const snowButton = modalContent.querySelector("[data-seasonal=\"snow\"]");
-    const soundToggle = modalContent.querySelector("[data-greeting-sound-toggle]");
-    let greetingSoundsEnabled = true;
-    soundToggle?.addEventListener("click", () => {
-      greetingSoundsEnabled = !greetingSoundsEnabled;
-      soundToggle.setAttribute("aria-pressed", String(greetingSoundsEnabled));
-      soundToggle.classList.toggle("is-enabled", greetingSoundsEnabled);
-      const label = greetingSoundsEnabled
-        ? soundToggle.dataset.soundOnLabel
-        : soundToggle.dataset.soundOffLabel;
-      soundToggle.setAttribute("aria-label", label);
-      soundToggle.title = label;
-      if (!greetingSoundsEnabled) stopGreetingAudio();
-    });
-    snowButton?.addEventListener("click", () => {
-      if (!canSendLove || !modalCard) return;
-      window.clearTimeout(seasonalAnimationTimer);
-      modalCard.querySelector(".memorial-card-snowfall")?.remove();
-      modalCard.classList.remove("is-snowing");
-      const snowfall = document.createElement("span");
-      snowfall.className = "memorial-card-snowfall";
-      snowfall.setAttribute("aria-hidden", "true");
-      snowfall.style.setProperty("--snowfall-distance", Math.max(280, modalCard.clientHeight + 24) + "px");
-      for (let index = 0; index < 18; index += 1) {
-        const flake = document.createElement("i");
-        flake.textContent = "❄";
-        flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-        flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
-        flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
-        flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
-        flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
-        snowfall.append(flake);
-      }
-      modalCard.append(snowfall);
-      modalCard.classList.add("is-snowing");
-      snowButton.setAttribute("aria-pressed", "true");
-      if (loveStatus) loveStatus.textContent = "Snow is falling across Sky’s card.";
-      seasonalAnimationTimer = window.setTimeout(() => {
-        snowfall.remove();
-        modalCard.classList.remove("is-snowing");
-        snowButton.setAttribute("aria-pressed", "false");
-        if (loveStatus) loveStatus.textContent = "Choose a greeting for this star";
-        seasonalAnimationTimer = null;
-      }, 5200);
-    });
-    let loveAnimationTimer = null;
-    loveButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const greeting = button.dataset.greeting;
-      const classByGreeting = {
-        heart: "is-sending-love",
-        wings: "is-sending-wings"
-      };
-      const statusByGreeting = {
-        heart: "A golden heart circles the star.",
-        wings: "Gentle angel wings unfold behind the star."
-      };
-      const greetingDuration = greeting === "wings" ? 3600 : 3800;
-      const nextClass = classByGreeting[greeting];
-      if (!nextClass) return;
-      window.clearTimeout(loveAnimationTimer);
-      ["is-sending-love", "is-sending-wings"].forEach(className => {
-        loveTarget.classList.remove(className);
-      });
-      void loveTarget.offsetWidth;
-      loveTarget.classList.add(nextClass);
-      if (greetingSoundsEnabled) playGreetingSound(greeting);
-      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
-      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
-      loveAnimationTimer = window.setTimeout(() => {
-        stopGreetingAudio(420);
-        ["is-sending-love", "is-sending-wings"].forEach(className => {
-          loveTarget.classList.remove(className);
-        });
-        loveButtons.forEach(choice => choice.classList.remove("is-active"));
-        if (loveStatus) loveStatus.textContent = "For you and your family";
-      }, greetingDuration);
-    }));
+    if (canSendLove) window.SkyGreetings.attach(modalContent);
     const form = document.querySelector("#memoryForm");
     const status = document.querySelector("#memoryStatus");
 
@@ -1235,7 +1088,7 @@
         <p class="eyebrow">${dayLabel}</p>
         <div class="memorial-detail-symbol${canSendLove ? " memorial-love-target" : ""}">
           ${memorialSymbolMarkup(state === "anniversary" && window.SkysbridgeMemorialCard?.isEnabled?.() ? "standard" : state, true, item.star_style)}
-          ${canSendLove ? '<span class="memorial-greeting-effects" aria-hidden="true"><span class="memorial-love-orbit"><i>♡</i><i>♡</i><i>♡</i></span><span class="memorial-wing-orbit"><img src="assets/memorial-angel-wings.svg" alt=""></span><span class="memorial-snowfall"><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i><i>❄</i></span></span>' : ""}
+          
         </div>
         <h2 id="modalTitle">${escapeHtml(item.child_name || "Forever loved")}</h2>
         ${item.is_star_owner ? `
@@ -1252,7 +1105,7 @@
         </details>` : ""}
         ${dateLine ? `<p class="memorial-detail-meta">${escapeHtml(dateLine)}</p>` : ""}
         ${item.country ? `<p class="memorial-detail-meta">${escapeHtml(item.country)}</p>` : ""}
-        ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Choose a greeting"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Heart</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Wings</button><button type="button" class="memorial-love-button memorial-seasonal-choice" data-seasonal="snow" aria-label="Snowfall" aria-pressed="false"><span aria-hidden="true">❄</span>Snowfall</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Turn sound off" title="Turn sound off" data-sound-on-label="Turn sound off" data-sound-off-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Choose a greeting for this star</p>' : ""}
+        ${canSendLove ? '<div class="memorial-greeting-controls"><div class="memorial-greeting-choices" role="group" aria-label="Choose a greeting"><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="heart"><span aria-hidden="true">♡</span>Heart</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="wings"><span aria-hidden="true">✦</span>Wings</button><button type="button" class="memorial-love-button memorial-love-choice" data-greeting="dust"><span aria-hidden="true">✧</span>Stardust</button></div><button type="button" class="memorial-greeting-sound-toggle is-enabled" data-greeting-sound-toggle aria-pressed="true" aria-label="Turn sound off" title="Turn sound off" data-sound-on-label="Turn sound off" data-sound-off-label="Turn sound on"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 10v4h3l5 4V6l-5 4H4Z"></path><path class="memorial-sound-waves" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"></path><path class="memorial-sound-muted" d="m16 9 5 6m0-6-5 6"></path></svg></button></div><p class="memorial-love-status" id="memorialLoveStatus" aria-live="polite">Choose a greeting for this star</p>' : ""}
         ${item.photo_path ? '<div class="memorial-detail-photo-slot"></div>' : ""}
         <div class="star-story-divider" aria-hidden="true"><span>✦</span></div>
         <div class="memorial-detail-story">${renderStoryParagraphs(item.remembrance)}</div>
@@ -1282,94 +1135,7 @@ ${canWriteMemory ? `          <p class="memory-intro">Memories and photos remain
     });
     window.dispatchEvent(new CustomEvent("skysbridge:open-memorial", { detail: { memorialId: item.id } }));
 
-    const loveButtons = modalContent.querySelectorAll(".memorial-love-choice");
-    const loveTarget = modalContent.querySelector(".memorial-love-target");
-    const loveStatus = modalContent.querySelector("#memorialLoveStatus");
-    const soundToggle = modalContent.querySelector("[data-greeting-sound-toggle]");
-    let greetingSoundsEnabled = true;
-    soundToggle?.addEventListener("click", () => {
-      greetingSoundsEnabled = !greetingSoundsEnabled;
-      soundToggle.setAttribute("aria-pressed", String(greetingSoundsEnabled));
-      soundToggle.classList.toggle("is-enabled", greetingSoundsEnabled);
-      const label = greetingSoundsEnabled
-        ? soundToggle.dataset.soundOnLabel
-        : soundToggle.dataset.soundOffLabel;
-      soundToggle.setAttribute("aria-label", label);
-      soundToggle.title = label;
-      if (!greetingSoundsEnabled) stopGreetingAudio();
-    });
-    const seasonalButtons = modalContent.querySelectorAll(".memorial-seasonal-choice");
-    seasonalButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const effect = button.dataset.seasonal;
-      if (effect === "snow") {
-        window.clearTimeout(seasonalAnimationTimer);
-        modalCard?.querySelector(".memorial-card-snowfall")?.remove();
-        modalCard?.classList.remove("is-snowing");
-        const snowfall = document.createElement("span");
-        snowfall.className = "memorial-card-snowfall";
-        snowfall.setAttribute("aria-hidden", "true");
-        const distance = Math.max(280, (modalCard?.clientHeight || window.innerHeight) + 24);
-        snowfall.style.setProperty("--snowfall-distance", distance + "px");
-        for (let index = 0; index < 18; index += 1) {
-          const flake = document.createElement("i");
-          flake.textContent = "❄";
-          flake.style.setProperty("--flake-x", (Math.random() * 100).toFixed(2) + "%");
-          flake.style.setProperty("--flake-size", (9 + Math.random() * 9).toFixed(1) + "px");
-          flake.style.setProperty("--flake-duration", (3.1 + Math.random() * 1.5).toFixed(2) + "s");
-          flake.style.setProperty("--flake-delay", (Math.random() * 1.05).toFixed(2) + "s");
-          flake.style.setProperty("--flake-drift", (Math.random() * 44 - 22).toFixed(1) + "px");
-          snowfall.append(flake);
-        }
-        if (modalCard) {
-          modalCard.append(snowfall);
-          modalCard.classList.add("is-snowing");
-        }
-        button.setAttribute("aria-pressed", "true");
-        if (loveStatus) loveStatus.textContent = "Snow is falling across " + (item.child_name || "this star") + "’s card.";
-        seasonalAnimationTimer = window.setTimeout(() => {
-          snowfall.remove();
-          modalCard?.classList.remove("is-snowing");
-          button.setAttribute("aria-pressed", "false");
-          if (loveStatus) loveStatus.textContent = "Choose a greeting for this star";
-          seasonalAnimationTimer = null;
-        }, 5200);
-        return;
-      }
-    }));
-    let loveAnimationTimer = null;
-    loveButtons.forEach(button => button.addEventListener("click", () => {
-      if (!canSendLove || !loveTarget) return;
-      const greeting = button.dataset.greeting;
-      const classByGreeting = {
-        heart: "is-sending-love",
-        wings: "is-sending-wings"
-      };
-      const statusByGreeting = {
-        heart: "A golden heart circles the star.",
-        wings: "Gentle angel wings unfold behind the star."
-      };
-      const greetingDuration = greeting === "wings" ? 3600 : 3800;
-      const nextClass = classByGreeting[greeting];
-      if (!nextClass) return;
-      window.clearTimeout(loveAnimationTimer);
-      ["is-sending-love", "is-sending-wings"].forEach(className => {
-        loveTarget.classList.remove(className);
-      });
-      void loveTarget.offsetWidth;
-      loveTarget.classList.add(nextClass);
-      if (greetingSoundsEnabled) playGreetingSound(greeting);
-      loveButtons.forEach(choice => choice.classList.toggle("is-active", choice === button));
-      if (loveStatus) loveStatus.textContent = statusByGreeting[greeting];
-      loveAnimationTimer = window.setTimeout(() => {
-        stopGreetingAudio(420);
-        ["is-sending-love", "is-sending-wings"].forEach(className => {
-          loveTarget.classList.remove(className);
-        });
-        loveButtons.forEach(choice => choice.classList.remove("is-active"));
-        if (loveStatus) loveStatus.textContent = "For you and your family";
-      }, greetingDuration);
-    }));
+    if (canSendLove) window.SkyGreetings.attach(modalContent);
     const photoGeneration = modalRequestGeneration;
     if (item.photo_path) {
       memorialPhotoUrl(item.photo_path).then(photoUrl => {

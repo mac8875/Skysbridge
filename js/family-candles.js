@@ -440,27 +440,27 @@
   const liveLabels = {
   "de": [
     "Gemeinsam erinnern",
-    "Familienmitglieder, die diese Karte gerade geöffnet haben, sehen deine Herzen, Flügel und Schneeflocken live.",
+    "Familienmitglieder, die diese Karte gerade geöffnet haben, sehen deine Herzen, Flügel und Sternenstaub live.",
     "Nur auf diesem Gerät sichtbar"
   ],
   "en": [
     "Remember together",
-    "Family members with this card open can see your hearts, wings and snowflakes live.",
+    "Family members with this card open can see your hearts, wings and stardust live.",
     "Only visible on this device"
   ],
   "es": [
     "Recordar juntos",
-    "Los familiares con esta tarjeta abierta ven tus corazones, alas y copos de nieve en directo.",
+    "Los familiares con esta tarjeta abierta ven tus corazones, alas y polvo de estrellas en directo.",
     "Solo visible en este dispositivo"
   ],
   "fr": [
     "Se souvenir ensemble",
-    "Les proches qui ont cette carte ouverte voient tes cœurs, tes ailes et tes flocons en direct.",
+    "Les proches qui ont cette carte ouverte voient tes cœurs, tes ailes et ta poussière d’étoiles en direct.",
     "Visible uniquement sur cet appareil"
   ],
   "pt": [
     "Recordar juntos",
-    "Os familiares com este cartão aberto veem os teus corações, asas e flocos de neve em tempo real.",
+    "Os familiares com este cartão aberto veem os teus corações, asas e poeira de estrelas em tempo real.",
     "Visível apenas neste dispositivo"
   ]
 };
@@ -649,7 +649,7 @@
     const effects = new Map();
     for (const el of controls.querySelectorAll("[data-greeting],[data-seasonal]")) {
       const name = el.dataset.greeting || el.dataset.seasonal;
-      if (["heart","wings","snow"].includes(name)) effects.set(name,el);
+      if (["heart","wings","dust"].includes(name)) effects.set(name,el);
     }
     function valid() {
       return isCurrent(ctx) && label.isConnected && !document.hidden && ctx.mode === "family";
