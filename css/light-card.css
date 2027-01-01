@@ -1,8 +1,17 @@
-#lichtkarte{position:relative;display:flex;width:100%;box-sizing:border-box;isolation:isolate;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #eac88c70;border-radius:24px;margin:25px 0 44px;height:clamp(260px,30vw,350px);background:linear-gradient(#020b1c80,#04143122 65%,#03132655),url(../assets/skys-light/abendsee-4k.webp) center 80% /cover;color:white;text-decoration:none;transition:box-shadow .4s}
+#lichtkarte{position:relative;display:flex;width:100%;box-sizing:border-box;isolation:isolate;align-items:center;justify-content:center;flex-direction:column;overflow:hidden;border:1px solid #eac88c70;border-radius:24px;margin:25px 0 44px;height:clamp(260px,30vw,350px);background:linear-gradient(#06152eca,#0a21438a 47%,#07152242 75%,#03132655),url(../assets/skys-light/abendsee-4k.webp) center 80% /cover;color:white;text-decoration:none;transition:box-shadow .4s}
 #lichtkarte:before{content:"";inset:0;position:absolute;z-index:-2;background:radial-gradient(ellipse 40% 65%,#02112ed4,transparent)}
 #lichtkarte:hover,#lichtkarte:focus-visible{box-shadow:0 0 32px #efbc583d;border-color:#ffd996}
 #lichtkarte h2{font:600 clamp(36px,6vw,76px)/1 "Cormorant Garamond",Georgia;margin:0;color:#fffaf2;letter-spacing:-.03em;text-shadow:0 2px 13px #020919}
-#lichtkarte h2 span{color:#ffda87}
+#lichtkarte h2 span{color:#ffd889}
+@supports (background-clip:text) or (-webkit-background-clip:text){
+ #lichtkarte h2,#lichtkarte h2 span{
+  background-image:linear-gradient(to bottom right,#fff,#cbd3dc 48%,#f3eee3);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent!important;text-shadow:none
+ }
+ #lichtkarte h2{filter:drop-shadow(0 2px 6px #020919)}
+ #lichtkarte h2 span{display:inline-block;background-image:linear-gradient(to bottom right,#ffd889,#e6a83f 52%,#fff4cf)}
+}
+@media(forced-colors:active){#lichtkarte h2,#lichtkarte h2 span{-webkit-text-fill-color:currentColor;color:LinkText!important;background:none;filter:none}}
 #lichtkarte p{color:#fff7e4;font:500 clamp(17px,2vw,25px)/1.22 "Cormorant Garamond",Georgia;margin:12px auto 0;width:54%;max-width:430px;text-shadow:0 1px 6px #000,0 1px 14px #051020}
 #lichtkarte .arrow{font:28px Georgia;color:#ffe1a0;margin:9px auto 0;transition:transform .4s}
 #lichtkarte:hover .arrow{transform:translateX(6px)}
