@@ -464,43 +464,40 @@
     "Visível apenas neste dispositivo"
   ]
 };
-  const liveOff = new Set();
+
   function connectFamily(ctx) {
     const {card,db,userId,target} = ctx;
     const controls = card.querySelector(".memorial-greeting-controls");
-    if (!userId || !controls || !db.channel || location.protocol !== "https:" ||
-        window.Capacitor?.isNativePlatform?.() || ["android","ios"].includes(window.Capacitor?.getPlatform?.())) return;
+    if (ctx.mode !== "family" || !userId || !controls || !db.channel || !window.WebSocket) return;
     const room = "sb-live:" + (target.p_memorial_id || target.p_star_slug);
-    const key = "sb-family-live-v1:" + userId;
     const [title,notice,local] = liveLabels[document.documentElement.lang.slice(0,2)] || liveLabels.en;
-    const label = document.createElement("label");
-    label.style.cssText = "display:block;max-width:32em;margin:6px auto;text-align:center;font:inherit;font-size:15px;line-height:1.3;cursor:pointer";
-    const toggle = document.createElement("input");
-    toggle.type = "checkbox";
-    toggle.style.cssText = "width:16px;height:16px;vertical-align:middle;accent-color:#bc954b";
+    const label=document.createElement("div");
+    label.setAttribute("role","status");
+    label.style.cssText="max-width:32em;margin:8px auto;text-align:center;font:inherit;font-size:16px;line-height:1.4";
     const caption = document.createElement("small");
     caption.style.display = "block";
-    label.append(toggle, " " + title, caption);
+    label.append(title,caption);
     controls.after(label);
     label.style.gridColumn = "1 / -1";
-    let channel, ready = false, receiving = false, last = 0;
+    let channel, pending=null, ready = false, receiving = false, last = 0;
     const effects = new Map();
     for (const el of controls.querySelectorAll("[data-greeting],[data-seasonal]")) {
       const name = el.dataset.greeting || el.dataset.seasonal;
       if (["heart","wings","snow"].includes(name)) effects.set(name,el);
     }
     function valid() {
-      return isCurrent(ctx) && label.isConnected && !document.hidden && toggle.checked;
+      return isCurrent(ctx) && label.isConnected && !document.hidden && ctx.mode === "family";
     }
     function stop() {
       const old = channel;
-      channel = null;
+      pending=null;channel = null;
       ready = false;
       caption.textContent = local;
       if (old) db.removeChannel(old).catch(()=>{});
     }
     function send(effect) {
-      if (!ready || receiving || !valid()) return;
+      if (receiving || !valid()) return;
+      if (!ready) { if(channel) pending=effect; return; }
       channel.send({type:"broadcast",event:"gesture",payload:{effect}}).catch(()=>{});
     }
     function sync() {
@@ -520,25 +517,13 @@
         if (channel !== ch) return;
         ready = status === "SUBSCRIBED";
         caption.textContent = ready ? notice : local;
+        if(ready && pending){const effect=pending;pending=null;send(effect)}
       });
     }
-    function preference() {
-      try { toggle.checked = !liveOff.has(key) && localStorage.getItem(key) !== "off"; }
-      catch { toggle.checked = !liveOff.has(key); }
-      sync();
-    }
-    toggle.onchange = ()=>{
-      if (toggle.checked) liveOff.delete(key); else liveOff.add(key);
-      try { localStorage.setItem(key,toggle.checked ? "on" : "off"); } catch {}
-      sync();
-    };
     const events = new AbortController();
     const opts = {signal:events.signal};
     for (const [name,el] of effects) el.addEventListener("click",()=>send(name),opts);
     ctx.candleChanged = ()=>send("candle");
-    window.addEventListener("storage",e=>{
-      if (e.key === key) { liveOff.delete(key); preference(); }
-    },opts);
     document.addEventListener("visibilitychange",sync,opts);
     window.addEventListener("pagehide",stop,opts);
     window.addEventListener("pageshow",sync,opts);
@@ -555,7 +540,7 @@
     };
     observer.observe(card,{childList:true,subtree:true});
     stop();
-    preference();
+    sync();
   }
 
   async function attach(card, options = {}) {
