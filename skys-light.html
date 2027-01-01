@@ -468,7 +468,26 @@ body{margin:0}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}#s
 <div class="cols"><section class="panel"><div class="seg"><button id="type" data-t="2"></button><button id="pen" data-t="3"></button><button type="button" id="eraser" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9.6 13.4 3.2a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8l-6.4 6.4Z" fill="currentColor" fill-opacity=".3" stroke="none"/><path d="M7 21 2.7 16.7a2 2 0 0 1 0-2.8L13.4 3.2a2 2 0 0 1 2.8 0l5 5a2 2 0 0 1 0 2.8L11.2 21H7Zm0-11.4 7.8 7.8M11 21h11"/></svg><span id="eraserLabel"></span></button></div><canvas id="edit" width="1422" height="1106"></canvas><div id="tools" hidden><button id="undo" class="link" data-t="4"></button><button id="clearer" class="link" data-t="5"></button></div><p class="note" id="hint"></p></section>
 <section class="panel"><div id="typed"><label class="field" for="entry" data-t="8"></label><input id="entry" maxlength="32" autocomplete="off"></div>
 
-<div id="destRow"><span id="destIcon"></span><label class="note" id="destLabel" for="destSelect"></label><select id="destSelect"></select><span aria-hidden="true" id="selectedStarLabel"></span></div><input id="destName" maxlength="42" autocomplete="off"><p class="note" id="destError" role="status"></p><label for="region" id="regionTitle" class="note"></label><select id="region" style="display:block;width:100%;max-width:100%;min-width:0;padding:11px;border:1px solid #b69a63;border-radius:14px;background:#07192c;color:#ffedbf;font:14px Inter,sans-serif;margin:6px 0 14px"></select><details id="cardFields"><summary id="cardToggle"></summary><label class="field" for="author" data-t="9"></label><input id="author" maxlength="45" autocomplete="off"><label class="field" for="letter" data-t="10"></label><textarea id="letter" autocomplete="off" rows="3" maxlength="1000"></textarea></details><div class="songs"><span aria-hidden="true">♫</span><select id="music"><option>Sky’s Lullaby</option><option>A Little Piece of Heaven</option><option>Forever in My Heart</option><option>First Light</option><option>A Gentle Embrace</option></select><button id="sample" type="button"></button></div><button class="button button-gold" id="go" data-t="11"></button><select id="keepMode" style="width:100%;padding:12px;background:#091d31;color:#ffe3a8;border:1px solid #edcf9270;border-radius:13px;text-align:center;font:15px Inter,sans-serif"><option value="local"></option><option value="session"></option></select><button class="button outline" id="save"  data-t="12"></button><div id="saveInfo" class="note" style="font-size:12px;text-align:center"></div><p id="status" role="status"></p><button id="jump" class="link"></button></section></div></article>
+<style>
+#shell #forWho{font:normal 26px/1.22 Georgia,serif;color:#ffe2aa;text-align:center;margin:25px 0 18px}
+#shell :is(#destLabel,#otherLabel,#regionTitle){display:block;text-align:center;font:500 16px/1.45 Inter,sans-serif;color:#ffe2aa;margin:0 auto 10px}
+#shell #regionTitle{margin-top:24px}
+#shell #destRow{padding:0}
+#shell #destRow[hidden],#shell #either[hidden]{display:none!important}
+#shell #either{display:flex;align-items:center;justify-content:center;gap:16px;margin:15px 12px;color:#edcc91;font:16px/1.5 Inter,sans-serif}
+#either:before,#either:after{content:"";height:1px;flex:1;background:#786f52}
+#shell #destName{height:auto;min-height:51px;font-size:17px}
+#shell #destName::placeholder{color:#bac6d3;opacity:1}
+#shell #selectedStarLabel{font:500 18px/1.4 Inter,sans-serif;padding:13px 32px;color:#ffe0a2}
+#shell #destRow.chosen #destSelect{border-color:#d9b971!important}
+#shell #destRow.chosen #selectedStarLabel:before{content:"★";margin-right:9px;color:#ffda8a}
+#shell #originPick{display:grid;grid-template-columns:minmax(0,1fr);margin:0 0 14px}
+#shell #originPick #region{grid-area:1/1;height:100%!important;min-height:56px;margin:0!important;color:transparent!important}
+#region option{color:#ffe8b7;background:#07192c}
+#originText{grid-area:1/1;position:relative;pointer-events:none;text-align:center;padding:11px 32px;align-self:center;overflow-wrap:anywhere;font:17px/1.4 Inter,sans-serif;color:#fff5df}
+#originCountry{display:block;color:#ccd8e2;font-size:15px}
+#shell :is(#destSelect,#region,#destName):focus-visible{outline:2px solid #ffda8a;outline-offset:2px}
+</style><h3 id="forWho"></h3><div id="destRow"><span id="destIcon"></span><label class="note" id="destLabel" for="destSelect"></label><select id="destSelect"></select><span aria-hidden="true" id="selectedStarLabel"></span></div><div id="either"></div><label id="otherLabel" for="destName"></label><input id="destName" maxlength="42" autocomplete="off"><p class="note" id="destError" role="status"></p><label for="region" id="regionTitle" class="note"></label><div id="originPick"><select id="region" style="display:block;width:100%;max-width:100%;min-width:0;padding:11px;border:1px solid #b69a63;border-radius:14px;background:#07192c;color:#ffedbf;font:14px Inter,sans-serif;margin:6px 0 14px"></select><div id="originText" aria-hidden="true"><span id="originCity"></span><span id="originCountry"></span></div></div><details id="cardFields"><summary id="cardToggle"></summary><label class="field" for="author" data-t="9"></label><input id="author" maxlength="45" autocomplete="off"><label class="field" for="letter" data-t="10"></label><textarea id="letter" autocomplete="off" rows="3" maxlength="1000"></textarea></details><div class="songs"><span aria-hidden="true">♫</span><select id="music"><option>Sky’s Lullaby</option><option>A Little Piece of Heaven</option><option>Forever in My Heart</option><option>First Light</option><option>A Gentle Embrace</option></select><button id="sample" type="button"></button></div><button class="button button-gold" id="go" data-t="11"></button><select id="keepMode" style="width:100%;padding:12px;background:#091d31;color:#ffe3a8;border:1px solid #edcf9270;border-radius:13px;text-align:center;font:15px Inter,sans-serif"><option value="local"></option><option value="session"></option></select><button class="button outline" id="save"  data-t="12"></button><div id="saveInfo" class="note" style="font-size:12px;text-align:center"></div><p id="status" role="status"></p><button id="jump" class="link"></button></section></div></article>
 <section class="cw-card collection" id="album"><img class="star" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMjAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+U2t54oCZcyBCcmlkZ2UgbWVtb3JpYWwgc3RhcjwvdGl0bGU+CiAgPGRlc2MgaWQ9ImRlc2MiPkFuIGVsZWdhbnQgZm91ci1wb2ludCBnb2xkIHN0YXIgd2l0aCBhIHNvZnRseSBmYWNldGVkIGNlbnRyZS48L2Rlc2M+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9Im91dGVyR29sZCIgeDE9IjAuMTgiIHkxPSIwLjA4IiB4Mj0iMC44MiIgeTI9IjAuOTQiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmY4ZDgiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM0IiBzdG9wLWNvbG9yPSIjZjhkODg5Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMC42OCIgc3RvcC1jb2xvcj0iI2U0YWE0MyIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNiODZmMTciLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8cmFkaWFsR3JhZGllbnQgaWQ9ImNlbnRyZUxpZ2h0IiBjeD0iNTAlIiBjeT0iNTAlIiByPSI1OCUiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNmZmZkZjEiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIwLjM2IiBzdG9wLWNvbG9yPSIjZmZmMmI0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI2U2YTgzYiIgc3RvcC1vcGFjaXR5PSIwIi8+CiAgICA8L3JhZGlhbEdyYWRpZW50PgogICAgPGZpbHRlciBpZD0ic29mdEdsb3ciIHg9Ii00NSUiIHk9Ii00NSUiIHdpZHRoPSIxOTAlIiBoZWlnaHQ9IjE5MCUiPgogICAgICA8ZmVHYXVzc2lhbkJsdXIgc3RkRGV2aWF0aW9uPSIzLjQiIHJlc3VsdD0iYmx1ciIvPgogICAgICA8ZmVDb2xvck1hdHJpeCBpbj0iYmx1ciIgdHlwZT0ibWF0cml4IiB2YWx1ZXM9IjEgMCAwIDAgMC45NCAgMCAwLjc4IDAgMCAwLjUwICAwIDAgMC4yMiAwIDAuMTAgIDAgMCAwIDAuNDggMCIgcmVzdWx0PSJnb2xkQmx1ciIvPgogICAgICA8ZmVNZXJnZT4KICAgICAgICA8ZmVNZXJnZU5vZGUgaW49ImdvbGRCbHVyIi8+CiAgICAgICAgPGZlTWVyZ2VOb2RlIGluPSJTb3VyY2VHcmFwaGljIi8+CiAgICAgIDwvZmVNZXJnZT4KICAgIDwvZmlsdGVyPgogIDwvZGVmcz4KCiAgPGcgZmlsdGVyPSJ1cmwoI3NvZnRHbG93KSI+CiAgICA8IS0tIEFuIGVpZ2h0LXBvaW50IGNlbGVzdGlhbCBzcGFya2xlOiBmb3VyIGxvbmcgcmF5cyBhbmQgZm91ciBmaW5lIHJheXMuIC0tPgogICAgPHBhdGggZD0iTTEwMCA0IEwxMDguNCA3OS43IEwxMzMuOSA2Ni4xIEwxMjAuMyA5MS42IEwxOTYgMTAwIEwxMjAuMyAxMDguNCBMMTMzLjkgMTMzLjkgTDEwOC40IDEyMC4zIEwxMDAgMTk2IEw5MS42IDEyMC4zIEw2Ni4xIDEzMy45IEw3OS43IDEwOC40IEw0IDEwMCBMNzkuNyA5MS42IEw2Ni4xIDY2LjEgTDkxLjYgNzkuNyBaIiBmaWxsPSJ1cmwoI291dGVyR29sZCkiLz4KICAgIDxjaXJjbGUgY3g9IjEwMCIgY3k9IjEwMCIgcj0iMjgiIGZpbGw9InVybCgjY2VudHJlTGlnaHQpIi8+CiAgICA8cGF0aCBkPSJNMTAwIDczIEwxMjcgMTAwIEwxMDAgMTI3IEw3MyAxMDAgWiIgZmlsbD0iI2ZmZjBhZSIgZmlsbC1vcGFjaXR5PSIwLjM0Ii8+CiAgICA8Y2lyY2xlIGN4PSIxMDAiIGN5PSIxMDAiIHI9IjQuNCIgZmlsbD0iI2ZmZmRmMiIvPgogIDwvZz4KPC9zdmc+Cg==" alt=""><h2 data-t="13"></h2><div id="multi" hidden><span id="howMany" aria-live="polite"></span><button class="link" id="all"></button><button class="button button-gold" id="multiGo"></button></div><div id="cards"></div><p class="intro" id="empty" data-t="15"></p></section><footer class="foot"><a class="link" id="map" data-t="16"></a><details id="detailsInfo"><summary id="about">ⓘ</summary><p class="note" id="storageDetail"></p><a id="privacyLink" class="link" rel="noopener" target="_blank"></a><p class="note" id="countInfo"></p><p class="note" data-t="14"></p><p class="note" data-t="33"></p><p class="note">NASA Earth Observatory · Black Marble 2016</p></details></footer></main>
 <dialog id="allWorld" aria-labelledby="worldTitle"><canvas id="globeCanvas" width="720" height="1280"></canvas><div class="skyCapt"><h2 id="worldTitle"></h2></div><button id="places" aria-controls="placesSheet" aria-expanded="false"><span id="worldNote"></span></button><div id="demoTag"></div><section id="placesSheet" hidden><h3 id="placeHeading"></h3><button id="hidePlaces">×</button><div id="placesList"></div></section><button id="worldAudio" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waveMark" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button><button id="closeWorld" class="cw-close"></button></dialog><style>
 #keepMode,#saveInfo{display:none!important}#save{margin-top:12px}
@@ -687,13 +706,24 @@ const targetMenu=$('destSelect'),guestName=$('destName'),dest=$('dest'),starText
 const targetWords={de:['Für wen?','Sky’s Stern','Name','Familie','Meine Sterne','Sterne nicht geladen'],en:['For whom?','Sky’s star','Name','Family','My stars','Stars unavailable'],es:['¿Para quién?','Estrella de Sky','Nombre','Familia','Mis estrellas','Estrellas no disponibles'],fr:['Pour qui ?','Étoile de Sky','Prénom','Famille','Mes étoiles','Étoiles indisponibles'],pt:['Para quem?','Estrela de Sky','Nome','Família','As minhas estrelas','Estrelas indisponíveis']}
 let starsForMe=[],me=null,epoch=0,dbStars=null,linkedId='',chosenManually=false
 function activeStar(){return starsForMe.find(a=>a.id===targetMenu.value)}
+const recipientCopy={
+de:['Für wen ist deine Laterne?','Wähle einen deiner Sterne','oder','Gib einen anderen Namen ein','Name eingeben …','Von wo soll deine Laterne aufsteigen?','Stern auswählen'],
+en:['Who is your lantern for?','Choose one of your stars','or','Enter another name','Enter a name …','Where should your lantern rise from?','Select a star'],
+es:['¿Para quién es tu farol?','Elige una de tus estrellas','o','Escribe otro nombre','Escribe un nombre …','¿Desde dónde quieres que se eleve tu farol?','Elegir estrella'],
+fr:['À qui est destinée votre lanterne ?','Choisissez une de vos étoiles','ou','Saisissez un autre prénom','Saisissez un prénom …','D’où souhaitez-vous faire monter votre lanterne ?','Choisir une étoile'],
+pt:['Para quem é o seu balão?','Escolha uma das suas estrelas','ou','Digite outro nome','Digite um nome …','De onde você quer soltar seu balão?','Escolher uma estrela']
+}
 function destinationMenu(){
  const m=targetWords[locale],old=targetMenu.value;document.querySelector('label[for=entry]').textContent={de:'Text auf der Laterne',en:'Lantern message',es:'Mensaje en el farol',fr:'Message sur la lanterne',pt:'Mensagem no balão'}[locale];targetMenu.setAttribute('aria-label',m[0])
- $('destLabel').textContent=m[0];guestName.placeholder=m[2];guestName.setAttribute('aria-label',m[2])
+ const w=recipientCopy[locale],hasStars=starsForMe.length>0
+ $('forWho').textContent=w[0];$('destLabel').textContent=w[1];targetMenu.removeAttribute('aria-label')
+ $('destRow').hidden=$('either').hidden=!hasStars;$('either').textContent=w[2]
+ $('otherLabel').textContent=hasStars?w[3]:m[2];guestName.placeholder=w[4];guestName.removeAttribute('aria-label')
+ $('regionTitle').textContent=w[5]
  targetMenu.replaceChildren()
  for(const [i,a] of starsForMe.entries())targetMenu.add(new Option(a.name+' · '+m[a.owner===me?4:3]+(starsForMe.filter(b=>b.name===a.name).length>1?' '+(i+1):''),a.id))
  
- targetMenu.insertBefore(new Option(m[1],''),targetMenu.firstChild)
+ targetMenu.insertBefore(new Option(w[6],''),targetMenu.firstChild)
  targetMenu.value=starsForMe.some(a=>a.id===old)?old:''
  targetMenu.hidden=!starsForMe.length;document.getElementById('selectedStarLabel').textContent=targetMenu.selectedOptions[0]?.textContent||''
  refreshDestination()
@@ -703,12 +733,12 @@ function refreshDestination(){
  document.getElementById('selectedStarLabel').textContent=targetMenu.selectedOptions[0]?.textContent||'';
  const a=activeStar()
  $('destIcon').innerHTML=starMarkup(a?.style||'signature')
- guestName.placeholder=targetWords[locale][2]
- $('destLabel').htmlFor='destName'
+ $('destRow').classList.toggle('chosen',!!a)
+ if(a&&starsForMe.filter(v=>v.name===a.name).length===1)$('selectedStarLabel').textContent=a.name
 }
 let customName=''
-guestName.oninput=()=>{chosenManually=true;customName=guestName.value;if(activeStar()&&guestName.value.trim()!==activeStar().name){targetMenu.value='';refreshDestination()}}
-targetMenu.onchange=()=>{chosenManually=true;guestName.value=activeStar()?.name||customName;refreshDestination()}
+guestName.oninput=()=>{chosenManually=true;customName=guestName.value;if(activeStar()&&guestName.value.trim()){targetMenu.value='';refreshDestination()}}
+targetMenu.onchange=()=>{chosenManually=true;if(activeStar())guestName.value=customName='';refreshDestination()}
 function confirmTarget(o){
  if([o].flat().some(z=>z.starId&&!starsForMe.some(a=>a.id===z.starId))){$('destError').textContent=targetWords[locale][5];$('destError').scrollIntoView();return false}
  return true
@@ -831,12 +861,12 @@ async function syncTargets(){
  const initial=me!==user.id,old=targetMenu.value
  scopeChange(user.id)
  $('destError').textContent=''
- if(old)guestName.value=list.find(a=>a.id===old)?.name||customName
+ if(old)guestName.value=customName
  me=user.id;starsForMe=list
  if(showing&&[showing].flat().some(o=>o.starId&&!list.some(a=>a.id===o.starId))){$('back').click();starText.textContent='';$('destArt').textContent=''}
  destinationMenu()
  const own=list.filter(a=>a.owner===me)
- if(initial&&!chosenManually&&!guestName.value&&own.length===1){targetMenu.value=own[0].id;guestName.value=own[0].name;refreshDestination()}
+ if(initial&&!chosenManually&&!guestName.value&&own.length===1){targetMenu.value=own[0].id;guestName.value='';refreshDestination()}
  album()
  }catch{if(ticket===epoch){clearTargets();$('destError').textContent=targetWords[locale][5]}}
 }
@@ -979,9 +1009,15 @@ function regionMenu(){
  const names=new Intl.DisplayNames([locale],{type:'region'}),label=z=>names.of(zones[z][0])+' · '+(z==='Europe/Busingen'?'Büsingen':z.split('/').pop().replaceAll('_',' '))
  $('regionTitle').textContent={de:'Blick auf die Erde',en:'View of Earth',es:'Vista de la Tierra',fr:'Vue de la Terre',pt:'Vista da Terra'}[locale]
  let old=region.value
- region.replaceChildren(new Option(localKey?'Auto · '+label(localKey):'🌐 '+autoZone,''))
+ region.replaceChildren(new Option(localKey?label(localKey):autoZone,''))
  for(let z of Object.keys(zones).filter(z=>z!=='Europe/Busingen').sort((a,b)=>label(a).localeCompare(label(b),locale)))region.add(new Option(label(z),z))
  region.value=old
+ const showPlace=()=>{
+  const z=region.value||localKey
+  $('originCity').textContent=city(z||autoZone)
+  $('originCountry').textContent=zones[z]?names.of(zones[z][0]):''
+ }
+ region.onchange=showPlace;showPlace()
 }
 const surf=document.createElement('canvas'),sc=surf.getContext('2d'),D=720,R=D/2
 surf.width=surf.height=D
