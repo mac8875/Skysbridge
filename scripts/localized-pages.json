@@ -11,6 +11,9 @@
     "community-guidelines": {"en": "community-guidelines.html", "de": "community-guidelines-de.html", "es": "community-guidelines-es.html", "fr": "community-guidelines-fr.html", "pt": "community-guidelines-pt.html"},
     "privacy": {"en": "privacy.html", "de": "privacy-de.html", "es": "privacy-es.html", "fr": "privacy-fr.html", "pt": "privacy-pt.html"},
     "professional-help": {"en": "professional-help.html", "de": "professional-help-de.html", "es": "professional-help-es.html", "fr": "professional-help-fr.html", "pt": "professional-help-pt.html"},
-    "worldwide-candle-lighting": {"en": "worldwide-candle-lighting.html", "de": "worldwide-candle-lighting-de.html", "es": "worldwide-candle-lighting-es.html", "fr": "worldwide-candle-lighting-fr.html", "pt": "worldwide-candle-lighting-pt.html"}
+    "worldwide-candle-lighting": {"en": "worldwide-candle-lighting.html", "de": "worldwide-candle-lighting-de.html", "es": "worldwide-candle-lighting-es.html", "fr": "worldwide-candle-lighting-fr.html", "pt": "worldwide-candle-lighting-pt.html"},
+    "virtual-memorial-candle": {"en": "virtual-memorial-candle.html", "de": "virtuelle-gedenkkerze.html", "es": "vela-virtual.html", "fr": "bougie-virtuelle.html", "pt": "vela-virtual-pt.html"},
+    "psychological-support": {"en": "psychological-support.html", "de": "psychological-support-de.html", "es": "psychological-support-es.html", "fr": "psychological-support-fr.html", "pt": "psychological-support-pt.html"},
+    "skys-light": {"en": "virtual-lantern.html", "de": "virtuelle-laterne.html", "es": "farol-virtual.html", "fr": "lanterne-virtuelle.html", "pt": "lanterna-virtual.html"}
   }
 }

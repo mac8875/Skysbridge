@@ -50,7 +50,17 @@ for (const [clusterName, cluster] of Object.entries(clusters)) {
     check(!/hreflang="zh|data-language-link="zh/i.test(html), `${page}: no Chinese locale expected`);
     check(!/[\u{1F1E6}-\u{1F1FF}]/u.test(html), `${page}: no flag emoji in language selector`);
     const links = [...html.matchAll(/<a href="([^"]+)" data-language-link="([a-z]+)"[^>]*>([^<]*)<\/a>/g)];
-    if (links.length || clusterName !== 'worldwide-candle-lighting') {
+    if (clusterName === 'psychological-support') {
+      // These existing public pages use full native language names in the nav.
+      const nav = html.match(/<nav>([\s\S]*?)<\/nav>/i)?.[1] || '';
+      const choices = [...nav.matchAll(/<a lang="([a-z]+)" href="([^"]+)"[^>]*>([^<]*)<\/a>/g)];
+      check(choices.length === languages.length, `${page}: missing language links`);
+      for (const code of languages) {
+        const choice = choices.find(m => m[1] === code);
+        check(choice?.[2] === cluster[code] && choice?.[3] === names[code], `${page}: invalid ${code} link`);
+        check(!!choice?.[0].includes('aria-current="page"') === (code === lang), `${page}: active state of ${code}`);
+      }
+    } else if (links.length || clusterName !== 'worldwide-candle-lighting') {
       check(links.map(m => m[2]).join() === languages.join(), `${page}: selector order ${links.map(m => m[2]).join()}`);
       for (const [tag, href, code, label] of links) {
         check(href === cluster[code], `${page}: ${code} selector link → ${href}, expected ${cluster[code]}`);
@@ -74,7 +84,8 @@ for (const [clusterName, cluster] of Object.entries(clusters)) {
       for (const other of Object.values(clusters)) {
         if (other.en === 'index.html') continue;
         const englishHref = new RegExp(`href="${other.en.replace('.', '\\.')}(?:[#?][^"]*)?"`);
-        if (englishHref.test(html.replace(/<a [^>]*data-language-link[^>]*>/g, '').replace(/<link [^>]*>/g, ''))) {
+        const content = clusterName === 'psychological-support' ? html.replace(/<nav>[\s\S]*?<\/nav>/i, '') : html;
+        if (englishHref.test(content.replace(/<a [^>]*data-language-link[^>]*>/g, '').replace(/<link [^>]*>/g, ''))) {
           failures.push(`${page}: links to English ${other.en} instead of ${other[lang]}`);
         }
       }
