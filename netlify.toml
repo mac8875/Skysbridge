@@ -7,7 +7,7 @@
 # Production never ships the simulated-candle review fixtures or the local DB test files.
 # Deploy previews keep them (noindex) for design review.
 [context.production]
-  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && node scripts/traffic.mjs && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
+  command = "node scripts/retire-christmas-web.mjs && python3 scripts/stamp-version.py --root . --platform web && rm -rf sky-card-preview.html memorial-card-preview.html js/memorial-card-fixture.js supabase/tests"
 
 [functions]
   # esbuild follows only the real import graph; the legacy bundler fails to trace

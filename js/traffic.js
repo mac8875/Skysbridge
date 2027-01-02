@@ -68,7 +68,7 @@ async function count(){
  if(!t&&localStorage.getItem(session))return
  const headers={'X-Page':page,'X-Source':source}
  if(t)headers.Authorization='Bearer '+t
- const res=await fetch('/.netlify/functions/web-count',{method:'POST',headers,referrerPolicy:'no-referrer',credentials:'omit',keepalive:true})
+ const res=await fetch('https://urlnadzbsccvtvijgyrs.supabase.co/functions/v1/web-count',{method:'POST',headers,referrerPolicy:'no-referrer',credentials:'omit',keepalive:true})
  if(res.status===202)exclude()
  }catch{}
 }
